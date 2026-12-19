@@ -27,6 +27,8 @@
 3. TCP servers: guard `ServerSocket.accept` against a spurious `null` (see the `accept-null` item in `STATUS.md`).
 4. Keep the `environment: sdk:` constraint at the version of your custom build (e.g. `^2.0.1-pre.80`), not at a release that does not have `esp32.dvp`.
 
+5. Projects that need the other open SDK changes (no-native-TLS envelope, compact firmware, ...) or the BLE host build from `pending/all` or `pending/nebenuhr` instead (`docs/assembling.md`). nebenuhr uses SDK releases made from `pending/nebenuhr` (`v2.0.1-ble-host.N`, in nebenuhr's GitLab package registry) and the no-native-TLS envelope; its image does not fit the OTA slot with the standard envelope.
+
 ## Back to official releases (as items get merged)
 
 `tools/status.py` lists, for every merged PR, the first release that contains it and the steps from `status.json` (`on_merged`). The general order:

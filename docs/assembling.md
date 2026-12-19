@@ -1,0 +1,218 @@
+# Assembling the branches with all open changes
+
+This is for an agent (or a person) who needs a Toit checkout, firmware or
+package set that contains every open close2 change, or who has to update
+those branches after upstream moved on or a PR changed.
+
+## The branches
+
+```
+toitlang/toit master ───────────────────────────────┐
+close2 camera PR branches ──► camera-stack ─────────┤
+close2 #3430-#3434 branches ────────────────────────┴─► pending/all ──┐
+                                                                      ├─► pending/nebenuhr ─► SDK v2.0.1-ble-host.N
+toitlang floitsch/ble-host (#3280) + master ─► pending/ble-host-on-master ┘     (nebenuhr's GitLab registry)
+
+toitware/mqtt main + #118 + #119 ─► close2/mqtt pending/all
+```
+
+All `pending/*` and `camera-stack` branches live in `close2/toit` (or
+`close2/mqtt`). `status.json` (`stacks`) lists the sources of each branch in
+merge order; `tools/status.py` shows whether a branch is stale.
+
+Package repositories where a single branch already holds every open change
+need no assembly (`single_branch` in `status.json`):
+
+| repository | branch | contains |
+|---|---|---|
+| close2/pkg-http | `client-tls-wrapper` | toitlang/pkg-http#179 |
+| close2/toit-tls13 | `client-certificates` | close2/toit-tls13#1 and #2 (stacked) |
+| close2/toit-zygote | `main` (tag v2.0.1) | kasperl/toit-zygote#5, #6 and 0d07f97 (not proposed yet) |
+| close2/mqtt | `pending/all` | toitware/mqtt#118 and #119 |
+
+## Quick start: a checkout with everything
+
+```bash
+# Toit with all open close2 changes (add the BLE host: -b pending/nebenuhr)
+git clone --recursive -b pending/all https://github.com/close2/toit.git
+cd toit
+third_party/esp-idf/install.sh esp32          # ESP-IDF 6.1.1 tools (esp32,esp32s3,esp32c3,... as needed)
+make sdk                                       # host SDK in build/host/sdk
+bash -c '. third_party/esp-idf/export.sh && make esp32'   # build/esp32/firmware.envelope
+```
+
+The `third_party/esp-idf` submodule is `close2/esp-idf` (branch
+`patch-head-6.1.1`); `--recursive` takes a few minutes. A second worktree of
+the same repository needs its own `git submodule update --init --recursive`:
+the Makefile hardcodes `third_party/esp-idf` in several checks.
+
+Envelope without native TLS (for applications that only use toit-tls13):
+
+```bash
+cp -r toolchains/esp32 toolchains/esp32-notls
+sed -i 's/^CONFIG_TOIT_TLS=y/# CONFIG_TOIT_TLS is not set/' toolchains/esp32-notls/sdkconfig
+bash -c '. third_party/esp-idf/export.sh && make esp32 ESP32_CHIP=esp32-notls IDF_TARGET=esp32'
+```
+
+Packages from the branches above: clone them and use them as local packages
+(`toit pkg install --local <path>`; with an absolute path this needs the
+SDK fix #3434, which `pending/all` has).
+
+## Updating a branch
+
+1. `python3 tools/status.py` (or `tools/assemble.py <id> --check`) shows which
+   sources have new commits.
+2. `tools/assemble.py <id>` clones the repository into `../work/<repo>`
+   (override with `--dir`), checks out the branch and merges the new commits
+   of every source in order. It stops on a conflict; resolve it following the
+   section of that stack below, `git commit`, and run the script again.
+   `git rerere` is on, so a resolution is reused when the same conflict comes
+   back.
+3. Build and test (see the stack's section).
+4. `tools/assemble.py <id> --push`.
+
+Order when several are stale: `camera`, then `all`, then
+`ble-host-on-master`, then `nebenuhr` (which merges the previous two).
+`mqtt` is independent.
+
+`--from-scratch` rebuilds a branch from its base instead of updating it. That
+replays every conflict below; only use it when a source was rewritten
+(force-pushed) in a way that makes merging the new version messy.
+
+When a PR is merged upstream: leave its source in the list until the merge is
+in `toitlang:master` (then merging it is a no-op), and remove it afterwards
+(edit `status.json`).
+
+## Environment notes (from building on Debian 13)
+
+* The version (`toit version`) is computed when CMake configures. After
+  tagging, run `make rebuild-cmake` before `make sdk`, or the old version
+  stays in `build/host/sdk/VERSION` and in the envelopes built afterwards.
+* Host tests: `make build-test-assets`, `make download-packages`, then
+  `cd build/host/tests && ctest -j16 -C slow --label-exclude flaky`.
+  In a container without valgrind, a serial device and with restricted
+  networking, `uart-test`, `udp-reuse-port-test` and
+  `valgrind/hello-world-test` fail on master too. `tls-test-slow` is
+  labelled flaky (internet sites).
+* The ESP32 build uses `build/host/sdk` for the system snapshot, so build the
+  host SDK of the same checkout first.
+
+## Section `camera`
+
+Clean merges. Build/test: `docs/firmware.md`.
+
+## Section `all`
+
+Sources merge cleanly except **`native-tls-option` (#3432)**, which conflicts
+with the IDF 6.1.1 branch in `src/primitive_crypto.cc` and
+`src/resources/tls.cc`. #3432 moves the error mapping the crypto primitives
+need out of the TLS code (into `src/mbedtls_common.{h,cc}`) so TLS can be
+compiled out; the IDF 6.1.1 branch rewrote the crypto primitives on PSA. The
+resolution (commit `bae870b7d` on `pending/all`):
+
+* `primitive_crypto.cc`: keep the IDF 6.1.1 (PSA) side of every hunk, then
+  replace `tls_error(null, process, X)` by `mbedtls_error(process, X)` and
+  `is_tls_malloc_failure` by `is_mbedtls_malloc_failure`.
+* `tls.cc`: take the #3432 side (no `is_tls_malloc_failure`, message from
+  `mbedtls_error_message`).
+* `mbedtls_common.cc` for Mbed TLS 4: includes `psa/crypto.h`,
+  `mbedtls/private/bignum.h`, `mbedtls/ssl.h`, `mbedtls/x509.h`;
+  `is_mbedtls_malloc_failure` = the IDF 6.1.1 branch's `is_tls_malloc_failure`
+  (all `*_ALLOC_FAILED` are `PSA_ERROR_INSUFFICIENT_MEMORY` now); the
+  embedded message adds the `PSA error %d` case.
+* Move `ensure_psa_crypto_initialized()` and the tagging allocator
+  (`tagging_mbedtls_calloc/free`) from `tls.cc` to `mbedtls_common`; they are
+  needed with TLS off. Declare it as `int32_t` (= `psa_status_t`; `int` would
+  not match on Xtensa). `vm.cc` includes `mbedtls_common.h` instead of
+  `resources/tls.h`.
+
+Build/test: host SDK + full host test suite; `make esp32` and the
+no-native-TLS variant must build.
+
+## Section `ble-host-on-master`
+
+Merging master into `floitsch/ble-host` conflicts in 9 files (commit
+`106736289`):
+
+* keep both `M(zephyr, ...)` and `M(ble_hci, ...)` plus the
+  `MODULE_BLE_HCI` block in `src/primitive.h`;
+* keep the BLE host's `constant_time_equals` primitive
+  (`type_primitive_crypto.cc`; BLE pairing uses `crypto.compare`);
+* keep `src/resources/ble_esp32.cc` deleted (NimBLE backend; master's #3319
+  only fixed NimBLE);
+* take master's side in `.gitignore`, `actions/test-host/action.yml`,
+  `lib/gpio/adc.toit`, `lib/system/watchdog.toit`,
+  `src/primitive_watchdog.cc`, `tests/system-watchdog-test.toit`.
+
+Not built on its own (it is an input of `nebenuhr`).
+
+## Section `nebenuhr`
+
+Merging `pending/ble-host-on-master` into `pending/all` (commit `04004e528`):
+
+* `toolchains/esp32*/sdkconfig`: take the IDF 6.1.1 file, delete all
+  `CONFIG_BT_NIMBLE_*`/`CONFIG_NIMBLE_*` lines, set
+  `# CONFIG_BT_NIMBLE_ENABLED is not set` and `CONFIG_BT_CONTROLLER_ONLY=y`
+  (the BLE host's only real choice), then let IDF 6.1.1 regenerate them:
+  `make esp32` for esp32, and for the others
+  `IDF_TARGET=<chip> python third_party/esp-idf/tools/idf.py -C toolchains/<chip> -B build/<chip> reconfigure`.
+  This also adds `CONFIG_TOIT_SYSTEM_BLE=y`.
+* `src/event_sources/ev_queue_esp32.cc`: reserve both `DVP_EVENT_QUEUE_SIZE`
+  and `BLE_HCI_QUEUE_SIZE`.
+* `src/primitive_crypto.cc`: PSA includes plus `mbedtls/constant_time.h`
+  (for `constant_time_equals`); `ec_compute_shared_secret` exactly as on
+  `pending/all` (the automatic merge drops its result allocation).
+* Mbed TLS 4 rejects invalid EC public points while parsing
+  (`MBEDTLS_ERR_PK_INVALID_PUBKEY`) or in the key agreement
+  (`PSA_ERROR_INVALID_ARGUMENT`). The BLE pairing
+  (`lib/ble/implementation_/sc-ecdh.toit`) recognizes an invalid peer key only
+  by the message "ECP - Invalid private or public key". So
+  `ec_invalid_point_error` maps both to `MBEDTLS_ERR_ECP_INVALID_KEY` in
+  `ec_get_der_helper` (public keys) and `ec_compute_shared_secret`, and
+  `mbedtls_error_message` returns that message for it.
+  `tests/ble-sc-ecdh-test`, `ble-smp-invalid-key-schedule-test`,
+  `ble-smp-pairing-test` and `ble-security-transport-test` fail without this.
+* `src/resources/tls.cc`: PSA side.
+
+Build/test: full host suite (`ctest -R "ble-|crypto|tls"` first), `make esp32`
+and the no-native-TLS envelope, then the nebenuhr release and hardware test
+below.
+
+### Releasing the nebenuhr SDK
+
+1. `git tag -a v2.0.1-ble-host.N` on `pending/nebenuhr`, `make rebuild-cmake`,
+   `make sdk`, then build both envelopes (`esp32`, `esp32-notls`) so they
+   carry the new version.
+2. Host SDK tarball that runs on older distributions (CI uses
+   debian:bookworm): build against an Ubuntu 22.04 sysroot
+   (`J=~/cache/jammy-sysroot/root`):
+   `env BUILD=build-jammy CC=clang CXX=clang++ CFLAGS=--sysroot=$J CXXFLAGS=--sysroot=$J LDFLAGS="--sysroot=$J -fuse-ld=lld -Wl,--as-needed" make sdk`,
+   `DESTDIR=<out> BUILD=build-jammy make install prefix=/toit`; check
+   `objdump -T` shows nothing above `GLIBC_2.34`; `tar -C <out> -czf toit-linux-x64.tar.gz toit`.
+3. Gzip the envelopes as `firmware-esp32.envelope.gz` and
+   `firmware-esp32-no-native-tls.envelope.gz`; upload all three to
+   the generic package `toit-sdk/v2.0.1-ble-host.N` of nebenuhr's GitLab project (the URL is in nebenuhr's `.gitlab-ci.yml`)
+   (`curl --upload-file` with `Authorization: Bearer $(glab config get token --host gitlab.com)`);
+   push the tag to close2/toit.
+4. nebenuhr: bump `TOIT_VERSION` in `.gitlab-ci.yml` and the README, build
+   (`make all` downloads the envelope for `toit version`), check the OTA
+   headroom it prints, run `toit run tests/tests.toit`.
+5. Hardware (on the HIL rig, inside its lock): full-flash the last released
+   nebenuhr, OTA the new `firmware.bin` over REST, wait for
+   `firmware_validation_pending: false`, provision HTTPS
+   (`scripts/provision-cert.sh`, token via stdin) and check HTTPS, BLE GATT
+   test, OTA back and forth; deprovision (`DELETE /api/v1/tls`) at the end.
+   Use a BLE central with its own adapter, never the HIL host's Bluetooth (it
+   shares a combo card with the test AP and knocks the boards off Wi-Fi). Other
+   nebenuhr clocks may be in BLE range: select the board by its MAC
+   (Wi-Fi MAC + 2), not just the name prefix.
+
+v2.0.1-ble-host.4 (2026-12-19): image 1,922,720 bytes (43,360 bytes below the
+OTA slot) on the no-native-TLS envelope; 1,977,344 bytes (does not fit) on the
+standard one. System heap ~1-2 KB lower than with .3.
+
+## Section `mqtt`
+
+Clean merges. Test: `cd tests && toit pkg install && toit run client_test.toit`
+(and `close-unstarted-test.toit`, `full_client_test.toit`,
+`reconnect_close_test.toit`, `simple_client_test.toit`).

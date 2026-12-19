@@ -1,13 +1,5 @@
 {
-  "updated_by": "tools/status.py gives live PR state; everything else in this file is hand-maintained. To track a new project add a group, its items and (if it needs a custom firmware) a stack_branch.",
-  "stack_branch": {
-    "esp32-camera": {
-      "repo": "close2/toit",
-      "branch": "camera-stack",
-      "description": "esp32-dvp (which already contains esp-idf-6.1.1 and fix-preexisting-crypto-and-runtime-bugs) + fix-tcp-accept-spurious-null + fix-lwip-listener-sndbuf. Clean merges; the esp32-dvp part was built and verified on hardware, the merged result was only merge-checked (not rebuilt) when created.",
-      "group": "esp32-camera"
-    }
-  },
+  "updated_by": "tools/status.py gives live PR state and stack freshness; everything else in this file is hand-maintained. To track a new project add a group and its items; if it needs an assembled branch add a stack (tools/assemble.py builds it).",
   "items": [
     {
       "id": "idf-6.1.1",
@@ -73,40 +65,168 @@
         "Nothing for consumers beyond using a release that contains it."
       ],
       "group": "esp32-camera"
-    }
-  ],
-  "not_in_stack": [
+    },
     {
+      "id": "ota-check",
       "repo": "toitlang/toit",
       "pr": 3430,
-      "note": "ota rollback check only when asked; unrelated to the camera",
-      "group": "toit-misc"
+      "branch": "close2/toit:ota-state-mask",
+      "group": "toit-sdk",
+      "summary": "firmware.is-validation-pending only checks for a possible rollback when asked; it used to hash the other OTA slot on every call (~500 ms per nebenuhr /api/v1/status).",
+      "required_for": "nebenuhr (status endpoint latency); nothing hard",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
     },
     {
+      "id": "verify-malloc",
       "repo": "toitlang/toit",
       "pr": 3431,
-      "note": "allocation failures are not invalid signatures; unrelated",
-      "group": "toit-misc"
+      "branch": "close2/toit:fix-verify-malloc-failure",
+      "group": "toit-sdk",
+      "summary": "rsa_verify/ec_verify reported an allocation failure as an invalid signature, so valid certificate chains were rejected intermittently on a fragmented ESP32 heap.",
+      "required_for": "nebenuhr (HTTPS client: cert-client, Let's Encrypt) and any tls13 user on ESP32",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
     },
     {
+      "id": "native-tls-option",
       "repo": "toitlang/toit",
       "pr": 3432,
-      "note": "optional native TLS/X.509 on ESP32; unrelated",
-      "group": "toit-misc"
+      "branch": "close2/toit:native-tls-option",
+      "group": "toit-sdk",
+      "summary": "CONFIG_TOIT_TLS: build ESP32 firmware without the native mbedTLS TLS sockets and X.509 primitives (-48 KB), for applications that use the pure-Toit TLS (toit-tls13).",
+      "required_for": "nebenuhr, hard: with SDK v2.0.1-ble-host.4 the image is 1,922,720 bytes on the no-native-TLS envelope but 1,977,344 bytes (11 KB over the 1,966,080-byte OTA slot) on the standard one.",
+      "workaround_until_merged": "nebenuhr's registry has a custom firmware-esp32-no-native-tls envelope (toolchains/esp32 copy with CONFIG_TOIT_TLS off).",
+      "on_merged": [
+        "If toitlang/envelopes publishes a variant without native TLS, nebenuhr can use it; otherwise keep building the envelope with CONFIG_TOIT_TLS=n."
+      ]
     },
     {
+      "id": "compact-drom",
       "repo": "toitlang/toit",
       "pr": 3433,
-      "note": "compact DROM extension (smaller firmware); might help the partition-size issue but not tested with the camera stack",
-      "group": "toit-misc"
+      "branch": "close2/toit:firmware-compact-drom-extension",
+      "group": "toit-sdk",
+      "summary": "The firmware tool no longer pads the container area (DROM extension) to a full 64 KiB flash page, so images grow by the bytes added instead of in 64 KiB steps.",
+      "required_for": "nebenuhr (the OTA slot budget is only meaningful with it)",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
     },
     {
+      "id": "pkg-lock-abs",
       "repo": "toitlang/toit",
       "pr": 3434,
-      "note": "lock-file IDs of local packages with absolute paths; unrelated",
-      "group": "toit-misc"
+      "branch": "close2/toit:fix-pkg-lock-absolute-path",
+      "group": "toit-sdk",
+      "summary": "toit pkg install --local with an absolute path wrote mismatched IDs (prefix 'x' vs package 'x-2') into package.lock; the compiler also mis-resolved absolute Windows paths ('/C:/...') there.",
+      "required_for": "nothing hard; local development with absolute local package paths",
+      "workaround_until_merged": "Use relative paths for --local packages, or fix the package IDs in package.lock by hand.",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-host",
+      "repo": "toitlang/toit",
+      "pr": 3280,
+      "branch": "toitlang/toit:floitsch/ble-host",
+      "group": "ble-host",
+      "summary": "Replace ESP32 NimBLE with a BLE host written in Toit (ble.v2). By floitsch, not close2; nebenuhr depends on it.",
+      "required_for": "nebenuhr (BLE GATT service, ble.v2)",
+      "on_merged": [
+        "The nebenuhr stack collapses to pending/all; stop maintaining pending/ble-host-on-master.",
+        "Once all items nebenuhr needs are released: switch nebenuhr to the official SDK/envelopes (see the nebenuhr group)."
+      ]
+    },
+    {
+      "id": "http-tls-wrapper",
+      "repo": "toitlang/pkg-http",
+      "pr": 179,
+      "branch": "close2/pkg-http:client-tls-wrapper",
+      "group": "packages",
+      "summary": "http.Client takes --tls (a TlsWrapper), so it can use a TLS implementation other than the SDK's native one, e.g. toit-tls13.",
+      "required_for": "HTTPS clients on the no-native-TLS envelope; the downstream packages below",
+      "on_merged": [
+        "Release toit-openai, toit-supabase, toit-telegram, toit-discord with a --tls pass-through (they must not call certificate-roots.install-* on a no-native-TLS envelope)."
+      ]
+    },
+    {
+      "id": "mqtt-tls-wrapper",
+      "repo": "toitware/mqtt",
+      "pr": 118,
+      "branch": "close2/mqtt:tls-wrapper",
+      "group": "packages",
+      "summary": "MQTT TLS transports take a TLS implementation (e.g. toit-tls13) instead of always using the SDK's native TLS.",
+      "required_for": "MQTT over TLS on the no-native-TLS envelope; toit-datacake, toit-qubitro",
+      "on_merged": [
+        "Release toit-datacake and toit-qubitro with a --tls pass-through."
+      ]
+    },
+    {
+      "id": "mqtt-close-unstarted",
+      "repo": "toitware/mqtt",
+      "pr": 119,
+      "branch": "close2/mqtt:fix-close-unstarted",
+      "group": "packages",
+      "summary": "Client.close on a client that never connected threw (FullClient.tear-down_ with a null connection).",
+      "required_for": "nothing hard",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "tls13-tls12",
+      "repo": "close2/toit-tls13",
+      "pr": 1,
+      "branch": "close2/toit-tls13:tls12-client",
+      "group": "packages",
+      "summary": "TLS 1.2 client fallback (ECDHE + AES-GCM/ChaCha20) in toit-tls13; on by default, ClientConfig --no-tls12 drops it.",
+      "required_for": "servers without TLS 1.3 (e.g. broker.hivemq.com:8883)",
+      "on_merged": [
+        "Release toit-tls13 (minor version bump) and raise the constraint in users that need TLS 1.2."
+      ]
+    },
+    {
+      "id": "tls13-mtls",
+      "repo": "close2/toit-tls13",
+      "pr": 2,
+      "branch": "close2/toit-tls13:client-certificates",
+      "group": "packages",
+      "summary": "Client certificates (mutual TLS, ECDSA and RSA), copy-free record decryption (~native download speed on ESP32), Web PKI trust anchors kept in flash. Stacked on #1.",
+      "required_for": "mTLS users; nebenuhr benefits from the RAM and speed changes once released",
+      "on_merged": [
+        "Release toit-tls13 and bump nebenuhr's tls13 constraint (^0.3.0 today)."
+      ]
+    },
+    {
+      "id": "zygote-wifi-rollback",
+      "repo": "kasperl/toit-zygote",
+      "pr": 5,
+      "branch": "close2/toit-zygote:CL/fix-firmware-wifi-and-rollback",
+      "group": "packages",
+      "summary": "Nested firmware Wi-Fi config lookup and rollback of unvalidated OTA images.",
+      "required_for": "nebenuhr (uses close2/toit-zygote v2.0.1, which contains it)",
+      "on_merged": [
+        "Nothing until #6 and 0d07f97 are upstream too (see the zygote task)."
+      ]
+    },
+    {
+      "id": "zygote-security",
+      "repo": "kasperl/toit-zygote",
+      "pr": 6,
+      "branch": "close2/toit-zygote:CL/security-hardening-and-factory-reset",
+      "group": "packages",
+      "summary": "Configurable security levels, ConfigStore, crash-safe factory reset, portal hardening. Stacked on #5.",
+      "required_for": "nebenuhr (uses close2/toit-zygote v2.0.1, which contains it)",
+      "on_merged": [
+        "See the zygote task."
+      ]
     }
   ],
+  "not_in_stack": [],
   "repos": [
     {
       "repo": "close2/toit-cam",
@@ -127,11 +247,34 @@
     {
       "repo": "close2/esp-idf",
       "role": "ESP-IDF fork (branch patch-head-6.1.1) used as third_party/esp-idf by the IDF 6.1.1 branch"
+    },
+    {
+      "repo": "close2/toit",
+      "role": "Toit fork: PR branches and the assembled stacks (camera-stack, pending/all, pending/ble-host-on-master, pending/nebenuhr); SDK tags v2.0.1-ble-host.N"
+    },
+    {
+      "repo": "close2/pkg-http",
+      "role": "pkg-http fork (PR #179)"
+    },
+    {
+      "repo": "close2/mqtt",
+      "role": "mqtt fork (PRs #118, #119; stack pending/all)"
+    },
+    {
+      "repo": "close2/toit-tls13",
+      "role": "pure-Toit TLS 1.3/1.2 (own repo, PRs #1 and #2)"
+    },
+    {
+      "repo": "close2/toit-zygote",
+      "role": "toit-zygote fork; main = released v2.0.1 used by nebenuhr"
     }
   ],
   "groups": {
+    "toit-sdk": "All open close2 changes to toitlang/toit (pending/all)",
     "esp32-camera": "ESP32 camera stack (esp32-cam package, esp32.dvp, demos)",
-    "toit-misc": "Other open toitlang/toit PRs by the same author (not part of any stack)"
+    "ble-host": "The Toit BLE host (not by close2, needed by nebenuhr)",
+    "packages": "Open changes to Toit packages",
+    "nebenuhr": "nebenuhr (gitlab.com/close2/nebenuhr-toit)"
   },
   "pins": [
     {
@@ -146,6 +289,17 @@
         "close2/esp32-cam-edge-motion"
       ],
       "how_to_bump": "Tag toit-cam, then in each user set version and hash in package.lock (and the pin in docs/migration.md), run `toit pkg install` and the tests."
+    },
+    {
+      "group": "nebenuhr",
+      "repo": "close2/toit",
+      "package": "Toit SDK",
+      "tag": "v2.0.1-ble-host.4",
+      "hash": "c40968367c33bfc9f488aa49cd1e20d1c5d64988",
+      "used_by": [
+        "gitlab.com/close2/nebenuhr-toit (branch toit-sdk-ble-host.4)"
+      ],
+      "how_to_bump": "Rebuild pending/nebenuhr, tag v2.0.1-ble-host.N+1 and publish SDK tarball + envelopes to nebenuhr's GitLab registry (docs/assembling.md, 'Releasing the nebenuhr SDK'); then bump TOIT_VERSION in .gitlab-ci.yml and the README."
     }
   ],
   "tasks": [
@@ -171,6 +325,130 @@
         "Bump the pins as described under 'pins'.",
         "tools/status.py flags a newer tag than the pinned one."
       ]
+    },
+    {
+      "id": "zygote-upstream",
+      "group": "packages",
+      "state": "open",
+      "summary": "close2/toit-zygote main has 0d07f97 (flash region URIs, bucket leaks, reset retries, portal responses), which is in no upstream PR.",
+      "steps": [
+        "Open a PR to kasperl/toit-zygote with 0d07f97 (after #5/#6, or stacked on #6).",
+        "When everything is released upstream, switch nebenuhr from github.com/close2/toit-zygote to the upstream package."
+      ]
+    },
+    {
+      "id": "nebenuhr-merge-sdk-bump",
+      "group": "nebenuhr",
+      "state": "open",
+      "summary": "nebenuhr branch toit-sdk-ble-host.4 switches to SDK v2.0.1-ble-host.4 (ESP-IDF 6.1.1). HIL-tested (OTA 1.6.0 -> new -> old -> new, validation, Let's Encrypt HTTPS, BLE GATT). Not merged into main yet.",
+      "steps": [
+        "Check its GitLab pipeline, then merge it into main.",
+        "Before a release: OTA test from the last released firmware on a second board; watch the system heap (~1-2 KB lower than SDK .3)."
+      ]
+    },
+    {
+      "id": "downstream-tls-packages",
+      "group": "packages",
+      "state": "blocked",
+      "summary": "Packages that should pass --tls through once pkg-http#179 / mqtt#118 are released: toit-openai, toit-supabase, toit-telegram, toit-discord (http), toit-datacake, toit-qubitro (mqtt).",
+      "blocked_by": "Releases of pkg-http and mqtt containing #179 / #118.",
+      "steps": [
+        "Add a --tls parameter that is forwarded to http.Client / the mqtt transport.",
+        "Don't call certificate-roots.install-* when a custom TLS is used (needs native X.509)."
+      ]
+    }
+  ],
+  "stacks": [
+    {
+      "id": "camera",
+      "repo": "close2/toit",
+      "branch": "camera-stack",
+      "group": "esp32-camera",
+      "base": "close2:esp32-dvp",
+      "merge": [
+        "close2:esp32-dvp",
+        "close2:fix-tcp-accept-spurious-null",
+        "close2:fix-lwip-listener-sndbuf"
+      ],
+      "description": "esp32-dvp (which already contains esp-idf-6.1.1 and fix-preexisting-crypto-and-runtime-bugs) + fix-tcp-accept-spurious-null + fix-lwip-listener-sndbuf. Clean merges. Since 2026-12-19 also built (as part of pending/all) for the ESP32."
+    },
+    {
+      "id": "all",
+      "repo": "close2/toit",
+      "branch": "pending/all",
+      "group": "toit-sdk",
+      "base": "close2:camera-stack",
+      "merge": [
+        "close2:esp-idf-6.1.1",
+        "close2:fix-preexisting-crypto-and-runtime-bugs",
+        "close2:esp32-dvp",
+        "close2:fix-tcp-accept-spurious-null",
+        "close2:fix-lwip-listener-sndbuf",
+        "toitlang:master",
+        "close2:ota-state-mask",
+        "close2:fix-verify-malloc-failure",
+        "close2:native-tls-option",
+        "close2:firmware-compact-drom-extension",
+        "close2:fix-pkg-lock-absolute-path"
+      ],
+      "description": "Every open close2 PR to toitlang/toit on top of current master: the camera stack (ESP-IDF 6.1.1, crypto fixes, esp32.dvp, accept/lwIP fixes) plus #3430-#3434. #3432 needed a port to the PSA crypto of the IDF 6.1.1 branch (see docs/assembling.md). Host: all tests pass except 3 that also fail on master in this environment; ESP32 envelope builds."
+    },
+    {
+      "id": "ble-host-on-master",
+      "repo": "close2/toit",
+      "branch": "pending/ble-host-on-master",
+      "group": "ble-host",
+      "base": "toitlang:floitsch/ble-host",
+      "merge": [
+        "toitlang:floitsch/ble-host",
+        "toitlang:master"
+      ],
+      "description": "The Toit BLE host (toitlang/toit#3280, by floitsch) with current master merged in; the PR branch itself is ~100 commits behind master. Input for the nebenuhr stack."
+    },
+    {
+      "id": "nebenuhr",
+      "repo": "close2/toit",
+      "branch": "pending/nebenuhr",
+      "group": "nebenuhr",
+      "base": "close2:pending/all",
+      "merge": [
+        "close2:pending/all",
+        "close2:pending/ble-host-on-master"
+      ],
+      "description": "pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.4 (tag on close2/toit); tested on ESP32 hardware with nebenuhr."
+    },
+    {
+      "id": "mqtt",
+      "repo": "close2/mqtt",
+      "branch": "pending/all",
+      "group": "packages",
+      "base": "toitware:main",
+      "merge": [
+        "toitware:main",
+        "close2:tls-wrapper",
+        "close2:fix-close-unstarted"
+      ],
+      "description": "toitware/mqtt main + #118 + #119. Clean merges; client tests pass."
+    }
+  ],
+  "single_branch": [
+    {
+      "repo": "close2/pkg-http",
+      "branch": "client-tls-wrapper",
+      "group": "packages",
+      "note": "Only one open PR (#179), so its branch already has everything."
+    },
+    {
+      "repo": "close2/toit-tls13",
+      "branch": "client-certificates",
+      "group": "packages",
+      "note": "#2 is stacked on #1, so client-certificates has both."
+    },
+    {
+      "repo": "close2/toit-zygote",
+      "branch": "main",
+      "group": "packages",
+      "note": "main (released as v2.0.1, which nebenuhr uses) = #6 (stacked on #5) + 0d07f97, a fix not proposed upstream yet."
     }
   ]
 }

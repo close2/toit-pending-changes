@@ -9,4 +9,7 @@ You were pointed here because a project depends on Toit changes that are not (al
 5. Do not guess: if an item is merged upstream in a different shape than the PR (review often changes API), read the merged PR and update `status.json` first.
 6. When you change the state of a tracked item (new PR, merged, closed, API changed), update `status.json`, run `tools/status.py --write` and commit.
 
-Details: [docs/migration.md](docs/migration.md).
+7. Need a Toit checkout or firmware with every open change? Use the assembled branches (`pending/all`, or `pending/nebenuhr` with the BLE host) described in `docs/assembling.md`; don't merge PR branches by hand.
+8. A stack is stale (`tools/status.py` shows missing commits): run `tools/assemble.py <stack>`, resolve conflicts as `docs/assembling.md` describes for that stack, build and test, then `tools/assemble.py <stack> --push`. Document every new conflict resolution in `docs/assembling.md`. Never force-push an assembled branch unless the user asks.
+
+Details: [docs/migration.md](docs/migration.md), [docs/assembling.md](docs/assembling.md).

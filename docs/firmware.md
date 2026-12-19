@@ -2,6 +2,8 @@
 
 Needed until the PRs in `STATUS.md` are in an official Toit release. Branch: [`close2/toit` `camera-stack`](https://github.com/close2/toit/tree/camera-stack).
 
+Other branches: `pending/all` (camera stack plus the `toit-sdk` PRs) and `pending/nebenuhr` (plus the BLE host) are described in [`assembling.md`](assembling.md); everything below works the same with them.
+
 ## What the branch is
 
 `esp32-dvp` (already contains `esp-idf-6.1.1` and the crypto fixes) plus the TCP fixes #3451 and #3452. The `third_party/esp-idf` submodule points at the fork `close2/esp-idf` (branch `patch-head-6.1.1`).

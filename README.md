@@ -4,6 +4,7 @@ Tracks changes to Toit (and Toit packages) that are written but not yet merged o
 
 * [`STATUS.md`](STATUS.md): live state of every tracked PR, which release contains it, and what to do about it. Regenerate it with `tools/status.py --write` (needs `gh`).
 * [`status.json`](status.json): the source of truth (PRs, branches, workarounds, migration steps per PR).
+* [`docs/assembling.md`](docs/assembling.md): the branches that combine all open changes (`pending/all`, `pending/nebenuhr`, ...), how to check them out, update them (`tools/assemble.py`) and resolve the known merge conflicts.
 * [`docs/firmware.md`](docs/firmware.md): build and flash the custom firmware.
 * [`docs/migration.md`](docs/migration.md): how to bring a project onto the custom stack, and back to official releases.
 * [`AGENTS.md`](AGENTS.md): instructions for coding agents working in other repositories.
@@ -12,7 +13,21 @@ Tracks changes to Toit (and Toit packages) that are written but not yet merged o
 
 | Group | What |
 |---|---|
+| `toit-sdk` | SDK fixes and size options: OTA state mask (#3430), malloc-failure verify (#3431), build without native TLS (#3432), compact firmware tool (#3433), absolute `package.lock` paths (#3434) |
 | `esp32-camera` | ESP-IDF 6.1.1, `esp32.dvp`, TCP `accept` / lwIP fixes and the `esp32-cam` package with its demos |
-| `toit-misc` | other open toitlang/toit PRs by the same author, not part of a stack |
+| `ble-host` | the Toit BLE host (toitlang/toit#3280, not ours) on top of everything else |
+| `packages` | pkg-http TLS wrapper, mqtt TLS wrapper and close fix, toit-tls13 TLS 1.2 / client certificates, toit-zygote |
+| `nebenuhr` | what the nebenuhr clock needs: SDK `v2.0.1-ble-host.N` built from `pending/nebenuhr` |
+
+## A checkout with every open change
+
+```bash
+python3 tools/assemble.py --list           # the assembled branches and their sources
+git clone --recursive -b pending/all https://github.com/close2/toit.git              # all Toit PRs
+git clone --recursive -b pending/nebenuhr https://github.com/close2/toit.git         # + BLE host
+```
+
+Packages: see the table in `docs/assembling.md`. To update a stale branch:
+`python3 tools/assemble.py <stack>` (details and conflict resolutions in `docs/assembling.md`).
 
 Add a project by adding a group and its items to `status.json` (fields: `id`, `repo`, `pr`, `branch`, `summary`, `required_for`, optional `workaround_until_merged`, and `on_merged` steps).
