@@ -1,0 +1,5 @@
+# Lines added to toolchains/esp32/sdkconfig.defaults to get the PSRAM ("esp32-spiram")
+# firmware used for the AI-Thinker ESP32-CAM. Everything else is unchanged.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_IGNORE_NOTFOUND=y
+CONFIG_TOIT_ENABLE_DVP=y

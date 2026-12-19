@@ -1,0 +1,136 @@
+{
+  "updated_by": "tools/status.py gives live PR state; everything else in this file is hand-maintained. To track a new project add a group, its items and (if it needs a custom firmware) a stack_branch.",
+  "stack_branch": {
+    "esp32-camera": {
+      "repo": "close2/toit",
+      "branch": "camera-stack",
+      "description": "esp32-dvp (which already contains esp-idf-6.1.1 and fix-preexisting-crypto-and-runtime-bugs) + fix-tcp-accept-spurious-null + fix-lwip-listener-sndbuf. Clean merges; the esp32-dvp part was built and verified on hardware, the merged result was only merge-checked (not rebuilt) when created.",
+      "group": "esp32-camera"
+    }
+  },
+  "items": [
+    {
+      "id": "idf-6.1.1",
+      "repo": "toitlang/toit",
+      "pr": 3436,
+      "branch": "close2/toit:esp-idf-6.1.1",
+      "summary": "Update ESP-IDF to v6.1.1 (Mbed TLS 4.1.1 / TF-PSA-Crypto 1.1.1). Uses the fork close2/esp-idf (branch patch-head-6.1.1) as the third_party/esp-idf submodule.",
+      "required_for": "esp32.dvp (3437 is stacked on it)",
+      "on_merged": [
+        "Use an official Toit SDK/firmware release that contains the merge instead of building camera-stack.",
+        "The firmware may still need the custom partition table (firmware/partitions-esp32-cam.csv) if the image is still larger than the default 0x1a0000 app slot; check before dropping it."
+      ],
+      "group": "esp32-camera"
+    },
+    {
+      "id": "crypto-fixes",
+      "repo": "toitlang/toit",
+      "pr": 3438,
+      "branch": "close2/toit:fix-preexisting-crypto-and-runtime-bugs",
+      "summary": "Crypto, TLS certificate/AEAD and embedded runtime safety fixes. Already merged into the esp-idf-6.1.1 branch, so it ships with 3436's branch.",
+      "required_for": "edge-motion demo (AES-GCM / SHA-256 sealing) indirectly, via the IDF 6.1.1 branch",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "esp32-camera"
+    },
+    {
+      "id": "dvp",
+      "repo": "toitlang/toit",
+      "pr": 3437,
+      "branch": "close2/toit:esp32-dvp",
+      "summary": "esp32.dvp parallel camera capture resource + 20 MHz PWM XCLK. This is what the esp32-cam package (close2/toit-cam) is built on.",
+      "required_for": "close2/toit-cam and all three demos",
+      "on_merged": [
+        "Raise `environment: sdk:` in close2/toit-cam package.yaml (and the demos) to the first release containing it and drop the 'custom firmware' note from their READMEs.",
+        "Publish esp32-cam to the package registry (it is not in it yet; demos currently pin it by url + hash in package.lock) and switch the demos to `toit pkg install esp32-cam`."
+      ],
+      "group": "esp32-camera"
+    },
+    {
+      "id": "accept-null",
+      "repo": "toitlang/toit",
+      "pr": 3451,
+      "branch": "close2/toit:fix-tcp-accept-spurious-null",
+      "summary": "ServerSocket.accept never returns null (it used to return a spurious null because of a sticky READ state bit). Open design question upstream: non-null `Socket` vs. `Socket?`.",
+      "required_for": "nothing hard; removes a workaround",
+      "workaround_until_merged": "`while true: socket := server.accept; if not socket: continue ...` in servers (examples/mjpeg-server.toit in toit-cam, esp32-cam-web-studio/main.toit). Without it a server exits on the first spurious null.",
+      "on_merged": [
+        "Remove the `if not socket: continue` workaround from servers, but only if the project no longer supports older SDKs.",
+        "`while socket := server.accept:` loops now compile with a 'condition always true' warning; use `while true:` instead (if upstream kept `Socket?` this does not apply: re-read the PR).",
+        "Retest the web-studio demo on a board."
+      ],
+      "group": "esp32-camera"
+    },
+    {
+      "id": "lwip-listener-sndbuf",
+      "repo": "toitlang/toit",
+      "pr": 3452,
+      "branch": "close2/toit:fix-lwip-listener-sndbuf",
+      "summary": "LwipSocket::send_state read tcp_sndbuf() of a listening socket, whose pcb has no snd_buf field (out-of-bounds read, garbage WRITE bit on every listener event).",
+      "required_for": "nothing hard; memory-safety fix in the TCP server path",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "esp32-camera"
+    }
+  ],
+  "not_in_stack": [
+    {
+      "repo": "toitlang/toit",
+      "pr": 3430,
+      "note": "ota rollback check only when asked; unrelated to the camera",
+      "group": "toit-misc"
+    },
+    {
+      "repo": "toitlang/toit",
+      "pr": 3431,
+      "note": "allocation failures are not invalid signatures; unrelated",
+      "group": "toit-misc"
+    },
+    {
+      "repo": "toitlang/toit",
+      "pr": 3432,
+      "note": "optional native TLS/X.509 on ESP32; unrelated",
+      "group": "toit-misc"
+    },
+    {
+      "repo": "toitlang/toit",
+      "pr": 3433,
+      "note": "compact DROM extension (smaller firmware); might help the partition-size issue but not tested with the camera stack",
+      "group": "toit-misc"
+    },
+    {
+      "repo": "toitlang/toit",
+      "pr": 3434,
+      "note": "lock-file IDs of local packages with absolute paths; unrelated",
+      "group": "toit-misc"
+    }
+  ],
+  "repos": [
+    {
+      "repo": "close2/toit-cam",
+      "role": "esp32-cam driver package (tag v0.1.0 = 7491423d55fe3a8f48c10ed6c68260c8c5ccddf8)"
+    },
+    {
+      "repo": "close2/esp32-cam-cli-showcase",
+      "role": "demo 1: serial tour, no Wi-Fi"
+    },
+    {
+      "repo": "close2/esp32-cam-web-studio",
+      "role": "demo 2: browser MJPEG studio (needs the accept workaround until 3451 ships)"
+    },
+    {
+      "repo": "close2/esp32-cam-edge-motion",
+      "role": "demo 3: motion detector with sealed evidence, no Wi-Fi"
+    },
+    {
+      "repo": "close2/esp-idf",
+      "role": "ESP-IDF fork (branch patch-head-6.1.1) used as third_party/esp-idf by the IDF 6.1.1 branch"
+    }
+  ],
+  "groups": {
+    "esp32-camera": "ESP32 camera stack (esp32-cam package, esp32.dvp, demos)",
+    "toit-misc": "Other open toitlang/toit PRs by the same author (not part of any stack)"
+  }
+}
