@@ -18,6 +18,17 @@ Firmware branch to build: `close2/toit` @ `camera-stack`. esp32-dvp (which alrea
 
 - **accept-null** (#3451): Servers skip a null from `accept`. Locations (grep for `WORKAROUND(toitlang/toit#3451)`): close2/toit-cam `examples/mjpeg-server.toit` (committed on main after v0.1.0, so not in the tag); close2/esp32-cam-web-studio `main.toit` (loop `while true: socket := server.accept; if not socket: continue`). Without it a server exits on the first spurious null.
 
+- Pin `close2/toit-cam` v0.1.1 (2fa9c84), used by close2/esp32-cam-cli-showcase, close2/esp32-cam-web-studio, close2/esp32-cam-edge-motion. Tag toit-cam, then in each user set version and hash in package.lock (and the pin in docs/migration.md), run `toit pkg install` and the tests.
+- **Task `registry-publication`** (open): Publish esp32-cam in the Toit package registry (toitlang/registry). Until then it cannot be installed by name and every user needs the url + hash pin in package.lock.
+  - Blocked by: A usable SDK: the package needs esp32.dvp, so publish when #3437 (and #3436) are in a release, otherwise registry users get a package that does not compile on official SDKs. Check the registry's contribution rules first.
+  - Make sure package.yaml has the right sdk constraint and a tag exists.
+  - Open a PR to the registry (a local clone is in /home/cl/projects/toit-registry).
+  - Then replace the url + hash pins in the demos and docs/migration.md by `toit pkg install esp32-cam`, and drop the 'pins' entry here.
+- **Task `toit-cam-releases`** (open): Keep toit-cam tags and the demo pins in step. v0.1.0 = 7491423; v0.1.1 = 2fa9c84 (adds the accept workaround to examples/mjpeg-server.toit).
+  - Tag a new version after changes to toit-cam that the demos should use (e.g. the workaround revert after #3451 is released, the SDK constraint bump after #3437 is released).
+  - Bump the pins as described under 'pins'.
+  - tools/status.py flags a newer tag than the pinned one.
+
 ## Other open toitlang/toit PRs by the same author (not part of any stack)
 
 
@@ -29,7 +40,7 @@ Firmware branch to build: `close2/toit` @ `camera-stack`. esp32-dvp (which alrea
 
 ## Repositories
 
-- [close2/toit-cam](https://github.com/close2/toit-cam): esp32-cam driver package (tag v0.1.0 = 7491423d55fe3a8f48c10ed6c68260c8c5ccddf8)
+- [close2/toit-cam](https://github.com/close2/toit-cam): esp32-cam driver package (pinned tag: see pins)
 - [close2/esp32-cam-cli-showcase](https://github.com/close2/esp32-cam-cli-showcase): demo 1: serial tour, no Wi-Fi
 - [close2/esp32-cam-web-studio](https://github.com/close2/esp32-cam-web-studio): demo 2: browser MJPEG studio (needs the accept workaround until 3451 ships)
 - [close2/esp32-cam-edge-motion](https://github.com/close2/esp32-cam-edge-motion): demo 3: motion detector with sealed evidence, no Wi-Fi

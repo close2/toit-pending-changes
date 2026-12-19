@@ -92,10 +92,24 @@ def main():
             for it in ws:
                 out.append(f"- **{it['id']}** (#{it['pr']}): {it['workaround_until_merged']}")
             out.append("")
+        for p in [p for p in data.get("pins", []) if p.get("group") == gid]:
+            try:
+                tags = json.loads(gh("api", f"repos/{p['repo']}/tags?per_page=100"))
+                names = [t["name"] for t in tags]
+                latest = max(names, key=lambda n: [int(x) for x in n.lstrip("v").split(".") if x.isdigit()]) if names else None
+            except Exception:
+                latest = None
+            flag = "" if latest in (None, p["tag"]) else f" **Newer tag {latest} exists: bump the pins.**"
+            out.append(f"- Pin `{p['repo']}` {p['tag']} ({p['hash'][:7]}), used by {', '.join(p['used_by'])}.{flag} {p['how_to_bump']}")
+        for t in [t for t in data.get("tasks", []) if t.get("group") == gid]:
+            out.append(f"- **Task `{t['id']}`** ({t['state']}): {t['summary']}")
+            if t.get("blocked_by"):
+                out.append(f"  - Blocked by: {t['blocked_by']}")
+            for st in t["steps"]:
+                out.append(f"  - {st}")
         for n in notes:
             out.append(f"- {n['repo']}#{n['pr']}: {n['note']}")
-        if notes:
-            out.append("")
+        out.append("")
     out.append("## Repositories\n")
     for r in data["repos"]:
         out.append(f"- [{r['repo']}](https://github.com/{r['repo']}): {r['role']}")

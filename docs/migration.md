@@ -10,7 +10,7 @@
    dependencies:
      esp32-cam:
        url: github.com/close2/toit-cam
-       version: ^0.1.0
+       version: ^0.1.1
    ```
    ```yaml
    # package.lock
@@ -20,8 +20,8 @@
      toit-cam:
        url: github.com/close2/toit-cam
        name: esp32-cam
-       version: 0.1.0
-       hash: 7491423d55fe3a8f48c10ed6c68260c8c5ccddf8
+       version: 0.1.1
+       hash: 2fa9c846cf91bcaa8d2fd32bf1635666208cd215
    ```
    `toit pkg install` (no arguments) then fetches it.
 3. TCP servers: guard `ServerSocket.accept` against a spurious `null` (see the `accept-null` item in `STATUS.md`).

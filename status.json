@@ -110,7 +110,7 @@
   "repos": [
     {
       "repo": "close2/toit-cam",
-      "role": "esp32-cam driver package (tag v0.1.0 = 7491423d55fe3a8f48c10ed6c68260c8c5ccddf8)"
+      "role": "esp32-cam driver package (pinned tag: see pins)"
     },
     {
       "repo": "close2/esp32-cam-cli-showcase",
@@ -132,5 +132,45 @@
   "groups": {
     "esp32-camera": "ESP32 camera stack (esp32-cam package, esp32.dvp, demos)",
     "toit-misc": "Other open toitlang/toit PRs by the same author (not part of any stack)"
-  }
+  },
+  "pins": [
+    {
+      "group": "esp32-camera",
+      "repo": "close2/toit-cam",
+      "package": "esp32-cam",
+      "tag": "v0.1.1",
+      "hash": "2fa9c846cf91bcaa8d2fd32bf1635666208cd215",
+      "used_by": [
+        "close2/esp32-cam-cli-showcase",
+        "close2/esp32-cam-web-studio",
+        "close2/esp32-cam-edge-motion"
+      ],
+      "how_to_bump": "Tag toit-cam, then in each user set version and hash in package.lock (and the pin in docs/migration.md), run `toit pkg install` and the tests."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "registry-publication",
+      "group": "esp32-camera",
+      "state": "open",
+      "summary": "Publish esp32-cam in the Toit package registry (toitlang/registry). Until then it cannot be installed by name and every user needs the url + hash pin in package.lock.",
+      "blocked_by": "A usable SDK: the package needs esp32.dvp, so publish when #3437 (and #3436) are in a release, otherwise registry users get a package that does not compile on official SDKs. Check the registry's contribution rules first.",
+      "steps": [
+        "Make sure package.yaml has the right sdk constraint and a tag exists.",
+        "Open a PR to the registry (a local clone is in /home/cl/projects/toit-registry).",
+        "Then replace the url + hash pins in the demos and docs/migration.md by `toit pkg install esp32-cam`, and drop the 'pins' entry here."
+      ]
+    },
+    {
+      "id": "toit-cam-releases",
+      "group": "esp32-camera",
+      "state": "open",
+      "summary": "Keep toit-cam tags and the demo pins in step. v0.1.0 = 7491423; v0.1.1 = 2fa9c84 (adds the accept workaround to examples/mjpeg-server.toit).",
+      "steps": [
+        "Tag a new version after changes to toit-cam that the demos should use (e.g. the workaround revert after #3451 is released, the SDK constraint bump after #3437 is released).",
+        "Bump the pins as described under 'pins'.",
+        "tools/status.py flags a newer tag than the pinned one."
+      ]
+    }
+  ]
 }
