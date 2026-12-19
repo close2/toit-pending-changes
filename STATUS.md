@@ -16,7 +16,7 @@ Firmware branch to build: `close2/toit` @ `camera-stack`. esp32-dvp (which alrea
 
 ### Workarounds still needed
 
-- **accept-null** (#3451): `while true: socket := server.accept; if not socket: continue ...` in servers (examples/mjpeg-server.toit in toit-cam, esp32-cam-web-studio/main.toit). Without it a server exits on the first spurious null.
+- **accept-null** (#3451): Servers skip a null from `accept`. Locations (grep for `WORKAROUND(toitlang/toit#3451)`): close2/toit-cam `examples/mjpeg-server.toit` (committed on main after v0.1.0, so not in the tag); close2/esp32-cam-web-studio `main.toit` (loop `while true: socket := server.accept; if not socket: continue`). Without it a server exits on the first spurious null.
 
 ## Other open toitlang/toit PRs by the same author (not part of any stack)
 

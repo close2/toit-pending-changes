@@ -54,9 +54,9 @@
       "branch": "close2/toit:fix-tcp-accept-spurious-null",
       "summary": "ServerSocket.accept never returns null (it used to return a spurious null because of a sticky READ state bit). Open design question upstream: non-null `Socket` vs. `Socket?`.",
       "required_for": "nothing hard; removes a workaround",
-      "workaround_until_merged": "`while true: socket := server.accept; if not socket: continue ...` in servers (examples/mjpeg-server.toit in toit-cam, esp32-cam-web-studio/main.toit). Without it a server exits on the first spurious null.",
+      "workaround_until_merged": "Servers skip a null from `accept`. Locations (grep for `WORKAROUND(toitlang/toit#3451)`): close2/toit-cam `examples/mjpeg-server.toit` (committed on main after v0.1.0, so not in the tag); close2/esp32-cam-web-studio `main.toit` (loop `while true: socket := server.accept; if not socket: continue`). Without it a server exits on the first spurious null.",
       "on_merged": [
-        "Remove the `if not socket: continue` workaround from servers, but only if the project no longer supports older SDKs.",
+        "Revert the workaround in the places listed under workaround_until_merged (back to `while socket := server.accept:`, or `while true:` if the API is non-null), but only once the project no longer supports older SDKs. In toit-cam this is the commit 'mjpeg-server: skip spurious null...'.",
         "`while socket := server.accept:` loops now compile with a 'condition always true' warning; use `while true:` instead (if upstream kept `Socket?` this does not apply: re-read the PR).",
         "Retest the web-studio demo on a board."
       ],
