@@ -27,7 +27,7 @@ once is reused automatically.
 push after building and testing (docs/assembling.md, per stack).
 
 Uses git and the standard library only. Remotes are https URLs; pushing
-needs credentials for the fork (for example `gh auth setup-git`).
+uses the GitHub CLI (`gh auth git-credential`) for credentials.
 """
 import json, os, subprocess, sys
 
@@ -160,7 +160,9 @@ def main():
         print(f"\n{st['branch']} updated ({before[:9]} -> {after[:9]}). Build and test it"
               f" (docs/assembling.md, section '{sid}') before pushing.")
     if push:
-        git(work, "push", fork_owner, f"{st['branch']}:{st['branch']}", capture=False)
+        # The remotes are https URLs; let the GitHub CLI provide credentials.
+        git(work, "-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
+            "push", fork_owner, f"{st['branch']}:{st['branch']}", capture=False)
         print(f"pushed {st['branch']} to {fork_owner}")
 
 

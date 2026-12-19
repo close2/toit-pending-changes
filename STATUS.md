@@ -9,13 +9,13 @@ Build or update one with `tools/assemble.py <id>` (see `docs/assembling.md`). A 
 | id | branch | sources | state |
 |---|---|---|---|
 | `camera` | `close2/toit` @ `camera-stack` | `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null`, `close2:fix-lwip-listener-sndbuf` | up to date |
-| `all` | `close2/toit` @ `pending/all` | `close2:esp-idf-6.1.1`, `close2:fix-preexisting-crypto-and-runtime-bugs`, `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null`, `close2:fix-lwip-listener-sndbuf`, `toitlang:master`, `close2:ota-state-mask`, `close2:fix-verify-malloc-failure`, `close2:native-tls-option`, `close2:firmware-compact-drom-extension`, `close2:fix-pkg-lock-absolute-path` | up to date |
+| `all` | `close2/toit` @ `pending/all` | `close2:esp-idf-6.1.1`, `close2:fix-preexisting-crypto-and-runtime-bugs`, `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null`, `close2:fix-lwip-listener-sndbuf`, `toitlang:master`, `close2:ota-state-mask`, `close2:fix-verify-malloc-failure`, `close2:native-tls-option`, `close2:firmware-compact-drom-extension`, `close2:fix-pkg-lock-absolute-path`, `close2:fix-wifi-disconnect-reasons`, `close2:esp32-system-heap-reserve` | up to date |
 | `ble-host-on-master` | `close2/toit` @ `pending/ble-host-on-master` | `toitlang:floitsch/ble-host`, `toitlang:master` | up to date |
 | `nebenuhr` | `close2/toit` @ `pending/nebenuhr` | `close2:pending/all`, `close2:pending/ble-host-on-master` | up to date |
 | `mqtt` | `close2/mqtt` @ `pending/all` | `toitware:main`, `close2:tls-wrapper`, `close2:fix-close-unstarted` | up to date |
 
 - `camera`: esp32-dvp (which already contains esp-idf-6.1.1 and fix-preexisting-crypto-and-runtime-bugs) + fix-tcp-accept-spurious-null + fix-lwip-listener-sndbuf. Clean merges. Since 2026-12-19 also built (as part of pending/all) for the ESP32.
-- `all`: Every open close2 PR to toitlang/toit on top of current master: the camera stack (ESP-IDF 6.1.1, crypto fixes, esp32.dvp, accept/lwIP fixes) plus #3430-#3434. #3432 needed a port to the PSA crypto of the IDF 6.1.1 branch (see docs/assembling.md). Host: all tests pass except 3 that also fail on master in this environment; ESP32 envelope builds.
+- `all`: Every open close2 PR to toitlang/toit on top of current master: the camera stack (ESP-IDF 6.1.1, crypto fixes, esp32.dvp, accept/lwIP fixes) plus #3430-#3434, #3461 and #3462. #3432 needed a port to the PSA crypto of the IDF 6.1.1 branch (see docs/assembling.md). Host: all tests pass except 3 that also fail on master in this environment; ESP32 envelope builds.
 - `ble-host-on-master`: The Toit BLE host (toitlang/toit#3280, by floitsch) with current master merged in; the PR branch itself is ~100 commits behind master. Input for the nebenuhr stack.
 - `nebenuhr`: pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.4 (tag on close2/toit); tested on ESP32 hardware with nebenuhr.
 - `mqtt`: toitware/mqtt main + #118 + #119. Clean merges; client tests pass.
@@ -37,11 +37,15 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3432](https://github.com/toitlang/toit/pull/3432) `native-tls-option` | OPEN | - | CONFIG_TOIT_TLS: build ESP32 firmware without the native mbedTLS TLS sockets and X.509 primitives (-48 KB), for applications that use the pure-Toit TLS (toit-tls13). |
 | [toitlang/toit#3433](https://github.com/toitlang/toit/pull/3433) `compact-drom` | OPEN | - | The firmware tool no longer pads the container area (DROM extension) to a full 64 KiB flash page, so images grow by the bytes added instead of in 64 KiB steps. |
 | [toitlang/toit#3434](https://github.com/toitlang/toit/pull/3434) `pkg-lock-abs` | OPEN | - | toit pkg install --local with an absolute path wrote mismatched IDs (prefix 'x' vs package 'x-2') into package.lock; the compiler also mis-resolved absolute Windows paths ('/C:/...') there. |
+| [toitlang/toit#3461](https://github.com/toitlang/toit/pull/3461) `wifi-disconnect` | OPEN | - | WiFi: disconnect reasons 2/4/8 after connecting were ignored (network stayed open, dead, for 112 s until the IP lost timer); a stale ESP-IDF IP lost timer made every 8th quick wifi.open fail with IP_ASSIGN_FAILED. |
+| [toitlang/toit#3462](https://github.com/toitlang/toit/pull/3462) `heap-reserve` | OPEN | - | CONFIG_TOIT_SYSTEM_HEAP_RESERVE (default 8 KB): the Toit heap stops taking internal-memory pages before WiFi/lwIP/BT run dry. Without it free memory hits a few hundred bytes under load, causing stalled requests and beacon-timeout disconnects. |
 
 ### Workarounds still needed
 
 - **native-tls-option** (#3432): nebenuhr's registry has a custom firmware-esp32-no-native-tls envelope (toolchains/esp32 copy with CONFIG_TOIT_TLS off).
 - **pkg-lock-abs** (#3434): Use relative paths for --local packages, or fix the package IDs in package.lock by hand.
+- **wifi-disconnect** (#3461): None needed in applications; nebenuhr's liveness probe/IP lost timer eventually reboots.
+- **heap-reserve** (#3462): Build nebenuhr's SDK from pending/nebenuhr, which contains it.
 
 
 ## ESP32 camera stack (esp32-cam package, esp32.dvp, demos)
@@ -50,7 +54,7 @@ Assembled branch: `close2/toit` @ `camera-stack` (stack `camera`).
 
 | PR | state | release containing it | summary |
 |---|---|---|---|
-| [toitlang/toit#3436](https://github.com/toitlang/toit/pull/3436) `idf-6.1.1` | OPEN | - | Update ESP-IDF to v6.1.1 (Mbed TLS 4.1.1 / TF-PSA-Crypto 1.1.1). Uses the fork close2/esp-idf (branch patch-head-6.1.1) as the third_party/esp-idf submodule. |
+| [toitlang/toit#3436](https://github.com/toitlang/toit/pull/3436) `idf-6.1.1` | OPEN | - | Update ESP-IDF to v6.1.1 (Mbed TLS 4.1.1 / TF-PSA-Crypto 1.1.1). Uses the fork close2/esp-idf (branch patch-head-6.1.1) as the third_party/esp-idf submodule. Also ignores ESP-IDF 6's IP_EVENT_NETIF_UP/DOWN ("unhandled IP event: 10"). |
 | [toitlang/toit#3438](https://github.com/toitlang/toit/pull/3438) `crypto-fixes` | OPEN | - | Crypto, TLS certificate/AEAD and embedded runtime safety fixes. Already merged into the esp-idf-6.1.1 branch, so it ships with 3436's branch. |
 | [toitlang/toit#3437](https://github.com/toitlang/toit/pull/3437) `dvp` | OPEN | - | esp32.dvp parallel camera capture resource + 20 MHz PWM XCLK. This is what the esp32-cam package (close2/toit-cam) is built on. |
 | [toitlang/toit#3451](https://github.com/toitlang/toit/pull/3451) `accept-null` | OPEN | - | ServerSocket.accept never returns null (it used to return a spurious null because of a sticky READ state bit). Open design question upstream: non-null `Socket` vs. `Socket?`. |
@@ -111,6 +115,10 @@ Assembled branch: `close2/toit` @ `pending/nebenuhr` (stack `nebenuhr`).
 - **Task `nebenuhr-merge-sdk-bump`** (open): nebenuhr branch toit-sdk-ble-host.4 switches to SDK v2.0.1-ble-host.4 (ESP-IDF 6.1.1). HIL-tested (OTA 1.6.0 -> new -> old -> new, validation, Let's Encrypt HTTPS, BLE GATT). Not merged into main yet.
   - Check its GitLab pipeline, then merge it into main.
   - Before a release: OTA test from the last released firmware on a second board; watch the system heap (~1-2 KB lower than SDK .3).
+- **Task `nebenuhr-sdk-5`** (open): Release SDK v2.0.1-ble-host.5 from pending/nebenuhr with #3461 and #3462 and switch nebenuhr to it; do not merge nebenuhr MR !4 (SDK .4) without them.
+  - tools/assemble.py all, then nebenuhr; build and test (docs/assembling.md).
+  - Release per docs/assembling.md 'Releasing the nebenuhr SDK'.
+  - Hardware: 15 min HTTP polling on god novice without disconnects (serial shows no 'network closed by SDK').
 
 ## Repositories
 

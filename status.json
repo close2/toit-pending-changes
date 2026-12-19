@@ -6,7 +6,7 @@
       "repo": "toitlang/toit",
       "pr": 3436,
       "branch": "close2/toit:esp-idf-6.1.1",
-      "summary": "Update ESP-IDF to v6.1.1 (Mbed TLS 4.1.1 / TF-PSA-Crypto 1.1.1). Uses the fork close2/esp-idf (branch patch-head-6.1.1) as the third_party/esp-idf submodule.",
+      "summary": "Update ESP-IDF to v6.1.1 (Mbed TLS 4.1.1 / TF-PSA-Crypto 1.1.1). Uses the fork close2/esp-idf (branch patch-head-6.1.1) as the third_party/esp-idf submodule. Also ignores ESP-IDF 6's IP_EVENT_NETIF_UP/DOWN (\"unhandled IP event: 10\").",
       "required_for": "esp32.dvp (3437 is stacked on it)",
       "on_merged": [
         "Use an official Toit SDK/firmware release that contains the merge instead of building camera-stack.",
@@ -126,6 +126,32 @@
       "workaround_until_merged": "Use relative paths for --local packages, or fix the package IDs in package.lock by hand.",
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "wifi-disconnect",
+      "repo": "toitlang/toit",
+      "pr": 3461,
+      "branch": "close2/toit:fix-wifi-disconnect-reasons",
+      "group": "toit-sdk",
+      "summary": "WiFi: disconnect reasons 2/4/8 after connecting were ignored (network stayed open, dead, for 112 s until the IP lost timer); a stale ESP-IDF IP lost timer made every 8th quick wifi.open fail with IP_ASSIGN_FAILED.",
+      "required_for": "nebenuhr, soft: after an AP drops the clock (e.g. inactivity) it is offline ~2 min before its on-closed reboot instead of ~10 s.",
+      "workaround_until_merged": "None needed in applications; nebenuhr's liveness probe/IP lost timer eventually reboots.",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "heap-reserve",
+      "repo": "toitlang/toit",
+      "pr": 3462,
+      "branch": "close2/toit:esp32-system-heap-reserve",
+      "group": "toit-sdk",
+      "summary": "CONFIG_TOIT_SYSTEM_HEAP_RESERVE (default 8 KB): the Toit heap stops taking internal-memory pages before WiFi/lwIP/BT run dry. Without it free memory hits a few hundred bytes under load, causing stalled requests and beacon-timeout disconnects.",
+      "required_for": "nebenuhr, hard for SDK .4 (ESP-IDF 6.1.1): 3 beacon-timeout disconnects + reboots in 20 min of HTTP polling without it, 0 with it (SDK .3: 0).",
+      "workaround_until_merged": "Build nebenuhr's SDK from pending/nebenuhr, which contains it.",
+      "on_merged": [
+        "If merged with a different default, set CONFIG_TOIT_SYSTEM_HEAP_RESERVE in nebenuhr's envelope config."
       ]
     },
     {
@@ -356,6 +382,17 @@
         "Add a --tls parameter that is forwarded to http.Client / the mqtt transport.",
         "Don't call certificate-roots.install-* when a custom TLS is used (needs native X.509)."
       ]
+    },
+    {
+      "id": "nebenuhr-sdk-5",
+      "group": "nebenuhr",
+      "state": "open",
+      "summary": "Release SDK v2.0.1-ble-host.5 from pending/nebenuhr with #3461 and #3462 and switch nebenuhr to it; do not merge nebenuhr MR !4 (SDK .4) without them.",
+      "steps": [
+        "tools/assemble.py all, then nebenuhr; build and test (docs/assembling.md).",
+        "Release per docs/assembling.md 'Releasing the nebenuhr SDK'.",
+        "Hardware: 15 min HTTP polling on god novice without disconnects (serial shows no 'network closed by SDK')."
+      ]
     }
   ],
   "stacks": [
@@ -389,9 +426,11 @@
         "close2:fix-verify-malloc-failure",
         "close2:native-tls-option",
         "close2:firmware-compact-drom-extension",
-        "close2:fix-pkg-lock-absolute-path"
+        "close2:fix-pkg-lock-absolute-path",
+        "close2:fix-wifi-disconnect-reasons",
+        "close2:esp32-system-heap-reserve"
       ],
-      "description": "Every open close2 PR to toitlang/toit on top of current master: the camera stack (ESP-IDF 6.1.1, crypto fixes, esp32.dvp, accept/lwIP fixes) plus #3430-#3434. #3432 needed a port to the PSA crypto of the IDF 6.1.1 branch (see docs/assembling.md). Host: all tests pass except 3 that also fail on master in this environment; ESP32 envelope builds."
+      "description": "Every open close2 PR to toitlang/toit on top of current master: the camera stack (ESP-IDF 6.1.1, crypto fixes, esp32.dvp, accept/lwIP fixes) plus #3430-#3434, #3461 and #3462. #3432 needed a port to the PSA crypto of the IDF 6.1.1 branch (see docs/assembling.md). Host: all tests pass except 3 that also fail on master in this environment; ESP32 envelope builds."
     },
     {
       "id": "ble-host-on-master",

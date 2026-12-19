@@ -9,7 +9,7 @@ those branches after upstream moved on or a PR changed.
 ```
 toitlang/toit master ───────────────────────────────┐
 close2 camera PR branches ──► camera-stack ─────────┤
-close2 #3430-#3434 branches ────────────────────────┴─► pending/all ──┐
+close2 #3430-#3434, #3461, #3462 branches ──────────┴─► pending/all ──┐
                                                                       ├─► pending/nebenuhr ─► SDK v2.0.1-ble-host.N
 toitlang floitsch/ble-host (#3280) + master ─► pending/ble-host-on-master ┘     (nebenuhr's GitLab registry)
 
@@ -126,6 +126,21 @@ resolution (commit `bae870b7d` on `pending/all`):
   not match on Xtensa). `vm.cc` includes `mbedtls_common.h` instead of
   `resources/tls.h`.
 
+**`esp32-system-heap-reserve` (#3462)** conflicts in the `toolchains/*/sdkconfig`
+files, which the IDF 6.1.1 branch regenerated. Keep the pending/all side and
+add the new option in front of `CONFIG_TOIT_SYSTEM_SOURCE`. In the IDF 6
+format every default value is preceded by a `# default:` line, so the result
+must read:
+
+```
+# default:
+CONFIG_TOIT_SYSTEM_HEAP_RESERVE=8192
+# default:
+CONFIG_TOIT_SYSTEM_SOURCE="system/extensions/esp32/boot.toit"
+```
+
+`make esp32` must leave `toolchains/esp32/sdkconfig` unchanged afterwards.
+
 Build/test: host SDK + full host test suite; `make esp32` and the
 no-native-TLS variant must build.
 
@@ -173,6 +188,12 @@ Merging `pending/ble-host-on-master` into `pending/all` (commit `04004e528`):
   `tests/ble-sc-ecdh-test`, `ble-smp-invalid-key-schedule-test`,
   `ble-smp-pairing-test` and `ble-security-transport-test` fail without this.
 * `src/resources/tls.cc`: PSA side.
+* After #3462 came in (2026-12-19): `toolchains/idf/components/toit/Kconfig`
+  gets both new options, `TOIT_SYSTEM_BLE` first, then
+  `TOIT_SYSTEM_HEAP_RESERVE`. In the sdkconfigs, keep the pending/nebenuhr
+  side and add the reserve line (with its `# default:` marker) after
+  `CONFIG_TOIT_SYSTEM_BLE=y`, as in section `all`. An untracked
+  `toolchains/esp32-notls` copy picks the option up from the Kconfig default.
 
 Build/test: full host suite (`ctest -R "ble-|crypto|tls"` first), `make esp32`
 and the no-native-TLS envelope, then the nebenuhr release and hardware test
