@@ -17,7 +17,7 @@ Build or update one with `tools/assemble.py <id>` (see `docs/assembling.md`). A 
 - `camera`: esp32-dvp (which already contains esp-idf-6.1.1 and fix-preexisting-crypto-and-runtime-bugs) + fix-tcp-accept-spurious-null + fix-lwip-listener-sndbuf. Clean merges. Since 2026-12-19 also built (as part of pending/all) for the ESP32.
 - `all`: Every open close2 PR to toitlang/toit on top of current master: the camera stack (ESP-IDF 6.1.1, crypto fixes, esp32.dvp, accept/lwIP fixes) plus #3430-#3434, #3461 and #3462. #3432 needed a port to the PSA crypto of the IDF 6.1.1 branch (see docs/assembling.md). Host: all tests pass except 3 that also fail on master in this environment; ESP32 envelope builds.
 - `ble-host-on-master`: The Toit BLE host (toitlang/toit#3280, by floitsch) with current master merged in; the PR branch itself is ~100 commits behind master. Input for the nebenuhr stack.
-- `nebenuhr`: pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.4 (tag on close2/toit); tested on ESP32 hardware with nebenuhr.
+- `nebenuhr`: pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.5 (tag on close2/toit); tested on ESP32 hardware with nebenuhr.
 - `mqtt`: toitware/mqtt main + #118 + #119. Clean merges; client tests pass.
 
 Repositories where one branch already contains all open changes:
@@ -47,6 +47,10 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 - **wifi-disconnect** (#3461): None needed in applications; nebenuhr's liveness probe/IP lost timer eventually reboots.
 - **heap-reserve** (#3462): Build nebenuhr's SDK from pending/nebenuhr, which contains it.
 
+- **Task `rpc-oom-lost-reply`** (open): Follow-up to #3406: when an RPC reply handler runs out of memory, the reply is lost and OUT_OF_MEMORY is thrown in the task that happened to process the message. If a different task is waiting for that reply, it waits forever. Seen on the ESP32 with BLE and pure-Toit HTTPS at the same time: an HTTPS task processed the message (trace: MessageProcessor_.invoke-handler <- yield <- TcpSocket.try-write_), and BLE never advertised again although memory recovered (46 KB free a minute later).
+  - Fail the specific outstanding call instead: the reply id is readable from the already-decoded message, so mark that RpcCall_ with a preallocated OUT_OF_MEMORY result (no allocation needed) and wake its waiter.
+  - Host test: make a reply handler fail with OUT_OF_MEMORY while another task waits for the reply, and check that the waiter gets an exception.
+  - PR against toitlang/toit, then add to the `all` stack.
 
 ## ESP32 camera stack (esp32-cam package, esp32.dvp, demos)
 
@@ -111,14 +115,15 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 Assembled branch: `close2/toit` @ `pending/nebenuhr` (stack `nebenuhr`).
 
 
-- Pin `close2/toit` v2.0.1-ble-host.4 (c409683), used by gitlab.com/close2/nebenuhr-toit (branch toit-sdk-ble-host.4). **Newer tag v2.0.0-alpha.199 exists: bump the pins.** Rebuild pending/nebenuhr, tag v2.0.1-ble-host.N+1 and publish SDK tarball + envelopes to nebenuhr's GitLab registry (docs/assembling.md, 'Releasing the nebenuhr SDK'); then bump TOIT_VERSION in .gitlab-ci.yml and the README.
-- **Task `nebenuhr-merge-sdk-bump`** (open): nebenuhr branch toit-sdk-ble-host.4 switches to SDK v2.0.1-ble-host.4 (ESP-IDF 6.1.1). HIL-tested (OTA 1.6.0 -> new -> old -> new, validation, Let's Encrypt HTTPS, BLE GATT). Not merged into main yet.
+- Pin `close2/toit` v2.0.1-ble-host.5 (dcbb7db), used by gitlab.com/close2/nebenuhr-toit (branch toit-sdk-ble-host.5, MR !5). **Newer tag v2.0.0-alpha.199 exists: bump the pins.** Rebuild pending/nebenuhr, tag v2.0.1-ble-host.N+1 and publish SDK tarball + envelopes to nebenuhr's GitLab registry (docs/assembling.md, 'Releasing the nebenuhr SDK'); then bump TOIT_VERSION in .gitlab-ci.yml and the README.
+- **Task `nebenuhr-merge-sdk-bump`** (open): nebenuhr MR !5 (branch toit-sdk-ble-host.5) switches to SDK v2.0.1-ble-host.5 (ESP-IDF 6.1.1, #3461, #3462); it replaces the closed MR !4 (SDK .4, which rebooted under load). HIL-tested: OTA 1.6.0 -> new -> old -> new, validation, Let's Encrypt HTTPS, BLE GATT, 15 min HTTP poll. Not merged into main yet.
   - Check its GitLab pipeline, then merge it into main.
   - Before a release: OTA test from the last released firmware on a second board; watch the system heap (~1-2 KB lower than SDK .3).
-- **Task `nebenuhr-sdk-5`** (open): Release SDK v2.0.1-ble-host.5 from pending/nebenuhr with #3461 and #3462 and switch nebenuhr to it; do not merge nebenuhr MR !4 (SDK .4) without them.
-  - tools/assemble.py all, then nebenuhr; build and test (docs/assembling.md).
-  - Release per docs/assembling.md 'Releasing the nebenuhr SDK'.
-  - Hardware: 15 min HTTP polling on god novice without disconnects (serial shows no 'network closed by SDK').
+- **Task `nebenuhr-ble-during-https`** (blocked): nebenuhr pauses BLE for 120 s after any HTTPS request. Experiment on SDK .5 with the pause removed, HTTPS polled once per second plus BLE GATT load: (1) the system process ran out of memory and the device restarted (free 9 KB, largest block 8 KB); (2) after the restart the TLS handshake failed with MALLOC_FAILED and the BLE link was dropped (local host terminated); (3) BLE then never advertised again, see task rpc-oom-lost-reply. A GATT handler that simply answers late (3 s, handler timeout 1 s) is handled correctly: the central gets an ATT error and the link stays up.
+  - Blocked by: Memory: internal RAM (about 250 KB) does not hold Wi-Fi, the BLE controller and host, and a pure-Toit TLS handshake at the same time. The controller is already BLE-only. Keep the pause unless the handshake needs less memory.
+  - Fix rpc-oom-lost-reply, so that BLE recovers after an out-of-memory situation.
+  - Measure the peak memory of a pure-Toit TLS server handshake (key type of the certificate, record buffer sizes) and see what can be cut.
+  - Then repeat the experiment: 15 min HTTPS polling + BLE load, no reboot, BLE still advertising at the end.
 
 ## Repositories
 

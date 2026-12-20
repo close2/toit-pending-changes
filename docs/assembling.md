@@ -228,6 +228,13 @@ below.
    nebenuhr clocks may be in BLE range: select the board by its MAC
    (Wi-Fi MAC + 2), not just the name prefix.
 
+v2.0.1-ble-host.5 (2026-12-20): adds #3461 and #3462. Image 1,922,768 bytes
+(43,312 bytes below the OTA slot) on the no-native-TLS envelope. 15 min HTTP
+poll: no reboot, one 4 s timeout in 897 requests, lowest system free memory
+8,536 bytes (.4: three reboots in 20 minutes). The jammy build directory
+(`build-jammy`) needs its own `make rebuild-cmake` after tagging, otherwise
+the tarball reports the previous version.
+
 v2.0.1-ble-host.4 (2026-12-19): image 1,922,720 bytes (43,360 bytes below the
 OTA slot) on the no-native-TLS envelope; 1,977,344 bytes (does not fit) on the
 standard one. System heap ~1-2 KB lower than with .3.
