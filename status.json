@@ -155,6 +155,15 @@
       ]
     },
     {
+      "id": "rpc-oom-lost-reply",
+      "repo": "toitlang/toit",
+      "pr": 3463,
+      "branch": "close2/toit:rpc-oom-lost-reply",
+      "group": "toit-sdk",
+      "summary": "Follow-up to #3406: an RPC reply whose handler runs out of memory is kept and handled again at the next process-messages_, so its caller gets it even when another task processed it (before, the caller waited forever). New test rpc-reply-oom-tasks-test: master fails 10/10, fixed 150/150.",
+      "required_for": "nebenuhr, soft: after an out-of-memory situation BLE stopped advertising for good (seen with BLE kept on during HTTPS); prerequisite for task nebenuhr-ble-during-https."
+    },
+    {
       "id": "ble-host",
       "repo": "toitlang/toit",
       "pr": 3280,
@@ -384,24 +393,13 @@
       ]
     },
     {
-      "id": "rpc-oom-lost-reply",
-      "group": "toit-sdk",
-      "state": "open",
-      "summary": "Follow-up to #3406: when an RPC reply handler runs out of memory, the reply is lost and OUT_OF_MEMORY is thrown in the task that happened to process the message. If a different task is waiting for that reply, it waits forever. Seen on the ESP32 with BLE and pure-Toit HTTPS at the same time: an HTTPS task processed the message (trace: MessageProcessor_.invoke-handler <- yield <- TcpSocket.try-write_), and BLE never advertised again although memory recovered (46 KB free a minute later).",
-      "steps": [
-        "Fail the specific outstanding call instead: the reply id is readable from the already-decoded message, so mark that RpcCall_ with a preallocated OUT_OF_MEMORY result (no allocation needed) and wake its waiter.",
-        "Host test: make a reply handler fail with OUT_OF_MEMORY while another task waits for the reply, and check that the waiter gets an exception.",
-        "PR against toitlang/toit, then add to the `all` stack."
-      ]
-    },
-    {
       "id": "nebenuhr-ble-during-https",
       "group": "nebenuhr",
       "state": "blocked",
-      "summary": "nebenuhr pauses BLE for 120 s after any HTTPS request. Experiment on SDK .5 with the pause removed, HTTPS polled once per second plus BLE GATT load: (1) the system process ran out of memory and the device restarted (free 9 KB, largest block 8 KB); (2) after the restart the TLS handshake failed with MALLOC_FAILED and the BLE link was dropped (local host terminated); (3) BLE then never advertised again, see task rpc-oom-lost-reply. A GATT handler that simply answers late (3 s, handler timeout 1 s) is handled correctly: the central gets an ATT error and the link stays up.",
+      "summary": "nebenuhr pauses BLE for 120 s after any HTTPS request. Experiment on SDK .5 with the pause removed, HTTPS polled once per second plus BLE GATT load: (1) the system process ran out of memory and the device restarted (free 9 KB, largest block 8 KB); (2) after the restart the TLS handshake failed with MALLOC_FAILED and the BLE link was dropped (local host terminated); (3) BLE then never advertised again, fixed by #3463. A GATT handler that simply answers late (3 s, handler timeout 1 s) is handled correctly: the central gets an ATT error and the link stays up.",
       "blocked_by": "Memory: internal RAM (about 250 KB) does not hold Wi-Fi, the BLE controller and host, and a pure-Toit TLS handshake at the same time. The controller is already BLE-only. Keep the pause unless the handshake needs less memory.",
       "steps": [
-        "Fix rpc-oom-lost-reply, so that BLE recovers after an out-of-memory situation.",
+        "Get #3463 (rpc-oom-lost-reply) merged or into the next nebenuhr SDK, so that BLE recovers after an out-of-memory situation.",
         "Measure the peak memory of a pure-Toit TLS server handshake (key type of the certificate, record buffer sizes) and see what can be cut.",
         "Then repeat the experiment: 15 min HTTPS polling + BLE load, no reboot, BLE still advertising at the end."
       ]
@@ -440,9 +438,10 @@
         "close2:firmware-compact-drom-extension",
         "close2:fix-pkg-lock-absolute-path",
         "close2:fix-wifi-disconnect-reasons",
-        "close2:esp32-system-heap-reserve"
+        "close2:esp32-system-heap-reserve",
+        "close2:rpc-oom-lost-reply"
       ],
-      "description": "Every open close2 PR to toitlang/toit on top of current master: the camera stack (ESP-IDF 6.1.1, crypto fixes, esp32.dvp, accept/lwIP fixes) plus #3430-#3434, #3461 and #3462. #3432 needed a port to the PSA crypto of the IDF 6.1.1 branch (see docs/assembling.md). Host: all tests pass except 3 that also fail on master in this environment; ESP32 envelope builds."
+      "description": "Every open close2 PR to toitlang/toit on top of current master: the camera stack (ESP-IDF 6.1.1, crypto fixes, esp32.dvp, accept/lwIP fixes) plus #3430-#3434, #3461, #3462 and #3463. #3432 needed a port to the PSA crypto of the IDF 6.1.1 branch (see docs/assembling.md). Host: all tests pass except 3 that also fail on master in this environment; ESP32 envelope builds."
     },
     {
       "id": "ble-host-on-master",
