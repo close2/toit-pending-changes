@@ -9,7 +9,7 @@ those branches after upstream moved on or a PR changed.
 ```
 toitlang/toit master ───────────────────────────────┐
 close2 camera PR branches ──► camera-stack ─────────┤
-close2 #3430-#3434, #3461, #3462 branches ──────────┴─► pending/all ──┐
+close2 open PR branches (#3451, #3436-#3438) ─────┴─► pending/all ──┐
                                                                       ├─► pending/nebenuhr ─► SDK v2.0.1-ble-host.N
 toitlang floitsch/ble-host (#3280) + master ─► pending/ble-host-on-master ┘     (nebenuhr's GitLab registry)
 
@@ -25,7 +25,6 @@ need no assembly (`single_branch` in `status.json`):
 
 | repository | branch | contains |
 |---|---|---|
-| close2/pkg-http | `client-tls-wrapper` | toitlang/pkg-http#179 |
 | close2/toit-tls13 | `client-certificates` | close2/toit-tls13#1 and #2 (stacked) |
 | close2/toit-zygote | `main` (tag v2.0.1) | kasperl/toit-zygote#5, #6 and 0d07f97 (not proposed yet) |
 | close2/mqtt | `pending/all` | toitware/mqtt#118 and #119 |
@@ -82,6 +81,14 @@ replays every conflict below; only use it when a source was rewritten
 When a PR is merged upstream: leave its source in the list until the merge is
 in `toitlang:master` (then merging it is a no-op), and remove it afterwards
 (edit `status.json`).
+
+If the merge squashed the PR (as toitlang/toit does), the PR branch is no
+longer an ancestor of master. Merging master into a stack that has the PR
+branch conflicts in the files the PR touched when the stack carries a changed
+version of them (a port, or review fixes the PR branch did not have yet).
+Resolve those files towards the stack's version (ports) or towards master
+(review fixes), see the sections below; then drop the PR branch from
+`merge`.
 
 ## Environment notes (from building on Debian 13)
 
@@ -144,9 +151,44 @@ CONFIG_TOIT_SYSTEM_SOURCE="system/extensions/esp32/boot.toit"
 Build/test: host SDK + full host test suite; `make esp32` and the
 no-native-TLS variant must build.
 
+Verification 2026-12-21: `pending/nebenuhr` (a superset of `pending/all`) built
+as host SDK + both ESP32 envelopes (`esp32`, `esp32-notls`), host suite 1604 of
+1607 (the 3 known environment failures: `uart-test`, `udp-reuse-port-test`,
+`valgrind/hello-world-test`); `toolchains/esp32/sdkconfig` unchanged by the
+build. `pending/all` and `camera-stack` were not built on their own.
+
+### 2026-12-21: master with #3430-#3434, #3452, #3461-#3463 merged in
+
+Merging `toitlang:master` (which squashed those PRs) into `pending/all`
+conflicts in 12 files (commit `76b651539`):
+
+* `src/mbedtls_common.{cc,h}`, `src/primitive_crypto.cc`,
+  `src/resources/tls.cc`: master has the unported #3432. Take this branch's
+  side (the PSA port above). One change of master has to be re-applied by
+  hand: #3459 (`Scheduler::gc_on_scheduler_thread()` instead of `gc(...)` in
+  the mbedTLS allocation hook), which now lives in `tagging_mbedtls_calloc`
+  in `mbedtls_common.cc`.
+* `toolchains/*/sdkconfig`: take this branch's side (IDF 6.1.1 format; it
+  already has `CONFIG_TOIT_SYSTEM_HEAP_RESERVE=8192`).
+* `tools/firmware.toit`: take master's side. #3433 changed in review (DROM
+  extension header update, layout edge cases, `tests/firmware-drom-layout-test`);
+  the PR branch before that was what `pending/all` had.
+* `src/resources/wifi_esp32.cc`: keep this branch's `esp_wifi.h` include inside
+  the `#if` (not on ESP32-P4) and add master's `esp_heap_caps.h`.
+
 ## Section `ble-host-on-master`
 
-Merging master into `floitsch/ble-host` conflicts in 9 files (commit
+2026-12-21 (commit `8bf9bc0d0`, 28 new master commits): conflicts in
+`src/primitive_crypto.cc`, `src/resources/tls.cc`,
+`toolchains/idf/components/toit/Kconfig` and `src/resources/ble_esp32.cc`.
+Keep `ble_esp32.cc` deleted (master only changed NimBLE code in #3459); keep
+both Kconfig options (`TOIT_SYSTEM_BLE`, then `TOIT_SYSTEM_HEAP_RESERVE`);
+keep the `mbedtls/constant_time.h` include next to master's `pk.h`/`rsa.h`;
+take master's `tls.cc`, because master moved the error text into
+`mbedtls_error_message` (`mbedtls_common.cc`), and add the BLE host's
+`ECP - Invalid private or public key` case there (`err == MBEDTLS_ERR_ECP_INVALID_KEY`).
+
+First merge of master into `floitsch/ble-host` conflicted in 9 files (commit
 `106736289`):
 
 * keep both `M(zephyr, ...)` and `M(ble_hci, ...)` plus the
@@ -194,6 +236,16 @@ Merging `pending/ble-host-on-master` into `pending/all` (commit `04004e528`):
   side and add the reserve line (with its `# default:` marker) after
   `CONFIG_TOIT_SYSTEM_BLE=y`, as in section `all`. An untracked
   `toolchains/esp32-notls` copy picks the option up from the Kconfig default.
+
+2026-12-21: merging the new `pending/all` (`539d95ed8`) only conflicts in
+`ble_esp32.cc` (keep deleted: #3459 changed NimBLE code only). Merging the new
+`pending/ble-host-on-master` (`d3f426a9d`) conflicts in `mbedtls_common.cc`,
+`primitive_crypto.cc` and `tls.cc`: take this branch's side everywhere (it
+already has the PSA port, `constant_time_equals`, the EC error mapping and the
+`gc_on_scheduler_thread` hook). The `ble-host-on-master` branch has its own
+unported versions of these files, so check that the result still has
+`MBEDTLS_ERR_ECP_INVALID_KEY` in `mbedtls_common.cc` and
+`gc_on_scheduler_thread` in `tagging_mbedtls_calloc`.
 
 Build/test: full host suite (`ctest -R "ble-|crypto|tls"` first), `make esp32`
 and the no-native-TLS envelope, then the nebenuhr release and hardware test

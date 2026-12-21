@@ -6,9 +6,9 @@ Other branches: `pending/all` (camera stack plus the `toit-sdk` PRs) and `pendin
 
 ## What the branch is
 
-`esp32-dvp` (already contains `esp-idf-6.1.1` and the crypto fixes) plus the TCP fixes #3451 and #3452. The `third_party/esp-idf` submodule points at the fork `close2/esp-idf` (branch `patch-head-6.1.1`).
+`esp32-dvp` (already contains `esp-idf-6.1.1` and the crypto fixes) plus the TCP fix #3451. (#3452, the lwIP listener fix, was merged upstream on 2026-12-20; `pending/all` has it through master, `camera-stack` does not have current master.) The `third_party/esp-idf` submodule points at the fork `close2/esp-idf` (branch `patch-head-6.1.1`).
 
-Status of verification (2026-12-19): the `esp32-dvp` branch was built and run on an AI-Thinker ESP32-CAM (OV2640, 4 MB PSRAM). #3451 and #3452 were verified separately on top of it. The merged `camera-stack` branch itself has been merge-checked but **not rebuilt**; treat the first build as a verification step.
+Status of verification (2026-12-19): the `esp32-dvp` branch was built and run on an AI-Thinker ESP32-CAM (OV2640, 4 MB PSRAM). #3451 and #3452 were verified separately on top of it (#3452 is upstream now). The merged `camera-stack` branch itself has been merge-checked but **not rebuilt**; treat the first build as a verification step.
 
 ## Build
 

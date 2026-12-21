@@ -8,21 +8,20 @@ Build or update one with `tools/assemble.py <id>` (see `docs/assembling.md`). A 
 
 | id | branch | sources | state |
 |---|---|---|---|
-| `camera` | `close2/toit` @ `camera-stack` | `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null`, `close2:fix-lwip-listener-sndbuf` | up to date |
-| `all` | `close2/toit` @ `pending/all` | `close2:esp-idf-6.1.1`, `close2:fix-preexisting-crypto-and-runtime-bugs`, `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null`, `close2:fix-lwip-listener-sndbuf`, `toitlang:master`, `close2:ota-state-mask`, `close2:fix-verify-malloc-failure`, `close2:native-tls-option`, `close2:firmware-compact-drom-extension`, `close2:fix-pkg-lock-absolute-path`, `close2:fix-wifi-disconnect-reasons`, `close2:esp32-system-heap-reserve`, `close2:rpc-oom-lost-reply` | up to date |
+| `camera` | `close2/toit` @ `camera-stack` | `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null` | up to date |
+| `all` | `close2/toit` @ `pending/all` | `close2:esp-idf-6.1.1`, `close2:fix-preexisting-crypto-and-runtime-bugs`, `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null`, `toitlang:master` | up to date |
 | `ble-host-on-master` | `close2/toit` @ `pending/ble-host-on-master` | `toitlang:floitsch/ble-host`, `toitlang:master` | up to date |
 | `nebenuhr` | `close2/toit` @ `pending/nebenuhr` | `close2:pending/all`, `close2:pending/ble-host-on-master` | up to date |
 | `mqtt` | `close2/mqtt` @ `pending/all` | `toitware:main`, `close2:tls-wrapper`, `close2:fix-close-unstarted` | up to date |
 
-- `camera`: esp32-dvp (which already contains esp-idf-6.1.1 and fix-preexisting-crypto-and-runtime-bugs) + fix-tcp-accept-spurious-null + fix-lwip-listener-sndbuf. Clean merges. Since 2026-12-19 also built (as part of pending/all) for the ESP32.
-- `all`: Every open close2 PR to toitlang/toit on top of current master: the camera stack (ESP-IDF 6.1.1, crypto fixes, esp32.dvp, accept/lwIP fixes) plus #3430-#3434, #3461, #3462 and #3463. #3432 needed a port to the PSA crypto of the IDF 6.1.1 branch (see docs/assembling.md). Host: all tests pass except 3 that also fail on master in this environment; ESP32 envelope builds.
+- `camera`: esp32-dvp (which already contains esp-idf-6.1.1 and fix-preexisting-crypto-and-runtime-bugs) + fix-tcp-accept-spurious-null. #3452 (lwIP listener sndbuf) is merged upstream since 2026-12-20 and no longer a source. Clean merges.
+- `all`: Every open close2 PR to toitlang/toit on top of current master: ESP-IDF 6.1.1, crypto fixes, esp32.dvp and the accept fix. #3430-#3434, #3452 and #3461-#3463 were merged upstream on 2026-12-20 and come in via master; their PR branches are no longer sources. The previously ported #3432 (PSA crypto) is replaced by master's unported version plus the port (see docs/assembling.md).
 - `ble-host-on-master`: The Toit BLE host (toitlang/toit#3280, by floitsch) with current master merged in; the PR branch itself is ~100 commits behind master. Input for the nebenuhr stack.
 - `nebenuhr`: pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.5 (tag on close2/toit); tested on ESP32 hardware with nebenuhr.
 - `mqtt`: toitware/mqtt main + #118 + #119. Clean merges; client tests pass.
 
 Repositories where one branch already contains all open changes:
 
-- `close2/pkg-http` @ `client-tls-wrapper`: Only one open PR (#179), so its branch already has everything.
 - `close2/toit-tls13` @ `client-certificates`: #2 is stacked on #1, so client-certificates has both.
 - `close2/toit-zygote` @ `main`: main (released as v2.0.1, which nebenuhr uses) = #6 (stacked on #5) + 0d07f97, a fix not proposed upstream yet.
 
@@ -32,21 +31,54 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 
 | PR | state | release containing it | summary |
 |---|---|---|---|
-| [toitlang/toit#3430](https://github.com/toitlang/toit/pull/3430) `ota-check` | OPEN | - | firmware.is-validation-pending only checks for a possible rollback when asked; it used to hash the other OTA slot on every call (~500 ms per nebenuhr /api/v1/status). |
-| [toitlang/toit#3431](https://github.com/toitlang/toit/pull/3431) `verify-malloc` | OPEN | - | rsa_verify/ec_verify reported an allocation failure as an invalid signature, so valid certificate chains were rejected intermittently on a fragmented ESP32 heap. |
-| [toitlang/toit#3432](https://github.com/toitlang/toit/pull/3432) `native-tls-option` | OPEN | - | CONFIG_TOIT_TLS: build ESP32 firmware without the native mbedTLS TLS sockets and X.509 primitives (-48 KB), for applications that use the pure-Toit TLS (toit-tls13). |
-| [toitlang/toit#3433](https://github.com/toitlang/toit/pull/3433) `compact-drom` | OPEN | - | The firmware tool no longer pads the container area (DROM extension) to a full 64 KiB flash page, so images grow by the bytes added instead of in 64 KiB steps. |
-| [toitlang/toit#3434](https://github.com/toitlang/toit/pull/3434) `pkg-lock-abs` | OPEN | - | toit pkg install --local with an absolute path wrote mismatched IDs (prefix 'x' vs package 'x-2') into package.lock; the compiler also mis-resolved absolute Windows paths ('/C:/...') there. |
-| [toitlang/toit#3461](https://github.com/toitlang/toit/pull/3461) `wifi-disconnect` | OPEN | - | WiFi: disconnect reasons 2/4/8 after connecting were ignored (network stayed open, dead, for 112 s until the IP lost timer); a stale ESP-IDF IP lost timer made every 8th quick wifi.open fail with IP_ASSIGN_FAILED. |
-| [toitlang/toit#3462](https://github.com/toitlang/toit/pull/3462) `heap-reserve` | OPEN | - | CONFIG_TOIT_SYSTEM_HEAP_RESERVE (default 8 KB): the Toit heap stops taking internal-memory pages before WiFi/lwIP/BT run dry. Without it free memory hits a few hundred bytes under load, causing stalled requests and beacon-timeout disconnects. |
-| [toitlang/toit#3463](https://github.com/toitlang/toit/pull/3463) `rpc-oom-lost-reply` | OPEN | - | Follow-up to #3406: an RPC reply whose handler runs out of memory is kept and handled again at the next process-messages_, so its caller gets it even when another task processed it (before, the caller waited forever). New test rpc-reply-oom-tasks-test: master fails 10/10, fixed 150/150. |
+| [toitlang/toit#3430](https://github.com/toitlang/toit/pull/3430) `ota-check` | MERGED (2026-12-20) | not released yet | firmware.is-validation-pending only checks for a possible rollback when asked; it used to hash the other OTA slot on every call (~500 ms per nebenuhr /api/v1/status). |
+| [toitlang/toit#3431](https://github.com/toitlang/toit/pull/3431) `verify-malloc` | MERGED (2026-12-20) | not released yet | rsa_verify/ec_verify reported an allocation failure as an invalid signature, so valid certificate chains were rejected intermittently on a fragmented ESP32 heap. |
+| [toitlang/toit#3432](https://github.com/toitlang/toit/pull/3432) `native-tls-option` | MERGED (2026-12-20) | not released yet | CONFIG_TOIT_TLS: build ESP32 firmware without the native mbedTLS TLS sockets and X.509 primitives (-48 KB), for applications that use the pure-Toit TLS (toit-tls13). |
+| [toitlang/toit#3433](https://github.com/toitlang/toit/pull/3433) `compact-drom` | MERGED (2026-12-20) | not released yet | The firmware tool no longer pads the container area (DROM extension) to a full 64 KiB flash page, so images grow by the bytes added instead of in 64 KiB steps. |
+| [toitlang/toit#3434](https://github.com/toitlang/toit/pull/3434) `pkg-lock-abs` | MERGED (2026-12-20) | not released yet | toit pkg install --local with an absolute path wrote mismatched IDs (prefix 'x' vs package 'x-2') into package.lock; the compiler also mis-resolved absolute Windows paths ('/C:/...') there. |
+| [toitlang/toit#3461](https://github.com/toitlang/toit/pull/3461) `wifi-disconnect` | MERGED (2026-12-20) | not released yet | WiFi: disconnect reasons 2/4/8 after connecting were ignored (network stayed open, dead, for 112 s until the IP lost timer); a stale ESP-IDF IP lost timer made every 8th quick wifi.open fail with IP_ASSIGN_FAILED. |
+| [toitlang/toit#3462](https://github.com/toitlang/toit/pull/3462) `heap-reserve` | MERGED (2026-12-20) | not released yet | CONFIG_TOIT_SYSTEM_HEAP_RESERVE (default 8 KB): the Toit heap stops taking internal-memory pages before WiFi/lwIP/BT run dry. Without it free memory hits a few hundred bytes under load, causing stalled requests and beacon-timeout disconnects. |
+| [toitlang/toit#3463](https://github.com/toitlang/toit/pull/3463) `rpc-oom-lost-reply` | MERGED (2026-12-20) | not released yet | Follow-up to #3406: an RPC reply whose handler runs out of memory is kept and handled again at the next process-messages_, so its caller gets it even when another task processed it (before, the caller waited forever). New test rpc-reply-oom-tasks-test: master fails 10/10, fixed 150/150. |
 
-### Workarounds still needed
+### Merged upstream, not released yet
 
-- **native-tls-option** (#3432): nebenuhr's registry has a custom firmware-esp32-no-native-tls envelope (toolchains/esp32 copy with CONFIG_TOIT_TLS off).
-- **pkg-lock-abs** (#3434): Use relative paths for --local packages, or fix the package IDs in package.lock by hand.
-- **wifi-disconnect** (#3461): None needed in applications; nebenuhr's liveness probe/IP lost timer eventually reboots.
-- **heap-reserve** (#3462): Build nebenuhr's SDK from pending/nebenuhr, which contains it.
+Keep the workaround (if any) until a release contains the change; then do the steps.
+
+**ota-check** (#3430):
+
+- When released: Nothing for consumers beyond using a release that contains it.
+
+**verify-malloc** (#3431):
+
+- When released: Nothing for consumers beyond using a release that contains it.
+
+**native-tls-option** (#3432):
+
+- Workaround until released: nebenuhr's registry has a custom firmware-esp32-no-native-tls envelope (toolchains/esp32 copy with CONFIG_TOIT_TLS off).
+- When released: If toitlang/envelopes publishes a variant without native TLS, nebenuhr can use it; otherwise keep building the envelope with CONFIG_TOIT_TLS=n.
+
+**compact-drom** (#3433):
+
+- When released: Nothing for consumers beyond using a release that contains it.
+
+**pkg-lock-abs** (#3434):
+
+- Workaround until released: Use relative paths for --local packages, or fix the package IDs in package.lock by hand.
+- When released: Nothing for consumers beyond using a release that contains it.
+
+**wifi-disconnect** (#3461):
+
+- Workaround until released: None needed in applications; nebenuhr's liveness probe/IP lost timer eventually reboots.
+- When released: Nothing for consumers beyond using a release that contains it.
+
+**heap-reserve** (#3462):
+
+- Workaround until released: Build nebenuhr's SDK from pending/nebenuhr, which contains it.
+- When released: If merged with a different default, set CONFIG_TOIT_SYSTEM_HEAP_RESERVE in nebenuhr's envelope config.
+
+**rpc-oom-lost-reply** (#3463):
+
+- When released: Nothing for consumers beyond using a release that contains it. Task nebenuhr-ble-during-https depends on it.
 
 
 ## ESP32 camera stack (esp32-cam package, esp32.dvp, demos)
@@ -58,8 +90,16 @@ Assembled branch: `close2/toit` @ `camera-stack` (stack `camera`).
 | [toitlang/toit#3436](https://github.com/toitlang/toit/pull/3436) `idf-6.1.1` | OPEN | - | Update ESP-IDF to v6.1.1 (Mbed TLS 4.1.1 / TF-PSA-Crypto 1.1.1). Uses the fork close2/esp-idf (branch patch-head-6.1.1) as the third_party/esp-idf submodule. Also ignores ESP-IDF 6's IP_EVENT_NETIF_UP/DOWN ("unhandled IP event: 10"). |
 | [toitlang/toit#3438](https://github.com/toitlang/toit/pull/3438) `crypto-fixes` | OPEN | - | Crypto, TLS certificate/AEAD and embedded runtime safety fixes. Already merged into the esp-idf-6.1.1 branch, so it ships with 3436's branch. |
 | [toitlang/toit#3437](https://github.com/toitlang/toit/pull/3437) `dvp` | OPEN | - | esp32.dvp parallel camera capture resource + 20 MHz PWM XCLK. This is what the esp32-cam package (close2/toit-cam) is built on. |
-| [toitlang/toit#3451](https://github.com/toitlang/toit/pull/3451) `accept-null` | OPEN | - | ServerSocket.accept never returns null (it used to return a spurious null because of a sticky READ state bit). Open design question upstream: non-null `Socket` vs. `Socket?`. |
-| [toitlang/toit#3452](https://github.com/toitlang/toit/pull/3452) `lwip-listener-sndbuf` | OPEN | - | LwipSocket::send_state read tcp_sndbuf() of a listening socket, whose pcb has no snd_buf field (out-of-bounds read, garbage WRITE bit on every listener event). |
+| [toitlang/toit#3451](https://github.com/toitlang/toit/pull/3451) `accept-null` | OPEN | - | ServerSocket.accept never returns null (it used to return a spurious null because of a sticky READ state bit). Reviewed: floitsch approved (2026-12-20) after the API became non-null: `accept -> Socket` (not `Socket?`), a36ae2d14 updates the tests. Not merged yet. |
+| [toitlang/toit#3452](https://github.com/toitlang/toit/pull/3452) `lwip-listener-sndbuf` | MERGED (2026-12-20) | not released yet | LwipSocket::send_state read tcp_sndbuf() of a listening socket, whose pcb has no snd_buf field (out-of-bounds read, garbage WRITE bit on every listener event). |
+
+### Merged upstream, not released yet
+
+Keep the workaround (if any) until a release contains the change; then do the steps.
+
+**lwip-listener-sndbuf** (#3452):
+
+- When released: Nothing for consumers beyond using a release that contains it.
 
 ### Workarounds still needed
 
@@ -91,19 +131,27 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 
 | PR | state | release containing it | summary |
 |---|---|---|---|
-| [toitlang/pkg-http#179](https://github.com/toitlang/pkg-http/pull/179) `http-tls-wrapper` | OPEN (REVIEW_REQUIRED) | - | http.Client takes --tls (a TlsWrapper), so it can use a TLS implementation other than the SDK's native one, e.g. toit-tls13. |
-| [toitware/mqtt#118](https://github.com/toitware/mqtt/pull/118) `mqtt-tls-wrapper` | OPEN (REVIEW_REQUIRED) | - | MQTT TLS transports take a TLS implementation (e.g. toit-tls13) instead of always using the SDK's native TLS. |
-| [toitware/mqtt#119](https://github.com/toitware/mqtt/pull/119) `mqtt-close-unstarted` | OPEN (REVIEW_REQUIRED) | - | Client.close on a client that never connected threw (FullClient.tear-down_ with a null connection). |
+| [toitlang/pkg-http#179](https://github.com/toitlang/pkg-http/pull/179) `http-tls-wrapper` | MERGED (2026-12-21) | not released yet | http.Client takes --tls (a TlsWrapper), so it can use a TLS implementation other than the SDK's native one, e.g. toit-tls13. |
+| [toitware/mqtt#118](https://github.com/toitware/mqtt/pull/118) `mqtt-tls-wrapper` | OPEN (APPROVED) | - | MQTT TLS transports take a TLS implementation (e.g. toit-tls13) instead of always using the SDK's native TLS. |
+| [toitware/mqtt#119](https://github.com/toitware/mqtt/pull/119) `mqtt-close-unstarted` | OPEN (APPROVED) | - | Client.close on a client that never connected threw (FullClient.tear-down_ with a null connection). |
 | [close2/toit-tls13#1](https://github.com/close2/toit-tls13/pull/1) `tls13-tls12` | OPEN | - | TLS 1.2 client fallback (ECDHE + AES-GCM/ChaCha20) in toit-tls13; on by default, ClientConfig --no-tls12 drops it. |
 | [close2/toit-tls13#2](https://github.com/close2/toit-tls13/pull/2) `tls13-mtls` | OPEN | - | Client certificates (mutual TLS, ECDSA and RSA), copy-free record decryption (~native download speed on ESP32), Web PKI trust anchors kept in flash. Stacked on #1. |
 | [kasperl/toit-zygote#5](https://github.com/kasperl/toit-zygote/pull/5) `zygote-wifi-rollback` | OPEN | - | Nested firmware Wi-Fi config lookup and rollback of unvalidated OTA images. |
 | [kasperl/toit-zygote#6](https://github.com/kasperl/toit-zygote/pull/6) `zygote-security` | OPEN | - | Configurable security levels, ConfigStore, crash-safe factory reset, portal hardening. Stacked on #5. |
 
+### Merged upstream, not released yet
+
+Keep the workaround (if any) until a release contains the change; then do the steps.
+
+**http-tls-wrapper** (#179):
+
+- When released: Release toit-openai, toit-supabase, toit-telegram, toit-discord with a --tls pass-through (they must not call certificate-roots.install-* on a no-native-TLS envelope).
+
 - **Task `zygote-upstream`** (open): close2/toit-zygote main has 0d07f97 (flash region URIs, bucket leaks, reset retries, portal responses), which is in no upstream PR.
   - Open a PR to kasperl/toit-zygote with 0d07f97 (after #5/#6, or stacked on #6).
   - When everything is released upstream, switch nebenuhr from github.com/close2/toit-zygote to the upstream package.
-- **Task `downstream-tls-packages`** (blocked): Packages that should pass --tls through once pkg-http#179 / mqtt#118 are released: toit-openai, toit-supabase, toit-telegram, toit-discord (http), toit-datacake, toit-qubitro (mqtt).
-  - Blocked by: Releases of pkg-http and mqtt containing #179 / #118.
+- **Task `downstream-tls-packages`** (blocked): Packages that should pass --tls through once pkg-http#179 (merged, unreleased) / mqtt#118 (approved) are released: toit-openai, toit-supabase, toit-telegram, toit-discord (http), toit-datacake, toit-qubitro (mqtt).
+  - Blocked by: Releases of pkg-http and mqtt containing #179 / #118. pkg-http#179 is merged (2026-12-21) but the latest pkg-http release (v2.16.0, 2026-10-11) predates it; mqtt#118 is approved, not merged.
   - Add a --tls parameter that is forwarded to http.Client / the mqtt transport.
   - Don't call certificate-roots.install-* when a custom TLS is used (needs native X.509).
 
@@ -112,13 +160,13 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 Assembled branch: `close2/toit` @ `pending/nebenuhr` (stack `nebenuhr`).
 
 
-- Pin `close2/toit` v2.0.1-ble-host.5 (dcbb7db), used by gitlab.com/close2/nebenuhr-toit (branch toit-sdk-ble-host.5, MR !5). **Newer tag v2.0.0-alpha.199 exists: bump the pins.** Rebuild pending/nebenuhr, tag v2.0.1-ble-host.N+1 and publish SDK tarball + envelopes to nebenuhr's GitLab registry (docs/assembling.md, 'Releasing the nebenuhr SDK'); then bump TOIT_VERSION in .gitlab-ci.yml and the README.
-- **Task `nebenuhr-merge-sdk-bump`** (open): nebenuhr MR !5 (branch toit-sdk-ble-host.5) switches to SDK v2.0.1-ble-host.5 (ESP-IDF 6.1.1, #3461, #3462); it replaces the closed MR !4 (SDK .4, which rebooted under load). HIL-tested: OTA 1.6.0 -> new -> old -> new, validation, Let's Encrypt HTTPS, BLE GATT, 15 min HTTP poll. Not merged into main yet.
+- Pin `close2/toit` v2.0.1-ble-host.5 (dcbb7db), used by gitlab.com/close2/nebenuhr-toit (branch toit-sdk-ble-host.5, MR !5). Rebuild pending/nebenuhr, tag v2.0.1-ble-host.N+1 and publish SDK tarball + envelopes to nebenuhr's GitLab registry (docs/assembling.md, 'Releasing the nebenuhr SDK'); then bump TOIT_VERSION in .gitlab-ci.yml and the README.
+- **Task `nebenuhr-merge-sdk-bump`** (open): nebenuhr MR !5 (branch toit-sdk-ble-host.5) switches to SDK v2.0.1-ble-host.5 (ESP-IDF 6.1.1, #3461, #3462); it replaces the closed MR !4 (SDK .4, which rebooted under load). HIL-tested: OTA 1.6.0 -> new -> old -> new, validation, Let's Encrypt HTTPS, BLE GATT, 15 min HTTP poll. Not merged into main yet. Since 2026-12-21 pending/nebenuhr also has the rest of what upstream merged (#3430-#3434, #3452, #3459, #3461-#3463 in master); the next SDK would be v2.0.1-ble-host.6 (not built or released yet).
   - Check its GitLab pipeline, then merge it into main.
   - Before a release: OTA test from the last released firmware on a second board; watch the system heap (~1-2 KB lower than SDK .3).
 - **Task `nebenuhr-ble-during-https`** (blocked): nebenuhr pauses BLE for 120 s after any HTTPS request. Experiment on SDK .5 with the pause removed, HTTPS polled once per second plus BLE GATT load: (1) the system process ran out of memory and the device restarted (free 9 KB, largest block 8 KB); (2) after the restart the TLS handshake failed with MALLOC_FAILED and the BLE link was dropped (local host terminated); (3) BLE then never advertised again, fixed by #3463. A GATT handler that simply answers late (3 s, handler timeout 1 s) is handled correctly: the central gets an ATT error and the link stays up.
   - Blocked by: Memory: internal RAM (about 250 KB) does not hold Wi-Fi, the BLE controller and host, and a pure-Toit TLS handshake at the same time. The controller is already BLE-only. Keep the pause unless the handshake needs less memory.
-  - Get #3463 (rpc-oom-lost-reply) merged or into the next nebenuhr SDK, so that BLE recovers after an out-of-memory situation.
+  - #3463 (rpc-oom-lost-reply) is merged upstream (2026-12-20). Make it part of the next nebenuhr SDK (pending/nebenuhr contains it via master) and check that BLE advertises again after an out-of-memory restart.
   - Measure the peak memory of a pure-Toit TLS server handshake (key type of the certificate, record buffer sizes) and see what can be cut.
   - Then repeat the experiment: 15 min HTTPS polling + BLE load, no reboot, BLE still advertising at the end.
 
@@ -130,7 +178,7 @@ Assembled branch: `close2/toit` @ `pending/nebenuhr` (stack `nebenuhr`).
 - [close2/esp32-cam-edge-motion](https://github.com/close2/esp32-cam-edge-motion): demo 3: motion detector with sealed evidence, no Wi-Fi
 - [close2/esp-idf](https://github.com/close2/esp-idf): ESP-IDF fork (branch patch-head-6.1.1) used as third_party/esp-idf by the IDF 6.1.1 branch
 - [close2/toit](https://github.com/close2/toit): Toit fork: PR branches and the assembled stacks (camera-stack, pending/all, pending/ble-host-on-master, pending/nebenuhr); SDK tags v2.0.1-ble-host.N
-- [close2/pkg-http](https://github.com/close2/pkg-http): pkg-http fork (PR #179)
+- [close2/pkg-http](https://github.com/close2/pkg-http): pkg-http fork (PR #179, merged upstream 2026-12-21, not released)
 - [close2/mqtt](https://github.com/close2/mqtt): mqtt fork (PRs #118, #119; stack pending/all)
 - [close2/toit-tls13](https://github.com/close2/toit-tls13): pure-Toit TLS 1.3/1.2 (own repo, PRs #1 and #2)
 - [close2/toit-zygote](https://github.com/close2/toit-zygote): toit-zygote fork; main = released v2.0.1 used by nebenuhr

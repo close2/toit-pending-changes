@@ -44,12 +44,11 @@
       "repo": "toitlang/toit",
       "pr": 3451,
       "branch": "close2/toit:fix-tcp-accept-spurious-null",
-      "summary": "ServerSocket.accept never returns null (it used to return a spurious null because of a sticky READ state bit). Open design question upstream: non-null `Socket` vs. `Socket?`.",
+      "summary": "ServerSocket.accept never returns null (it used to return a spurious null because of a sticky READ state bit). Reviewed: floitsch approved (2026-12-20) after the API became non-null: `accept -> Socket` (not `Socket?`), a36ae2d14 updates the tests. Not merged yet.",
       "required_for": "nothing hard; removes a workaround",
       "workaround_until_merged": "Servers skip a null from `accept`. Locations (grep for `WORKAROUND(toitlang/toit#3451)`): close2/toit-cam `examples/mjpeg-server.toit` (committed on main after v0.1.0, so not in the tag); close2/esp32-cam-web-studio `main.toit` (loop `while true: socket := server.accept; if not socket: continue`). Without it a server exits on the first spurious null.",
       "on_merged": [
-        "Revert the workaround in the places listed under workaround_until_merged (back to `while socket := server.accept:`, or `while true:` if the API is non-null), but only once the project no longer supports older SDKs. In toit-cam this is the commit 'mjpeg-server: skip spurious null...'.",
-        "`while socket := server.accept:` loops now compile with a 'condition always true' warning; use `while true:` instead (if upstream kept `Socket?` this does not apply: re-read the PR).",
+        "The API is non-null (`accept -> Socket`): revert the workaround in the places listed under workaround_until_merged and loop with `while true: socket := server.accept` (`while socket := server.accept:` now compiles with a 'condition always true' warning), but only once the project no longer supports older SDKs. In toit-cam this is the commit 'mjpeg-server: skip spurious null...'.",
         "Retest the web-studio demo on a board."
       ],
       "group": "esp32-camera"
@@ -161,7 +160,10 @@
       "branch": "close2/toit:rpc-oom-lost-reply",
       "group": "toit-sdk",
       "summary": "Follow-up to #3406: an RPC reply whose handler runs out of memory is kept and handled again at the next process-messages_, so its caller gets it even when another task processed it (before, the caller waited forever). New test rpc-reply-oom-tasks-test: master fails 10/10, fixed 150/150.",
-      "required_for": "nebenuhr, soft: after an out-of-memory situation BLE stopped advertising for good (seen with BLE kept on during HTTPS); prerequisite for task nebenuhr-ble-during-https."
+      "required_for": "nebenuhr, soft: after an out-of-memory situation BLE stopped advertising for good (seen with BLE kept on during HTTPS); prerequisite for task nebenuhr-ble-during-https.",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it. Task nebenuhr-ble-during-https depends on it."
+      ]
     },
     {
       "id": "ble-host",
@@ -289,7 +291,7 @@
     },
     {
       "repo": "close2/pkg-http",
-      "role": "pkg-http fork (PR #179)"
+      "role": "pkg-http fork (PR #179, merged upstream 2026-12-21, not released)"
     },
     {
       "repo": "close2/mqtt",
@@ -375,7 +377,7 @@
       "id": "nebenuhr-merge-sdk-bump",
       "group": "nebenuhr",
       "state": "open",
-      "summary": "nebenuhr MR !5 (branch toit-sdk-ble-host.5) switches to SDK v2.0.1-ble-host.5 (ESP-IDF 6.1.1, #3461, #3462); it replaces the closed MR !4 (SDK .4, which rebooted under load). HIL-tested: OTA 1.6.0 -> new -> old -> new, validation, Let's Encrypt HTTPS, BLE GATT, 15 min HTTP poll. Not merged into main yet.",
+      "summary": "nebenuhr MR !5 (branch toit-sdk-ble-host.5) switches to SDK v2.0.1-ble-host.5 (ESP-IDF 6.1.1, #3461, #3462); it replaces the closed MR !4 (SDK .4, which rebooted under load). HIL-tested: OTA 1.6.0 -> new -> old -> new, validation, Let's Encrypt HTTPS, BLE GATT, 15 min HTTP poll. Not merged into main yet. Since 2026-12-21 pending/nebenuhr also has the rest of what upstream merged (#3430-#3434, #3452, #3459, #3461-#3463 in master); the next SDK would be v2.0.1-ble-host.6 (not built or released yet).",
       "steps": [
         "Check its GitLab pipeline, then merge it into main.",
         "Before a release: OTA test from the last released firmware on a second board; watch the system heap (~1-2 KB lower than SDK .3)."
@@ -385,8 +387,8 @@
       "id": "downstream-tls-packages",
       "group": "packages",
       "state": "blocked",
-      "summary": "Packages that should pass --tls through once pkg-http#179 / mqtt#118 are released: toit-openai, toit-supabase, toit-telegram, toit-discord (http), toit-datacake, toit-qubitro (mqtt).",
-      "blocked_by": "Releases of pkg-http and mqtt containing #179 / #118.",
+      "summary": "Packages that should pass --tls through once pkg-http#179 (merged, unreleased) / mqtt#118 (approved) are released: toit-openai, toit-supabase, toit-telegram, toit-discord (http), toit-datacake, toit-qubitro (mqtt).",
+      "blocked_by": "Releases of pkg-http and mqtt containing #179 / #118. pkg-http#179 is merged (2026-12-21) but the latest pkg-http release (v2.16.0, 2026-10-11) predates it; mqtt#118 is approved, not merged.",
       "steps": [
         "Add a --tls parameter that is forwarded to http.Client / the mqtt transport.",
         "Don't call certificate-roots.install-* when a custom TLS is used (needs native X.509)."
@@ -399,7 +401,7 @@
       "summary": "nebenuhr pauses BLE for 120 s after any HTTPS request. Experiment on SDK .5 with the pause removed, HTTPS polled once per second plus BLE GATT load: (1) the system process ran out of memory and the device restarted (free 9 KB, largest block 8 KB); (2) after the restart the TLS handshake failed with MALLOC_FAILED and the BLE link was dropped (local host terminated); (3) BLE then never advertised again, fixed by #3463. A GATT handler that simply answers late (3 s, handler timeout 1 s) is handled correctly: the central gets an ATT error and the link stays up.",
       "blocked_by": "Memory: internal RAM (about 250 KB) does not hold Wi-Fi, the BLE controller and host, and a pure-Toit TLS handshake at the same time. The controller is already BLE-only. Keep the pause unless the handshake needs less memory.",
       "steps": [
-        "Get #3463 (rpc-oom-lost-reply) merged or into the next nebenuhr SDK, so that BLE recovers after an out-of-memory situation.",
+        "#3463 (rpc-oom-lost-reply) is merged upstream (2026-12-20). Make it part of the next nebenuhr SDK (pending/nebenuhr contains it via master) and check that BLE advertises again after an out-of-memory restart.",
         "Measure the peak memory of a pure-Toit TLS server handshake (key type of the certificate, record buffer sizes) and see what can be cut.",
         "Then repeat the experiment: 15 min HTTPS polling + BLE load, no reboot, BLE still advertising at the end."
       ]
@@ -414,10 +416,9 @@
       "base": "close2:esp32-dvp",
       "merge": [
         "close2:esp32-dvp",
-        "close2:fix-tcp-accept-spurious-null",
-        "close2:fix-lwip-listener-sndbuf"
+        "close2:fix-tcp-accept-spurious-null"
       ],
-      "description": "esp32-dvp (which already contains esp-idf-6.1.1 and fix-preexisting-crypto-and-runtime-bugs) + fix-tcp-accept-spurious-null + fix-lwip-listener-sndbuf. Clean merges. Since 2026-12-19 also built (as part of pending/all) for the ESP32."
+      "description": "esp32-dvp (which already contains esp-idf-6.1.1 and fix-preexisting-crypto-and-runtime-bugs) + fix-tcp-accept-spurious-null. #3452 (lwIP listener sndbuf) is merged upstream since 2026-12-20 and no longer a source. Clean merges."
     },
     {
       "id": "all",
@@ -430,18 +431,9 @@
         "close2:fix-preexisting-crypto-and-runtime-bugs",
         "close2:esp32-dvp",
         "close2:fix-tcp-accept-spurious-null",
-        "close2:fix-lwip-listener-sndbuf",
-        "toitlang:master",
-        "close2:ota-state-mask",
-        "close2:fix-verify-malloc-failure",
-        "close2:native-tls-option",
-        "close2:firmware-compact-drom-extension",
-        "close2:fix-pkg-lock-absolute-path",
-        "close2:fix-wifi-disconnect-reasons",
-        "close2:esp32-system-heap-reserve",
-        "close2:rpc-oom-lost-reply"
+        "toitlang:master"
       ],
-      "description": "Every open close2 PR to toitlang/toit on top of current master: the camera stack (ESP-IDF 6.1.1, crypto fixes, esp32.dvp, accept/lwIP fixes) plus #3430-#3434, #3461, #3462 and #3463. #3432 needed a port to the PSA crypto of the IDF 6.1.1 branch (see docs/assembling.md). Host: all tests pass except 3 that also fail on master in this environment; ESP32 envelope builds."
+      "description": "Every open close2 PR to toitlang/toit on top of current master: ESP-IDF 6.1.1, crypto fixes, esp32.dvp and the accept fix. #3430-#3434, #3452 and #3461-#3463 were merged upstream on 2026-12-20 and come in via master; their PR branches are no longer sources. The previously ported #3432 (PSA crypto) is replaced by master's unported version plus the port (see docs/assembling.md)."
     },
     {
       "id": "ble-host-on-master",
@@ -482,12 +474,6 @@
     }
   ],
   "single_branch": [
-    {
-      "repo": "close2/pkg-http",
-      "branch": "client-tls-wrapper",
-      "group": "packages",
-      "note": "Only one open PR (#179), so its branch already has everything."
-    },
     {
       "repo": "close2/toit-tls13",
       "branch": "client-certificates",

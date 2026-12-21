@@ -13,8 +13,8 @@ Tracks changes to Toit (and Toit packages) that are written but not yet merged o
 
 | Group | What |
 |---|---|
-| `toit-sdk` | SDK fixes and size options: OTA state mask (#3430), malloc-failure verify (#3431), build without native TLS (#3432), compact firmware tool (#3433), absolute `package.lock` paths (#3434) |
-| `esp32-camera` | ESP-IDF 6.1.1, `esp32.dvp`, TCP `accept` / lwIP fixes and the `esp32-cam` package with its demos |
+| `toit-sdk` | SDK fixes and size options, all merged upstream on 2026-12-20 and waiting for a release: OTA state mask (#3430), malloc-failure verify (#3431), build without native TLS (#3432), compact firmware tool (#3433), absolute `package.lock` paths (#3434), WiFi disconnects (#3461), heap reserve (#3462), lost RPC reply (#3463) |
+| `esp32-camera` | ESP-IDF 6.1.1, `esp32.dvp`, TCP `accept` fix (lwIP fix #3452 is merged) and the `esp32-cam` package with its demos |
 | `ble-host` | the Toit BLE host (toitlang/toit#3280, not ours) on top of everything else |
 | `packages` | pkg-http TLS wrapper, mqtt TLS wrapper and close fix, toit-tls13 TLS 1.2 / client certificates, toit-zygote |
 | `nebenuhr` | what the nebenuhr clock needs: SDK `v2.0.1-ble-host.N` built from `pending/nebenuhr` |

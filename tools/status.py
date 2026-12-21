@@ -8,7 +8,7 @@ Usage:
 Needs the GitHub CLI (`gh`) with read access to public repositories.
 Only the standard library is used.
 """
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -20,14 +20,17 @@ def gh(*args):
     return r.stdout
 
 
-def first_release_containing(repo, sha):
-    """Earliest published release whose tag contains `sha`, or None."""
+def first_release_containing(repo, sha, merged_at=""):
+    """Earliest published release whose tag contains `sha`, or None.
+
+    Releases published before `merged_at` cannot contain it and are skipped
+    (one API call less per release)."""
     try:
         rels = json.loads(gh("api", f"repos/{repo}/releases?per_page=100"))
     except RuntimeError:
         return None
     for rel in sorted(rels, key=lambda r: r["published_at"] or ""):
-        if rel.get("draft"):
+        if rel.get("draft") or (rel["published_at"] or "") < merged_at:
             continue
         try:
             cmp = json.loads(gh("api", f"repos/{repo}/compare/{sha}...{rel['tag_name']}"))
@@ -103,10 +106,10 @@ def main():
                 state = pr["state"]
                 if state == "MERGED":
                     sha = (pr.get("mergeCommit") or {}).get("oid")
-                    rel = first_release_containing(it["repo"], sha) if sha else None
+                    rel = first_release_containing(it["repo"], sha, pr["mergedAt"]) if sha else None
                     rel_s = rel or "not released yet"
                     state = f"MERGED ({pr['mergedAt'][:10]})"
-                    merged.append((it, "merged and released in " + rel if rel else "merged, not released yet"))
+                    merged.append((it, "merged and released in " + rel if rel else "merged, not released yet", bool(rel)))
                 else:
                     rel_s = "-"
                     if pr.get("reviewDecision"):
@@ -116,15 +119,28 @@ def main():
                 state, rel_s, url = f"unknown ({e})", "?", f"https://github.com/{it['repo']}/pull/{it['pr']}"
             out.append(f"| [{it['repo']}#{it['pr']}]({url}) `{it['id']}` | {state} | {rel_s} | {it['summary']} |")
         out.append("")
-        if merged:
-            out.append("### Action needed (merged upstream)\n")
-            for it, why in merged:
+        released = [m for m in merged if m[2]]
+        waiting = [m for m in merged if not m[2]]
+        if released:
+            out.append("### Action needed (merged and released)\n")
+            for it, why, _ in released:
                 out.append(f"**{it['id']}** (#{it['pr']}): {why}\n")
                 for a in it["on_merged"]:
                     out.append(f"- {a}")
                 out.append("")
-        done = {m[0]["id"] for m in merged}
-        ws = [it for it in items if it.get("workaround_until_merged") and it["id"] not in done]
+        if waiting:
+            out.append("### Merged upstream, not released yet\n")
+            out.append("Keep the workaround (if any) until a release contains the change; then do the steps.\n")
+            for it, why, _ in waiting:
+                out.append(f"**{it['id']}** (#{it['pr']}):\n")
+                if it.get("workaround_until_merged"):
+                    out.append(f"- Workaround until released: {it['workaround_until_merged']}")
+                for a in it.get("on_merged", []):
+                    out.append(f"- When released: {a}")
+                out.append("")
+        done = {m[0]["id"] for m in released}
+        ws = [it for it in items if it.get("workaround_until_merged") and it["id"] not in done
+              and it["id"] not in {m[0]["id"] for m in waiting}]
         if ws:
             out.append("### Workarounds still needed\n")
             for it in ws:
@@ -134,7 +150,15 @@ def main():
             try:
                 tags = json.loads(gh("api", f"repos/{p['repo']}/tags?per_page=100"))
                 names = [t["name"] for t in tags]
-                latest = max(names, key=lambda n: [int(x) for x in n.lstrip("v").split(".") if x.isdigit()]) if names else None
+                # A pin like v2.0.1-ble-host.5 only compares with tags of the same
+                # series (v2.0.1-ble-host.N), not with the upstream tags a fork has.
+                stem = re.sub(r"\d+$", "", p["tag"]) if re.search(r"[A-Za-z]", p["tag"].lstrip("v")) else None
+                if stem:
+                    names = [n for n in names if n.startswith(stem) and re.fullmatch(r"\d+", n[len(stem):])]
+                    latest = max(names, key=lambda n: int(n[len(stem):]), default=None)
+                else:
+                    names = [n for n in names if re.fullmatch(r"v?\d+(\.\d+)*", n)]
+                    latest = max(names, key=lambda n: [int(x) for x in n.lstrip("v").split(".") if x.isdigit()]) if names else None
             except Exception:
                 latest = None
             flag = "" if latest in (None, p["tag"]) else f" **Newer tag {latest} exists: bump the pins.**"
