@@ -1053,6 +1053,18 @@
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
       ]
+    },
+    {
+      "id": "fix-float-parse",
+      "repo": "toitlang/toit",
+      "pr": 3523,
+      "branch": "close2/toit:fix-float-parse",
+      "group": "toit-sdk",
+      "summary": "Reject text after a null character in float.parse.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
     }
   ],
   "not_in_stack": [],

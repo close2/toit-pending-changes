@@ -83,6 +83,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3520](https://github.com/toitlang/toit/pull/3520) `fix-bitmap-clipping` | OPEN | - | Skip characters and bitmaps that are outside of the canvas. |
 | [toitlang/toit#3521](https://github.com/toitlang/toit/pull/3521) `fix-spare-chunk-comparison` | OPEN | - | Move new-spaces to lower addresses, as intended. |
 | [toitlang/toit#3522](https://github.com/toitlang/toit/pull/3522) `crc-table-memory` | OPEN | - | Use a compact table for CRCs. |
+| [toitlang/toit#3523](https://github.com/toitlang/toit/pull/3523) `fix-float-parse` | OPEN | - | Reject text after a null character in float.parse. |
 
 ### Merged upstream, not released yet
 
