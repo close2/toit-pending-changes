@@ -251,6 +251,42 @@ Build/test: full host suite (`ctest -R "ble-|crypto|tls"` first), `make esp32`
 and the no-native-TLS envelope, then the nebenuhr release and hardware test
 below.
 
+### 2026-12-22: all PRs of the stability audit (branch `fixes/nebenuhr`)
+
+`fixes/nebenuhr` = `pending/nebenuhr` + all open PRs of the audit + the BLE
+PRs. It exists only locally (in `~/projects/toit`), and so does its ESP-IDF
+commit (branch `fixes-6.1.1` in `third_party/esp-idf`: `patch-head-6.1.1` +
+close2/esp-idf#1 + the RMT fix of toitware/esp-idf#140). Push that commit to
+close2/esp-idf before pushing the Toit branch. Conflicts and their resolution:
+
+* `fix-flash-erase-steps` and #3469 in `system/flash/registry.toit`: call
+  `erase_`, then create the reservation, then adjust the hole.
+* `fix-esp32-error-paths`: keep the stack's side for the power-management lock,
+  both includes in the RTC-memory code.
+* `fix-lwip-error-names` and #3471 in `tcp.toit`: the try/finally that closes
+  the socket, with the new error mapping inside.
+* #3484 (failed allocations of MbedTLS): ported to PSA.
+  `MbedTlsAllocationCheck` is in `mbedtls_common`; its constructor calls
+  `ensure_psa_crypto_initialized`, and `tagging_mbedtls_calloc` counts. The
+  crypto primitives return `allocations.error(...)`; the shared secret uses
+  `allocations.error(process, ec_invalid_point_error(...))`.
+* #3486 (retry AES) is not ported: keep the PSA side. Only chips with AES over
+  DMA (S2, S3, C3, C6) are affected; they get an exception without a retry.
+* The RMT PR wins over the stack, but `in()` stays `FORCE_INLINE`. The ESP-IDF
+  cherry-pick keeps the memset of 6.1.1 and adds the `hw_done` loop.
+* WiFi: `~WifiResourceGroup` uses `wifi_driver_deinit`; NVS errors other than
+  "no memory" are ignored.
+* `ble-timeouts` and `ble-slow-reader`: both imports in `link.toit`. The limits
+  for waiting BLE calls are 22 and 20 because of the 32 RPC workers.
+* #3530 and #3469: `Interpreter::gc` only retries when the allocation failure
+  isn't recoverable; `leave_primitive` resets both flags.
+* Gold files: `ninja update_gold update_minus_s_gold update_type_gold`.
+
+toit-tls13: branch `all-fixes` = `client-certificates` + #3 to #8. nebenuhr:
+branch `toit-all-fixes`, whose `package.lock` uses `path: ../tls13`. Running
+`toit pkg install` can put the released package back; check with
+`grep "path: ../tls13" package.lock` before building.
+
 ### Releasing the nebenuhr SDK
 
 1. `git tag -a v2.0.1-ble-host.N` on `pending/nebenuhr`, `make rebuild-cmake`,

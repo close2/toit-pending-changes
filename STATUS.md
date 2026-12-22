@@ -9,15 +9,15 @@ Build or update one with `tools/assemble.py <id>` (see `docs/assembling.md`). A 
 | id | branch | sources | state |
 |---|---|---|---|
 | `camera` | `close2/toit` @ `camera-stack` | `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null` | up to date |
-| `all` | `close2/toit` @ `pending/all` | `close2:esp-idf-6.1.1`, `close2:fix-preexisting-crypto-and-runtime-bugs`, `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null`, `toitlang:master` | **stale**: toitlang:master (+1) |
-| `ble-host-on-master` | `close2/toit` @ `pending/ble-host-on-master` | `toitlang:floitsch/ble-host`, `toitlang:master` | **stale**: toitlang:master (+1) |
+| `all` | `close2/toit` @ `pending/all` | `close2:esp-idf-6.1.1`, `close2:fix-preexisting-crypto-and-runtime-bugs`, `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null`, `toitlang:master` | **stale**: toitlang:master (+2) |
+| `ble-host-on-master` | `close2/toit` @ `pending/ble-host-on-master` | `toitlang:floitsch/ble-host`, `toitlang:master` | **stale**: toitlang:master (+2) |
 | `nebenuhr` | `close2/toit` @ `pending/nebenuhr` | `close2:pending/all`, `close2:pending/ble-host-on-master` | up to date |
 | `mqtt` | `close2/mqtt` @ `pending/all` | `toitware:main`, `close2:tls-wrapper`, `close2:fix-close-unstarted` | up to date |
 
 - `camera`: esp32-dvp (which already contains esp-idf-6.1.1 and fix-preexisting-crypto-and-runtime-bugs) + fix-tcp-accept-spurious-null. #3452 (lwIP listener sndbuf) is merged upstream since 2026-12-20 and no longer a source. Clean merges.
-- `all`: Every open close2 PR to toitlang/toit on top of current master: ESP-IDF 6.1.1, crypto fixes, esp32.dvp and the accept fix. #3430-#3434, #3452 and #3461-#3463 were merged upstream on 2026-12-20 and come in via master; their PR branches are no longer sources. The previously ported #3432 (PSA crypto) is replaced by master's unported version plus the port (see docs/assembling.md). The PRs of the stability audit of 2026-12-22 are not in this stack yet.
+- `all`: Every open close2 PR to toitlang/toit on top of current master: ESP-IDF 6.1.1, crypto fixes, esp32.dvp and the accept fix. #3430-#3434, #3452 and #3461-#3463 were merged upstream on 2026-12-20 and come in via master; their PR branches are no longer sources. The previously ported #3432 (PSA crypto) is replaced by master's unported version plus the port (see docs/assembling.md). The PRs of the stability audit of 2026-12-22 are not in this stack yet; the local branch fixes/nebenuhr has them (see docs/assembling.md).
 - `ble-host-on-master`: The Toit BLE host (toitlang/toit#3280, by floitsch) with current master merged in; the PR branch itself is ~100 commits behind master. Input for the nebenuhr stack.
-- `nebenuhr`: pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.5 (tag on close2/toit); tested on ESP32 hardware with nebenuhr. The PRs of the stability audit of 2026-12-22 are not in this stack yet.
+- `nebenuhr`: pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.5 (tag on close2/toit); tested on ESP32 hardware with nebenuhr. The PRs of the stability audit of 2026-12-22 are not in this stack yet; the local branch fixes/nebenuhr has them (see docs/assembling.md).
 - `mqtt`: toitware/mqtt main + #118 + #119. Clean merges; client tests pass.
 
 Repositories where one branch already contains all open changes:
@@ -86,6 +86,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3523](https://github.com/toitlang/toit/pull/3523) `fix-float-parse` | OPEN | - | Reject text after a null character in float.parse. |
 | [toitlang/toit#3526](https://github.com/toitlang/toit/pull/3526) `wifi-memory-probe` | OPEN | - | Probe the memory for every initialization of the WiFi driver. |
 | [toitlang/toit#3527](https://github.com/toitlang/toit/pull/3527) `wifi-damaged-nvs` | OPEN | - | Let WiFi work with an NVS partition that can't be read. |
+| [toitlang/toit#3530](https://github.com/toitlang/toit/pull/3530) `fix-system-oom-restart` | OPEN | - | Try harder before restarting when the system runs out of memory. |
 
 ### Merged upstream, not released yet
 

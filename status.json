@@ -1113,6 +1113,18 @@
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
       ]
+    },
+    {
+      "id": "fix-system-oom-restart",
+      "repo": "toitlang/toit",
+      "pr": 3530,
+      "branch": "close2/toit:fix-system-oom-restart",
+      "group": "toit-sdk",
+      "summary": "Try harder before restarting when the system runs out of memory.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
     }
   ],
   "not_in_stack": [],
@@ -1285,7 +1297,7 @@
         "close2:fix-tcp-accept-spurious-null",
         "toitlang:master"
       ],
-      "description": "Every open close2 PR to toitlang/toit on top of current master: ESP-IDF 6.1.1, crypto fixes, esp32.dvp and the accept fix. #3430-#3434, #3452 and #3461-#3463 were merged upstream on 2026-12-20 and come in via master; their PR branches are no longer sources. The previously ported #3432 (PSA crypto) is replaced by master's unported version plus the port (see docs/assembling.md). The PRs of the stability audit of 2026-12-22 are not in this stack yet."
+      "description": "Every open close2 PR to toitlang/toit on top of current master: ESP-IDF 6.1.1, crypto fixes, esp32.dvp and the accept fix. #3430-#3434, #3452 and #3461-#3463 were merged upstream on 2026-12-20 and come in via master; their PR branches are no longer sources. The previously ported #3432 (PSA crypto) is replaced by master's unported version plus the port (see docs/assembling.md). The PRs of the stability audit of 2026-12-22 are not in this stack yet; the local branch fixes/nebenuhr has them (see docs/assembling.md)."
     },
     {
       "id": "ble-host-on-master",
@@ -1309,7 +1321,7 @@
         "close2:pending/all",
         "close2:pending/ble-host-on-master"
       ],
-      "description": "pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.5 (tag on close2/toit); tested on ESP32 hardware with nebenuhr. The PRs of the stability audit of 2026-12-22 are not in this stack yet."
+      "description": "pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.5 (tag on close2/toit); tested on ESP32 hardware with nebenuhr. The PRs of the stability audit of 2026-12-22 are not in this stack yet; the local branch fixes/nebenuhr has them (see docs/assembling.md)."
     },
     {
       "id": "mqtt",
