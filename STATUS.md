@@ -15,9 +15,9 @@ Build or update one with `tools/assemble.py <id>` (see `docs/assembling.md`). A 
 | `mqtt` | `close2/mqtt` @ `pending/all` | `toitware:main`, `close2:tls-wrapper`, `close2:fix-close-unstarted` | up to date |
 
 - `camera`: esp32-dvp (which already contains esp-idf-6.1.1 and fix-preexisting-crypto-and-runtime-bugs) + fix-tcp-accept-spurious-null. #3452 (lwIP listener sndbuf) is merged upstream since 2026-12-20 and no longer a source. Clean merges.
-- `all`: Every open close2 PR to toitlang/toit on top of current master: ESP-IDF 6.1.1, crypto fixes, esp32.dvp and the accept fix. #3430-#3434, #3452 and #3461-#3463 were merged upstream on 2026-12-20 and come in via master; their PR branches are no longer sources. The previously ported #3432 (PSA crypto) is replaced by master's unported version plus the port (see docs/assembling.md).
+- `all`: Every open close2 PR to toitlang/toit on top of current master: ESP-IDF 6.1.1, crypto fixes, esp32.dvp and the accept fix. #3430-#3434, #3452 and #3461-#3463 were merged upstream on 2026-12-20 and come in via master; their PR branches are no longer sources. The previously ported #3432 (PSA crypto) is replaced by master's unported version plus the port (see docs/assembling.md). The PRs of the stability audit of 2026-12-22 are not in this stack yet.
 - `ble-host-on-master`: The Toit BLE host (toitlang/toit#3280, by floitsch) with current master merged in; the PR branch itself is ~100 commits behind master. Input for the nebenuhr stack.
-- `nebenuhr`: pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.5 (tag on close2/toit); tested on ESP32 hardware with nebenuhr.
+- `nebenuhr`: pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.5 (tag on close2/toit); tested on ESP32 hardware with nebenuhr. The PRs of the stability audit of 2026-12-22 are not in this stack yet.
 - `mqtt`: toitware/mqtt main + #118 + #119. Clean merges; client tests pass.
 
 Repositories where one branch already contains all open changes:
@@ -39,6 +39,47 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3461](https://github.com/toitlang/toit/pull/3461) `wifi-disconnect` | MERGED (2026-12-20) | not released yet | WiFi: disconnect reasons 2/4/8 after connecting were ignored (network stayed open, dead, for 112 s until the IP lost timer); a stale ESP-IDF IP lost timer made every 8th quick wifi.open fail with IP_ASSIGN_FAILED. |
 | [toitlang/toit#3462](https://github.com/toitlang/toit/pull/3462) `heap-reserve` | MERGED (2026-12-20) | not released yet | CONFIG_TOIT_SYSTEM_HEAP_RESERVE (default 8 KB): the Toit heap stops taking internal-memory pages before WiFi/lwIP/BT run dry. Without it free memory hits a few hundred bytes under load, causing stalled requests and beacon-timeout disconnects. |
 | [toitlang/toit#3463](https://github.com/toitlang/toit/pull/3463) `rpc-oom-lost-reply` | MERGED (2026-12-20) | not released yet | Follow-up to #3406: an RPC reply whose handler runs out of memory is kept and handled again at the next process-messages_, so its caller gets it even when another task processed it (before, the caller waited forever). New test rpc-reply-oom-tasks-test: master fails 10/10, fixed 150/150. |
+| [toitlang/toit#3466](https://github.com/toitlang/toit/pull/3466) `fix-gc-target-ownership` | OPEN | - | Don't collect a process on two threads at once. |
+| [toitlang/toit#3467](https://github.com/toitlang/toit/pull/3467) `fix-spawn-oom` | OPEN | - | Don't free a termination message twice when spawn runs out of memory. |
+| [toitlang/toit#3468](https://github.com/toitlang/toit/pull/3468) `fix-container-bookkeeping` | OPEN | - | Release containers when they stop or fail to start. |
+| [toitlang/toit#3469](https://github.com/toitlang/toit/pull/3469) `system-oom-recoverable` | OPEN | - | Fail requests instead of restarting when the system is out of memory. Stacked on #3468. |
+| [toitlang/toit#3470](https://github.com/toitlang/toit/pull/3470) `fix-dns-decoding` | OPEN | - | Don't let malformed or unrelated DNS packets do harm. |
+| [toitlang/toit#3471](https://github.com/toitlang/toit/pull/3471) `fix-tcp-connect-leak` | OPEN | - | Close the socket when a TCP connect times out. |
+| [toitlang/toit#3472](https://github.com/toitlang/toit/pull/3472) `fix-log-service-death` | OPEN | - | Survive a stopped log or print service. |
+| [toitlang/toit#3473](https://github.com/toitlang/toit/pull/3473) `fix-abandoned-resources` | OPEN | - | Close service resources whose client never got the handle. |
+| [toitlang/toit#3474](https://github.com/toitlang/toit/pull/3474) `fix-early-notifications` | OPEN | - | Keep notifications that arrive before the resource proxy exists. |
+| [toitlang/toit#3475](https://github.com/toitlang/toit/pull/3475) `fix-rpc-worker-limit` | OPEN | - | Don't let one process take all RPC processing tasks. |
+| [toitlang/toit#3476](https://github.com/toitlang/toit/pull/3476) `fix-wifi-scan` | OPEN | - | Fix reboots and a stuck driver around WiFi scans. |
+| [toitlang/toit#3477](https://github.com/toitlang/toit/pull/3477) `fix-firmware-map` | OPEN | - | Share the firmware mapping between its users. |
+| [toitlang/toit#3478](https://github.com/toitlang/toit/pull/3478) `flash-erase-steps` | OPEN | - | Erase large flash areas in steps. |
+| [toitlang/toit#3479](https://github.com/toitlang/toit/pull/3479) `fix-small-native-leaks` | OPEN | - | Fix leaks in fonts, storage regions and the C message API. |
+| [toitlang/toit#3480](https://github.com/toitlang/toit/pull/3480) `fix-esp32-error-paths` | OPEN | - | Handle more errors on the ESP32. |
+| [toitlang/toit#3481](https://github.com/toitlang/toit/pull/3481) `lwip-reserved-memory` | OPEN | - | Reserve memory for lwIP timers and messages on the ESP32. |
+| [toitlang/toit#3482](https://github.com/toitlang/toit/pull/3482) `fix-udp-limits` | OPEN | - | Fix UDP limits on the ESP32. |
+| [toitlang/toit#3483](https://github.com/toitlang/toit/pull/3483) `fix-lwip-error-names` | OPEN | - | Fix the names of lwIP errors. |
+| [toitlang/toit#3484](https://github.com/toitlang/toit/pull/3484) `crypto-malloc-failed` | OPEN | - | Report MALLOC_FAILED when an RSA or EC primitive runs out of memory. Contains the commit of #3465 (compile fix of master). |
+| [toitlang/toit#3485](https://github.com/toitlang/toit/pull/3485) `esp32-crypto-interrupts-at-boot` | OPEN | - | Allocate the interrupts of the crypto accelerators at boot. Contains the commit of #3465 (compile fix of master). |
+| [toitlang/toit#3486](https://github.com/toitlang/toit/pull/3486) `esp32-aes-out-of-memory` | OPEN | - | Retry AES operations that run out of memory on the ESP32. Stacked on #3438. |
+| [toitlang/toit#3487](https://github.com/toitlang/toit/pull/3487) `periph-i2c` | OPEN | - | Abort the I2C operation in flight when its process ends. |
+| [toitlang/toit#3488](https://github.com/toitlang/toit/pull/3488) `periph-spi` | OPEN | - | Don't abort when an SPI bus with a mounted flash is closed. |
+| [toitlang/toit#3489](https://github.com/toitlang/toit/pull/3489) `periph-sd-format` | OPEN | - | Don't reboot while an SD-card is formatted. |
+| [toitlang/toit#3490](https://github.com/toitlang/toit/pull/3490) `periph-i2s` | OPEN | - | Reject impossible I2S sample rates and recover from failed configurations. |
+| [toitlang/toit#3491](https://github.com/toitlang/toit/pull/3491) `periph-uart` | OPEN | - | Fix opening, closing and writing of misconfigured or contended UART ports. |
+| [toitlang/toit#3492](https://github.com/toitlang/toit/pull/3492) `periph-touch` | OPEN | - | Count all processes that use touch pads. |
+| [toitlang/toit#3493](https://github.com/toitlang/toit/pull/3493) `periph-gpio` | OPEN | - | Keep waiting for a pin that is reconfigured. |
+| [toitlang/toit#3494](https://github.com/toitlang/toit/pull/3494) `periph-rmt` | OPEN | - | Fix the bookkeeping of finished RMT operations. |
+| [toitlang/toit#3495](https://github.com/toitlang/toit/pull/3495) `fix-abandoned-monitor-waits` | OPEN | - | Don't let abandoned waits block Signal and Mailbox. |
+| [toitlang/toit#3496](https://github.com/toitlang/toit/pull/3496) `fix-collection-bounds` | OPEN | - | Fix methods that Deque inherits from List. |
+| [toitlang/toit#3497](https://github.com/toitlang/toit/pull/3497) `fix-io-buffer-reader` | OPEN | - | Fix io.Buffer and io.Reader methods. |
+| [toitlang/toit#3498](https://github.com/toitlang/toit/pull/3498) `fix-text-helpers` | OPEN | - | Fix corner cases in string, number and duration helpers. |
+| [toitlang/toit#3499](https://github.com/toitlang/toit/pull/3499) `fix-tcp-dangling-pcb` | OPEN | - | Don't use TCP connections that lwIP has freed. |
+| [toitlang/toit#3500](https://github.com/toitlang/toit/pull/3500) `fix-espnow-pool` | OPEN | - | Fix crashes and mixed-up datagrams in ESP-NOW. |
+| [toitlang/toit#3501](https://github.com/toitlang/toit/pull/3501) `fix-system-event-run` | OPEN | - | Fix a dead-lock when two processes use peripherals at the same time. |
+| [toitlang/toit#3502](https://github.com/toitlang/toit/pull/3502) `fix-udp-write-range` | OPEN | - | Respect the range when sending io.Data over UDP. |
+| [toitlang/toit#3503](https://github.com/toitlang/toit/pull/3503) `fix-zlib` | OPEN | - | Fix several bugs in the zlib library. |
+| [toitlang/toit#3504](https://github.com/toitlang/toit/pull/3504) `fix-font-contains` | OPEN | - | Don't claim that a font contains characters that it doesn't have. |
+| [toitlang/toit#3505](https://github.com/toitlang/toit/pull/3505) `fix-float-round` | OPEN | - | Fix rounding of floats with a precision of 10 or more. |
+| [toitware/esp-idf#140](https://github.com/toitware/esp-idf/pull/140) `fix-rmt-disable-race` | OPEN | - | Don't hang when disabling an RMT channel that has just finished. Based on patch-head-5.4.2. |
 
 ### Merged upstream, not released yet
 
@@ -92,6 +133,8 @@ Assembled branch: `close2/toit` @ `camera-stack` (stack `camera`).
 | [toitlang/toit#3437](https://github.com/toitlang/toit/pull/3437) `dvp` | OPEN | - | esp32.dvp parallel camera capture resource + 20 MHz PWM XCLK. This is what the esp32-cam package (close2/toit-cam) is built on. |
 | [toitlang/toit#3451](https://github.com/toitlang/toit/pull/3451) `accept-null` | OPEN | - | ServerSocket.accept never returns null (it used to return a spurious null because of a sticky READ state bit). Reviewed: floitsch approved (2026-12-20) after the API became non-null: `accept -> Socket` (not `Socket?`), a36ae2d14 updates the tests. Not merged yet. |
 | [toitlang/toit#3452](https://github.com/toitlang/toit/pull/3452) `lwip-listener-sndbuf` | MERGED (2026-12-20) | not released yet | LwipSocket::send_state read tcp_sndbuf() of a listening socket, whose pcb has no snd_buf field (out-of-bounds read, garbage WRITE bit on every listener event). |
+| [close2/esp-idf#1](https://github.com/close2/esp-idf/pull/1) `vhci-allocations` | OPEN | - | bt: handle failed allocations in the VHCI driver. Based on patch-head-6.1.1. |
+| [close2/toit#1](https://github.com/close2/toit/pull/1) `esp32-assert-evaluate` | OPEN | - | Evaluate assert expressions in ESP-IDF code again. Based on esp-idf-6.1.1. |
 
 ### Merged upstream, not released yet
 
@@ -123,6 +166,20 @@ Assembled branch: `close2/toit` @ `pending/ble-host-on-master` (stack `ble-host-
 | PR | state | release containing it | summary |
 |---|---|---|---|
 | [toitlang/toit#3280](https://github.com/toitlang/toit/pull/3280) `ble-host` | OPEN | - | Replace ESP32 NimBLE with a BLE host written in Toit (ble.v2). By floitsch, not close2; nebenuhr depends on it. |
+| [toitlang/toit#3506](https://github.com/toitlang/toit/pull/3506) `ble-late-events` | OPEN | - | Ignore Bluetooth packets of links that just ended. Based on floitsch/ble-host. |
+| [toitlang/toit#3507](https://github.com/toitlang/toit/pull/3507) `ble-timeouts` | OPEN | - | Wait as long as Bluetooth allows for a link to end and for a response. Based on floitsch/ble-host. |
+| [toitlang/toit#3508](https://github.com/toitlang/toit/pull/3508) `ble-slow-application` | OPEN | - | Slow down BLE peers instead of dropping them when the application is slow. Based on floitsch/ble-host. |
+| [toitlang/toit#3509](https://github.com/toitlang/toit/pull/3509) `ble-legacy-shim` | OPEN | - | Keep `ble` peripheral handlers working across centrals and failures. Based on floitsch/ble-host. |
+| [toitlang/toit#3510](https://github.com/toitlang/toit/pull/3510) `ble-v2-lifetime` | OPEN | - | Release connections, sessions and subscriptions of ble.v2 in all cases. Based on floitsch/ble-host. |
+| [toitlang/toit#3511](https://github.com/toitlang/toit/pull/3511) `ble-service-admission` | OPEN | - | Limit waiting BLE service calls and close an admission gap. Based on floitsch/ble-host. |
+| [toitlang/toit#3512](https://github.com/toitlang/toit/pull/3512) `ble-controller-low-memory` | OPEN | - | Throw if there is not enough memory for the BLE controller. Based on floitsch/ble-host. |
+| [toitlang/toit#3513](https://github.com/toitlang/toit/pull/3513) `ble-connect-cancel` | OPEN | - | Disconnect the new link when a connect is interrupted at its end. Based on floitsch/ble-host. |
+| [toitlang/toit#3514](https://github.com/toitlang/toit/pull/3514) `ble-acl-length` | OPEN | - | Don't send ACL packets that are too long for the transport. Based on floitsch/ble-host. |
+| [toitlang/toit#3515](https://github.com/toitlang/toit/pull/3515) `ble-indication-timeout` | OPEN | - | Survive a failing security hook when an indication times out. Based on floitsch/ble-host. |
+| [toitlang/toit#3516](https://github.com/toitlang/toit/pull/3516) `ble-notification-budget` | OPEN | - | Keep unsolicited notifications out of the subscription budget. Based on floitsch/ble-host. |
+| [toitlang/toit#3517](https://github.com/toitlang/toit/pull/3517) `ble-bond-registry` | OPEN | - | Keep the bond registry usable when a pairing ends during storage. Based on floitsch/ble-host. |
+| [toitlang/toit#3518](https://github.com/toitlang/toit/pull/3518) `ble-pairing-attempts` | OPEN | - | Count a pairing attempt only when the central asks to pair. Based on floitsch/ble-host. |
+| [toitlang/toit#3519](https://github.com/toitlang/toit/pull/3519) `ble-legacy-reflection` | OPEN | - | Refuse a legacy BLE pairing that reflects our own confirm value. Based on floitsch/ble-host. |
 
 
 ## Open changes to Toit packages
@@ -138,6 +195,12 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [close2/toit-tls13#2](https://github.com/close2/toit-tls13/pull/2) `tls13-mtls` | OPEN | - | Client certificates (mutual TLS, ECDSA and RSA), copy-free record decryption (~native download speed on ESP32), Web PKI trust anchors kept in flash. Stacked on #1. |
 | [kasperl/toit-zygote#5](https://github.com/kasperl/toit-zygote/pull/5) `zygote-wifi-rollback` | OPEN | - | Nested firmware Wi-Fi config lookup and rollback of unvalidated OTA images. |
 | [kasperl/toit-zygote#6](https://github.com/kasperl/toit-zygote/pull/6) `zygote-security` | OPEN | - | Configurable security levels, ConfigStore, crash-safe factory reset, portal hardening. Stacked on #5. |
+| [close2/toit-tls13#3](https://github.com/close2/toit-tls13/pull/3) `read-timeout` | OPEN | - | Keep the connection when an idle read is interrupted. Based on client-certificates. |
+| [close2/toit-tls13#4](https://github.com/close2/toit-tls13/pull/4) `receive-key-limit` | OPEN | - | Don't end connections after too many received records. Based on client-certificates. |
+| [close2/toit-tls13#5](https://github.com/close2/toit-tls13/pull/5) `server-silent-connections` | OPEN | - | Don't let silent connections lock clients out of a server. Based on client-certificates. |
+| [close2/toit-tls13#6](https://github.com/close2/toit-tls13/pull/6) `close-during-handshake` | OPEN | - | Don't revive a socket that was closed during its handshake. Based on client-certificates. |
+| [close2/toit-tls13#7](https://github.com/close2/toit-tls13/pull/7) `handshake-memory` | OPEN | - | Release handshake memory as soon as it isn't needed. Based on client-certificates. |
+| [close2/toit-tls13#8](https://github.com/close2/toit-tls13/pull/8) `certificate-chain-checks` | OPEN | - | Report why a certificate chain is rejected, and yield between its checks. Based on client-certificates. |
 
 ### Merged upstream, not released yet
 

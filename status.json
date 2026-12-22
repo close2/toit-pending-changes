@@ -261,6 +261,762 @@
       "on_merged": [
         "See the zygote task."
       ]
+    },
+    {
+      "id": "vhci-allocations",
+      "repo": "close2/esp-idf",
+      "pr": 1,
+      "branch": "close2/esp-idf:vhci-allocations",
+      "group": "esp32-camera",
+      "summary": "bt: handle failed allocations in the VHCI driver. Based on patch-head-6.1.1.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "esp32-assert-evaluate",
+      "repo": "close2/toit",
+      "pr": 1,
+      "branch": "close2/toit:esp32-assert-evaluate",
+      "group": "esp32-camera",
+      "summary": "Evaluate assert expressions in ESP-IDF code again. Based on esp-idf-6.1.1.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "read-timeout",
+      "repo": "close2/toit-tls13",
+      "pr": 3,
+      "branch": "close2/toit-tls13:read-timeout",
+      "group": "packages",
+      "summary": "Keep the connection when an idle read is interrupted. Based on client-certificates.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "receive-key-limit",
+      "repo": "close2/toit-tls13",
+      "pr": 4,
+      "branch": "close2/toit-tls13:receive-key-limit",
+      "group": "packages",
+      "summary": "Don't end connections after too many received records. Based on client-certificates.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "server-silent-connections",
+      "repo": "close2/toit-tls13",
+      "pr": 5,
+      "branch": "close2/toit-tls13:server-silent-connections",
+      "group": "packages",
+      "summary": "Don't let silent connections lock clients out of a server. Based on client-certificates.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "close-during-handshake",
+      "repo": "close2/toit-tls13",
+      "pr": 6,
+      "branch": "close2/toit-tls13:close-during-handshake",
+      "group": "packages",
+      "summary": "Don't revive a socket that was closed during its handshake. Based on client-certificates.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "handshake-memory",
+      "repo": "close2/toit-tls13",
+      "pr": 7,
+      "branch": "close2/toit-tls13:handshake-memory",
+      "group": "packages",
+      "summary": "Release handshake memory as soon as it isn't needed. Based on client-certificates.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "certificate-chain-checks",
+      "repo": "close2/toit-tls13",
+      "pr": 8,
+      "branch": "close2/toit-tls13:certificate-chain-checks",
+      "group": "packages",
+      "summary": "Report why a certificate chain is rejected, and yield between its checks. Based on client-certificates.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-gc-target-ownership",
+      "repo": "toitlang/toit",
+      "pr": 3466,
+      "branch": "close2/toit:fix-gc-target-ownership",
+      "group": "toit-sdk",
+      "summary": "Don't collect a process on two threads at once.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-spawn-oom",
+      "repo": "toitlang/toit",
+      "pr": 3467,
+      "branch": "close2/toit:fix-spawn-oom",
+      "group": "toit-sdk",
+      "summary": "Don't free a termination message twice when spawn runs out of memory.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-container-bookkeeping",
+      "repo": "toitlang/toit",
+      "pr": 3468,
+      "branch": "close2/toit:fix-container-bookkeeping",
+      "group": "toit-sdk",
+      "summary": "Release containers when they stop or fail to start.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "system-oom-recoverable",
+      "repo": "toitlang/toit",
+      "pr": 3469,
+      "branch": "close2/toit:system-oom-recoverable",
+      "group": "toit-sdk",
+      "summary": "Fail requests instead of restarting when the system is out of memory. Stacked on #3468.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-dns-decoding",
+      "repo": "toitlang/toit",
+      "pr": 3470,
+      "branch": "close2/toit:fix-dns-decoding",
+      "group": "toit-sdk",
+      "summary": "Don't let malformed or unrelated DNS packets do harm.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-tcp-connect-leak",
+      "repo": "toitlang/toit",
+      "pr": 3471,
+      "branch": "close2/toit:fix-tcp-connect-leak",
+      "group": "toit-sdk",
+      "summary": "Close the socket when a TCP connect times out.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-log-service-death",
+      "repo": "toitlang/toit",
+      "pr": 3472,
+      "branch": "close2/toit:fix-log-service-death",
+      "group": "toit-sdk",
+      "summary": "Survive a stopped log or print service.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-abandoned-resources",
+      "repo": "toitlang/toit",
+      "pr": 3473,
+      "branch": "close2/toit:fix-abandoned-resources",
+      "group": "toit-sdk",
+      "summary": "Close service resources whose client never got the handle.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-early-notifications",
+      "repo": "toitlang/toit",
+      "pr": 3474,
+      "branch": "close2/toit:fix-early-notifications",
+      "group": "toit-sdk",
+      "summary": "Keep notifications that arrive before the resource proxy exists.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-rpc-worker-limit",
+      "repo": "toitlang/toit",
+      "pr": 3475,
+      "branch": "close2/toit:fix-rpc-worker-limit",
+      "group": "toit-sdk",
+      "summary": "Don't let one process take all RPC processing tasks.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-wifi-scan",
+      "repo": "toitlang/toit",
+      "pr": 3476,
+      "branch": "close2/toit:fix-wifi-scan",
+      "group": "toit-sdk",
+      "summary": "Fix reboots and a stuck driver around WiFi scans.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-firmware-map",
+      "repo": "toitlang/toit",
+      "pr": 3477,
+      "branch": "close2/toit:fix-firmware-map",
+      "group": "toit-sdk",
+      "summary": "Share the firmware mapping between its users.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "flash-erase-steps",
+      "repo": "toitlang/toit",
+      "pr": 3478,
+      "branch": "close2/toit:flash-erase-steps",
+      "group": "toit-sdk",
+      "summary": "Erase large flash areas in steps.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-small-native-leaks",
+      "repo": "toitlang/toit",
+      "pr": 3479,
+      "branch": "close2/toit:fix-small-native-leaks",
+      "group": "toit-sdk",
+      "summary": "Fix leaks in fonts, storage regions and the C message API.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-esp32-error-paths",
+      "repo": "toitlang/toit",
+      "pr": 3480,
+      "branch": "close2/toit:fix-esp32-error-paths",
+      "group": "toit-sdk",
+      "summary": "Handle more errors on the ESP32.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "lwip-reserved-memory",
+      "repo": "toitlang/toit",
+      "pr": 3481,
+      "branch": "close2/toit:lwip-reserved-memory",
+      "group": "toit-sdk",
+      "summary": "Reserve memory for lwIP timers and messages on the ESP32.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-udp-limits",
+      "repo": "toitlang/toit",
+      "pr": 3482,
+      "branch": "close2/toit:fix-udp-limits",
+      "group": "toit-sdk",
+      "summary": "Fix UDP limits on the ESP32.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-lwip-error-names",
+      "repo": "toitlang/toit",
+      "pr": 3483,
+      "branch": "close2/toit:fix-lwip-error-names",
+      "group": "toit-sdk",
+      "summary": "Fix the names of lwIP errors.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "crypto-malloc-failed",
+      "repo": "toitlang/toit",
+      "pr": 3484,
+      "branch": "close2/toit:crypto-malloc-failed",
+      "group": "toit-sdk",
+      "summary": "Report MALLOC_FAILED when an RSA or EC primitive runs out of memory. Contains the commit of #3465 (compile fix of master).",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "esp32-crypto-interrupts-at-boot",
+      "repo": "toitlang/toit",
+      "pr": 3485,
+      "branch": "close2/toit:esp32-crypto-interrupts-at-boot",
+      "group": "toit-sdk",
+      "summary": "Allocate the interrupts of the crypto accelerators at boot. Contains the commit of #3465 (compile fix of master).",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "esp32-aes-out-of-memory",
+      "repo": "toitlang/toit",
+      "pr": 3486,
+      "branch": "close2/toit:esp32-aes-out-of-memory",
+      "group": "toit-sdk",
+      "summary": "Retry AES operations that run out of memory on the ESP32. Stacked on #3438.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "periph-i2c",
+      "repo": "toitlang/toit",
+      "pr": 3487,
+      "branch": "close2/toit:periph-i2c",
+      "group": "toit-sdk",
+      "summary": "Abort the I2C operation in flight when its process ends.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "periph-spi",
+      "repo": "toitlang/toit",
+      "pr": 3488,
+      "branch": "close2/toit:periph-spi",
+      "group": "toit-sdk",
+      "summary": "Don't abort when an SPI bus with a mounted flash is closed.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "periph-sd-format",
+      "repo": "toitlang/toit",
+      "pr": 3489,
+      "branch": "close2/toit:periph-sd-format",
+      "group": "toit-sdk",
+      "summary": "Don't reboot while an SD-card is formatted.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "periph-i2s",
+      "repo": "toitlang/toit",
+      "pr": 3490,
+      "branch": "close2/toit:periph-i2s",
+      "group": "toit-sdk",
+      "summary": "Reject impossible I2S sample rates and recover from failed configurations.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "periph-uart",
+      "repo": "toitlang/toit",
+      "pr": 3491,
+      "branch": "close2/toit:periph-uart",
+      "group": "toit-sdk",
+      "summary": "Fix opening, closing and writing of misconfigured or contended UART ports.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "periph-touch",
+      "repo": "toitlang/toit",
+      "pr": 3492,
+      "branch": "close2/toit:periph-touch",
+      "group": "toit-sdk",
+      "summary": "Count all processes that use touch pads.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "periph-gpio",
+      "repo": "toitlang/toit",
+      "pr": 3493,
+      "branch": "close2/toit:periph-gpio",
+      "group": "toit-sdk",
+      "summary": "Keep waiting for a pin that is reconfigured.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "periph-rmt",
+      "repo": "toitlang/toit",
+      "pr": 3494,
+      "branch": "close2/toit:periph-rmt",
+      "group": "toit-sdk",
+      "summary": "Fix the bookkeeping of finished RMT operations.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Conflicts with esp-idf-6.1.1; the version of this PR should win."
+      ]
+    },
+    {
+      "id": "fix-abandoned-monitor-waits",
+      "repo": "toitlang/toit",
+      "pr": 3495,
+      "branch": "close2/toit:fix-abandoned-monitor-waits",
+      "group": "toit-sdk",
+      "summary": "Don't let abandoned waits block Signal and Mailbox.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-collection-bounds",
+      "repo": "toitlang/toit",
+      "pr": 3496,
+      "branch": "close2/toit:fix-collection-bounds",
+      "group": "toit-sdk",
+      "summary": "Fix methods that Deque inherits from List.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-io-buffer-reader",
+      "repo": "toitlang/toit",
+      "pr": 3497,
+      "branch": "close2/toit:fix-io-buffer-reader",
+      "group": "toit-sdk",
+      "summary": "Fix io.Buffer and io.Reader methods.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-text-helpers",
+      "repo": "toitlang/toit",
+      "pr": 3498,
+      "branch": "close2/toit:fix-text-helpers",
+      "group": "toit-sdk",
+      "summary": "Fix corner cases in string, number and duration helpers.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-tcp-dangling-pcb",
+      "repo": "toitlang/toit",
+      "pr": 3499,
+      "branch": "close2/toit:fix-tcp-dangling-pcb",
+      "group": "toit-sdk",
+      "summary": "Don't use TCP connections that lwIP has freed.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-espnow-pool",
+      "repo": "toitlang/toit",
+      "pr": 3500,
+      "branch": "close2/toit:fix-espnow-pool",
+      "group": "toit-sdk",
+      "summary": "Fix crashes and mixed-up datagrams in ESP-NOW.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-system-event-run",
+      "repo": "toitlang/toit",
+      "pr": 3501,
+      "branch": "close2/toit:fix-system-event-run",
+      "group": "toit-sdk",
+      "summary": "Fix a dead-lock when two processes use peripherals at the same time.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-udp-write-range",
+      "repo": "toitlang/toit",
+      "pr": 3502,
+      "branch": "close2/toit:fix-udp-write-range",
+      "group": "toit-sdk",
+      "summary": "Respect the range when sending io.Data over UDP.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-zlib",
+      "repo": "toitlang/toit",
+      "pr": 3503,
+      "branch": "close2/toit:fix-zlib",
+      "group": "toit-sdk",
+      "summary": "Fix several bugs in the zlib library.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-font-contains",
+      "repo": "toitlang/toit",
+      "pr": 3504,
+      "branch": "close2/toit:fix-font-contains",
+      "group": "toit-sdk",
+      "summary": "Don't claim that a font contains characters that it doesn't have.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-float-round",
+      "repo": "toitlang/toit",
+      "pr": 3505,
+      "branch": "close2/toit:fix-float-round",
+      "group": "toit-sdk",
+      "summary": "Fix rounding of floats with a precision of 10 or more.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-late-events",
+      "repo": "toitlang/toit",
+      "pr": 3506,
+      "branch": "close2/toit:ble-late-events",
+      "group": "ble-host",
+      "summary": "Ignore Bluetooth packets of links that just ended. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-timeouts",
+      "repo": "toitlang/toit",
+      "pr": 3507,
+      "branch": "close2/toit:ble-timeouts",
+      "group": "ble-host",
+      "summary": "Wait as long as Bluetooth allows for a link to end and for a response. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-slow-application",
+      "repo": "toitlang/toit",
+      "pr": 3508,
+      "branch": "close2/toit:ble-slow-application",
+      "group": "ble-host",
+      "summary": "Slow down BLE peers instead of dropping them when the application is slow. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-legacy-shim",
+      "repo": "toitlang/toit",
+      "pr": 3509,
+      "branch": "close2/toit:ble-legacy-shim",
+      "group": "ble-host",
+      "summary": "Keep `ble` peripheral handlers working across centrals and failures. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-v2-lifetime",
+      "repo": "toitlang/toit",
+      "pr": 3510,
+      "branch": "close2/toit:ble-v2-lifetime",
+      "group": "ble-host",
+      "summary": "Release connections, sessions and subscriptions of ble.v2 in all cases. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-service-admission",
+      "repo": "toitlang/toit",
+      "pr": 3511,
+      "branch": "close2/toit:ble-service-admission",
+      "group": "ble-host",
+      "summary": "Limit waiting BLE service calls and close an admission gap. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-controller-low-memory",
+      "repo": "toitlang/toit",
+      "pr": 3512,
+      "branch": "close2/toit:ble-controller-low-memory",
+      "group": "ble-host",
+      "summary": "Throw if there is not enough memory for the BLE controller. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-connect-cancel",
+      "repo": "toitlang/toit",
+      "pr": 3513,
+      "branch": "close2/toit:ble-connect-cancel",
+      "group": "ble-host",
+      "summary": "Disconnect the new link when a connect is interrupted at its end. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-acl-length",
+      "repo": "toitlang/toit",
+      "pr": 3514,
+      "branch": "close2/toit:ble-acl-length",
+      "group": "ble-host",
+      "summary": "Don't send ACL packets that are too long for the transport. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-indication-timeout",
+      "repo": "toitlang/toit",
+      "pr": 3515,
+      "branch": "close2/toit:ble-indication-timeout",
+      "group": "ble-host",
+      "summary": "Survive a failing security hook when an indication times out. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-notification-budget",
+      "repo": "toitlang/toit",
+      "pr": 3516,
+      "branch": "close2/toit:ble-notification-budget",
+      "group": "ble-host",
+      "summary": "Keep unsolicited notifications out of the subscription budget. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-bond-registry",
+      "repo": "toitlang/toit",
+      "pr": 3517,
+      "branch": "close2/toit:ble-bond-registry",
+      "group": "ble-host",
+      "summary": "Keep the bond registry usable when a pairing ends during storage. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-pairing-attempts",
+      "repo": "toitlang/toit",
+      "pr": 3518,
+      "branch": "close2/toit:ble-pairing-attempts",
+      "group": "ble-host",
+      "summary": "Count a pairing attempt only when the central asks to pair. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "ble-legacy-reflection",
+      "repo": "toitlang/toit",
+      "pr": 3519,
+      "branch": "close2/toit:ble-legacy-reflection",
+      "group": "ble-host",
+      "summary": "Refuse a legacy BLE pairing that reflects our own confirm value. Based on floitsch/ble-host.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-rmt-disable-race",
+      "repo": "toitware/esp-idf",
+      "pr": 140,
+      "branch": "close2/esp-idf:fix-rmt-disable-race",
+      "group": "toit-sdk",
+      "summary": "Don't hang when disabling an RMT channel that has just finished. Based on patch-head-5.4.2.",
+      "required_for": "stability audit of 2026-12-22; no project depends on it",
+      "on_merged": [
+        "Bump the third_party/esp-idf submodule of toitlang/toit (and port the fix to close2/esp-idf patch-head-6.1.1)."
+      ]
     }
   ],
   "not_in_stack": [],
@@ -433,7 +1189,7 @@
         "close2:fix-tcp-accept-spurious-null",
         "toitlang:master"
       ],
-      "description": "Every open close2 PR to toitlang/toit on top of current master: ESP-IDF 6.1.1, crypto fixes, esp32.dvp and the accept fix. #3430-#3434, #3452 and #3461-#3463 were merged upstream on 2026-12-20 and come in via master; their PR branches are no longer sources. The previously ported #3432 (PSA crypto) is replaced by master's unported version plus the port (see docs/assembling.md)."
+      "description": "Every open close2 PR to toitlang/toit on top of current master: ESP-IDF 6.1.1, crypto fixes, esp32.dvp and the accept fix. #3430-#3434, #3452 and #3461-#3463 were merged upstream on 2026-12-20 and come in via master; their PR branches are no longer sources. The previously ported #3432 (PSA crypto) is replaced by master's unported version plus the port (see docs/assembling.md). The PRs of the stability audit of 2026-12-22 are not in this stack yet."
     },
     {
       "id": "ble-host-on-master",
@@ -457,7 +1213,7 @@
         "close2:pending/all",
         "close2:pending/ble-host-on-master"
       ],
-      "description": "pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.5 (tag on close2/toit); tested on ESP32 hardware with nebenuhr."
+      "description": "pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.5 (tag on close2/toit); tested on ESP32 hardware with nebenuhr. The PRs of the stability audit of 2026-12-22 are not in this stack yet."
     },
     {
       "id": "mqtt",
