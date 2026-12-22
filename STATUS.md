@@ -82,6 +82,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitware/esp-idf#140](https://github.com/toitware/esp-idf/pull/140) `fix-rmt-disable-race` | OPEN | - | Don't hang when disabling an RMT channel that has just finished. Based on patch-head-5.4.2. |
 | [toitlang/toit#3520](https://github.com/toitlang/toit/pull/3520) `fix-bitmap-clipping` | OPEN | - | Skip characters and bitmaps that are outside of the canvas. |
 | [toitlang/toit#3521](https://github.com/toitlang/toit/pull/3521) `fix-spare-chunk-comparison` | OPEN | - | Move new-spaces to lower addresses, as intended. |
+| [toitlang/toit#3522](https://github.com/toitlang/toit/pull/3522) `crc-table-memory` | OPEN | - | Use a compact table for CRCs. |
 
 ### Merged upstream, not released yet
 
