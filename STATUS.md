@@ -80,6 +80,8 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3504](https://github.com/toitlang/toit/pull/3504) `fix-font-contains` | OPEN | - | Don't claim that a font contains characters that it doesn't have. |
 | [toitlang/toit#3505](https://github.com/toitlang/toit/pull/3505) `fix-float-round` | OPEN | - | Fix rounding of floats with a precision of 10 or more. |
 | [toitware/esp-idf#140](https://github.com/toitware/esp-idf/pull/140) `fix-rmt-disable-race` | OPEN | - | Don't hang when disabling an RMT channel that has just finished. Based on patch-head-5.4.2. |
+| [toitlang/toit#3520](https://github.com/toitlang/toit/pull/3520) `fix-bitmap-clipping` | OPEN | - | Skip characters and bitmaps that are outside of the canvas. |
+| [toitlang/toit#3521](https://github.com/toitlang/toit/pull/3521) `fix-spare-chunk-comparison` | OPEN | - | Move new-spaces to lower addresses, as intended. |
 
 ### Merged upstream, not released yet
 
