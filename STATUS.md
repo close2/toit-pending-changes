@@ -9,8 +9,8 @@ Build or update one with `tools/assemble.py <id>` (see `docs/assembling.md`). A 
 | id | branch | sources | state |
 |---|---|---|---|
 | `camera` | `close2/toit` @ `camera-stack` | `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null` | up to date |
-| `all` | `close2/toit` @ `pending/all` | `close2:esp-idf-6.1.1`, `close2:fix-preexisting-crypto-and-runtime-bugs`, `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null`, `toitlang:master` | up to date |
-| `ble-host-on-master` | `close2/toit` @ `pending/ble-host-on-master` | `toitlang:floitsch/ble-host`, `toitlang:master` | up to date |
+| `all` | `close2/toit` @ `pending/all` | `close2:esp-idf-6.1.1`, `close2:fix-preexisting-crypto-and-runtime-bugs`, `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null`, `toitlang:master` | **stale**: toitlang:master (+1) |
+| `ble-host-on-master` | `close2/toit` @ `pending/ble-host-on-master` | `toitlang:floitsch/ble-host`, `toitlang:master` | **stale**: toitlang:master (+1) |
 | `nebenuhr` | `close2/toit` @ `pending/nebenuhr` | `close2:pending/all`, `close2:pending/ble-host-on-master` | up to date |
 | `mqtt` | `close2/mqtt` @ `pending/all` | `toitware:main`, `close2:tls-wrapper`, `close2:fix-close-unstarted` | up to date |
 
@@ -84,6 +84,8 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3521](https://github.com/toitlang/toit/pull/3521) `fix-spare-chunk-comparison` | OPEN | - | Move new-spaces to lower addresses, as intended. |
 | [toitlang/toit#3522](https://github.com/toitlang/toit/pull/3522) `crc-table-memory` | OPEN | - | Use a compact table for CRCs. |
 | [toitlang/toit#3523](https://github.com/toitlang/toit/pull/3523) `fix-float-parse` | OPEN | - | Reject text after a null character in float.parse. |
+| [toitlang/toit#3526](https://github.com/toitlang/toit/pull/3526) `wifi-memory-probe` | OPEN | - | Probe the memory for every initialization of the WiFi driver. |
+| [toitlang/toit#3527](https://github.com/toitlang/toit/pull/3527) `wifi-damaged-nvs` | OPEN | - | Let WiFi work with an NVS partition that can't be read. |
 
 ### Merged upstream, not released yet
 
@@ -184,6 +186,8 @@ Assembled branch: `close2/toit` @ `pending/ble-host-on-master` (stack `ble-host-
 | [toitlang/toit#3517](https://github.com/toitlang/toit/pull/3517) `ble-bond-registry` | OPEN | - | Keep the bond registry usable when a pairing ends during storage. Based on floitsch/ble-host. |
 | [toitlang/toit#3518](https://github.com/toitlang/toit/pull/3518) `ble-pairing-attempts` | OPEN | - | Count a pairing attempt only when the central asks to pair. Based on floitsch/ble-host. |
 | [toitlang/toit#3519](https://github.com/toitlang/toit/pull/3519) `ble-legacy-reflection` | OPEN | - | Refuse a legacy BLE pairing that reflects our own confirm value. Based on floitsch/ble-host. |
+| [toitlang/toit#3524](https://github.com/toitlang/toit/pull/3524) `ble-return-credits` | OPEN | - | Return the receive credits of BLE links that have ended on the ESP32. Based on floitsch/ble-host. |
+| [toitlang/toit#3525](https://github.com/toitlang/toit/pull/3525) `ble-slow-reader` | OPEN | - | Slow down BLE peers instead of dropping them when the application is slow. Based on floitsch/ble-host. |
 
 
 ## Open changes to Toit packages
