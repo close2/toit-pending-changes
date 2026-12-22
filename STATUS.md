@@ -170,7 +170,7 @@ Assembled branch: `close2/toit` @ `pending/ble-host-on-master` (stack `ble-host-
 | [toitlang/toit#3280](https://github.com/toitlang/toit/pull/3280) `ble-host` | OPEN | - | Replace ESP32 NimBLE with a BLE host written in Toit (ble.v2). By floitsch, not close2; nebenuhr depends on it. |
 | [toitlang/toit#3506](https://github.com/toitlang/toit/pull/3506) `ble-late-events` | OPEN | - | Ignore Bluetooth packets of links that just ended. Based on floitsch/ble-host. |
 | [toitlang/toit#3507](https://github.com/toitlang/toit/pull/3507) `ble-timeouts` | OPEN | - | Wait as long as Bluetooth allows for a link to end and for a response. Based on floitsch/ble-host. |
-| [toitlang/toit#3508](https://github.com/toitlang/toit/pull/3508) `ble-slow-application` | OPEN | - | Slow down BLE peers instead of dropping them when the application is slow. Based on floitsch/ble-host. |
+| [toitlang/toit#3508](https://github.com/toitlang/toit/pull/3508) `ble-slow-application` | OPEN | - | Let BLE writes wait for a slow on-write handler. Based on floitsch/ble-host. |
 | [toitlang/toit#3509](https://github.com/toitlang/toit/pull/3509) `ble-legacy-shim` | OPEN | - | Keep `ble` peripheral handlers working across centrals and failures. Based on floitsch/ble-host. |
 | [toitlang/toit#3510](https://github.com/toitlang/toit/pull/3510) `ble-v2-lifetime` | OPEN | - | Release connections, sessions and subscriptions of ble.v2 in all cases. Based on floitsch/ble-host. |
 | [toitlang/toit#3511](https://github.com/toitlang/toit/pull/3511) `ble-service-admission` | OPEN | - | Limit waiting BLE service calls and close an admission gap. Based on floitsch/ble-host. |
