@@ -298,6 +298,10 @@ close2/esp-idf before pushing the Toit branch. Conflicts and their resolution:
 * On #3438, `~WifiResourceGroup` really deinitializes the driver, so it resets
   `wifi_driver_initialized`. With #3526, `wifi_driver_deinit` does that.
 
+* #3485 and #3436 merge cleanly but don't build together (except for the ESP32):
+  `toit_esp32.cc` needs `esp_aes_init` and `mbedtls/private/bignum.h` with
+  MbedTLS 4. Build an ESP32-C3 or S3 envelope too, not only the ESP32 one.
+
 The order in which the PRs should be merged is in [merge-order.md](merge-order.md)
 and in the descriptions of the PRs.
 

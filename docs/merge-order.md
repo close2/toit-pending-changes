@@ -36,6 +36,7 @@ No order, but whichever is merged second needs a change:
 |---|---|
 | toitlang/toit#3436, toitlang/toit#3480 | both change the includes in `rtc_memory_esp32.cc`: keep both |
 | toitlang/toit#3436, toitlang/toit#3484 | conflict in the crypto primitives: #3484 has to be ported to the PSA API |
+| toitlang/toit#3436, toitlang/toit#3485 | no conflict in the text, but they don't build together for chips other than the ESP32. In `toit_esp32.cc`, use `esp_aes_init` of `aes/esp_aes.h`, because `mbedtls_aes_init` of Mbed TLS 4 doesn't use the accelerator, and include `mbedtls/private/bignum.h` |
 | toitlang/toit#3436, toitlang/toit#3486 | conflict in the AES primitives: PSA aborts a failed operation, so the state can't be restored. Check for memory before the operation instead |
 | toitlang/toit#3436, toitlang/toit#3494 | conflict in `rmt_esp32.cc`: use the version of #3494 |
 | toitlang/toit#3438, toitlang/toit#3526 | conflict in `wifi_esp32.cc`: `~WifiResourceGroup` must call `wifi_driver_deinit` of #3526 instead of `esp_wifi_deinit` |
