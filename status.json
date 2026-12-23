@@ -3909,6 +3909,18 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "esp32-hot-functions",
+      "repo": "toitlang/toit",
+      "pr": 3671,
+      "branch": "close2/toit:esp32-hot-functions",
+      "summary": "ESP32: keep the hot functions of the VM together in flash (faster allocations, GC and messages; no RAM)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

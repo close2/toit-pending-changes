@@ -50,7 +50,7 @@ It works for us. On two classic ESP32 boards, our test with an access point and 
 | `tcpip-rebased` with all our changes | 1185 to 1295 | 603 to 614 |
 
 - Fixes for your branch, one commit per problem: [#3629](https://github.com/toitlang/toit/pull/3629) (sockets, services, Wi-Fi driver) and [#3630](https://github.com/toitlang/toit/pull/3630) (protocol core). In the core, two of the problems let a single packet stop the network.
-- #3629 and #3630 don't change the speed: with each of them alone, the upload is 706 to 710 kbit/s. The combination with all our PRs for `master` is slower (602 to 608 in five runs). The likely reason is the flash cache: unrelated changes move the code of the VM, and hot functions then evict each other. Removing a single condition in our build made small allocations twice as slow. `master` is affected as well. We are checking whether grouping the hot functions fixes that without using RAM.
+- #3629 and #3630 don't change the speed: with each of them alone, the upload is 706 to 710 kbit/s. The combination with all our PRs for `master` is slower (602 to 608 in five runs). The reason is the flash cache: unrelated changes move the code of the VM, and hot functions then evict each other. `master` is affected as well. [#3671](https://github.com/toitlang/toit/pull/3671) keeps the hot functions together: over several random layouts, the median upload rises from 643 to 674 kbit/s, a call to a service takes 2.07 instead of 2.22 ms, and allocations are up to 24% faster. It needs no RAM and saves 1 KB of flash.
 - Next, we want to make the stack faster and use less memory. Tell us if you are already working on that.
 
 ## Toit code on the ULP of the ESP32 (`ulp.spawn`)

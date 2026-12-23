@@ -228,6 +228,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3668](https://github.com/toitlang/toit/pull/3668) `compact-unread-ble-values` | OPEN | - | BLE on the ESP32: reads hung after ten unread notifications |
 | [toitlang/toit#3669](https://github.com/toitlang/toit/pull/3669) `dont-cache-bucket-ids` | OPEN | - | Storage: each key that was used cost 55 bytes of the system process |
 | [toitlang/toit#3670](https://github.com/toitlang/toit/pull/3670) `cancel-failed-rpcs` | OPEN | - | Resources stayed open if the client ran out of memory during a service call |
+| [toitlang/toit#3671](https://github.com/toitlang/toit/pull/3671) `esp32-hot-functions` | OPEN | - | ESP32: keep the hot functions of the VM together in flash (faster allocations, GC and messages; no RAM) |
 
 ### Merged upstream, not released yet
 
