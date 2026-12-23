@@ -198,6 +198,12 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3639](https://github.com/toitlang/toit/pull/3639) `sanitizer-build-types` | OPEN | - | Add build types for AddressSanitizer and ThreadSanitizer. |
 | [toitlang/toit#3640](https://github.com/toitlang/toit/pull/3640) `definite-try-finally` | OPEN | - | Track assignments through try/finally statements. Complete on its own, but a draft because it is the base of the feedback PR #3641. Not part of `pending/all`. |
 | [toitlang/toit#3641](https://github.com/toitlang/toit/pull/3641) `deferred` | OPEN | - | Feedback PR (draft, not meant to be merged as it is): `deferred` statements for cleanup code. Not part of `pending/all`. Details and numbers: `docs/deferred.md`. |
+| [toitlang/toit#3642](https://github.com/toitlang/toit/pull/3642) `fix-container-stop` | OPEN | - | Stop all processes of a container, and allow stopping it twice. Contains #3468. |
+| [toitlang/toit#3643](https://github.com/toitlang/toit/pull/3643) `fix-container-reinstall` | OPEN | - | Free the old image when a container is installed again. Contains #3468 and #3642. |
+| [toitlang/toit#3644](https://github.com/toitlang/toit/pull/3644) `fix-external-client` | OPEN | - | Fix notifications and reopening of external clients. |
+| [toitlang/toit#3645](https://github.com/toitlang/toit/pull/3645) `fix-bitmap-rotated-width` | OPEN | - | Respect the width of bitmaps that are drawn at 90 and 270 degrees. |
+| [toitlang/toit#3646](https://github.com/toitlang/toit/pull/3646) `fix-damaged-flash-bucket` | OPEN | - | Treat a damaged flash bucket as empty (EC618, nRF, host). Contains #3615. |
+| [toitlang/toit#3647](https://github.com/toitlang/toit/pull/3647) `fix-ec618-update-during-trial` | OPEN | - | Refuse firmware updates on the EC618 before the firmware is validated. |
 
 ### Merged upstream, not released yet
 

@@ -3201,6 +3201,78 @@
         "Update the package where it is used."
       ],
       "group": "packages"
+    },
+    {
+      "id": "fix-container-stop",
+      "repo": "toitlang/toit",
+      "pr": 3642,
+      "branch": "close2/toit:fix-container-stop",
+      "summary": "Stop all processes of a container, and allow stopping it twice. Contains #3468.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-container-reinstall",
+      "repo": "toitlang/toit",
+      "pr": 3643,
+      "branch": "close2/toit:fix-container-reinstall",
+      "summary": "Free the old image when a container is installed again. Contains #3468 and #3642.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-external-client",
+      "repo": "toitlang/toit",
+      "pr": 3644,
+      "branch": "close2/toit:fix-external-client",
+      "summary": "Fix notifications and reopening of external clients.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-bitmap-rotated-width",
+      "repo": "toitlang/toit",
+      "pr": 3645,
+      "branch": "close2/toit:fix-bitmap-rotated-width",
+      "summary": "Respect the width of bitmaps that are drawn at 90 and 270 degrees.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-damaged-flash-bucket",
+      "repo": "toitlang/toit",
+      "pr": 3646,
+      "branch": "close2/toit:fix-damaged-flash-bucket",
+      "summary": "Treat a damaged flash bucket as empty (EC618, nRF, host). Contains #3615.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-ec618-update-during-trial",
+      "repo": "toitlang/toit",
+      "pr": 3647,
+      "branch": "close2/toit:fix-ec618-update-during-trial",
+      "summary": "Refuse firmware updates on the EC618 before the firmware is validated.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

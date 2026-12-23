@@ -17,6 +17,9 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3438 | toitlang/toit#3436 | contains its commits |
 | toitlang/toit#3436 | toitlang/toit#3437 | contains its commits |
 | toitlang/toit#3468 | toitlang/toit#3469 | contains its commits |
+| toitlang/toit#3468 | toitlang/toit#3642 | contains its commits |
+| toitlang/toit#3642 | toitlang/toit#3643 | contains its commits |
+| toitlang/toit#3615 | toitlang/toit#3646 | contains its commits |
 | toitlang/toit#3506 | toitlang/toit#3524 | contains its commits |
 | toitlang/toit#3524 | toitlang/toit#3525 | contains its commits |
 | toitlang/toit#3560 | toitlang/toit#3561 | contains its commits |
@@ -59,7 +62,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3543, toitlang/toit#3544 | conflict in `yaml-test.toit`: keep the tests of both |
 | toitlang/toit#3543, toitlang/toit#3545 | conflict in `yaml-test.toit`: keep the tests of both |
 | toitlang/toit#3544, toitlang/toit#3545 | conflict in `yaml-test.toit`: keep the tests of both |
-| toitlang/toit #3468, #3469, #3472, #3473, #3474, #3475 | conflict in `illegal-system-call-test.gold` (line numbers): run `ninja update_gold` |
+| toitlang/toit #3468, #3469, #3472, #3473, #3474, #3475, #3642, #3643 | conflict in `illegal-system-call-test.gold` (line numbers): run `ninja update_gold` |
 | toitlang/toit#3497, toitlang/toit#3588 | conflict in `byte-order.toit`: `end := round-down byte-array.size 4`, a buffer of `min byte-array.size 512`, and the loop up to `end` |
 | toitlang/toit#3552, toitlang/toit#3605 | conflict in `tools/pkg/project/project.toit`: keep both changes; the whole change of the project belongs inside `with-package-cache-lock_` |
 | toitlang/toit#3614, toitlang/toit#3616 | conflict in the includes of `os_esp32.cc`: keep both |
