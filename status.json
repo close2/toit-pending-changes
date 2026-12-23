@@ -2478,7 +2478,7 @@
       "repo": "close2/toit-tls13",
       "branch": "main",
       "group": "packages",
-      "note": "#1 to #8 are merged into main (2026-12-23). Not released yet: the next release is a minor version bump, then raise the constraint in nebenuhr."
+      "note": "#1 to #8 are merged into main (2026-12-23). Released as v0.4.0. Still to do: raise the constraint in nebenuhr (^0.3.0)."
     },
     {
       "repo": "close2/toit-zygote",
