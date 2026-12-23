@@ -2001,6 +2001,138 @@
         "Nothing for consumers beyond using a release that contains it."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "faster-string-search",
+      "repo": "toitlang/toit",
+      "pr": 3587,
+      "branch": "close2/toit:faster-string-search",
+      "summary": "Use a primitive to search in strings.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-binary-helpers",
+      "repo": "toitlang/toit",
+      "pr": 3588,
+      "branch": "close2/toit:fix-binary-helpers",
+      "summary": "Fix small errors in the helpers for binary data.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-collection-aliasing",
+      "repo": "toitlang/toit",
+      "pr": 3589,
+      "branch": "close2/toit:fix-collection-aliasing",
+      "summary": "Handle collections that share elements with the argument.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-decode-many-maps",
+      "repo": "toitlang/toit",
+      "pr": 3590,
+      "branch": "close2/toit:fix-decode-many-maps",
+      "summary": "Decode data with many maps.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-hash-codes",
+      "repo": "toitlang/toit",
+      "pr": 3591,
+      "branch": "close2/toit:fix-hash-codes",
+      "summary": "Add hash codes to floats and durations.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-int-parse-radix",
+      "repo": "toitlang/toit",
+      "pr": 3592,
+      "branch": "close2/toit:fix-int-parse-radix",
+      "summary": "Fix int.parse for invalid numbers that are close to the limits.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-query-string",
+      "repo": "toitlang/toit",
+      "pr": 3593,
+      "branch": "close2/toit:fix-query-string",
+      "summary": "Don't fail for malformed percent encoding in query strings.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-substitute",
+      "repo": "toitlang/toit",
+      "pr": 3594,
+      "branch": "close2/toit:fix-substitute",
+      "summary": "Fix string.substitute for unterminated and equal delimiters.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-time-local-arithmetic",
+      "repo": "toitlang/toit",
+      "pr": 3595,
+      "branch": "close2/toit:fix-time-local-arithmetic",
+      "summary": "Keep the side of the daylight-saving change in TimeInfo arithmetic.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-time-parse",
+      "repo": "toitlang/toit",
+      "pr": 3596,
+      "branch": "close2/toit:fix-time-parse",
+      "summary": "Make Time.parse and Duration.parse robust against bad input.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-removed-receiver-class",
+      "repo": "toitlang/toit",
+      "pr": 3586,
+      "branch": "close2/toit:fix-removed-receiver-class",
+      "summary": "Fix a compiler crash with -O2 when a class is never instantiated.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

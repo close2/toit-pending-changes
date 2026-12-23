@@ -22,7 +22,7 @@ Build or update one with `tools/assemble.py <id>` (see `docs/assembling.md`). A 
 
 Repositories where one branch already contains all open changes:
 
-- `close2/toit-tls13` @ `client-certificates`: #2 is stacked on #1, so client-certificates has both.
+- `close2/toit-tls13` @ `main`: #1 to #8 are merged into main (2026-12-23). Not released yet: the next release is a minor version bump, then raise the constraint in nebenuhr.
 - `close2/toit-zygote` @ `main`: main (released as v2.0.1, which nebenuhr uses) = #6 (stacked on #5) + 0d07f97, a fix not proposed upstream yet.
 
 ## All open close2 changes to toitlang/toit (pending/all)
@@ -142,6 +142,17 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3584](https://github.com/toitlang/toit/pull/3584) `fix-windows-open-flags` | OPEN | - | Fix the flags for opening files on Windows. |
 | [toitware/esp-idf#141](https://github.com/toitware/esp-idf/pull/141) `cmpctmalloc-natural-alignment` | OPEN | - | Use arenas for medium-sized heap_caps allocations again. |
 | [toitlang/toit#3585](https://github.com/toitlang/toit/pull/3585) `ec618-cellular-detach` | OPEN | - | EC618 cellular driver: a detach while connecting was lost (dead connection reported as connected), old detach bits closed good connections, 0.0.0.0 as address, modem never closed after an expired client deadline. Host simulation: 5 of 11 scenarios fail before, all pass after. Not tested on EC618 hardware. |
+| [toitlang/toit#3587](https://github.com/toitlang/toit/pull/3587) `faster-string-search` | OPEN | - | Use a primitive to search in strings. |
+| [toitlang/toit#3588](https://github.com/toitlang/toit/pull/3588) `fix-binary-helpers` | OPEN | - | Fix small errors in the helpers for binary data. |
+| [toitlang/toit#3589](https://github.com/toitlang/toit/pull/3589) `fix-collection-aliasing` | OPEN | - | Handle collections that share elements with the argument. |
+| [toitlang/toit#3590](https://github.com/toitlang/toit/pull/3590) `fix-decode-many-maps` | OPEN | - | Decode data with many maps. |
+| [toitlang/toit#3591](https://github.com/toitlang/toit/pull/3591) `fix-hash-codes` | OPEN | - | Add hash codes to floats and durations. |
+| [toitlang/toit#3592](https://github.com/toitlang/toit/pull/3592) `fix-int-parse-radix` | OPEN | - | Fix int.parse for invalid numbers that are close to the limits. |
+| [toitlang/toit#3593](https://github.com/toitlang/toit/pull/3593) `fix-query-string` | OPEN | - | Don't fail for malformed percent encoding in query strings. |
+| [toitlang/toit#3594](https://github.com/toitlang/toit/pull/3594) `fix-substitute` | OPEN | - | Fix string.substitute for unterminated and equal delimiters. |
+| [toitlang/toit#3595](https://github.com/toitlang/toit/pull/3595) `fix-time-local-arithmetic` | OPEN | - | Keep the side of the daylight-saving change in TimeInfo arithmetic. |
+| [toitlang/toit#3596](https://github.com/toitlang/toit/pull/3596) `fix-time-parse` | OPEN | - | Make Time.parse and Duration.parse robust against bad input. |
+| [toitlang/toit#3586](https://github.com/toitlang/toit/pull/3586) `fix-removed-receiver-class` | OPEN | - | Fix a compiler crash with -O2 when a class is never instantiated. |
 
 ### Merged upstream, not released yet
 
@@ -271,7 +282,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/pkg-http#179](https://github.com/toitlang/pkg-http/pull/179) `http-tls-wrapper` | MERGED (2026-12-21) | not released yet | http.Client takes --tls (a TlsWrapper), so it can use a TLS implementation other than the SDK's native one, e.g. toit-tls13. |
 | [toitware/mqtt#118](https://github.com/toitware/mqtt/pull/118) `mqtt-tls-wrapper` | OPEN (APPROVED) | - | MQTT TLS transports take a TLS implementation (e.g. toit-tls13) instead of always using the SDK's native TLS. |
 | [toitware/mqtt#119](https://github.com/toitware/mqtt/pull/119) `mqtt-close-unstarted` | OPEN (APPROVED) | - | Client.close on a client that never connected threw (FullClient.tear-down_ with a null connection). |
-| [close2/toit-tls13#1](https://github.com/close2/toit-tls13/pull/1) `tls13-tls12` | OPEN | - | TLS 1.2 client fallback (ECDHE + AES-GCM/ChaCha20) in toit-tls13; on by default, ClientConfig --no-tls12 drops it. |
+| [close2/toit-tls13#1](https://github.com/close2/toit-tls13/pull/1) `tls13-tls12` | MERGED (2026-12-23) | not released yet | TLS 1.2 client fallback (ECDHE + AES-GCM/ChaCha20) in toit-tls13; on by default, ClientConfig --no-tls12 drops it. |
 | [close2/toit-tls13#2](https://github.com/close2/toit-tls13/pull/2) `tls13-mtls` | MERGED (2026-12-23) | not released yet | Client certificates (mutual TLS, ECDSA and RSA), copy-free record decryption (~native download speed on ESP32), Web PKI trust anchors kept in flash. Stacked on #1. |
 | [kasperl/toit-zygote#5](https://github.com/kasperl/toit-zygote/pull/5) `zygote-wifi-rollback` | OPEN | - | Nested firmware Wi-Fi config lookup and rollback of unvalidated OTA images. |
 | [kasperl/toit-zygote#6](https://github.com/kasperl/toit-zygote/pull/6) `zygote-security` | OPEN | - | Configurable security levels, ConfigStore, crash-safe factory reset, portal hardening. Stacked on #5. |
@@ -306,6 +317,10 @@ Keep the workaround (if any) until a release contains the change; then do the st
 **http-tls-wrapper** (#179):
 
 - When released: Release toit-openai, toit-supabase, toit-telegram, toit-discord with a --tls pass-through (they must not call certificate-roots.install-* on a no-native-TLS envelope).
+
+**tls13-tls12** (#1):
+
+- When released: Release toit-tls13 (minor version bump) and raise the constraint in users that need TLS 1.2.
 
 **tls13-mtls** (#2):
 
