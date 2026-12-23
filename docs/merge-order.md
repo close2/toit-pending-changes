@@ -58,3 +58,12 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3543, toitlang/toit#3545 | conflict in `yaml-test.toit`: keep the tests of both |
 | toitlang/toit#3544, toitlang/toit#3545 | conflict in `yaml-test.toit`: keep the tests of both |
 | toitlang/toit #3468, #3469, #3472, #3473, #3474, #3475 | conflict in `illegal-system-call-test.gold` (line numbers): run `ninja update_gold` |
+| toitlang/toit#3497, toitlang/toit#3588 | conflict in `byte-order.toit`: `end := round-down byte-array.size 4`, a buffer of `min byte-array.size 512`, and the loop up to `end` |
+| toitlang/toit#3552, toitlang/toit#3605 | conflict in `tools/pkg/project/project.toit`: keep both changes; the whole change of the project belongs inside `with-package-cache-lock_` |
+| toitlang/toit#3614, toitlang/toit#3616 | conflict in the includes of `os_esp32.cc`: keep both |
+| toitlang/toit#3469, toitlang/toit#3615 | conflict in `storage_flash_registry.toit`: set `cache-sequence_` next to the call of `registry.allocate`, then the cache as in #3469 |
+| toitlang/toit#3475, toitlang/toit#3631 | conflict in `rpc/broker.toit`: the loop condition of #3475, with `tasks_++` below the creation of the task as in #3631 |
+| toitlang/toit#3638, toitlang/toit#3469 (also #3530) | conflict in `OS::allocate_pages`: keep the new signature, with the check of `FaultInjection` as the first line |
+| toitlang/toit#3639, toitlang/toit#3438 (also #3436, #3437, #3486) | conflict in `tls.cc`: both check the length before `memcpy`. Use the version of #3438 |
+| toitlang/jaguar#719, toitlang/jaguar#723 | conflict in `chanReader`: keep both changes |
+| toitlang/pkg-host#107, toitlang/pkg-host#111 | conflict in `backticks`: use the version of #107, and keep the change of `close` from #111 |
