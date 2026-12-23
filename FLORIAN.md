@@ -35,6 +35,7 @@ What we would like you to look at, and what we would like to know. You don't nee
 | Q10 | MQTT rewrite: if messages arrive faster than the program handles them (40 retained messages with a handler of 5 ms are enough), the client ends permanently with `CAPACITY_EXCEEDED`. A test says that this is intended. Should it rather connect again, or stop reading until there is space? | [mqtt#116](https://github.com/toitware/mqtt/pull/116) |
 | Q11 | MQTT rewrite: the default limits allow 192 KB for the queues of a client, which is more than an ESP32 has. Shall we lower them? | [mqtt#116](https://github.com/toitware/mqtt/pull/116) |
 | Q12 | `install-common-trusted-roots` doesn't include the roots of `api.stripe.com`, `api.met.no`, `opendata.dwd.de` and `api.energidataservice.dk`. Each root costs 0.6 to 1.5 KB of flash. Shall we add them? | [toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67) |
+| Q13 | Camera support (your request [#218](https://github.com/toitlang/toit/issues/218)): do you want `esp32.dvp` in Toit? If so: is the API right, should it be in the standard firmware (about 9 KB of flash) or only in envelopes with PSRAM, and should the package `esp32-cam` move to `toitlang`? | [#3437](https://github.com/toitlang/toit/pull/3437), [details](docs/camera.md) |
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 
@@ -92,6 +93,32 @@ deferred --timeout-ms=500: connection.close
 - [#3640](https://github.com/toitlang/toit/pull/3640) is the base, and useful without `deferred`: the compiler rejects correct programs that initialize a variable in a `try`. We can mark it as ready.
 
 All numbers, design decisions, tests and alternatives: [`docs/deferred.md`](docs/deferred.md).
+
+## Cameras on the ESP32 (`esp32.dvp`)
+
+[#3437](https://github.com/toitlang/toit/pull/3437) makes the ESP32-CAM work (Q13). The firmware only receives the frames. Everything about the sensor and the board is in a package written in Toit, [`esp32-cam`](https://github.com/close2/toit-cam):
+
+```toit
+camera := Camera --pins=PinConfig.AI-THINKER --frame-size=FRAMESIZE-VGA
+camera.start
+camera.capture: | frame/Frame |
+  print "$frame.bytes.size bytes"  // Not copied; only valid in this block.
+```
+
+- **It works** on an ESP32-CAM with an OV2640 sensor, as JPEG and with raw pixels. Two other ESP32 boards passed a loopback test.
+
+| JPEG, on the ESP32-CAM | Frames per second | Dropped |
+|---|---|---|
+| 320x240 | 50 | 0 |
+| 640x480 | 25 | 0 |
+| 1600x1200 | 12.5 | 0 |
+| 640x480, as live video over Wi-Fi | about 23 | not measured |
+
+- **Cost:** about 9 KB of flash. While the camera runs, 35 KB of internal RAM on the original ESP32. Larger pictures need PSRAM.
+- **Easier to review than it looks:** GitHub shows 107 files, because the PR contains #3438 and #3436 (ESP-IDF 6.1.1), which have to be merged first. The camera support itself is [17 files](https://github.com/close2/toit/compare/esp-idf-6.1.1...esp32-dvp).
+- **Not tested with a camera:** the ESP32-S3 and the ESP32-P4. The P4 is switched off by default.
+
+All numbers, design decisions, tests and what is missing: [`docs/camera.md`](docs/camera.md).
 
 ## Ready to merge, low risk
 

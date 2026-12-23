@@ -31,7 +31,7 @@
       "repo": "toitlang/toit",
       "pr": 3437,
       "branch": "close2/toit:esp32-dvp",
-      "summary": "esp32.dvp parallel camera capture resource + 20 MHz PWM XCLK. This is what the esp32-cam package (close2/toit-cam) is built on.",
+      "summary": "esp32.dvp parallel camera capture resource + 20 MHz PWM XCLK. This is what the esp32-cam package (close2/toit-cam) is built on. Details and numbers: `docs/camera.md`.",
       "required_for": "close2/toit-cam and all three demos",
       "on_merged": [
         "Raise `environment: sdk:` in close2/toit-cam package.yaml (and the demos) to the first release containing it and drop the 'custom firmware' note from their READMEs.",
