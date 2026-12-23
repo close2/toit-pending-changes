@@ -71,6 +71,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3543, toitlang/toit#3545 | conflict in `yaml-test.toit`: keep the tests of both |
 | toitlang/toit#3544, toitlang/toit#3545 | conflict in `yaml-test.toit`: keep the tests of both |
 | toitlang/toit #3468, #3469, #3472, #3473, #3474, #3475, #3642, #3643, #3670 | conflict in `illegal-system-call-test.gold` (line numbers): run `ninja update_gold` |
+| toitlang/toit #3586 and PRs that add classes to the core libraries | `type_propagation/gold/removed-class-test.gold` contains the ids of classes: run `ninja update_type_gold` |
 | toitlang/toit#3497, toitlang/toit#3588 | conflict in `byte-order.toit`: `end := round-down byte-array.size 4`, a buffer of `min byte-array.size 512`, and the loop up to `end` |
 | toitlang/toit#3552, toitlang/toit#3605 | conflict in `tools/pkg/project/project.toit`: keep both changes; the whole change of the project belongs inside `with-package-cache-lock_` |
 | toitlang/toit#3614, toitlang/toit#3616 | conflict in the includes of `os_esp32.cc`: keep both |
