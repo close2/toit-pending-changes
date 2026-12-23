@@ -2069,6 +2069,20 @@
   ],
   "tasks": [
     {
+      "id": "toit-tcpip-performance",
+      "group": "toit-sdk",
+      "state": "open",
+      "summary": "Make the TCP/IP stack written in Toit (toitlang/toit branch tcpip-rebased, to replace lwIP) faster and use less memory. First numbers on a classic ESP32, lwIP / Toit stack: download 1.5 / 1.3 Mbit/s, upload 1.5 / 0.7 Mbit/s, one-byte echo 15 / 26 ms.",
+      "blocked_by": "The audit of its protocol core, which changes the same files.",
+      "steps": [
+        "Profile the time per segment on a board and on the host.",
+        "Join small writes, fewer RPCs and task switches per segment.",
+        "Move small hot parts to primitives if measurements justify it.",
+        "Limit the TCP buffers of all connections together instead of each one, so that several connections don't run the system process out of memory.",
+        "Give the results to the author of the branch as small commits with before/after numbers."
+      ]
+    },
+    {
       "id": "registry-publication",
       "group": "esp32-camera",
       "state": "open",
