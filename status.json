@@ -2332,9 +2332,9 @@
   "single_branch": [
     {
       "repo": "close2/toit-tls13",
-      "branch": "client-certificates",
+      "branch": "main",
       "group": "packages",
-      "note": "#2 is stacked on #1, so client-certificates has both."
+      "note": "#1 to #8 are merged into main (2026-12-23). Not released yet: the next release is a minor version bump, then raise the constraint in nebenuhr."
     },
     {
       "repo": "close2/toit-zygote",
