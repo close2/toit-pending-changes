@@ -218,6 +218,10 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3658](https://github.com/toitlang/toit/pull/3658) `fix-setter-lookup-errors` | OPEN | - | Correct error message for failed setter calls |
 | [toitlang/toit#3659](https://github.com/toitlang/toit/pull/3659) `shrink-program-tables` | OPEN | - | Images need 200 to 700 bytes less |
 | [toitlang/toit#3660](https://github.com/toitlang/toit/pull/3660) `fix-coap-observe` | OPEN | - | CoAP: observing failed with most servers, and stopping it blocked the client; answer pings |
+| [toitlang/toit#3661](https://github.com/toitlang/toit/pull/3661) `fix-gpio-interrupt-latency` | OPEN | - | `Pin.wait-for` could return up to 10 ms late |
+| [toitlang/toit#3662](https://github.com/toitlang/toit/pull/3662) `fix-ethernet-dns` | OPEN | - | Ethernet ignored the DNS servers of the network |
+| [toitlang/toit#3663](https://github.com/toitlang/toit/pull/3663) `fix-ethernet-blocking-connect` | OPEN | - | Connecting Ethernet without a cable blocked the process for 4 s (needs a test with a real PHY) |
+| [toitlang/toit#3664](https://github.com/toitlang/toit/pull/3664) `fix-wide-spi-registers` | OPEN | - | Reads of SPI registers with addresses of 2 or more bytes returned garbage |
 
 ### Merged upstream, not released yet
 

@@ -3657,6 +3657,54 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "fix-gpio-interrupt-latency",
+      "repo": "toitlang/toit",
+      "pr": 3661,
+      "branch": "close2/toit:fix-gpio-interrupt-latency",
+      "summary": "`Pin.wait-for` could return up to 10 ms late",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-ethernet-dns",
+      "repo": "toitlang/toit",
+      "pr": 3662,
+      "branch": "close2/toit:fix-ethernet-dns",
+      "summary": "Ethernet ignored the DNS servers of the network",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-ethernet-blocking-connect",
+      "repo": "toitlang/toit",
+      "pr": 3663,
+      "branch": "close2/toit:fix-ethernet-blocking-connect",
+      "summary": "Connecting Ethernet without a cable blocked the process for 4 s (needs a test with a real PHY)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-wide-spi-registers",
+      "repo": "toitlang/toit",
+      "pr": 3664,
+      "branch": "close2/toit:fix-wide-spi-registers",
+      "summary": "Reads of SPI registers with addresses of 2 or more bytes returned garbage",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],
