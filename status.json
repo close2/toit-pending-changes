@@ -3526,7 +3526,7 @@
       "repo": "close2/toit-tls13",
       "branch": "main",
       "group": "packages",
-      "note": "#1 to #8 are merged into main (2026-12-23). Released as v0.4.0, which makes clients compile very slowly with -O2; fixed by #9 (to be released as v0.4.1). Then raise the constraint in https-server, https-client, cert-client and nebenuhr."
+      "note": "#1 to #9 are merged into main. Released as v0.4.1 (don't use v0.4.0: clients compile very slowly with -O2). Used by https-server 0.3.0, https-client 0.3.0, cert-client 0.5.0, and by nebenuhr on the branch tls13-0.4."
     },
     {
       "repo": "close2/toit-zygote",
