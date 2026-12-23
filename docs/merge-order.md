@@ -25,6 +25,8 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3560 | toitlang/toit#3561 | contains its commits |
 | toitlang/toit#3542 | toitlang/toit#3543 | otherwise NaN and infinity are read back as strings |
 | toitlang/toit#3640 | toitlang/toit#3641 | contains its commit |
+| toitlang/jaguar#730 | toitlang/jaguar#735 | contains its commits |
+| toitlang/toit#3599 | toitlang/toit#3649 | contains its commits |
 | close2/toit-tls13#1 | close2/toit-tls13#2 | targets its branch |
 
 ## Conflicts

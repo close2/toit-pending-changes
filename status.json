@@ -3273,6 +3273,102 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "jaguar-fix-firmware-update-for-c3-and-c6",
+      "repo": "toitlang/jaguar",
+      "pr": 734,
+      "branch": "close2/jaguar:fix-firmware-update-for-c3-and-c6",
+      "summary": "Fix `jag firmware update` for the ESP32-C3 and ESP32-C6 (broken since v1.72.0).",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "jaguar-keep-containers-when-running-them",
+      "repo": "toitlang/jaguar",
+      "pr": 735,
+      "branch": "close2/jaguar:keep-containers-when-running-them",
+      "summary": "Don't write programs to the flash that are already installed. Contains jaguar#730.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "jaguar-keep-other-files-in-setup",
+      "repo": "toitlang/jaguar",
+      "pr": 736,
+      "branch": "close2/jaguar:keep-other-files-in-setup",
+      "summary": "Don't delete other files in `jag setup`.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "jaguar-fix-envelope-downloads",
+      "repo": "toitlang/jaguar",
+      "pr": 737,
+      "branch": "close2/jaguar:fix-envelope-downloads",
+      "summary": "Fix parallel and failing downloads of envelopes.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "jaguar-remove-temporary-files",
+      "repo": "toitlang/jaguar",
+      "pr": 738,
+      "branch": "close2/jaguar:remove-temporary-files",
+      "summary": "Remove temporary files, also on Windows.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "jaguar-reach-devices-without-proxy",
+      "repo": "toitlang/jaguar",
+      "pr": 739,
+      "branch": "close2/jaguar:reach-devices-without-proxy",
+      "summary": "Don't use an HTTP proxy for devices in the local network.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "replace-envelopes-atomically",
+      "repo": "toitlang/toit",
+      "pr": 3648,
+      "branch": "close2/toit:replace-envelopes-atomically",
+      "summary": "Don't destroy envelopes when changing them fails.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "erase-empty-partitions",
+      "repo": "toitlang/toit",
+      "pr": 3649,
+      "branch": "close2/toit:erase-empty-partitions",
+      "summary": "Fill empty partitions with the value of erased flash. Contains #3599.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],
