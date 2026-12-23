@@ -4,7 +4,7 @@ What we would like you to look at, and what we would like to know. You don't nee
 
 **How to answer:** comment on the [messages issue](https://github.com/close2/toit-pending-changes/issues/1), for example "Q3: yes". New messages also arrive there, so watching that issue is enough. You can also edit this page directly.
 
-*Last update: 2026-12-23*
+*Last update: 2026-12-24*
 
 ## Please merge first
 
@@ -15,6 +15,8 @@ What we would like you to look at, and what we would like to know. You don't nee
 | [#3619](https://github.com/toitlang/toit/pull/3619) | Ordinary code hits this at the default `-O1`: a global that is initialized with a constant declared later can start as 0, or the VM crashes. |
 | [#3654](https://github.com/toitlang/toit/pull/3654) | Wrong results without an error, at all levels: a call that uses a default argument can do nothing and return `null`, if a subclass overrides the method. |
 | [#3656](https://github.com/toitlang/toit/pull/3656), [#3655](https://github.com/toitlang/toit/pull/3655) | Accesses to the wrong field in classes with more than 256 fields; crashes with code after endless loops at `-O2`. |
+| [mqtt#129](https://github.com/toitware/mqtt/pull/129) | The released MQTT client ends permanently if the connection breaks in the middle of a message. #130 to #134 fix more hangs of the released client. If the rewrite is released soon, they aren't needed. |
+| [toit-protobuf#40](https://github.com/toitware/toit-protobuf/pull/40), [#41](https://github.com/toitware/toit-protobuf/pull/41) | Messages with unknown fields, maps, or members of a `oneof` with the default value were read or written incorrectly, without an error. |
 | [jaguar#734](https://github.com/toitlang/jaguar/pull/734) | `jag firmware update` has failed for every ESP32-C3 and ESP32-C6 since v1.72.0. |
 | [jaguar#736](https://github.com/toitlang/jaguar/pull/736) | `jag setup sdk <directory>` deletes everything in that directory without asking. |
 | [#3598](https://github.com/toitlang/toit/pull/3598) | `-O2` could take more than 25 minutes for programs with calls that have many arguments. |
@@ -152,6 +154,7 @@ A second review found no problems in these, and they don't depend on other PRs:
 | PR | why |
 |---|---|
 | [#3583](https://github.com/toitlang/toit/pull/3583), [#3584](https://github.com/toitlang/toit/pull/3584) | For Windows. Not compiled yet; wait for the CI. |
+| [#3663](https://github.com/toitlang/toit/pull/3663) | Changes how Ethernet connects. Needs a test with a real PHY; we don't have a board with one. |
 | [#3558](https://github.com/toitlang/toit/pull/3558), [#3574](https://github.com/toitlang/toit/pull/3574) | The macOS parts aren't compiled yet; wait for the CI. |
 
 ## Everything
