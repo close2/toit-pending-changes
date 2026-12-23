@@ -285,7 +285,15 @@ close2/esp-idf before pushing the Toit branch. Conflicts and their resolution:
 toit-tls13: branch `all-fixes` = `client-certificates` + #3 to #8. nebenuhr:
 branch `toit-all-fixes`, whose `package.lock` uses `path: ../tls13`. Running
 `toit pkg install` can put the released package back; check with
-`grep "path: ../tls13" package.lock` before building.
+`grep "path: ../tls13" package.lock` before building. The path needs a checkout
+of toit-tls13's `all-fixes` next to nebenuhr's, in a directory `tls13`.
+The branch also restarts the HTTP listener when it runs out of memory.
+
+The final build is 69a53d2c8 (18,384 bytes headroom in the OTA slot). On an ESP32
+without PSRAM, HTTPS configured, one HTTP request per second and a BLE central
+in a loop: 1 and 3 restarts in 25 minutes (.5: 6); 90 s HTTPS every 4 minutes:
+1 restart in 11 rounds (.5: 11 in 10). The rest is lack of memory. The build and
+hardware test scripts are in `~/projects/toit-audit-2026-12-22/scripts`.
 
 ### Releasing the nebenuhr SDK
 
