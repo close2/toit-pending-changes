@@ -1300,7 +1300,7 @@
       "pr": 3545,
       "branch": "close2/toit:fix-yaml-alias-expansion",
       "group": "toit-sdk",
-      "summary": "Share the values of YAML aliases.",
+      "summary": "Share the values of YAML aliases. Florian agreed (2026-12-23) that aliases may share one mutable object.",
       "required_for": "stability audit of 2026-12-23; no project depends on it",
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
