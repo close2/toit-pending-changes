@@ -1989,6 +1989,18 @@
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
       ]
+    },
+    {
+      "id": "ec618-cellular-detach",
+      "repo": "toitlang/toit",
+      "pr": 3585,
+      "branch": "close2/toit:fix-ec618-cellular-detach",
+      "summary": "EC618 cellular driver: a detach while connecting was lost (dead connection reported as connected), old detach bits closed good connections, 0.0.0.0 as address, modem never closed after an expired client deadline. Host simulation: 5 of 11 scenarios fail before, all pass after. Not tested on EC618 hardware.",
+      "required_for": "nothing",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

@@ -141,6 +141,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3583](https://github.com/toitlang/toit/pull/3583) `fix-windows-handle-leaks` | OPEN | - | Fix handle leaks on Windows. |
 | [toitlang/toit#3584](https://github.com/toitlang/toit/pull/3584) `fix-windows-open-flags` | OPEN | - | Fix the flags for opening files on Windows. |
 | [toitware/esp-idf#141](https://github.com/toitware/esp-idf/pull/141) `cmpctmalloc-natural-alignment` | OPEN | - | Use arenas for medium-sized heap_caps allocations again. |
+| [toitlang/toit#3585](https://github.com/toitlang/toit/pull/3585) `ec618-cellular-detach` | OPEN | - | EC618 cellular driver: a detach while connecting was lost (dead connection reported as connected), old detach bits closed good connections, 0.0.0.0 as address, modem never closed after an expired client deadline. Host simulation: 5 of 11 scenarios fail before, all pass after. Not tested on EC618 hardware. |
 
 ### Merged upstream, not released yet
 
