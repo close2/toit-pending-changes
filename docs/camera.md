@@ -106,7 +106,7 @@ The measurements are from 2026-12-19. The branch has been updated since then wit
 ## What is missing
 
 - **ESP32-S3:** the code is there and builds, but it never ran with a camera. We don't have a board.
-- **ESP32-P4:** there is code, but it is switched off in the default configuration, and it never ran.
+- **ESP32-P4:** there is code, but it is switched off in the default configuration. If it is switched on, the native firmware compiles and links (checked for chips before revision 3). It never ran.
 - **Other sensors:** only the OV2640 has a driver.
 - **PSRAM:** the default firmware doesn't use it. `esp32-spiram` in `toitlang/envelopes` does. Without PSRAM, only small pictures fit; we haven't tested that.
 - **#218 also asks for** saving pictures to an SD card. We haven't tried that together with the camera.
