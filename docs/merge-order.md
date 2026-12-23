@@ -71,6 +71,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3469, toitlang/toit#3615 | conflict in `storage_flash_registry.toit`: set `cache-sequence_` next to the call of `registry.allocate`, then the cache as in #3469 |
 | toitlang/toit#3475, toitlang/toit#3631 | conflict in `rpc/broker.toit`: the loop condition of #3475, with `tasks_++` below the creation of the task as in #3631 |
 | toitlang/toit#3638, toitlang/toit#3469 (also #3530) | conflict in `OS::allocate_pages`: keep the new signature, with the check of `FaultInjection` as the first line |
+| toitlang/toit#3556, toitlang/toit#3649 | conflict in one line of `build-esp32-image`: keep the check `if size < 0` and create the data with `ByteArray (round-up size 4096) --initial=ERASED-FLASH-BYTE_` |
 | toitlang/toit#3639, toitlang/toit#3438 (also #3436, #3437, #3486) | conflict in `tls.cc`: both check the length before `memcpy`. Use the version of #3438 |
 | toitlang/jaguar#719, toitlang/jaguar#723 | conflict in `chanReader`: keep both changes |
 | toitlang/pkg-host#107, toitlang/pkg-host#111 | conflict in `backticks`: use the version of #107, and keep the change of `close` from #111 |

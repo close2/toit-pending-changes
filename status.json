@@ -3369,6 +3369,78 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "reader-read-directly",
+      "repo": "toitlang/toit",
+      "pr": 3650,
+      "branch": "close2/toit:reader-read-directly",
+      "summary": "`read-bytes`, `read-string` and `read-all` read directly into the result (30 KB: 70 -> 46 KB of memory)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "tls-handshake-memory",
+      "repo": "toitlang/toit",
+      "pr": 3651,
+      "branch": "close2/toit:tls-handshake-memory",
+      "summary": "TLS handshakes need 5.7 KB less memory at the peak",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "tls-smaller-records",
+      "repo": "toitlang/toit",
+      "pr": 3652,
+      "branch": "close2/toit:tls-smaller-records",
+      "summary": "Ask TLS servers for records of 4 KB instead of 16 KB: half the memory for large responses, if the server supports it",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "small-maps-without-index",
+      "repo": "toitlang/toit",
+      "pr": 3653,
+      "branch": "close2/toit:small-maps-without-index",
+      "summary": "Maps and sets with up to 4 entries need a third less memory; `Map.update` on empty maps",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "pkg-http-websocket-receive-memory",
+      "repo": "toitlang/pkg-http",
+      "pr": 191,
+      "branch": "close2/pkg-http:websocket-receive-memory",
+      "summary": "`WebSocket.receive` doesn't hold the message twice",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "esp-idf-mpi-rinv-memory",
+      "repo": "toitware/esp-idf",
+      "pr": 142,
+      "branch": "close2/esp-idf:mpi-rinv-memory",
+      "summary": "RSA on the ESP32 needs 5 KB less memory (the peak of TLS handshakes)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the `esp-idf` submodule in toitlang/toit."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],
