@@ -13,6 +13,8 @@ What we would like you to look at, and what we would like to know. You don't nee
 | [#3597](https://github.com/toitlang/toit/pull/3597) | CI only. The download limit for anonymous users makes the Zephyr CI of many PRs fail. |
 | [#3531](https://github.com/toitlang/toit/pull/3531) | CI only. Makes the Windows CI of the PRs for the BLE host green. |
 | [#3619](https://github.com/toitlang/toit/pull/3619) | Ordinary code hits this at the default `-O1`: a global that is initialized with a constant declared later can start as 0, or the VM crashes. |
+| [jaguar#734](https://github.com/toitlang/jaguar/pull/734) | `jag firmware update` has failed for every ESP32-C3 and ESP32-C6 since v1.72.0. |
+| [jaguar#736](https://github.com/toitlang/jaguar/pull/736) | `jag setup sdk <directory>` deletes everything in that directory without asking. |
 | [#3598](https://github.com/toitlang/toit/pull/3598) | `-O2` could take more than 25 minutes for programs with calls that have many arguments. |
 
 ## Questions
@@ -27,6 +29,7 @@ What we would like you to look at, and what we would like to know. You don't nee
 | Q6 | A 6 KB stack for the scheduler threads is enough (the most we measured is 4.1 KB), but saves only about 4 KB of RAM. We would only use it in an envelope for little memory. Do you want such a variant in `toitlang/envelopes`? | - |
 | Q7 | Running Toit code on the ULP of the ESP32: do you want this in Toit at all? If so: is a pass in the compiler (about 2,300 lines) the right place, is the API right, and should it be a separate envelope or the standard firmware? | [#3618](https://github.com/toitlang/toit/pull/3618), [details](docs/ulp.md) |
 | Q8 | A `deferred` statement for cleanup code: do you want this in Toit? If so: are the form and the name right, should the cleanup be protected from timeouts and cancellation by default, and are the time limits worth it? | [#3641](https://github.com/toitlang/toit/pull/3641), [details](docs/deferred.md) |
+| Q9 | If one of the containers that start at boot can't be started, for example because memory is short, the whole device restarts. Should the system skip it and run the others instead? It would then be missing until the next restart. | - |
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 
@@ -39,7 +42,7 @@ It works for us. On two classic ESP32 boards, our test with an access point and 
 | `tcpip-rebased` with all our changes | 1185 to 1295 | 603 to 614 |
 
 - Fixes for your branch, one commit per problem: [#3629](https://github.com/toitlang/toit/pull/3629) (sockets, services, Wi-Fi driver) and [#3630](https://github.com/toitlang/toit/pull/3630) (protocol core). In the core, two of the problems let a single packet stop the network.
-- The upload is slower with our changes. We are looking for the reason.
+- #3629 and #3630 don't change the speed: with each of them alone, the upload is 706 to 710 kbit/s. The combination with all our PRs for `master` is slower (602 to 608 in five runs). The likely reason is the flash cache: unrelated changes move the code of the VM, and hot functions then evict each other. Removing a single condition in our build made small allocations twice as slow. `master` is affected as well. We are checking whether grouping the hot functions fixes that without using RAM.
 - Next, we want to make the stack faster and use less memory. Tell us if you are already working on that.
 
 ## Toit code on the ULP of the ESP32 (`ulp.spawn`)
