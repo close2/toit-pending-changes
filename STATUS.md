@@ -211,6 +211,12 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3652](https://github.com/toitlang/toit/pull/3652) `tls-smaller-records` | OPEN | - | Ask TLS servers for records of 4 KB instead of 16 KB: half the memory for large responses, if the server supports it |
 | [toitlang/toit#3653](https://github.com/toitlang/toit/pull/3653) `small-maps-without-index` | OPEN | - | Maps and sets with up to 4 entries need a third less memory; `Map.update` on empty maps |
 | [toitware/esp-idf#142](https://github.com/toitware/esp-idf/pull/142) `esp-idf-mpi-rinv-memory` | OPEN | - | RSA on the ESP32 needs 5 KB less memory (the peak of TLS handshakes) |
+| [toitlang/toit#3654](https://github.com/toitlang/toit/pull/3654) `fix-overridden-default-arguments` | OPEN | - | Calls with default arguments did nothing and returned null, if a subclass overrides the method and the superclass is never instantiated |
+| [toitlang/toit#3655](https://github.com/toitlang/toit/pull/3655) `fix-code-after-endless-loops` | OPEN | - | Crashes of the compiler or the program with unreachable code after endless loops at -O2 |
+| [toitlang/toit#3656](https://github.com/toitlang/toit/pull/3656) `fix-large-classes` | OPEN | - | Wrong field after the first 256 fields of a class; error for more than 65535 methods |
+| [toitlang/toit#3657](https://github.com/toitlang/toit/pull/3657) `fix-global-setters` | OPEN | - | `foo += 1` crashed if the global `foo` has a setter; `main` as a global |
+| [toitlang/toit#3658](https://github.com/toitlang/toit/pull/3658) `fix-setter-lookup-errors` | OPEN | - | Correct error message for failed setter calls |
+| [toitlang/toit#3659](https://github.com/toitlang/toit/pull/3659) `shrink-program-tables` | OPEN | - | Images need 200 to 700 bytes less |
 
 ### Merged upstream, not released yet
 
@@ -434,6 +440,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/jaguar#738](https://github.com/toitlang/jaguar/pull/738) `jaguar-remove-temporary-files` | OPEN (REVIEW_REQUIRED) | - | Remove temporary files, also on Windows. |
 | [toitlang/jaguar#739](https://github.com/toitlang/jaguar/pull/739) `jaguar-reach-devices-without-proxy` | OPEN (REVIEW_REQUIRED) | - | Don't use an HTTP proxy for devices in the local network. |
 | [toitlang/pkg-http#191](https://github.com/toitlang/pkg-http/pull/191) `pkg-http-websocket-receive-memory` | OPEN (REVIEW_REQUIRED) | - | `WebSocket.receive` doesn't hold the message twice |
+| [toitware/mqtt#126](https://github.com/toitware/mqtt/pull/126) `mqtt-retry-close-before-connack` | OPEN | - | Retry if the broker closes the connection before CONNACK (the client gave up permanently) |
 
 ### Merged upstream, not released yet
 

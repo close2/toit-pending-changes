@@ -3441,6 +3441,90 @@
         "Update the `esp-idf` submodule in toitlang/toit."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "fix-overridden-default-arguments",
+      "repo": "toitlang/toit",
+      "pr": 3654,
+      "branch": "close2/toit:fix-overridden-default-arguments",
+      "summary": "Calls with default arguments did nothing and returned null, if a subclass overrides the method and the superclass is never instantiated",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-code-after-endless-loops",
+      "repo": "toitlang/toit",
+      "pr": 3655,
+      "branch": "close2/toit:fix-code-after-endless-loops",
+      "summary": "Crashes of the compiler or the program with unreachable code after endless loops at -O2",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-large-classes",
+      "repo": "toitlang/toit",
+      "pr": 3656,
+      "branch": "close2/toit:fix-large-classes",
+      "summary": "Wrong field after the first 256 fields of a class; error for more than 65535 methods",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-global-setters",
+      "repo": "toitlang/toit",
+      "pr": 3657,
+      "branch": "close2/toit:fix-global-setters",
+      "summary": "`foo += 1` crashed if the global `foo` has a setter; `main` as a global",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-setter-lookup-errors",
+      "repo": "toitlang/toit",
+      "pr": 3658,
+      "branch": "close2/toit:fix-setter-lookup-errors",
+      "summary": "Correct error message for failed setter calls",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "shrink-program-tables",
+      "repo": "toitlang/toit",
+      "pr": 3659,
+      "branch": "close2/toit:shrink-program-tables",
+      "summary": "Images need 200 to 700 bytes less",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "mqtt-retry-close-before-connack",
+      "repo": "toitware/mqtt",
+      "pr": 126,
+      "branch": "close2/mqtt:retry-close-before-connack",
+      "summary": "Retry if the broker closes the connection before CONNACK (the client gave up permanently)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],
