@@ -49,7 +49,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3473](https://github.com/toitlang/toit/pull/3473) `fix-abandoned-resources` | OPEN | - | Close service resources whose client never got the handle. |
 | [toitlang/toit#3474](https://github.com/toitlang/toit/pull/3474) `fix-early-notifications` | OPEN | - | Keep notifications that arrive before the resource proxy exists. |
 | [toitlang/toit#3475](https://github.com/toitlang/toit/pull/3475) `fix-rpc-worker-limit` | OPEN | - | Don't let one process take all RPC processing tasks. |
-| [toitlang/toit#3476](https://github.com/toitlang/toit/pull/3476) `fix-wifi-scan` | OPEN | - | Fix reboots and a stuck driver around WiFi scans. |
+| [toitlang/toit#3476](https://github.com/toitlang/toit/pull/3476) `fix-wifi-scan` | OPEN | - | Fix reboots and a stuck driver around WiFi scans, and scans that hang when the connection is lost. |
 | [toitlang/toit#3477](https://github.com/toitlang/toit/pull/3477) `fix-firmware-map` | OPEN | - | Share the firmware mapping between its users. |
 | [toitlang/toit#3478](https://github.com/toitlang/toit/pull/3478) `flash-erase-steps` | OPEN | - | Erase large flash areas in steps. |
 | [toitlang/toit#3479](https://github.com/toitlang/toit/pull/3479) `fix-small-native-leaks` | OPEN | - | Fix leaks in fonts, storage regions and the C message API. |
@@ -76,7 +76,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3500](https://github.com/toitlang/toit/pull/3500) `fix-espnow-pool` | OPEN | - | Fix crashes and mixed-up datagrams in ESP-NOW. |
 | [toitlang/toit#3501](https://github.com/toitlang/toit/pull/3501) `fix-system-event-run` | OPEN | - | Fix a dead-lock when two processes use peripherals at the same time. |
 | [toitlang/toit#3502](https://github.com/toitlang/toit/pull/3502) `fix-udp-write-range` | OPEN | - | Respect the range when sending io.Data over UDP. |
-| [toitlang/toit#3503](https://github.com/toitlang/toit/pull/3503) `fix-zlib` | OPEN | - | Fix several bugs in the zlib library. |
+| [toitlang/toit#3503](https://github.com/toitlang/toit/pull/3503) `fix-zlib` | OPEN | - | Fix several bugs in the zlib library, and readers that hang on truncated data. |
 | [toitlang/toit#3504](https://github.com/toitlang/toit/pull/3504) `fix-font-contains` | OPEN | - | Don't claim that a font contains characters that it doesn't have. |
 | [toitlang/toit#3505](https://github.com/toitlang/toit/pull/3505) `fix-float-round` | OPEN | - | Fix rounding of floats with a precision of 10 or more. |
 | [toitware/esp-idf#140](https://github.com/toitware/esp-idf/pull/140) `fix-rmt-disable-race` | OPEN | - | Don't hang when disabling an RMT channel that has just finished. Based on patch-head-5.4.2. |
@@ -86,7 +86,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3523](https://github.com/toitlang/toit/pull/3523) `fix-float-parse` | OPEN | - | Reject text after a null character in float.parse. |
 | [toitlang/toit#3526](https://github.com/toitlang/toit/pull/3526) `wifi-memory-probe` | OPEN | - | Probe the memory for every initialization of the WiFi driver. |
 | [toitlang/toit#3527](https://github.com/toitlang/toit/pull/3527) `wifi-damaged-nvs` | OPEN | - | Let WiFi work with an NVS partition that can't be read. |
-| [toitlang/toit#3530](https://github.com/toitlang/toit/pull/3530) `fix-system-oom-restart` | OPEN | - | Try harder before restarting when the system runs out of memory. |
+| [toitlang/toit#3530](https://github.com/toitlang/toit/pull/3530) `fix-system-oom-restart` | OPEN | - | Try harder before failing when the ESP32 runs out of memory, for a limited time. |
 | [toitlang/toit#3532](https://github.com/toitlang/toit/pull/3532) `tls-session-robustness` | OPEN | - | Fix hanging, leaking and dying TLS sessions. |
 | [toitlang/toit#3533](https://github.com/toitlang/toit/pull/3533) `fix-service-close-after-timeout` | OPEN | - | Close service clients and resources after a timeout. |
 | [toitlang/toit#3534](https://github.com/toitlang/toit/pull/3534) `fix-ethernet-link-loss` | OPEN | - | Close the Ethernet network when the link is lost. |

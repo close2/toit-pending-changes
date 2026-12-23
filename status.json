@@ -484,7 +484,7 @@
       "pr": 3476,
       "branch": "close2/toit:fix-wifi-scan",
       "group": "toit-sdk",
-      "summary": "Fix reboots and a stuck driver around WiFi scans.",
+      "summary": "Fix reboots and a stuck driver around WiFi scans, and scans that hang when the connection is lost.",
       "required_for": "stability audit of 2026-12-22; no project depends on it",
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
@@ -808,7 +808,7 @@
       "pr": 3503,
       "branch": "close2/toit:fix-zlib",
       "group": "toit-sdk",
-      "summary": "Fix several bugs in the zlib library.",
+      "summary": "Fix several bugs in the zlib library, and readers that hang on truncated data.",
       "required_for": "stability audit of 2026-12-22; no project depends on it",
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
@@ -1120,7 +1120,7 @@
       "pr": 3530,
       "branch": "close2/toit:fix-system-oom-restart",
       "group": "toit-sdk",
-      "summary": "Try harder before restarting when the system runs out of memory.",
+      "summary": "Try harder before failing when the ESP32 runs out of memory, for a limited time.",
       "required_for": "stability audit of 2026-12-22; no project depends on it",
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
