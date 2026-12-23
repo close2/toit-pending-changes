@@ -1785,6 +1785,210 @@
       "on_merged": [
         "Update the package where it is used."
       ]
+    },
+    {
+      "id": "esp32-smaller-gc-metadata",
+      "repo": "toitlang/toit",
+      "pr": 3569,
+      "branch": "close2/toit:esp32-smaller-gc-metadata",
+      "group": "toit-sdk",
+      "summary": "Use 16 bit destinations in the GC metadata of the ESP32.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "release-bt-classic-memory-at-boot",
+      "repo": "toitlang/toit",
+      "pr": 3570,
+      "branch": "close2/toit:release-bt-classic-memory-at-boot",
+      "group": "toit-sdk",
+      "summary": "Release the memory for Bluetooth Classic at boot.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "shrink-stacks-earlier",
+      "repo": "toitlang/toit",
+      "pr": 3571,
+      "branch": "close2/toit:shrink-stacks-earlier",
+      "group": "toit-sdk",
+      "summary": "Shrink stacks if that frees a quarter of them.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-folded-comparisons",
+      "repo": "toitlang/toit",
+      "pr": 3572,
+      "branch": "close2/toit:fix-folded-comparisons",
+      "group": "toit-sdk",
+      "summary": "Don't fold imprecise comparisons of integers and floats.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-host-uart-break",
+      "repo": "toitlang/toit",
+      "pr": 3573,
+      "branch": "close2/toit:fix-host-uart-break",
+      "group": "toit-sdk",
+      "summary": "Send the break after the data of a UART on the host.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-inherited-descriptors",
+      "repo": "toitlang/toit",
+      "pr": 3574,
+      "branch": "close2/toit:fix-inherited-descriptors",
+      "group": "toit-sdk",
+      "summary": "Don't let subprocesses inherit sockets and directories.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-is-any-side-effects",
+      "repo": "toitlang/toit",
+      "pr": 3575,
+      "branch": "close2/toit:fix-is-any-side-effects",
+      "group": "toit-sdk",
+      "summary": "Evaluate the expression of 'is any' checks.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-long-branches",
+      "repo": "toitlang/toit",
+      "pr": 3576,
+      "branch": "close2/toit:fix-long-branches",
+      "group": "toit-sdk",
+      "summary": "Report an error for branches that are too long.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-open-fifo",
+      "repo": "toitlang/toit",
+      "pr": 3577,
+      "branch": "close2/toit:fix-open-fifo",
+      "group": "toit-sdk",
+      "summary": "Don't block the VM when opening a FIFO.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-propagated-as-checks",
+      "repo": "toitlang/toit",
+      "pr": 3578,
+      "branch": "close2/toit:fix-propagated-as-checks",
+      "group": "toit-sdk",
+      "summary": "Propagate types to handlers from 'as' checks that may fail.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-recursive-block-types",
+      "repo": "toitlang/toit",
+      "pr": 3579,
+      "branch": "close2/toit:fix-recursive-block-types",
+      "group": "toit-sdk",
+      "summary": "Handle blocks of recursive calls in the type propagator.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-shared-standard-pipes",
+      "repo": "toitlang/toit",
+      "pr": 3580,
+      "branch": "close2/toit:fix-shared-standard-pipes",
+      "group": "toit-sdk",
+      "summary": "Let several processes use the standard pipes on Linux.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-subprocess-exit-wait",
+      "repo": "toitlang/toit",
+      "pr": 3581,
+      "branch": "close2/toit:fix-subprocess-exit-wait",
+      "group": "toit-sdk",
+      "summary": "Don't wait for subprocesses when the VM exits.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-subprocess-signals",
+      "repo": "toitlang/toit",
+      "pr": 3582,
+      "branch": "close2/toit:fix-subprocess-signals",
+      "group": "toit-sdk",
+      "summary": "Start subprocesses with the default SIGPIPE behavior.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-windows-handle-leaks",
+      "repo": "toitlang/toit",
+      "pr": 3583,
+      "branch": "close2/toit:fix-windows-handle-leaks",
+      "group": "toit-sdk",
+      "summary": "Fix handle leaks on Windows.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-windows-open-flags",
+      "repo": "toitlang/toit",
+      "pr": 3584,
+      "branch": "close2/toit:fix-windows-open-flags",
+      "group": "toit-sdk",
+      "summary": "Fix the flags for opening files on Windows.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "cmpctmalloc-natural-alignment",
+      "repo": "toitware/esp-idf",
+      "pr": 141,
+      "branch": "close2/esp-idf:cmpctmalloc-natural-alignment",
+      "group": "toit-sdk",
+      "summary": "Use arenas for medium-sized heap_caps allocations again.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
     }
   ],
   "not_in_stack": [],
