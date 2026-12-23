@@ -3057,6 +3057,126 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "fix-rpc-broker-oom",
+      "repo": "toitlang/toit",
+      "pr": 3631,
+      "branch": "close2/toit:fix-rpc-broker-oom",
+      "summary": "Answer RPC requests that arrive while memory is short.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-epoll-control-pipe",
+      "repo": "toitlang/toit",
+      "pr": 3632,
+      "branch": "close2/toit:fix-epoll-control-pipe",
+      "summary": "Don't abort if the pipe to the epoll thread is full.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-container-close-canceled",
+      "repo": "toitlang/toit",
+      "pr": 3633,
+      "branch": "close2/toit:fix-container-close-canceled",
+      "summary": "Close containers when their task is canceled.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-spawn-globals-leak",
+      "repo": "toitlang/toit",
+      "pr": 3634,
+      "branch": "close2/toit:fix-spawn-globals-leak",
+      "summary": "Free the globals if a process can't be started.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-subprocess-status-leak",
+      "repo": "toitlang/toit",
+      "pr": 3635,
+      "branch": "close2/toit:fix-subprocess-status-leak",
+      "summary": "Free the exit statuses of finished subprocesses.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-close-in-canceled-tasks",
+      "repo": "toitlang/toit",
+      "pr": 3636,
+      "branch": "close2/toit:fix-close-in-canceled-tasks",
+      "summary": "Close peripherals in canceled tasks.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-kqueue-control-pipe",
+      "repo": "toitlang/toit",
+      "pr": 3637,
+      "branch": "close2/toit:fix-kqueue-control-pipe",
+      "summary": "Don't miss commands for the event thread on macOS.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "failure-injection",
+      "repo": "toitlang/toit",
+      "pr": 3638,
+      "branch": "close2/toit:failure-injection",
+      "summary": "Add flags that make allocations fail in debug builds.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "sanitizer-build-types",
+      "repo": "toitlang/toit",
+      "pr": 3639,
+      "branch": "close2/toit:sanitizer-build-types",
+      "summary": "Add build types for AddressSanitizer and ThreadSanitizer.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "pkg-host-fix-close-in-canceled-task",
+      "repo": "toitlang/pkg-host",
+      "pr": 111,
+      "branch": "close2/pkg-host:fix-close-in-canceled-task",
+      "summary": "Close pipes in canceled tasks.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],
