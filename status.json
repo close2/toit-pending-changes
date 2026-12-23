@@ -3777,6 +3777,138 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "mqtt-mqtt-survive-connection-loss",
+      "repo": "toitware/mqtt",
+      "pr": 129,
+      "branch": "close2/mqtt:mqtt-survive-connection-loss",
+      "summary": "Released client: survive connections that break at a bad time",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-mqtt-fix-close",
+      "repo": "toitware/mqtt",
+      "pr": 130,
+      "branch": "close2/mqtt:mqtt-fix-close",
+      "summary": "Released client: release everything when the client is closed",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-mqtt-restore-subscriptions",
+      "repo": "toitware/mqtt",
+      "pr": 131,
+      "branch": "close2/mqtt:mqtt-restore-subscriptions",
+      "summary": "Released client: subscribe again if the broker lost the session (after #129)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-mqtt-fix-publish-in-handler",
+      "repo": "toitware/mqtt",
+      "pr": 132,
+      "branch": "close2/mqtt:mqtt-fix-publish-in-handler",
+      "summary": "Released client: fix deadlock when publishing in a handler (after #130)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-mqtt-detect-silent-broker",
+      "repo": "toitware/mqtt",
+      "pr": 133,
+      "branch": "close2/mqtt:mqtt-detect-silent-broker",
+      "summary": "Released client: detect a broker that doesn't respond",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-mqtt-fix-simple-client-hang",
+      "repo": "toitware/mqtt",
+      "pr": 134,
+      "branch": "close2/mqtt:mqtt-fix-simple-client-hang",
+      "summary": "Released client: fix hangs of the simple client",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-protobuf-protobuf-fix-reading",
+      "repo": "toitware/toit-protobuf",
+      "pr": 40,
+      "branch": "close2/toit-protobuf:protobuf-fix-reading",
+      "summary": "Skip unknown fields correctly, read maps with default values",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-protobuf-protobuf-fix-sizes",
+      "repo": "toitware/toit-protobuf",
+      "pr": 41,
+      "branch": "close2/toit-protobuf:protobuf-fix-sizes",
+      "summary": "Write maps, empty messages and default values in oneofs correctly",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-provision-provision-survive-bad-requests",
+      "repo": "toitware/toit-provision",
+      "pr": 29,
+      "branch": "close2/toit-provision:provision-survive-bad-requests",
+      "summary": "A bad request doesn't terminate the program",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-supabase-supabase-keep-session-when-offline",
+      "repo": "toitware/toit-supabase",
+      "pr": 34,
+      "branch": "close2/toit-supabase:supabase-keep-session-when-offline",
+      "summary": "Stay signed in if refreshing the token fails while offline",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-ds3231-ds3231-fix-battery-backed-sqw",
+      "repo": "pkarsy/toit-ds3231",
+      "pr": 5,
+      "branch": "close2/toit-ds3231:ds3231-fix-battery-backed-sqw",
+      "summary": "Fix the battery-backed square wave",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],

@@ -462,6 +462,17 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/mqtt#128](https://github.com/toitware/mqtt/pull/128) `mqtt-survive-out-of-memory` | OPEN | - | The MQTT client gave up permanently after a failed allocation |
 | [toitware/toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67) `toit-cert-roots-install-roots-without-objects` | OPEN (REVIEW_REQUIRED) | - | Installing root certificates needs a third of the memory |
 | [toitlang/pkg-dns-simple-server#12](https://github.com/toitlang/pkg-dns-simple-server/pull/12) `pkg-dns-simple-server-fix-responses-without-address` | OPEN | - | Unknown names took 10 seconds to fail on Linux |
+| [toitware/mqtt#129](https://github.com/toitware/mqtt/pull/129) `mqtt-mqtt-survive-connection-loss` | OPEN (REVIEW_REQUIRED) | - | Released client: survive connections that break at a bad time |
+| [toitware/mqtt#130](https://github.com/toitware/mqtt/pull/130) `mqtt-mqtt-fix-close` | OPEN (REVIEW_REQUIRED) | - | Released client: release everything when the client is closed |
+| [toitware/mqtt#131](https://github.com/toitware/mqtt/pull/131) `mqtt-mqtt-restore-subscriptions` | OPEN (REVIEW_REQUIRED) | - | Released client: subscribe again if the broker lost the session (after #129) |
+| [toitware/mqtt#132](https://github.com/toitware/mqtt/pull/132) `mqtt-mqtt-fix-publish-in-handler` | OPEN (REVIEW_REQUIRED) | - | Released client: fix deadlock when publishing in a handler (after #130) |
+| [toitware/mqtt#133](https://github.com/toitware/mqtt/pull/133) `mqtt-mqtt-detect-silent-broker` | OPEN (REVIEW_REQUIRED) | - | Released client: detect a broker that doesn't respond |
+| [toitware/mqtt#134](https://github.com/toitware/mqtt/pull/134) `mqtt-mqtt-fix-simple-client-hang` | OPEN (REVIEW_REQUIRED) | - | Released client: fix hangs of the simple client |
+| [toitware/toit-protobuf#40](https://github.com/toitware/toit-protobuf/pull/40) `toit-protobuf-protobuf-fix-reading` | OPEN (REVIEW_REQUIRED) | - | Skip unknown fields correctly, read maps with default values |
+| [toitware/toit-protobuf#41](https://github.com/toitware/toit-protobuf/pull/41) `toit-protobuf-protobuf-fix-sizes` | OPEN (REVIEW_REQUIRED) | - | Write maps, empty messages and default values in oneofs correctly |
+| [toitware/toit-provision#29](https://github.com/toitware/toit-provision/pull/29) `toit-provision-provision-survive-bad-requests` | OPEN (REVIEW_REQUIRED) | - | A bad request doesn't terminate the program |
+| [toitware/toit-supabase#34](https://github.com/toitware/toit-supabase/pull/34) `toit-supabase-supabase-keep-session-when-offline` | OPEN (REVIEW_REQUIRED) | - | Stay signed in if refreshing the token fails while offline |
+| [pkarsy/toit-ds3231#5](https://github.com/pkarsy/toit-ds3231/pull/5) `toit-ds3231-ds3231-fix-battery-backed-sqw` | OPEN | - | Fix the battery-backed square wave |
 
 ### Merged upstream, not released yet
 
