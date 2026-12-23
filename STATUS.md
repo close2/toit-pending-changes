@@ -217,6 +217,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3657](https://github.com/toitlang/toit/pull/3657) `fix-global-setters` | OPEN | - | `foo += 1` crashed if the global `foo` has a setter; `main` as a global |
 | [toitlang/toit#3658](https://github.com/toitlang/toit/pull/3658) `fix-setter-lookup-errors` | OPEN | - | Correct error message for failed setter calls |
 | [toitlang/toit#3659](https://github.com/toitlang/toit/pull/3659) `shrink-program-tables` | OPEN | - | Images need 200 to 700 bytes less |
+| [toitlang/toit#3660](https://github.com/toitlang/toit/pull/3660) `fix-coap-observe` | OPEN | - | CoAP: observing failed with most servers, and stopping it blocked the client; answer pings |
 
 ### Merged upstream, not released yet
 
@@ -441,6 +442,16 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/jaguar#739](https://github.com/toitlang/jaguar/pull/739) `jaguar-reach-devices-without-proxy` | OPEN (REVIEW_REQUIRED) | - | Don't use an HTTP proxy for devices in the local network. |
 | [toitlang/pkg-http#191](https://github.com/toitlang/pkg-http/pull/191) `pkg-http-websocket-receive-memory` | OPEN (REVIEW_REQUIRED) | - | `WebSocket.receive` doesn't hold the message twice |
 | [toitware/mqtt#126](https://github.com/toitware/mqtt/pull/126) `mqtt-retry-close-before-connack` | OPEN | - | Retry if the broker closes the connection before CONNACK (the client gave up permanently) |
+| [toitlang/pkg-modbus#42](https://github.com/toitlang/pkg-modbus/pull/42) `pkg-modbus-wrap-transaction-ids` | OPEN (REVIEW_REQUIRED) | - | Modbus TCP stopped working after 65536 requests |
+| [toitlang/pkg-modbus#43](https://github.com/toitlang/pkg-modbus/pull/43) `pkg-modbus-collect-rtu-frames` | OPEN (REVIEW_REQUIRED) | - | Modbus RTU responses with more than 105 bytes failed on the ESP32 |
+| [toitlang/pkg-modbus#44](https://github.com/toitlang/pkg-modbus/pull/44) `pkg-modbus-ignore-late-responses` | OPEN (REVIEW_REQUIRED) | - | After a timeout, Modbus requests could return the values of another request |
+| [toitlang/pkg-modbus#45](https://github.com/toitlang/pkg-modbus/pull/45) `pkg-modbus-fix-odd-byte-count` | OPEN (REVIEW_REQUIRED) | - | The last byte of odd data was written into the wrong half of the register |
+| [toitware/toit-rs485#9](https://github.com/toitware/toit-rs485/pull/9) `toit-rs485-fix-write-enable-level` | OPEN (REVIEW_REQUIRED) | - | The write-enable pin was inverted for transceivers with two pins (needs a hardware test) |
+| [toitware/toit-dhtxx#24](https://github.com/toitware/toit-dhtxx/pull/24) `toit-dhtxx-fix-twos-complement-temperatures` | OPEN | - | Wrong negative temperatures with sensors that use two's complement |
+| [toitware/mqtt#127](https://github.com/toitware/mqtt/pull/127) `mqtt-decode-packets-without-copies` | OPEN | - | Receiving an MQTT message needs about half the memory |
+| [toitware/mqtt#128](https://github.com/toitware/mqtt/pull/128) `mqtt-survive-out-of-memory` | OPEN | - | The MQTT client gave up permanently after a failed allocation |
+| [toitware/toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67) `toit-cert-roots-install-roots-without-objects` | OPEN (REVIEW_REQUIRED) | - | Installing root certificates needs a third of the memory |
+| [toitlang/pkg-dns-simple-server#12](https://github.com/toitlang/pkg-dns-simple-server/pull/12) `pkg-dns-simple-server-fix-responses-without-address` | OPEN | - | Unknown names took 10 seconds to fail on Linux |
 
 ### Merged upstream, not released yet
 
