@@ -13,6 +13,8 @@ What we would like you to look at, and what we would like to know. You don't nee
 | [#3597](https://github.com/toitlang/toit/pull/3597) | CI only. The download limit for anonymous users makes the Zephyr CI of many PRs fail. |
 | [#3531](https://github.com/toitlang/toit/pull/3531) | CI only. Makes the Windows CI of the PRs for the BLE host green. |
 | [#3619](https://github.com/toitlang/toit/pull/3619) | Ordinary code hits this at the default `-O1`: a global that is initialized with a constant declared later can start as 0, or the VM crashes. |
+| [#3654](https://github.com/toitlang/toit/pull/3654) | Wrong results without an error, at all levels: a call that uses a default argument can do nothing and return `null`, if a subclass overrides the method. |
+| [#3656](https://github.com/toitlang/toit/pull/3656), [#3655](https://github.com/toitlang/toit/pull/3655) | Accesses to the wrong field in classes with more than 256 fields; crashes with code after endless loops at `-O2`. |
 | [jaguar#734](https://github.com/toitlang/jaguar/pull/734) | `jag firmware update` has failed for every ESP32-C3 and ESP32-C6 since v1.72.0. |
 | [jaguar#736](https://github.com/toitlang/jaguar/pull/736) | `jag setup sdk <directory>` deletes everything in that directory without asking. |
 | [#3598](https://github.com/toitlang/toit/pull/3598) | `-O2` could take more than 25 minutes for programs with calls that have many arguments. |
@@ -30,6 +32,9 @@ What we would like you to look at, and what we would like to know. You don't nee
 | Q7 | Running Toit code on the ULP of the ESP32: do you want this in Toit at all? If so: is a pass in the compiler (about 2,300 lines) the right place, is the API right, and should it be a separate envelope or the standard firmware? | [#3618](https://github.com/toitlang/toit/pull/3618), [details](docs/ulp.md) |
 | Q8 | A `deferred` statement for cleanup code: do you want this in Toit? If so: are the form and the name right, should the cleanup be protected from timeouts and cancellation by default, and are the time limits worth it? | [#3641](https://github.com/toitlang/toit/pull/3641), [details](docs/deferred.md) |
 | Q9 | If one of the containers that start at boot can't be started, for example because memory is short, the whole device restarts. Should the system skip it and run the others instead? It would then be missing until the next restart. | - |
+| Q10 | MQTT rewrite: if messages arrive faster than the program handles them (40 retained messages with a handler of 5 ms are enough), the client ends permanently with `CAPACITY_EXCEEDED`. A test says that this is intended. Should it rather connect again, or stop reading until there is space? | [mqtt#116](https://github.com/toitware/mqtt/pull/116) |
+| Q11 | MQTT rewrite: the default limits allow 192 KB for the queues of a client, which is more than an ESP32 has. Shall we lower them? | [mqtt#116](https://github.com/toitware/mqtt/pull/116) |
+| Q12 | `install-common-trusted-roots` doesn't include the roots of `api.stripe.com`, `api.met.no`, `opendata.dwd.de` and `api.energidataservice.dk`. Each root costs 0.6 to 1.5 KB of flash. Shall we add them? | [toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67) |
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 
@@ -121,7 +126,6 @@ A second review found no problems in these, and they don't depend on other PRs:
 |---|---|
 | [#3583](https://github.com/toitlang/toit/pull/3583), [#3584](https://github.com/toitlang/toit/pull/3584) | For Windows. Not compiled yet; wait for the CI. |
 | [#3558](https://github.com/toitlang/toit/pull/3558), [#3574](https://github.com/toitlang/toit/pull/3574) | The macOS parts aren't compiled yet; wait for the CI. |
-| [#3569](https://github.com/toitlang/toit/pull/3569) | Changes the compaction on every ESP32. We still want to test it on a board. |
 
 ## Everything
 

@@ -27,6 +27,8 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3640 | toitlang/toit#3641 | contains its commit |
 | toitlang/jaguar#730 | toitlang/jaguar#735 | contains its commits |
 | toitlang/toit#3599 | toitlang/toit#3649 | contains its commits |
+| toitlang/toit#3541 | toitlang/toit#3660 | contains its commits |
+| toitware/toit-cert-roots#66 | toitware/toit-cert-roots#67 | contains its commits |
 | close2/toit-tls13#1 | close2/toit-tls13#2 | targets its branch |
 
 ## Conflicts

@@ -3525,6 +3525,138 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "fix-coap-observe",
+      "repo": "toitlang/toit",
+      "pr": 3660,
+      "branch": "close2/toit:fix-coap-observe",
+      "summary": "CoAP: observing failed with most servers, and stopping it blocked the client; answer pings",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "pkg-modbus-wrap-transaction-ids",
+      "repo": "toitlang/pkg-modbus",
+      "pr": 42,
+      "branch": "close2/pkg-modbus:wrap-transaction-ids",
+      "summary": "Modbus TCP stopped working after 65536 requests",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-modbus-collect-rtu-frames",
+      "repo": "toitlang/pkg-modbus",
+      "pr": 43,
+      "branch": "close2/pkg-modbus:collect-rtu-frames",
+      "summary": "Modbus RTU responses with more than 105 bytes failed on the ESP32",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-modbus-ignore-late-responses",
+      "repo": "toitlang/pkg-modbus",
+      "pr": 44,
+      "branch": "close2/pkg-modbus:ignore-late-responses",
+      "summary": "After a timeout, Modbus requests could return the values of another request",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-modbus-fix-odd-byte-count",
+      "repo": "toitlang/pkg-modbus",
+      "pr": 45,
+      "branch": "close2/pkg-modbus:fix-odd-byte-count",
+      "summary": "The last byte of odd data was written into the wrong half of the register",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-rs485-fix-write-enable-level",
+      "repo": "toitware/toit-rs485",
+      "pr": 9,
+      "branch": "close2/toit-rs485:fix-write-enable-level",
+      "summary": "The write-enable pin was inverted for transceivers with two pins (needs a hardware test)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-dhtxx-fix-twos-complement-temperatures",
+      "repo": "toitware/toit-dhtxx",
+      "pr": 24,
+      "branch": "close2/toit-dhtxx:fix-twos-complement-temperatures",
+      "summary": "Wrong negative temperatures with sensors that use two's complement",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-decode-packets-without-copies",
+      "repo": "toitware/mqtt",
+      "pr": 127,
+      "branch": "close2/mqtt:decode-packets-without-copies",
+      "summary": "Receiving an MQTT message needs about half the memory",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-survive-out-of-memory",
+      "repo": "toitware/mqtt",
+      "pr": 128,
+      "branch": "close2/mqtt:survive-out-of-memory",
+      "summary": "The MQTT client gave up permanently after a failed allocation",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-cert-roots-install-roots-without-objects",
+      "repo": "toitware/toit-cert-roots",
+      "pr": 67,
+      "branch": "close2/toit-cert-roots:install-roots-without-objects",
+      "summary": "Installing root certificates needs a third of the memory",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-dns-simple-server-fix-responses-without-address",
+      "repo": "toitlang/pkg-dns-simple-server",
+      "pr": 12,
+      "branch": "close2/pkg-dns-simple-server:fix-responses-without-address",
+      "summary": "Unknown names took 10 seconds to fail on Linux",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],
