@@ -1137,6 +1137,654 @@
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
       ]
+    },
+    {
+      "id": "tls-session-robustness",
+      "repo": "toitlang/toit",
+      "pr": 3532,
+      "branch": "close2/toit:tls-session-robustness",
+      "group": "toit-sdk",
+      "summary": "Fix hanging, leaking and dying TLS sessions.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-service-close-after-timeout",
+      "repo": "toitlang/toit",
+      "pr": 3533,
+      "branch": "close2/toit:fix-service-close-after-timeout",
+      "group": "toit-sdk",
+      "summary": "Close service clients and resources after a timeout.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-ethernet-link-loss",
+      "repo": "toitlang/toit",
+      "pr": 3534,
+      "branch": "close2/toit:fix-ethernet-link-loss",
+      "group": "toit-sdk",
+      "summary": "Close the Ethernet network when the link is lost.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-wifi-credentials",
+      "repo": "toitlang/toit",
+      "pr": 3535,
+      "branch": "close2/toit:fix-wifi-credentials",
+      "group": "toit-sdk",
+      "summary": "Support WiFi names with 32 bytes and keys with 64 digits.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-esp32-pwm-udp",
+      "repo": "toitlang/toit",
+      "pr": 3536,
+      "branch": "close2/toit:fix-esp32-pwm-udp",
+      "group": "toit-sdk",
+      "summary": "Fix PWM duty factor 1.0 and frequency changes, and a UDP stall.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "json-stream-errors",
+      "repo": "toitlang/toit",
+      "pr": 3537,
+      "branch": "close2/toit:json-stream-errors",
+      "group": "toit-sdk",
+      "summary": "Stop json.decode-stream from reading on after a syntax error.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-set-timezone-race",
+      "repo": "toitlang/toit",
+      "pr": 3538,
+      "branch": "close2/toit:fix-set-timezone-race",
+      "group": "toit-sdk",
+      "summary": "Fix changing the timezone from several processes.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-font-glyph-terminator",
+      "repo": "toitlang/toit",
+      "pr": 3539,
+      "branch": "close2/toit:fix-font-glyph-terminator",
+      "group": "toit-sdk",
+      "summary": "Stop at the end of a font block when looking for a glyph.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-ubjson-malformed-input",
+      "repo": "toitlang/toit",
+      "pr": 3540,
+      "branch": "close2/toit:fix-ubjson-malformed-input",
+      "group": "toit-sdk",
+      "summary": "Reject bad sizes in UBJSON input.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-coap-hangs",
+      "repo": "toitlang/toit",
+      "pr": 3541,
+      "branch": "close2/toit:fix-coap-hangs",
+      "group": "toit-sdk",
+      "summary": "Fix hangs in the CoAP client.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-yaml-encoder",
+      "repo": "toitlang/toit",
+      "pr": 3542,
+      "branch": "close2/toit:fix-yaml-encoder",
+      "group": "toit-sdk",
+      "summary": "Fix strings and floats that change when encoded as YAML.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-yaml-bad-input",
+      "repo": "toitlang/toit",
+      "pr": 3543,
+      "branch": "close2/toit:fix-yaml-bad-input",
+      "group": "toit-sdk",
+      "summary": "Fix wrong results and uncaught errors of the YAML parser.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-yaml-flow-parsing",
+      "repo": "toitlang/toit",
+      "pr": 3544,
+      "branch": "close2/toit:fix-yaml-flow-parsing",
+      "group": "toit-sdk",
+      "summary": "Fix parsing of nested and long YAML flow collections.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-yaml-alias-expansion",
+      "repo": "toitlang/toit",
+      "pr": 3545,
+      "branch": "close2/toit:fix-yaml-alias-expansion",
+      "group": "toit-sdk",
+      "summary": "Share the values of YAML aliases.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "yaml-parser-allocations",
+      "repo": "toitlang/toit",
+      "pr": 3546,
+      "branch": "close2/toit:yaml-parser-allocations",
+      "group": "toit-sdk",
+      "summary": "Allocate less memory in the YAML parser.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-x509-common-name",
+      "repo": "toitlang/toit",
+      "pr": 3547,
+      "branch": "close2/toit:fix-x509-common-name",
+      "group": "toit-sdk",
+      "summary": "Validate the common name of X.509 certificates.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-ip-address-parse",
+      "repo": "toitlang/toit",
+      "pr": 3548,
+      "branch": "close2/toit:fix-ip-address-parse",
+      "group": "toit-sdk",
+      "summary": "Fix corner cases of IP addresses.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-audio-fir-write-index",
+      "repo": "toitlang/toit",
+      "pr": 3549,
+      "branch": "close2/toit:fix-audio-fir-write-index",
+      "group": "toit-sdk",
+      "summary": "Fix check of the FIR state on 32-bit platforms.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-pkg-git-packs",
+      "repo": "toitlang/toit",
+      "pr": 3550,
+      "branch": "close2/toit:fix-pkg-git-packs",
+      "group": "toit-sdk",
+      "summary": "Fix the extraction of packages from git packs.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-pkg-interrupted-install",
+      "repo": "toitlang/toit",
+      "pr": 3551,
+      "branch": "close2/toit:fix-pkg-interrupted-install",
+      "group": "toit-sdk",
+      "summary": "Recover from interrupted package installations.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-pkg-robustness",
+      "repo": "toitlang/toit",
+      "pr": 3552,
+      "branch": "close2/toit:fix-pkg-robustness",
+      "group": "toit-sdk",
+      "summary": "Fix `toit pkg` without lock file and without descriptions.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-lsp-robustness",
+      "repo": "toitlang/toit",
+      "pr": 3553,
+      "branch": "close2/toit:fix-lsp-robustness",
+      "group": "toit-sdk",
+      "summary": "Keep the LSP server alive if the compiler output is incomplete.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-fork-file-descriptors",
+      "repo": "toitlang/toit",
+      "pr": 3554,
+      "branch": "close2/toit:fix-fork-file-descriptors",
+      "group": "toit-sdk",
+      "summary": "Fix file descriptor handling when forking.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-file-current-directory",
+      "repo": "toitlang/toit",
+      "pr": 3555,
+      "branch": "close2/toit:fix-file-current-directory",
+      "group": "toit-sdk",
+      "summary": "Use the process's current directory for all file primitives.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-firmware-tool",
+      "repo": "toitlang/toit",
+      "pr": 3556,
+      "branch": "close2/toit:fix-firmware-tool",
+      "group": "toit-sdk",
+      "summary": "Fix image sizes and small bugs in the firmware tool.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-image-assets-two-word-sizes",
+      "repo": "toitlang/toit",
+      "pr": 3557,
+      "branch": "close2/toit:fix-image-assets-two-word-sizes",
+      "group": "toit-sdk",
+      "summary": "Fix assets of images with two word sizes.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-udp-empty-datagram",
+      "repo": "toitlang/toit",
+      "pr": 3558,
+      "branch": "close2/toit:fix-udp-empty-datagram",
+      "group": "toit-sdk",
+      "summary": "Deliver empty UDP datagrams.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-close-during-use",
+      "repo": "toitlang/toit",
+      "pr": 3559,
+      "branch": "close2/toit:fix-close-during-use",
+      "group": "toit-sdk",
+      "summary": "Notice when a socket is closed while it is used.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-dns-answers",
+      "repo": "toitlang/toit",
+      "pr": 3560,
+      "branch": "close2/toit:fix-dns-answers",
+      "group": "toit-sdk",
+      "summary": "Find the right records in DNS responses.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-dns-server-fallback",
+      "repo": "toitlang/toit",
+      "pr": 3561,
+      "branch": "close2/toit:fix-dns-server-fallback",
+      "group": "toit-sdk",
+      "summary": "Try the next DNS server if one can't be reached.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-dns-decode-tolerance",
+      "repo": "toitlang/toit",
+      "pr": 3562,
+      "branch": "close2/toit:fix-dns-decode-tolerance",
+      "group": "toit-sdk",
+      "summary": "Accept more valid DNS packets.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-dns-shared-cache-entry",
+      "repo": "toitlang/toit",
+      "pr": 3563,
+      "branch": "close2/toit:fix-dns-shared-cache-entry",
+      "group": "toit-sdk",
+      "summary": "Don't let callers modify the DNS cache.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-resolv-conf",
+      "repo": "toitlang/toit",
+      "pr": 3564,
+      "branch": "close2/toit:fix-resolv-conf",
+      "group": "toit-sdk",
+      "summary": "Handle more variants of resolv.conf.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-esp32-stale-firmware-writer",
+      "repo": "toitlang/toit",
+      "pr": 3565,
+      "branch": "close2/toit:fix-esp32-stale-firmware-writer",
+      "group": "toit-sdk",
+      "summary": "Don't let an old firmware writer stop a newer one on the ESP32.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-espnow-blocked-tasks",
+      "repo": "toitlang/toit",
+      "pr": 3566,
+      "branch": "close2/toit:fix-espnow-blocked-tasks",
+      "group": "toit-sdk",
+      "summary": "Wake up tasks that wait for ESP-NOW when closing it.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "fix-esp32-pm-frequencies",
+      "repo": "toitlang/toit",
+      "pr": 3567,
+      "branch": "close2/toit:fix-esp32-pm-frequencies",
+      "group": "toit-sdk",
+      "summary": "Fix swapped power management frequencies on the ESP32.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "register-underscore-tests",
+      "repo": "toitlang/toit",
+      "pr": 3568,
+      "branch": "close2/toit:register-underscore-tests",
+      "group": "toit-sdk",
+      "summary": "Run tests that were never run.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
+      "id": "pkg-http-fix-server-stalled-body",
+      "repo": "toitlang/pkg-http",
+      "pr": 181,
+      "branch": "close2/pkg-http:fix-server-stalled-body",
+      "group": "packages",
+      "summary": "Don't let a stalled request body block the server.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-http-fix-reuse-after-incomplete-exchange",
+      "repo": "toitlang/pkg-http",
+      "pr": 182,
+      "branch": "close2/pkg-http:fix-reuse-after-incomplete-exchange",
+      "group": "packages",
+      "summary": "Don't reuse a connection after an incomplete exchange.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-http-fix-websocket-close-hang",
+      "repo": "toitlang/pkg-http",
+      "pr": 183,
+      "branch": "close2/pkg-http:fix-websocket-close-hang",
+      "group": "packages",
+      "summary": "Don't let a peer that doesn't read block WebSocket.close.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-http-fix-websocket-control-frames",
+      "repo": "toitlang/pkg-http",
+      "pr": 184,
+      "branch": "close2/pkg-http:fix-websocket-control-frames",
+      "group": "packages",
+      "summary": "Handle WebSocket control frames and timeouts while receiving.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-http-fix-server-cancellation",
+      "repo": "toitlang/pkg-http",
+      "pr": 185,
+      "branch": "close2/pkg-http:fix-server-cancellation",
+      "group": "packages",
+      "summary": "Clean up the server if one of its tasks is canceled.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-http-honor-connection-close",
+      "repo": "toitlang/pkg-http",
+      "pr": 186,
+      "branch": "close2/pkg-http:honor-connection-close",
+      "group": "packages",
+      "summary": "Close the connection after an exchange if the peer asks for it.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-http-limit-header-size",
+      "repo": "toitlang/pkg-http",
+      "pr": 187,
+      "branch": "close2/pkg-http:limit-header-size",
+      "group": "packages",
+      "summary": "Limit the size of the headers of a message.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-http-fix-bodyless-responses",
+      "repo": "toitlang/pkg-http",
+      "pr": 188,
+      "branch": "close2/pkg-http:fix-bodyless-responses",
+      "group": "packages",
+      "summary": "Don't send body framing for responses without a body.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-http-fix-websocket-redirect-headers",
+      "repo": "toitlang/pkg-http",
+      "pr": 189,
+      "branch": "close2/pkg-http:fix-websocket-redirect-headers",
+      "group": "packages",
+      "summary": "Send the WebSocket upgrade headers only once after a redirect.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-http-batch-small-writes",
+      "repo": "toitlang/pkg-http",
+      "pr": 190,
+      "branch": "close2/pkg-http:batch-small-writes",
+      "group": "packages",
+      "summary": "Combine small writes to the socket.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "mqtt-fix-connect-timeout-leak",
+      "repo": "toitware/mqtt",
+      "pr": 121,
+      "branch": "close2/mqtt:fix-connect-timeout-leak",
+      "group": "packages",
+      "summary": "Close the network if connecting runs into the timeout.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "mqtt-fix-close-in-canceled-task",
+      "repo": "toitware/mqtt",
+      "pr": 122,
+      "branch": "close2/mqtt:fix-close-in-canceled-task",
+      "group": "packages",
+      "summary": "Let a canceled task close the client and the broker.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "mqtt-ping-silent-connections",
+      "repo": "toitware/mqtt",
+      "pr": 123,
+      "branch": "close2/mqtt:ping-silent-connections",
+      "group": "packages",
+      "summary": "Ping a silent broker even if the client is sending.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "mqtt-keep-session-after-failed-reconnect",
+      "repo": "toitware/mqtt",
+      "pr": 124,
+      "branch": "close2/mqtt:keep-session-after-failed-reconnect",
+      "group": "packages",
+      "summary": "Keep the session if the broker rejects a reconnect.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "mqtt-speed-up-codec-and-matching",
+      "repo": "toitware/mqtt",
+      "pr": 125,
+      "branch": "close2/mqtt:speed-up-codec-and-matching",
+      "group": "packages",
+      "summary": "Speed up encoding packets and matching topics.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "toit-cert-roots-fix-get-root-from-exception",
+      "repo": "toitware/toit-cert-roots",
+      "pr": 65,
+      "branch": "close2/toit-cert-roots:fix-get-root-from-exception",
+      "group": "packages",
+      "summary": "Fix get-root-from-exception for current SDKs.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "toit-cert-roots-install-all-without-tuntrust",
+      "repo": "toitware/toit-cert-roots",
+      "pr": 66,
+      "branch": "close2/toit-cert-roots:install-all-without-tuntrust",
+      "group": "packages",
+      "summary": "Don't install the TunTrust root with all other roots.",
+      "required_for": "stability audit of 2026-12-23; no project depends on it",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
     }
   ],
   "not_in_stack": [],
@@ -1355,7 +2003,44 @@
         "close2:wifi-damaged-nvs",
         "close2:fix-system-oom-restart",
         "close2:esp32-aes-out-of-memory",
-        "close2:esp32-assert-evaluate"
+        "close2:esp32-assert-evaluate",
+        "close2:tls-session-robustness",
+        "close2:fix-service-close-after-timeout",
+        "close2:fix-ethernet-link-loss",
+        "close2:fix-wifi-credentials",
+        "close2:fix-esp32-pwm-udp",
+        "close2:json-stream-errors",
+        "close2:fix-set-timezone-race",
+        "close2:fix-font-glyph-terminator",
+        "close2:fix-ubjson-malformed-input",
+        "close2:fix-coap-hangs",
+        "close2:fix-yaml-encoder",
+        "close2:fix-yaml-bad-input",
+        "close2:fix-yaml-flow-parsing",
+        "close2:fix-yaml-alias-expansion",
+        "close2:yaml-parser-allocations",
+        "close2:fix-x509-common-name",
+        "close2:fix-ip-address-parse",
+        "close2:fix-audio-fir-write-index",
+        "close2:fix-pkg-git-packs",
+        "close2:fix-pkg-interrupted-install",
+        "close2:fix-pkg-robustness",
+        "close2:fix-lsp-robustness",
+        "close2:fix-fork-file-descriptors",
+        "close2:fix-file-current-directory",
+        "close2:fix-firmware-tool",
+        "close2:fix-image-assets-two-word-sizes",
+        "close2:fix-udp-empty-datagram",
+        "close2:fix-close-during-use",
+        "close2:fix-dns-answers",
+        "close2:fix-dns-server-fallback",
+        "close2:fix-dns-decode-tolerance",
+        "close2:fix-dns-shared-cache-entry",
+        "close2:fix-resolv-conf",
+        "close2:fix-esp32-stale-firmware-writer",
+        "close2:fix-espnow-blocked-tasks",
+        "close2:fix-esp32-pm-frequencies",
+        "close2:register-underscore-tests"
       ],
       "description": "Every open close2 PR to toitlang/toit that is based on master, on top of current master (ESP-IDF 6.1.1), and close2/toit#1. The local branches pending/all and fixes/all have all of them (2026-12-23); the pushed pending/all only has #3436-#3438 and #3451. Uses the ESP-IDF commit of the local branch fixes-6.1.1, which has to be pushed to close2/esp-idf first. Conflicts: see docs/assembling.md."
     },
