@@ -16,20 +16,12 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3438 | toitlang/toit#3486 | contains its commits |
 | toitlang/toit#3438 | toitlang/toit#3436 | contains its commits |
 | toitlang/toit#3436 | toitlang/toit#3437 | contains its commits |
-| toitlang/toit#3436 | close2/toit#1 | targets its branch |
-| close2/esp-idf#1 | toitlang/toit#3436 | the ESP-IDF branch that toitlang/toit#3436 uses should get this fix |
 | toitlang/toit#3468 | toitlang/toit#3469 | contains its commits |
 | toitlang/toit#3506 | toitlang/toit#3524 | contains its commits |
 | toitlang/toit#3524 | toitlang/toit#3525 | contains its commits |
 | toitlang/toit#3560 | toitlang/toit#3561 | contains its commits |
 | toitlang/toit#3542 | toitlang/toit#3543 | otherwise NaN and infinity are read back as strings |
 | close2/toit-tls13#1 | close2/toit-tls13#2 | targets its branch |
-| close2/toit-tls13#2 | close2/toit-tls13#3 | targets its branch |
-| close2/toit-tls13#2 | close2/toit-tls13#4 | targets its branch |
-| close2/toit-tls13#2 | close2/toit-tls13#5 | targets its branch |
-| close2/toit-tls13#2 | close2/toit-tls13#6 | targets its branch |
-| close2/toit-tls13#2 | close2/toit-tls13#7 | targets its branch |
-| close2/toit-tls13#2 | close2/toit-tls13#8 | targets its branch |
 
 ## Conflicts
 
