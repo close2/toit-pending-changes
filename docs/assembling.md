@@ -25,7 +25,7 @@ need no assembly (`single_branch` in `status.json`):
 
 | repository | branch | contains |
 |---|---|---|
-| close2/toit-tls13 | `client-certificates` | close2/toit-tls13#1 and #2 (stacked) |
+| close2/toit-tls13 | `client-certificates` | close2/toit-tls13#1 and #2 (stacked); #3 to #8 are only together in the local branch `all-fixes` |
 | close2/toit-zygote | `main` (tag v2.0.1) | kasperl/toit-zygote#5, #6 and 0d07f97 (not proposed yet) |
 | close2/mqtt | `pending/all` | toitware/mqtt#118 and #119 |
 
@@ -270,8 +270,12 @@ close2/esp-idf before pushing the Toit branch. Conflicts and their resolution:
   `ensure_psa_crypto_initialized`, and `tagging_mbedtls_calloc` counts. The
   crypto primitives return `allocations.error(...)`; the shared secret uses
   `allocations.error(process, ec_invalid_point_error(...))`.
-* #3486 (retry AES) is not ported: keep the PSA side. Only chips with AES over
-  DMA (S2, S3, C3, C6) are affected; they get an exception without a retry.
+* #3486 (retry AES operations that run out of memory): ported to PSA
+  (2026-12-23). PSA aborts a failed AEAD operation, so its state can't be
+  restored as in the PR. `aes_memory_available` checks for the memory of the
+  AES-DMA driver before the operation instead. Only compiled for the ESP32-C3, not
+  tested on hardware. The nebenuhr build of 2026-12-23 (69a53d2c8) doesn't have it;
+  the ESP32 of nebenuhr has no AES-DMA and isn't affected.
 * The RMT PR wins over the stack, but `in()` stays `FORCE_INLINE`. The ESP-IDF
   cherry-pick keeps the memset of 6.1.1 and adds the `hw_done` loop.
 * WiFi: `~WifiResourceGroup` uses `wifi_driver_deinit`; NVS errors other than
@@ -281,6 +285,21 @@ close2/esp-idf before pushing the Toit branch. Conflicts and their resolution:
 * #3530 and #3469: `Interpreter::gc` only retries when the allocation failure
   isn't recoverable; `leave_primitive` resets both flags.
 * Gold files: `ninja update_gold update_minus_s_gold update_type_gold`.
+
+2026-12-23: all PRs were updated to master 131b4b460 (#3465, #3529), and
+`fixes/nebenuhr` contains every open PR again, as do these local branches:
+`fixes/all` = `pending/all` (without the BLE host), `ble-all-fixes` (BLE PRs on
+`floitsch/ble-host`), `pending/ble-host-on-master` (the same with master),
+`pending/nebenuhr` = `fixes/nebenuhr`, and `camera-stack` (#3436-#3438, #3451).
+
+* #3438, #3436 and #3437 have the resolution of `pending/all` themselves now. When
+  they are merged into a stack, keep the stack's side of `primitive_crypto.cc`,
+  `mbedtls_common.*`, `wifi_esp32.cc` and the sdkconfigs.
+* On #3438, `~WifiResourceGroup` really deinitializes the driver, so it resets
+  `wifi_driver_initialized`. With #3526, `wifi_driver_deinit` does that.
+
+The order in which the PRs should be merged is in [merge-order.md](merge-order.md)
+and in the descriptions of the PRs.
 
 toit-tls13: branch `all-fixes` = `client-certificates` + #3 to #8. nebenuhr:
 branch `toit-all-fixes`, whose `package.lock` uses `path: ../tls13`. Running

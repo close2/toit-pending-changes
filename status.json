@@ -580,7 +580,7 @@
       "pr": 3484,
       "branch": "close2/toit:crypto-malloc-failed",
       "group": "toit-sdk",
-      "summary": "Report MALLOC_FAILED when an RSA or EC primitive runs out of memory. Contains the commit of #3465 (compile fix of master).",
+      "summary": "Report MALLOC_FAILED when an RSA or EC primitive runs out of memory.",
       "required_for": "stability audit of 2026-12-22; no project depends on it",
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
@@ -592,7 +592,7 @@
       "pr": 3485,
       "branch": "close2/toit:esp32-crypto-interrupts-at-boot",
       "group": "toit-sdk",
-      "summary": "Allocate the interrupts of the crypto accelerators at boot. Contains the commit of #3465 (compile fix of master).",
+      "summary": "Allocate the interrupts of the crypto accelerators at boot.",
       "required_for": "stability audit of 2026-12-22; no project depends on it",
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
@@ -1125,6 +1125,18 @@
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
       ]
+    },
+    {
+      "id": "fix-ble-windows-tests",
+      "repo": "toitlang/toit",
+      "pr": 3531,
+      "branch": "close2/toit:fix-ble-windows-tests",
+      "group": "ble-host",
+      "summary": "Fix two tests of the BLE branch on Windows. Based on floitsch/ble-host. The other PRs with that base need it (or a merge of master) for a green Windows CI.",
+      "required_for": "green CI of the PRs based on floitsch/ble-host",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
     }
   ],
   "not_in_stack": [],
@@ -1291,13 +1303,61 @@
       "group": "toit-sdk",
       "base": "close2:camera-stack",
       "merge": [
-        "close2:esp-idf-6.1.1",
+        "toitlang:master",
         "close2:fix-preexisting-crypto-and-runtime-bugs",
+        "close2:esp-idf-6.1.1",
         "close2:esp32-dvp",
         "close2:fix-tcp-accept-spurious-null",
-        "toitlang:master"
+        "close2:fix-gc-target-ownership",
+        "close2:fix-spawn-oom",
+        "close2:fix-container-bookkeeping",
+        "close2:system-oom-recoverable",
+        "close2:fix-dns-decoding",
+        "close2:fix-tcp-connect-leak",
+        "close2:fix-log-service-death",
+        "close2:fix-abandoned-resources",
+        "close2:fix-early-notifications",
+        "close2:fix-rpc-worker-limit",
+        "close2:fix-wifi-scan",
+        "close2:fix-firmware-map",
+        "close2:flash-erase-steps",
+        "close2:fix-small-native-leaks",
+        "close2:fix-esp32-error-paths",
+        "close2:lwip-reserved-memory",
+        "close2:fix-udp-limits",
+        "close2:fix-lwip-error-names",
+        "close2:crypto-malloc-failed",
+        "close2:esp32-crypto-interrupts-at-boot",
+        "close2:periph-i2c",
+        "close2:periph-spi",
+        "close2:periph-sd-format",
+        "close2:periph-i2s",
+        "close2:periph-uart",
+        "close2:periph-touch",
+        "close2:periph-gpio",
+        "close2:periph-rmt",
+        "close2:fix-abandoned-monitor-waits",
+        "close2:fix-collection-bounds",
+        "close2:fix-io-buffer-reader",
+        "close2:fix-text-helpers",
+        "close2:fix-tcp-dangling-pcb",
+        "close2:fix-espnow-pool",
+        "close2:fix-system-event-run",
+        "close2:fix-udp-write-range",
+        "close2:fix-zlib",
+        "close2:fix-font-contains",
+        "close2:fix-float-round",
+        "close2:fix-bitmap-clipping",
+        "close2:fix-spare-chunk-comparison",
+        "close2:crc-table-memory",
+        "close2:fix-float-parse",
+        "close2:wifi-memory-probe",
+        "close2:wifi-damaged-nvs",
+        "close2:fix-system-oom-restart",
+        "close2:esp32-aes-out-of-memory",
+        "close2:esp32-assert-evaluate"
       ],
-      "description": "Every open close2 PR to toitlang/toit on top of current master: ESP-IDF 6.1.1, crypto fixes, esp32.dvp and the accept fix. #3430-#3434, #3452 and #3461-#3463 were merged upstream on 2026-12-20 and come in via master; their PR branches are no longer sources. The previously ported #3432 (PSA crypto) is replaced by master's unported version plus the port (see docs/assembling.md). The PRs of the stability audit of 2026-12-22 are not in this stack yet; the local branch fixes/nebenuhr has them (see docs/assembling.md)."
+      "description": "Every open close2 PR to toitlang/toit that is based on master, on top of current master (ESP-IDF 6.1.1), and close2/toit#1. The local branches pending/all and fixes/all have all of them (2026-12-23); the pushed pending/all only has #3436-#3438 and #3451. Uses the ESP-IDF commit of the local branch fixes-6.1.1, which has to be pushed to close2/esp-idf first. Conflicts: see docs/assembling.md."
     },
     {
       "id": "ble-host-on-master",
@@ -1307,9 +1367,26 @@
       "base": "toitlang:floitsch/ble-host",
       "merge": [
         "toitlang:floitsch/ble-host",
+        "close2:ble-late-events",
+        "close2:ble-timeouts",
+        "close2:ble-slow-application",
+        "close2:ble-legacy-shim",
+        "close2:ble-v2-lifetime",
+        "close2:ble-service-admission",
+        "close2:ble-controller-low-memory",
+        "close2:ble-connect-cancel",
+        "close2:ble-acl-length",
+        "close2:ble-indication-timeout",
+        "close2:ble-notification-budget",
+        "close2:ble-bond-registry",
+        "close2:ble-pairing-attempts",
+        "close2:ble-legacy-reflection",
+        "close2:ble-return-credits",
+        "close2:ble-slow-reader",
+        "close2:fix-ble-windows-tests",
         "toitlang:master"
       ],
-      "description": "The Toit BLE host (toitlang/toit#3280, by floitsch) with current master merged in; the PR branch itself is ~100 commits behind master. Input for the nebenuhr stack."
+      "description": "The Toit BLE host (toitlang/toit#3280, by floitsch) with every open close2 PR for it, and current master. The local branch has all of them (2026-12-23); the pushed one only has the BLE host and an older master. Input for the nebenuhr stack."
     },
     {
       "id": "nebenuhr",
@@ -1321,7 +1398,7 @@
         "close2:pending/all",
         "close2:pending/ble-host-on-master"
       ],
-      "description": "pending/all + the BLE host = the SDK nebenuhr uses. The BLE host was ported to ESP-IDF 6.1.1 (sdkconfigs regenerated, EC error mapping; see docs/assembling.md). Released as v2.0.1-ble-host.5 (tag on close2/toit); tested on ESP32 hardware with nebenuhr. The PRs of the stability audit of 2026-12-22 are not in this stack yet; the local branch fixes/nebenuhr has them (see docs/assembling.md)."
+      "description": "pending/all + the BLE host with its PRs = the SDK nebenuhr uses. The local branches pending/nebenuhr and fixes/nebenuhr have every open PR (2026-12-23). The pushed branch is v2.0.1-ble-host.5 (tag on close2/toit), without the PRs of the stability audit."
     },
     {
       "id": "mqtt",
