@@ -2907,7 +2907,7 @@
       "repo": "toitlang/toit",
       "pr": 3618,
       "branch": "close2/toit:ulp-spawn-rfc",
-      "summary": "Feedback PR (draft, not meant to be merged as it is): run Toit code on the ULP of the original ESP32 with `ulp.spawn`. Not part of `pending/all`.",
+      "summary": "Feedback PR (draft, not meant to be merged as it is): run Toit code on the ULP of the original ESP32 with `ulp.spawn`. Not part of `pending/all`. Details and numbers: `docs/ulp.md`.",
       "required_for": "nothing yet; wait for the answers of the maintainers",
       "on_merged": [
         "Build or use a firmware with the ULP (`CONFIG_ULP_COPROC_ENABLED`, `CONFIG_ULP_COPROC_TYPE_FSM`, `CONFIG_ULP_COPROC_RESERVE_MEM=2048`), or the `esp32-ulp` envelope once it exists."

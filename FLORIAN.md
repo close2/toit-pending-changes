@@ -25,6 +25,7 @@ What we would like you to look at, and what we would like to know. You don't nee
 | Q4 | TCP/IP stack: when the link or the address is lost, the network stays open and `on-closed` isn't called. The old Wi-Fi service closed it. Is that intended? | [#3629](https://github.com/toitlang/toit/pull/3629) |
 | Q5 | TCP/IP stack: `accept` returns null after `close`. #3451 changes the interface so that it throws. Which one do you want? | [#3629](https://github.com/toitlang/toit/pull/3629), [#3451](https://github.com/toitlang/toit/pull/3451) |
 | Q6 | A 6 KB stack for the scheduler threads is enough (the most we measured is 4.1 KB), but saves only about 4 KB of RAM. We would only use it in an envelope for little memory. Do you want such a variant in `toitlang/envelopes`? | - |
+| Q7 | Running Toit code on the ULP of the ESP32: do you want this in Toit at all? If so: is a pass in the compiler (about 2,300 lines) the right place, is the API right, and should it be a separate envelope or the standard firmware? | [#3618](https://github.com/toitlang/toit/pull/3618), [details](docs/ulp.md) |
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 
@@ -39,6 +40,25 @@ It works for us. On two classic ESP32 boards, our test with an access point and 
 - Fixes for your branch, one commit per problem: [#3629](https://github.com/toitlang/toit/pull/3629) (sockets, services, Wi-Fi driver) and [#3630](https://github.com/toitlang/toit/pull/3630) (protocol core). In the core, two of the problems let a single packet stop the network.
 - The upload is slower with our changes. We are looking for the reason.
 - Next, we want to make the stack faster and use less memory. Tell us if you are already working on that.
+
+## Toit code on the ULP of the ESP32 (`ulp.spawn`)
+
+[#3618](https://github.com/toitlang/toit/pull/3618) is a draft that asks for your opinion (Q7), not for a merge. The ULP is the small coprocessor that continues to run in deep sleep. Its program is written inline, and the compiler translates it to machine code:
+
+```toit
+ulp.spawn --period=(Duration --ms=5)::
+  while true:
+    if PIN.get == 0: ulp.wake-main
+    ulp.yield
+```
+
+- **It works** on the original ESP32: counting pulses, ADC, waking the main processor, and `gpio.Pin` objects that both processors use at the same time. On a board, 11,700 generated programs gave the same results as the VM.
+- **Cost:** about 4 KB of flash and 2 KB of RTC memory, only in firmwares that enable it.
+- **Programs are small:** a pulse counter needs 316 bytes, and by our calculation about 32 µs per run.
+- **Not checked yet:** the current consumption, and I2C with a real sensor.
+- We would do the missing parts (envelope, CI, documentation, smaller PRs) if you want the feature.
+
+All numbers, tests, limits and alternatives: [`docs/ulp.md`](docs/ulp.md).
 
 ## Ready to merge, low risk
 
