@@ -11,5 +11,6 @@ You were pointed here because a project depends on Toit changes that are not (al
 
 7. Need a Toit checkout or firmware with every open change? Use the assembled branches (`pending/all`, or `pending/nebenuhr` with the BLE host) described in `docs/assembling.md`; don't merge PR branches by hand.
 8. A stack is stale (`tools/status.py` shows missing commits): run `tools/assemble.py <stack>`, resolve conflicts as `docs/assembling.md` describes for that stack, build and test, then `tools/assemble.py <stack> --push`. Document every new conflict resolution in `docs/assembling.md`. Never force-push an assembled branch unless the user asks.
+9. Questions and news for Florian (maintainer of Toit) go to `FLORIAN.md`, not to the user. Keep it short: remove what is done or answered, and update the date. Post new questions as a comment in issue 1 too, because that notifies him; collect them instead of posting one by one. Check that issue for answers before you start work. This repository is public: never mention unpublished security problems, local paths, hosts or credentials here.
 
 Details: [docs/migration.md](docs/migration.md), [docs/assembling.md](docs/assembling.md).

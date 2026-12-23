@@ -2,6 +2,7 @@
 
 Tracks changes to Toit (and Toit packages) that are written but not yet merged or released upstream, and tells projects that depend on them what to do now and what to migrate once they land.
 
+* [`FLORIAN.md`](FLORIAN.md): what we would like the maintainer of Toit to look at, and our questions. Answers go to [issue 1](https://github.com/close2/toit-pending-changes/issues/1).
 * [`STATUS.md`](STATUS.md): live state of every tracked PR, which release contains it, and what to do about it. Regenerate it with `tools/status.py --write` (needs `gh`).
 * [`status.json`](status.json): the source of truth (PRs, branches, workarounds, migration steps per PR).
 * [`docs/assembling.md`](docs/assembling.md): the branches that combine all open changes (`pending/all`, `pending/nebenuhr`, ...), how to check them out, update them (`tools/assemble.py`) and resolve the known merge conflicts.

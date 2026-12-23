@@ -1,0 +1,81 @@
+# For Florian
+
+What we would like you to look at, and what we would like to know. You don't need to read anything else in this repository.
+
+**How to answer:** comment on the [messages issue](https://github.com/close2/toit-pending-changes/issues/1), for example "Q3: yes". New messages also arrive there, so watching that issue is enough. You can also edit this page directly.
+
+*Last update: 2026-12-23*
+
+## Please merge first
+
+| PR | why |
+|---|---|
+| [#3597](https://github.com/toitlang/toit/pull/3597) | CI only. The download limit for anonymous users makes the Zephyr CI of many PRs fail. |
+| [#3531](https://github.com/toitlang/toit/pull/3531) | CI only. Makes the Windows CI of the PRs for the BLE host green. |
+| [#3619](https://github.com/toitlang/toit/pull/3619) | Ordinary code hits this at the default `-O1`: a global that is initialized with a constant declared later can start as 0, or the VM crashes. |
+| [#3598](https://github.com/toitlang/toit/pull/3598) | `-O2` could take more than 25 minutes for programs with calls that have many arguments. |
+
+## Questions
+
+| | Question | Where |
+|---|---|---|
+| Q1 | Should we split #3438? It has about 20 unrelated fixes for crypto, TLS and the runtime, and is the riskiest of our PRs. #3486, #3436 and #3437 are based on it. | [#3438](https://github.com/toitlang/toit/pull/3438) |
+| Q2 | The zlib decoder now throws if the data is truncated. Before, it returned what it had. Is that acceptable for existing users? | [#3503](https://github.com/toitlang/toit/pull/3503) |
+| Q3 | If a standard stream is a regular file and a process closes it, then it is closed for all processes, as before. Is that good enough? | [#3580](https://github.com/toitlang/toit/pull/3580) |
+| Q4 | TCP/IP stack: when the link or the address is lost, the network stays open and `on-closed` isn't called. The old Wi-Fi service closed it. Is that intended? | [#3629](https://github.com/toitlang/toit/pull/3629) |
+| Q5 | TCP/IP stack: `accept` returns null after `close`. #3451 changes the interface so that it throws. Which one do you want? | [#3629](https://github.com/toitlang/toit/pull/3629), [#3451](https://github.com/toitlang/toit/pull/3451) |
+| Q6 | A 6 KB stack for the scheduler threads is enough (the most we measured is 4.1 KB), but saves only about 4 KB of RAM. We would only use it in an envelope for little memory. Do you want such a variant in `toitlang/envelopes`? | - |
+
+## The TCP/IP stack without lwIP (`tcpip-rebased`)
+
+It works for us. On two classic ESP32 boards, our test with an access point and a station (scans, reconnects, TCP, UDP, several connections) passes without failures, together with our fixes.
+
+| kbit/s | download | upload |
+|---|---|---|
+| lwIP | 1415 to 1475 | 1449 to 1471 |
+| `tcpip-rebased` | 1337 | 709 to 716 |
+| `tcpip-rebased` with all our changes | 1185 to 1295 | 603 to 614 |
+
+- Fixes for your branch, one commit per problem: [#3629](https://github.com/toitlang/toit/pull/3629) (sockets, services, Wi-Fi driver) and [#3630](https://github.com/toitlang/toit/pull/3630) (protocol core). In the core, two of the problems let a single packet stop the network.
+- The upload is slower with our changes. We are looking for the reason.
+- Next, we want to make the stack faster and use less memory. Tell us if you are already working on that.
+
+## Ready to merge, low risk
+
+A second review found no problems in these, and they don't depend on other PRs:
+
+- [#3557](https://github.com/toitlang/toit/pull/3557) Fix assets of images with two word sizes
+- [#3549](https://github.com/toitlang/toit/pull/3549) Fix check of the FIR state on 32-bit platforms
+- [#3505](https://github.com/toitlang/toit/pull/3505) Fix rounding of floats with a precision of 10 or more
+- [#3523](https://github.com/toitlang/toit/pull/3523) Reject text after a null character in float.parse
+- [#3521](https://github.com/toitlang/toit/pull/3521) Move new-spaces to lower addresses, as intended
+- [#3547](https://github.com/toitlang/toit/pull/3547) Validate the common name of X.509 certificates
+- [#3572](https://github.com/toitlang/toit/pull/3572) Don't fold imprecise comparisons of integers and floats
+- [#3575](https://github.com/toitlang/toit/pull/3575) Evaluate the expression of 'is any' checks
+- [#3582](https://github.com/toitlang/toit/pull/3582) Start subprocesses with the default SIGPIPE behavior
+- [#3555](https://github.com/toitlang/toit/pull/3555) Use the process's current directory for all file primitives
+- [#3577](https://github.com/toitlang/toit/pull/3577) Don't block the VM when opening a FIFO
+- [#3573](https://github.com/toitlang/toit/pull/3573) Send the break after the data of a UART on the host
+- [#3467](https://github.com/toitlang/toit/pull/3467) Don't free a termination message twice when spawn runs out of memory
+- [#3520](https://github.com/toitlang/toit/pull/3520) Skip characters and bitmaps that are outside of the canvas
+- [#3504](https://github.com/toitlang/toit/pull/3504) Don't claim that a font contains characters that it doesn't have
+- [#3539](https://github.com/toitlang/toit/pull/3539) Stop at the end of a font block when looking for a glyph
+- [#3522](https://github.com/toitlang/toit/pull/3522) Use a compact table for CRCs
+- [#3538](https://github.com/toitlang/toit/pull/3538) Fix changing the timezone from several processes
+- [#3479](https://github.com/toitlang/toit/pull/3479) Fix leaks in fonts, storage regions and the C message API
+- [#3478](https://github.com/toitlang/toit/pull/3478) Erase large flash areas in steps
+
+#3504 and #3539 both add tests to `font-test.toit`: keep both. Most of the other PRs are independent, too. The exceptions are in [`docs/merge-order.md`](docs/merge-order.md).
+
+## Better wait
+
+| PR | why |
+|---|---|
+| [#3583](https://github.com/toitlang/toit/pull/3583), [#3584](https://github.com/toitlang/toit/pull/3584) | For Windows. Not compiled yet; wait for the CI. |
+| [#3558](https://github.com/toitlang/toit/pull/3558), [#3574](https://github.com/toitlang/toit/pull/3574) | The macOS parts aren't compiled yet; wait for the CI. |
+| [#3569](https://github.com/toitlang/toit/pull/3569) | Changes the compaction on every ESP32. We still want to test it on a board. |
+
+## Everything
+
+- All open PRs with their state: [`STATUS.md`](STATUS.md)
+- Order and conflicts: [`docs/merge-order.md`](docs/merge-order.md)

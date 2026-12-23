@@ -3033,6 +3033,30 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "tcpip-driver-fixes",
+      "repo": "toitlang/toit",
+      "pr": 3629,
+      "branch": "close2/toit:tcpip-driver-fixes",
+      "summary": "Fix socket wake-ups, UDP errors and Wi-Fi driver errors in the TCP/IP stack without lwIP. Based on `tcpip-rebased`.",
+      "required_for": "trying the stack without lwIP",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "tcpip-core-fixes",
+      "repo": "toitlang/toit",
+      "pr": 3630,
+      "branch": "close2/toit:tcpip-core-fixes",
+      "summary": "Fix protocol errors in the core of the TCP/IP stack without lwIP. Based on `tcpip-rebased`.",
+      "required_for": "trying the stack without lwIP",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],
