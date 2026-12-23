@@ -2133,6 +2133,18 @@
         "Nothing for consumers beyond using a release that contains it."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "ci-zephyr-sdk-token",
+      "repo": "toitlang/toit",
+      "pr": 3597,
+      "branch": "close2/toit:ci-zephyr-sdk-token",
+      "summary": "CI only: authenticate the download of the Zephyr SDK. Merge early: the anonymous rate limit makes the Zephyr CI of many other PRs fail.",
+      "required_for": "green CI of the other PRs",
+      "on_merged": [
+        "Rerun failed 'CI Zephyr' jobs."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],
