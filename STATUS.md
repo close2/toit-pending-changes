@@ -22,7 +22,7 @@ Build or update one with `tools/assemble.py <id>` (see `docs/assembling.md`). A 
 
 Repositories where one branch already contains all open changes:
 
-- `close2/toit-tls13` @ `main`: #1 to #8 are merged into main (2026-12-23). Released as v0.4.0. Still to do: raise the constraint in nebenuhr (^0.3.0).
+- `close2/toit-tls13` @ `main`: #1 to #8 are merged into main (2026-12-23). Released as v0.4.0, which makes clients compile very slowly with -O2; fixed by #9 (to be released as v0.4.1). Then raise the constraint in https-server, https-client, cert-client and nebenuhr.
 - `close2/toit-zygote` @ `main`: main (released as v2.0.1, which nebenuhr uses) = #6 (stacked on #5) + 0d07f97, a fix not proposed upstream yet.
 
 ## All open close2 changes to toitlang/toit (pending/all)
@@ -174,6 +174,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3616](https://github.com/toitlang/toit/pull/3616) `esp32-out-of-memory-console` | OPEN | - | Print the out-of-memory message to the configured console. |
 | [toitlang/toit#3617](https://github.com/toitlang/toit/pull/3617) `esp32-spi-internal-memory` | OPEN | - | Keep SPI objects of the ESP32 in internal memory. |
 | [toitlang/toit#3598](https://github.com/toitlang/toit/pull/3598) `limit-type-combinations` | OPEN | - | Limit the number of argument type combinations that the compiler analyzes per call with -O2. |
+| [toitlang/toit#3618](https://github.com/toitlang/toit/pull/3618) `ulp-spawn` | OPEN | - | Feedback PR (draft, not meant to be merged as it is): run Toit code on the ULP of the original ESP32 with `ulp.spawn`. Not part of `pending/all`. |
 
 ### Merged upstream, not released yet
 
@@ -222,6 +223,15 @@ Keep the workaround (if any) until a release contains the change; then do the st
   - Move small hot parts to primitives if measurements justify it.
   - Limit the TCP buffers of all connections together instead of each one, so that several connections don't run the system process out of memory.
   - Give the results to the author of the branch as small commits with before/after numbers.
+- **Task `ulp-spawn-missing-parts`** (open): Finish `ulp.spawn` (toitlang/toit#3618). The PR lists these parts and offers to do them.
+  - Blocked by: Feedback on toitlang/toit#3618: whether the feature is wanted, whether the compiler is the right place, the API, and separate envelope or standard firmware.
+  - Test I2C with a real sensor (the BME280 of the hardware test rig).
+  - Measure the current consumption in deep sleep.
+  - Add a variant `esp32-ulp` to toitlang/envelopes, or enable the ULP in the standard firmware.
+  - Run the hardware tests in the CI: provide an envelope, and check the output of ulp-deep-sleep.toit and ulp-adc-error.toit automatically.
+  - Write a tutorial for the website, a release note, and a note in the documentation of gpio.Pin.
+  - Adjust to ESP-IDF 6.1.1 (toitlang/toit#3436), depending on what is merged first. It already works there.
+  - Split the PR into the firmware part and the compiler part.
 
 ## ESP32 camera stack (esp32-cam package, esp32.dvp, demos)
 

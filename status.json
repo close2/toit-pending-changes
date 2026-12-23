@@ -2901,6 +2901,18 @@
       "on_merged": [
         "Nothing."
       ]
+    },
+    {
+      "id": "ulp-spawn",
+      "repo": "toitlang/toit",
+      "pr": 3618,
+      "branch": "close2/toit:ulp-spawn-rfc",
+      "summary": "Feedback PR (draft, not meant to be merged as it is): run Toit code on the ULP of the original ESP32 with `ulp.spawn`. Not part of `pending/all`.",
+      "required_for": "nothing yet; wait for the answers of the maintainers",
+      "on_merged": [
+        "Build or use a firmware with the ULP (`CONFIG_ULP_COPROC_ENABLED`, `CONFIG_ULP_COPROC_TYPE_FSM`, `CONFIG_ULP_COPROC_RESERVE_MEM=2048`), or the `esp32-ulp` envelope once it exists."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],
@@ -3058,6 +3070,22 @@
         "#3463 (rpc-oom-lost-reply) is merged upstream (2026-12-20). Make it part of the next nebenuhr SDK (pending/nebenuhr contains it via master) and check that BLE advertises again after an out-of-memory restart.",
         "Measure the peak memory of a pure-Toit TLS server handshake (key type of the certificate, record buffer sizes) and see what can be cut.",
         "Then repeat the experiment: 15 min HTTPS polling + BLE load, no reboot, BLE still advertising at the end."
+      ]
+    },
+    {
+      "id": "ulp-spawn-missing-parts",
+      "group": "toit-sdk",
+      "state": "open",
+      "summary": "Finish `ulp.spawn` (toitlang/toit#3618). The PR lists these parts and offers to do them.",
+      "blocked_by": "Feedback on toitlang/toit#3618: whether the feature is wanted, whether the compiler is the right place, the API, and separate envelope or standard firmware.",
+      "steps": [
+        "Test I2C with a real sensor (the BME280 of the hardware test rig).",
+        "Measure the current consumption in deep sleep.",
+        "Add a variant `esp32-ulp` to toitlang/envelopes, or enable the ULP in the standard firmware.",
+        "Run the hardware tests in the CI: provide an envelope, and check the output of ulp-deep-sleep.toit and ulp-adc-error.toit automatically.",
+        "Write a tutorial for the website, a release note, and a note in the documentation of gpio.Pin.",
+        "Adjust to ESP-IDF 6.1.1 (toitlang/toit#3436), depending on what is merged first. It already works there.",
+        "Split the PR into the firmware part and the compiler part."
       ]
     }
   ],
