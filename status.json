@@ -2145,6 +2145,762 @@
         "Rerun failed 'CI Zephyr' jobs."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "fix-firmware-partition-checks",
+      "repo": "toitlang/toit",
+      "pr": 3599,
+      "branch": "close2/toit:fix-firmware-partition-checks",
+      "summary": "Check custom partition tables in the firmware tool.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "fix-kebabify-overwrite",
+      "repo": "toitlang/toit",
+      "pr": 3600,
+      "branch": "close2/toit:fix-kebabify-overwrite",
+      "summary": "Don't overwrite files in 'toit tool kebabify files'.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "fix-lsp-stale-results",
+      "repo": "toitlang/toit",
+      "pr": 3601,
+      "branch": "close2/toit:fix-lsp-stale-results",
+      "summary": "Don't return or keep outdated results in the language server.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "fix-pkg-clean-other-files",
+      "repo": "toitlang/toit",
+      "pr": 3602,
+      "branch": "close2/toit:fix-pkg-clean-other-files",
+      "summary": "Let `toit pkg clean` delete files and symbolic links.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "fix-pkg-damaged-registry-cache",
+      "repo": "toitlang/toit",
+      "pr": 3603,
+      "branch": "close2/toit:fix-pkg-damaged-registry-cache",
+      "summary": "Replace damaged registry caches automatically.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "fix-pkg-local-package-ids",
+      "repo": "toitlang/toit",
+      "pr": 3604,
+      "branch": "close2/toit:fix-pkg-local-package-ids",
+      "summary": "Use valid package IDs for local packages in the lock file.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "fix-pkg-lost-changes",
+      "repo": "toitlang/toit",
+      "pr": 3605,
+      "branch": "close2/toit:fix-pkg-lost-changes",
+      "summary": "Don't lose package changes of parallel pkg commands.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "fix-pkg-next-major-pre-release",
+      "repo": "toitlang/toit",
+      "pr": 3606,
+      "branch": "close2/toit:fix-pkg-next-major-pre-release",
+      "summary": "Don't treat pre-releases of the next major version as compatible.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "fix-pkg-sdk-constraints",
+      "repo": "toitlang/toit",
+      "pr": 3607,
+      "branch": "close2/toit:fix-pkg-sdk-constraints",
+      "summary": "Accept SDK constraints without an upper bound.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "fix-pkg-solver-backtracking",
+      "repo": "toitlang/toit",
+      "pr": 3608,
+      "branch": "close2/toit:fix-pkg-solver-backtracking",
+      "summary": "Don't try all combinations of versions in the package solver.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "fix-toit-command-options",
+      "repo": "toitlang/toit",
+      "pr": 3609,
+      "branch": "close2/toit:fix-toit-command-options",
+      "summary": "Use the project root and accept snapshots in 'toit compile'.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "fix-toitdoc-unresolved-exports",
+      "repo": "toitlang/toit",
+      "pr": 3610,
+      "branch": "close2/toit:fix-toitdoc-unresolved-exports",
+      "summary": "Generate documentation for modules with unresolved exports.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "esp32-region-overwrite",
+      "repo": "toitlang/toit",
+      "pr": 3611,
+      "branch": "close2/toit:esp32-region-overwrite",
+      "summary": "Allow writes to used parts of a flash region on the ESP32.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "esp32-adc-voltage-ranges",
+      "repo": "toitlang/toit",
+      "pr": 3612,
+      "branch": "close2/toit:esp32-adc-voltage-ranges",
+      "summary": "Use the ADC voltage ranges of each ESP32 chip.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "esp32-adc-concurrent-reads",
+      "repo": "toitlang/toit",
+      "pr": 3613,
+      "branch": "close2/toit:esp32-adc-concurrent-reads",
+      "summary": "Fix ADC reads from two containers on the ESP32.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "esp32-out-of-memory-restart",
+      "repo": "toitlang/toit",
+      "pr": 3614,
+      "branch": "close2/toit:esp32-out-of-memory-restart",
+      "summary": "Roll back a firmware update that runs out of memory.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "flash-bucket-power-loss",
+      "repo": "toitlang/toit",
+      "pr": 3615,
+      "branch": "close2/toit:flash-bucket-power-loss",
+      "summary": "Recover flash buckets after a power loss during an update.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "esp32-out-of-memory-console",
+      "repo": "toitlang/toit",
+      "pr": 3616,
+      "branch": "close2/toit:esp32-out-of-memory-console",
+      "summary": "Print the out-of-memory message to the configured console.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "esp32-spi-internal-memory",
+      "repo": "toitlang/toit",
+      "pr": 3617,
+      "branch": "close2/toit:esp32-spi-internal-memory",
+      "summary": "Keep SPI objects of the ESP32 in internal memory.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
+    },
+    {
+      "id": "jaguar-fix-proxy-synchronization",
+      "repo": "toitlang/jaguar",
+      "pr": 719,
+      "branch": "close2/jaguar:fix-proxy-synchronization",
+      "summary": "Recover the UART proxy when the device doesn't respond.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-accept-dash-as-rest-argument",
+      "repo": "toitlang/pkg-cli",
+      "pr": 113,
+      "branch": "close2/pkg-cli:accept-dash-as-rest-argument",
+      "summary": "Accept a single dash as rest argument.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-accept-documented-settings",
+      "repo": "toitlang/jaguar",
+      "pr": 720,
+      "branch": "close2/jaguar:accept-documented-settings",
+      "summary": "Accept documented values of 'jag.timeout' and 'jag.interval'.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-activate-uart-firmware-updates",
+      "repo": "toitlang/jaguar",
+      "pr": 721,
+      "branch": "close2/jaguar:activate-uart-firmware-updates",
+      "summary": "Activate firmware updates that arrive over the UART.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-host-close-files-repeatedly",
+      "repo": "toitlang/pkg-host",
+      "pr": 104,
+      "branch": "close2/pkg-host:close-files-repeatedly",
+      "summary": "Allow closing a file more than once.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-complete-bash-words-with-separators",
+      "repo": "toitlang/pkg-cli",
+      "pr": 114,
+      "branch": "close2/pkg-cli:complete-bash-words-with-separators",
+      "summary": "Complete bash words that contain '=' or ':'.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-complete-options-in-fish",
+      "repo": "toitlang/pkg-cli",
+      "pr": 115,
+      "branch": "close2/pkg-cli:complete-options-in-fish",
+      "summary": "Complete option names in fish.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-complete-zsh-values-with-colons",
+      "repo": "toitlang/pkg-cli",
+      "pr": 116,
+      "branch": "close2/pkg-cli:complete-zsh-values-with-colons",
+      "summary": "Complete values with colons in zsh.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-emit-tables-without-header",
+      "repo": "toitlang/pkg-cli",
+      "pr": 117,
+      "branch": "close2/pkg-cli:emit-tables-without-header",
+      "summary": "Emit tables without a header.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-emit-text-once",
+      "repo": "toitlang/pkg-cli",
+      "pr": 118,
+      "branch": "close2/pkg-cli:emit-text-once",
+      "summary": "Generate the text of a UI message only once.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-desktop-escape-urls-for-windows",
+      "repo": "toitlang/pkg-desktop",
+      "pr": 8,
+      "branch": "close2/pkg-desktop:escape-urls-for-windows",
+      "summary": "Escape the whole URL when opening a browser on Windows.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-host-fix-copy-into-itself",
+      "repo": "toitlang/pkg-host",
+      "pr": 105,
+      "branch": "close2/pkg-host:fix-copy-into-itself",
+      "summary": "Refuse to copy a directory into itself.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-desktop-fix-empty-xdg-variables",
+      "repo": "toitlang/pkg-desktop",
+      "pr": 9,
+      "branch": "close2/pkg-desktop:fix-empty-xdg-variables",
+      "summary": "Handle empty XDG variables.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-fix-monitor-of-long-lines",
+      "repo": "toitlang/jaguar",
+      "pr": 722,
+      "branch": "close2/jaguar:fix-monitor-of-long-lines",
+      "summary": "Don't stop monitoring after a long line.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-fix-monitor-of-proxied-output",
+      "repo": "toitlang/jaguar",
+      "pr": 723,
+      "branch": "close2/jaguar:fix-monitor-of-proxied-output",
+      "summary": "Keep monitoring when the proxy gets long or damaged lines.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-fix-non-ascii-short-options",
+      "repo": "toitlang/pkg-cli",
+      "pr": 119,
+      "branch": "close2/pkg-cli:fix-non-ascii-short-options",
+      "summary": "Report unknown short options with non-ASCII characters.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-fs-fix-non-ascii-windows-paths",
+      "repo": "toitlang/pkg-fs",
+      "pr": 19,
+      "branch": "close2/pkg-fs:fix-non-ascii-windows-paths",
+      "summary": "Support non-ASCII characters in Windows paths.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-host-fix-parallel-mkdir",
+      "repo": "toitlang/pkg-host",
+      "pr": 106,
+      "branch": "close2/pkg-host:fix-parallel-mkdir",
+      "summary": "Allow several programs to create the same directories.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-fix-pattern-separators",
+      "repo": "toitlang/pkg-cli",
+      "pr": 120,
+      "branch": "close2/pkg-cli:fix-pattern-separators",
+      "summary": "Allow colons in the value of 'key=value' patterns.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-host-fix-pipe-leaks",
+      "repo": "toitlang/pkg-host",
+      "pr": 107,
+      "branch": "close2/pkg-host:fix-pipe-leaks",
+      "summary": "Release pipes and children of failed commands.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-fs-fix-relative-path-to-itself",
+      "repo": "toitlang/pkg-fs",
+      "pr": 20,
+      "branch": "close2/pkg-fs:fix-relative-path-to-itself",
+      "summary": "Return '.' as the relative path of a directory to itself.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-host-fix-run-program-environment",
+      "repo": "toitlang/pkg-host",
+      "pr": 108,
+      "branch": "close2/pkg-host:fix-run-program-environment",
+      "summary": "Pass the environment to run-program variants.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-fix-schedule-order",
+      "repo": "toitlang/jaguar",
+      "pr": 724,
+      "branch": "close2/jaguar:fix-schedule-order",
+      "summary": "Keep the order of scheduled callbacks when removing one.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-fix-short-options-in-examples",
+      "repo": "toitlang/pkg-cli",
+      "pr": 121,
+      "branch": "close2/pkg-cli:fix-short-options-in-examples",
+      "summary": "Support all forms of short options in examples.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-fix-uart-sync",
+      "repo": "toitlang/jaguar",
+      "pr": 725,
+      "branch": "close2/jaguar:fix-uart-sync",
+      "summary": "Skip lines that only look like a sync request.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-fix-ui-options",
+      "repo": "toitlang/pkg-cli",
+      "pr": 122,
+      "branch": "close2/pkg-cli:fix-ui-options",
+      "summary": "Report invalid output formats as wrong arguments.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-fix-was-provided-names",
+      "repo": "toitlang/pkg-cli",
+      "pr": 123,
+      "branch": "close2/pkg-cli:fix-was-provided-names",
+      "summary": "Accept snake case names in 'was-provided'.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-fix-watch-changes",
+      "repo": "toitlang/jaguar",
+      "pr": 726,
+      "branch": "close2/jaguar:fix-watch-changes",
+      "summary": "Don't miss changes in 'jag watch'.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-fs-ignore-case-of-windows-drives",
+      "repo": "toitlang/pkg-fs",
+      "pr": 21,
+      "branch": "close2/pkg-fs:ignore-case-of-windows-drives",
+      "summary": "Ignore the case of Windows drive letters.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-host-keep-empty-windows-arguments",
+      "repo": "toitlang/pkg-host",
+      "pr": 109,
+      "branch": "close2/pkg-host:keep-empty-windows-arguments",
+      "summary": "Keep empty arguments on Windows.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-offer-all-acm-ports",
+      "repo": "toitlang/jaguar",
+      "pr": 727,
+      "branch": "close2/jaguar:offer-all-acm-ports",
+      "summary": "Offer all ACM ports.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-reach-local-devices-without-network",
+      "repo": "toitlang/jaguar",
+      "pr": 728,
+      "branch": "close2/jaguar:reach-local-devices-without-network",
+      "summary": "Reach local devices without a network.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-host-read-files-without-known-size",
+      "repo": "toitlang/pkg-host",
+      "pr": 110,
+      "branch": "close2/pkg-host:read-files-without-known-size",
+      "summary": "Read files that don't report their size.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-refresh-proxied-identity",
+      "repo": "toitlang/jaguar",
+      "pr": 729,
+      "branch": "close2/jaguar:refresh-proxied-identity",
+      "summary": "Notice when a proxied device gets a different firmware.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-release-flash-after-failed-upload",
+      "repo": "toitlang/jaguar",
+      "pr": 730,
+      "branch": "close2/jaguar:release-flash-after-failed-upload",
+      "summary": "Release the flash after an interrupted upload.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-remove-read-only-temporary-directories",
+      "repo": "toitlang/pkg-cli",
+      "pr": 124,
+      "branch": "close2/pkg-cli:remove-read-only-temporary-directories",
+      "summary": "Remove temporary directories with read-only content.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-support-long-cache-keys",
+      "repo": "toitlang/pkg-cli",
+      "pr": 125,
+      "branch": "close2/pkg-cli:support-long-cache-keys",
+      "summary": "Support long cache keys.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-ntp-support-times-after-2036",
+      "repo": "toitlang/pkg-ntp",
+      "pr": 13,
+      "branch": "close2/pkg-ntp:support-times-after-2036",
+      "summary": "Support times after the NTP counter wraps in 2036.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-tolerate-failing-broadcasts",
+      "repo": "toitlang/jaguar",
+      "pr": 731,
+      "branch": "close2/jaguar:tolerate-failing-broadcasts",
+      "summary": "Keep the HTTP server running if a broadcast fails.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-tolerate-invalid-intervals",
+      "repo": "toitlang/jaguar",
+      "pr": 732,
+      "branch": "close2/jaguar:tolerate-invalid-intervals",
+      "summary": "Keep the device running with an invalid container interval.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-use-parsed-default-values",
+      "repo": "toitlang/pkg-cli",
+      "pr": 126,
+      "branch": "close2/pkg-cli:use-parsed-default-values",
+      "summary": "Give commands the parsed default of file and pattern options.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "pkg-cli-write-config-atomically",
+      "repo": "toitlang/pkg-cli",
+      "pr": 127,
+      "branch": "close2/pkg-cli:write-config-atomically",
+      "summary": "Replace the configuration file atomically.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "jaguar-write-device-config-atomically",
+      "repo": "toitlang/jaguar",
+      "pr": 733,
+      "branch": "close2/jaguar:write-device-config-atomically",
+      "summary": "Write the configuration files atomically.",
+      "group": "packages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the package where it is used."
+      ]
+    },
+    {
+      "id": "limit-type-combinations",
+      "repo": "toitlang/toit",
+      "pr": 3598,
+      "branch": "close2/toit:limit-type-combinations",
+      "summary": "Limit the number of argument type combinations that the compiler analyzes per call with -O2.",
+      "group": "toit-sdk",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ]
     }
   ],
   "not_in_stack": [],
@@ -2478,7 +3234,7 @@
       "repo": "close2/toit-tls13",
       "branch": "main",
       "group": "packages",
-      "note": "#1 to #8 are merged into main (2026-12-23). Released as v0.4.0. Still to do: raise the constraint in nebenuhr (^0.3.0)."
+      "note": "#1 to #8 are merged into main (2026-12-23). Released as v0.4.0, which makes clients compile very slowly with -O2; fixed by #9 (to be released as v0.4.1). Then raise the constraint in https-server, https-client, cert-client and nebenuhr."
     },
     {
       "repo": "close2/toit-zygote",
