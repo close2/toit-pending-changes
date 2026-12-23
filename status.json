@@ -3167,6 +3167,30 @@
       "group": "toit-sdk"
     },
     {
+      "id": "definite-try-finally",
+      "repo": "toitlang/toit",
+      "pr": 3640,
+      "branch": "close2/toit:definite-try-finally",
+      "summary": "Track assignments through try/finally statements. Complete on its own, but a draft because it is the base of the feedback PR #3641. Not part of `pending/all`.",
+      "required_for": "`deferred` (toitlang/toit#3641)",
+      "on_merged": [
+        "Nothing. Programs that assign a final variable in a `try` and again in its `finally` now get an error."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "deferred",
+      "repo": "toitlang/toit",
+      "pr": 3641,
+      "branch": "close2/toit:deferred",
+      "summary": "Feedback PR (draft, not meant to be merged as it is): `deferred` statements for cleanup code. Not part of `pending/all`. Details and numbers: `docs/deferred.md`.",
+      "required_for": "nothing yet; wait for the answers of the maintainers",
+      "on_merged": [
+        "Optional: use `deferred` instead of `try`/`finally` with `critical-do --no-respect-deadline`. Rename variables and functions with the name `deferred`, which now yield a warning."
+      ],
+      "group": "toit-sdk"
+    },
+    {
       "id": "pkg-host-fix-close-in-canceled-task",
       "repo": "toitlang/pkg-host",
       "pr": 111,
@@ -3350,6 +3374,20 @@
         "Write a tutorial for the website, a release note, and a note in the documentation of gpio.Pin.",
         "Adjust to ESP-IDF 6.1.1 (toitlang/toit#3436), depending on what is merged first. It already works there.",
         "Split the PR into the firmware part and the compiler part."
+      ]
+    },
+    {
+      "id": "deferred-missing-parts",
+      "group": "toit-sdk",
+      "state": "open",
+      "summary": "Finish the `deferred` statement (toitlang/toit#3641). The PR lists these parts and offers to do them.",
+      "blocked_by": "Feedback on toitlang/toit#3641: whether the statement is wanted, its form and name, whether the cleanup is protected by default, and the time limits.",
+      "steps": [
+        "Write the documentation for the website and a release note.",
+        "Add the statement to the formatter branches.",
+        "Add the syntax highlighting to the editors.",
+        "Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first.",
+        "Use the statement in the core libraries where it makes sense."
       ]
     }
   ],

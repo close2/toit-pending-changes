@@ -196,6 +196,8 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3637](https://github.com/toitlang/toit/pull/3637) `fix-kqueue-control-pipe` | OPEN | - | Don't miss commands for the event thread on macOS. |
 | [toitlang/toit#3638](https://github.com/toitlang/toit/pull/3638) `failure-injection` | OPEN | - | Add flags that make allocations fail in debug builds. |
 | [toitlang/toit#3639](https://github.com/toitlang/toit/pull/3639) `sanitizer-build-types` | OPEN | - | Add build types for AddressSanitizer and ThreadSanitizer. |
+| [toitlang/toit#3640](https://github.com/toitlang/toit/pull/3640) `definite-try-finally` | OPEN | - | Track assignments through try/finally statements. Complete on its own, but a draft because it is the base of the feedback PR #3641. Not part of `pending/all`. |
+| [toitlang/toit#3641](https://github.com/toitlang/toit/pull/3641) `deferred` | OPEN | - | Feedback PR (draft, not meant to be merged as it is): `deferred` statements for cleanup code. Not part of `pending/all`. Details and numbers: `docs/deferred.md`. |
 
 ### Merged upstream, not released yet
 
@@ -253,6 +255,13 @@ Keep the workaround (if any) until a release contains the change; then do the st
   - Write a tutorial for the website, a release note, and a note in the documentation of gpio.Pin.
   - Adjust to ESP-IDF 6.1.1 (toitlang/toit#3436), depending on what is merged first. It already works there.
   - Split the PR into the firmware part and the compiler part.
+- **Task `deferred-missing-parts`** (open): Finish the `deferred` statement (toitlang/toit#3641). The PR lists these parts and offers to do them.
+  - Blocked by: Feedback on toitlang/toit#3641: whether the statement is wanted, its form and name, whether the cleanup is protected by default, and the time limits.
+  - Write the documentation for the website and a release note.
+  - Add the statement to the formatter branches.
+  - Add the syntax highlighting to the editors.
+  - Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first.
+  - Use the statement in the core libraries where it makes sense.
 
 ## ESP32 camera stack (esp32-cam package, esp32.dvp, demos)
 

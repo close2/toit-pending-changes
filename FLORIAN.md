@@ -26,6 +26,7 @@ What we would like you to look at, and what we would like to know. You don't nee
 | Q5 | TCP/IP stack: `accept` returns null after `close`. #3451 changes the interface so that it throws. Which one do you want? | [#3629](https://github.com/toitlang/toit/pull/3629), [#3451](https://github.com/toitlang/toit/pull/3451) |
 | Q6 | A 6 KB stack for the scheduler threads is enough (the most we measured is 4.1 KB), but saves only about 4 KB of RAM. We would only use it in an envelope for little memory. Do you want such a variant in `toitlang/envelopes`? | - |
 | Q7 | Running Toit code on the ULP of the ESP32: do you want this in Toit at all? If so: is a pass in the compiler (about 2,300 lines) the right place, is the API right, and should it be a separate envelope or the standard firmware? | [#3618](https://github.com/toitlang/toit/pull/3618), [details](docs/ulp.md) |
+| Q8 | A `deferred` statement for cleanup code: do you want this in Toit? If so: are the form and the name right, should the cleanup be protected from timeouts and cancellation by default, and are the time limits worth it? | [#3641](https://github.com/toitlang/toit/pull/3641), [details](docs/deferred.md) |
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 
@@ -59,6 +60,30 @@ ulp.spawn --period=(Duration --ms=5)::
 - We would do the missing parts (envelope, CI, documentation, smaller PRs) if you want the feature.
 
 All numbers, tests, limits and alternatives: [`docs/ulp.md`](docs/ulp.md).
+
+## Cleanup code with `deferred`
+
+[#3641](https://github.com/toitlang/toit/pull/3641) is a draft that asks for your opinion (Q8), not for a merge. The cleanup is next to the code that needs it, and runs when the surrounding block is left:
+
+```toit
+connection := connect
+deferred --timeout-ms=500: connection.close
+```
+
+- **Safer than `finally`:** timeouts and cancellation of the task don't interrupt the cleanup. In a `finally`, this needs `critical-do --no-respect-deadline`.
+- **It works**, on the host and on an ESP32. The VM doesn't change.
+
+| On an ESP32, per use | Added time | Stack in the cleanup | Code |
+|---|---|---|---|
+| `finally` with `critical-do` | 12.2 µs | 96 bytes | about 40 bytes |
+| `deferred` | 12.7 µs | 104 bytes | about 40 bytes |
+| `finally` with `critical-do` and `with-timeout` | 39.9 µs | 208 bytes | about 63 bytes |
+| `deferred --timeout-ms` | 33.3 µs | 112 bytes | about 48 bytes |
+
+- We would do the missing parts (documentation, formatter, syntax highlighting, using it in the core libraries) if you want the feature. We can also port it to your refactoring of the frontend (#3304 to #3314).
+- [#3640](https://github.com/toitlang/toit/pull/3640) is the base, and useful without `deferred`: the compiler rejects correct programs that initialize a variable in a `try`. We can mark it as ready.
+
+All numbers, design decisions, tests and alternatives: [`docs/deferred.md`](docs/deferred.md).
 
 ## Ready to merge, low risk
 

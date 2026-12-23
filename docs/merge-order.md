@@ -21,6 +21,7 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3524 | toitlang/toit#3525 | contains its commits |
 | toitlang/toit#3560 | toitlang/toit#3561 | contains its commits |
 | toitlang/toit#3542 | toitlang/toit#3543 | otherwise NaN and infinity are read back as strings |
+| toitlang/toit#3640 | toitlang/toit#3641 | contains its commit |
 | close2/toit-tls13#1 | close2/toit-tls13#2 | targets its branch |
 
 ## Conflicts
@@ -38,6 +39,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3438, toitlang/toit#3494 | conflict in `rmt_esp32.cc`: use the version of #3494 |
 | toitlang/toit#3437, toitlang/toit#3493 | conflict in `gpio_esp32.cc`: keep both changes |
 | toitlang/toit#3618, toitlang/toit#3436 (also #3437, #3493) | conflict in `gpio_esp32.cc`: use `make_config` of #3618. #3437 also conflicts in `primitive.h`: keep both modules |
+| toitlang/toit#3641 (partly also #3640), toitlang/toit#3304 to #3314 | the refactoring of the frontend changes the same functions in `resolver_method.cc`, `definite.cc` and `type_check.cc`: port #3641 to it |
 | toitlang/toit#3469, toitlang/toit#3478 | conflict in `system/flash/registry.toit`: call `erase_`, then create the reservation, then adjust the hole |
 | toitlang/toit#3469, toitlang/toit#3530 | conflict in `heap.h` and `os.cc`: keep both flags. `Interpreter::gc` must only wait and use the reserve for the system process when the allocation failure isn't recoverable |
 | toitlang/toit#3471, toitlang/toit#3483 | conflict in `tcp.toit`: keep the `try`/`finally` of #3471 with the error mapping of #3483 inside |

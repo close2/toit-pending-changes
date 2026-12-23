@@ -8,6 +8,7 @@ Tracks changes to Toit (and Toit packages) that are written but not yet merged o
 * [`docs/assembling.md`](docs/assembling.md): the branches that combine all open changes (`pending/all`, `pending/nebenuhr`, ...), how to check them out, update them (`tools/assemble.py`) and resolve the known merge conflicts.
 * [`docs/merge-order.md`](docs/merge-order.md): which open PRs depend on or conflict with each other.
 * [`docs/ulp.md`](docs/ulp.md): Toit code on the ULP of the ESP32 (toitlang/toit#3618): numbers, tests, limits and alternatives.
+* [`docs/deferred.md`](docs/deferred.md): the `deferred` statement (toitlang/toit#3641): design, numbers, tests and alternatives.
 * [`docs/firmware.md`](docs/firmware.md): build and flash the custom firmware.
 * [`docs/migration.md`](docs/migration.md): how to bring a project onto the custom stack, and back to official releases.
 * [`AGENTS.md`](AGENTS.md): instructions for coding agents working in other repositories.
