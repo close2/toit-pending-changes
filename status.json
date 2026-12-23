@@ -3705,6 +3705,78 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "fix-ble-failed-connects",
+      "repo": "toitlang/toit",
+      "pr": 3665,
+      "branch": "close2/toit:fix-ble-failed-connects",
+      "summary": "BLE on the ESP32: the second connect after a timeout restarted the device",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-ble-out-of-memory",
+      "repo": "toitlang/toit",
+      "pr": 3666,
+      "branch": "close2/toit:fix-ble-out-of-memory",
+      "summary": "BLE on the ESP32: opening it without enough memory hung forever",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-ble-request-handler-leak",
+      "repo": "toitlang/toit",
+      "pr": 3667,
+      "branch": "close2/toit:fix-ble-request-handler-leak",
+      "summary": "BLE on the ESP32: each finished request handler leaked 170 bytes",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "compact-unread-ble-values",
+      "repo": "toitlang/toit",
+      "pr": 3668,
+      "branch": "close2/toit:compact-unread-ble-values",
+      "summary": "BLE on the ESP32: reads hung after ten unread notifications",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "dont-cache-bucket-ids",
+      "repo": "toitlang/toit",
+      "pr": 3669,
+      "branch": "close2/toit:dont-cache-bucket-ids",
+      "summary": "Storage: each key that was used cost 55 bytes of the system process",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "cancel-failed-rpcs",
+      "repo": "toitlang/toit",
+      "pr": 3670,
+      "branch": "close2/toit:cancel-failed-rpcs",
+      "summary": "Resources stayed open if the client ran out of memory during a service call",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

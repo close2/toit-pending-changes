@@ -222,6 +222,12 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3662](https://github.com/toitlang/toit/pull/3662) `fix-ethernet-dns` | OPEN | - | Ethernet ignored the DNS servers of the network |
 | [toitlang/toit#3663](https://github.com/toitlang/toit/pull/3663) `fix-ethernet-blocking-connect` | OPEN | - | Connecting Ethernet without a cable blocked the process for 4 s (needs a test with a real PHY) |
 | [toitlang/toit#3664](https://github.com/toitlang/toit/pull/3664) `fix-wide-spi-registers` | OPEN | - | Reads of SPI registers with addresses of 2 or more bytes returned garbage |
+| [toitlang/toit#3665](https://github.com/toitlang/toit/pull/3665) `fix-ble-failed-connects` | OPEN | - | BLE on the ESP32: the second connect after a timeout restarted the device |
+| [toitlang/toit#3666](https://github.com/toitlang/toit/pull/3666) `fix-ble-out-of-memory` | OPEN | - | BLE on the ESP32: opening it without enough memory hung forever |
+| [toitlang/toit#3667](https://github.com/toitlang/toit/pull/3667) `fix-ble-request-handler-leak` | OPEN | - | BLE on the ESP32: each finished request handler leaked 170 bytes |
+| [toitlang/toit#3668](https://github.com/toitlang/toit/pull/3668) `compact-unread-ble-values` | OPEN | - | BLE on the ESP32: reads hung after ten unread notifications |
+| [toitlang/toit#3669](https://github.com/toitlang/toit/pull/3669) `dont-cache-bucket-ids` | OPEN | - | Storage: each key that was used cost 55 bytes of the system process |
+| [toitlang/toit#3670](https://github.com/toitlang/toit/pull/3670) `cancel-failed-rpcs` | OPEN | - | Resources stayed open if the client ran out of memory during a service call |
 
 ### Merged upstream, not released yet
 
