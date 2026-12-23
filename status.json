@@ -2913,6 +2913,114 @@
         "Build or use a firmware with the ULP (`CONFIG_ULP_COPROC_ENABLED`, `CONFIG_ULP_COPROC_TYPE_FSM`, `CONFIG_ULP_COPROC_RESERVE_MEM=2048`), or the `esp32-ulp` envelope once it exists."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "fix-constant-global-order",
+      "repo": "toitlang/toit",
+      "pr": 3619,
+      "branch": "close2/toit:fix-constant-global-order",
+      "summary": "Fix globals that are initialized with constants declared later.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-captured-parameters",
+      "repo": "toitlang/toit",
+      "pr": 3620,
+      "branch": "close2/toit:fix-captured-parameters",
+      "summary": "Box captured parameters of blocks and lambdas.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-loop-intrinsic-types",
+      "repo": "toitlang/toit",
+      "pr": 3621,
+      "branch": "close2/toit:fix-loop-intrinsic-types",
+      "summary": "Keep code after loops whose block never returns.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-recursive-throwing-blocks",
+      "repo": "toitlang/toit",
+      "pr": 3622,
+      "branch": "close2/toit:fix-recursive-throwing-blocks",
+      "summary": "Analyze recursive calls whose block never returns.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-mixin-constructor-captures",
+      "repo": "toitlang/toit",
+      "pr": 3623,
+      "branch": "close2/toit:fix-mixin-constructor-captures",
+      "summary": "Fix captured variables in constructors of mixins.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-argument-evaluation-order",
+      "repo": "toitlang/toit",
+      "pr": 3624,
+      "branch": "close2/toit:fix-argument-evaluation-order",
+      "summary": "Evaluate variable arguments before later arguments.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-definite-assignment",
+      "repo": "toitlang/toit",
+      "pr": 3625,
+      "branch": "close2/toit:fix-definite-assignment",
+      "summary": "Ignore ended paths when checking definite assignments.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-attached-named-no",
+      "repo": "toitlang/toit",
+      "pr": 3626,
+      "branch": "close2/toit:fix-attached-named-no",
+      "summary": "Report an error for '--no-' attached to an expression.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-large-interpolations",
+      "repo": "toitlang/toit",
+      "pr": 3627,
+      "branch": "close2/toit:fix-large-interpolations",
+      "summary": "Support string interpolations with many expressions.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],
