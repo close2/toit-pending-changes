@@ -5145,6 +5145,18 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "ec618-allocator-fixes",
+      "repo": "toitlang/toit",
+      "pr": 3705,
+      "branch": "close2/toit:ec618-allocator-fixes",
+      "summary": "EC618: shrink allocations when the memory is full, correct owner after growing, clear memory without the lock. Same fixes as esp-idf#143 and #144",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

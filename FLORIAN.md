@@ -183,7 +183,7 @@ New on 2026-12-24, most important first:
 - **[#3695](https://github.com/toitlang/toit/pull/3695):** lists with more than 500 elements can be stored in buckets, and sent to services.
 - **[#3704](https://github.com/toitlang/toit/pull/3704), your decision:** a second `net.open` now finds the Ethernet provider if the first one was too early. The first one still fails with "wifi ssid not provided". Should `net.open` wait? That would slow down programs that use WiFi, so for now the documentation points to `ethernet.open`.
 - **[#3692](https://github.com/toitlang/toit/pull/3692), [#3693](https://github.com/toitlang/toit/pull/3693), BLE:** wrong values after an abandoned read, and a discovery that never ends. Both were tested on boards.
-- **Allocator:** [esp-idf#143](https://github.com/toitware/esp-idf/pull/143) (making an allocation smaller fails when the memory is full) and [esp-idf#144](https://github.com/toitware/esp-idf/pull/144) (clearing memory with interrupts disabled).
+- **Allocator:** [esp-idf#143](https://github.com/toitware/esp-idf/pull/143) (making an allocation smaller fails when the memory is full) and [esp-idf#144](https://github.com/toitware/esp-idf/pull/144) (clearing memory with interrupts disabled). [#3705](https://github.com/toitlang/toit/pull/3705) is the same for the EC618's copy.
 - **[toit-m5stack-core2#16](https://github.com/toitware/toit-m5stack-core2/pull/16):** the battery of 390 mAh is charged with 1320 mA. Please look at this one soon if you have such a device.
 
 `tcpip-rebased` also needs [#3586](https://github.com/toitlang/toit/pull/3586): without it, the compiler crashes for `tcpip-dhcp-test` with `-O2`.

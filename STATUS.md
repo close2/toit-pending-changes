@@ -264,6 +264,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3699](https://github.com/toitlang/toit/pull/3699) `toit-reserve-page-for-system-heap` | OPEN | - | Keep a whole page for the heap of the system process (fewer restarts when an application uses up its memory) |
 | [toitware/esp-idf#143](https://github.com/toitware/esp-idf/pull/143) `esp-idf-cmpctmalloc-shrink` | OPEN | - | Shrink allocations when no memory is left |
 | [toitware/esp-idf#144](https://github.com/toitware/esp-idf/pull/144) `esp-idf-cmpctmalloc-clear-unlocked` | OPEN | - | Clear new allocations outside of the critical section |
+| [toitlang/toit#3705](https://github.com/toitlang/toit/pull/3705) `ec618-allocator-fixes` | OPEN | - | EC618: shrink allocations when the memory is full, correct owner after growing, clear memory without the lock. Same fixes as esp-idf#143 and #144 |
 
 ### Merged upstream, not released yet
 
