@@ -254,6 +254,16 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3693](https://github.com/toitlang/toit/pull/3693) `fix-ble-discovery-hang` | OPEN | - | BLE: discover-characteristics no longer hangs if the connection ends |
 | [toitlang/toit#3694](https://github.com/toitlang/toit/pull/3694) `toit-fix-toitdoc-examples` | OPEN | - | Correct examples in the toitdocs |
 | [toitlang/toit#3695](https://github.com/toitlang/toit/pull/3695) `fix-encode-large-lists` | OPEN | - | Store and send lists with more than 500 elements and maps with more than 250 entries |
+| [toitlang/toit#3700](https://github.com/toitlang/toit/pull/3700) `toit-clear-decode-errors` | OPEN | - | Accept messages with line breaks in 'toit decode' |
+| [toitlang/toit#3701](https://github.com/toitlang/toit/pull/3701) `toit-clear-firmware-errors` | OPEN | - | Print error messages instead of stack traces in the firmware tool |
+| [toitlang/toit#3702](https://github.com/toitlang/toit/pull/3702) `toit-clear-json-errors` | OPEN | - | Say that the JSON is incomplete if it ends too early |
+| [toitlang/toit#3703](https://github.com/toitlang/toit/pull/3703) `toit-clear-registry-errors` | OPEN | - | Report registries that can't be downloaded as normal errors |
+| [toitlang/toit#3704](https://github.com/toitlang/toit/pull/3704) `toit-fix-net-open-after-failure` | OPEN | - | Look for a better network service after net.open failed |
+| [toitlang/toit#3697](https://github.com/toitlang/toit/pull/3697) `toit-check-global-initializers` | OPEN | - | Check the initializers of typed globals (wrong memory accesses with -O2) |
+| [toitlang/toit#3698](https://github.com/toitlang/toit/pull/3698) `toit-fix-proxied-closed-sockets` | OPEN | - | Report closed sockets of network services properly |
+| [toitlang/toit#3699](https://github.com/toitlang/toit/pull/3699) `toit-reserve-page-for-system-heap` | OPEN | - | Keep a whole page for the heap of the system process (fewer restarts when an application uses up its memory) |
+| [toitware/esp-idf#143](https://github.com/toitware/esp-idf/pull/143) `esp-idf-cmpctmalloc-shrink` | OPEN | - | Shrink allocations when no memory is left |
+| [toitware/esp-idf#144](https://github.com/toitware/esp-idf/pull/144) `esp-idf-cmpctmalloc-clear-unlocked` | OPEN | - | Clear new allocations outside of the critical section |
 
 ### Merged upstream, not released yet
 
@@ -559,6 +569,20 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/toit-sensors#20](https://github.com/toitware/toit-sensors/pull/20) `toit-sensors-fix-readme-example` | OPEN (REVIEW_REQUIRED) | - | Install the provider in the README example |
 | [toitware/web-docs#608](https://github.com/toitware/web-docs/pull/608) `web-docs-fix-language-guide-mistakes` | OPEN (REVIEW_REQUIRED) | - | Fix mistakes in the language guide and the peripheral pages |
 | [toitware/web-docs#609](https://github.com/toitware/web-docs/pull/609) `web-docs-fix-tutorial-programs` | OPEN (REVIEW_REQUIRED) | - | Fix the programs of the tutorials |
+| [toitware/toit-ble-hid#2](https://github.com/toitware/toit-ble-hid/pull/2) `toit-ble-hid-fix-stuck-keys` | OPEN | - | Don't leave keys pressed when typing is interrupted |
+| [floitsch/toit-discord#13](https://github.com/floitsch/toit-discord/pull/13) `toit-discord-fix-guild-create-and-typing` | OPEN | - | Fix the event for new guilds, and the typing indicator |
+| [floitsch/toit-discord#14](https://github.com/floitsch/toit-discord/pull/14) `toit-discord-fix-reconnect-loop` | OPEN | - | Fix reconnecting to the gateway |
+| [toitware/toit-es8388#6](https://github.com/toitware/toit-es8388/pull/6) `toit-es8388-fix-dac-power-down` | OPEN (REVIEW_REQUIRED) | - | Power down the DAC, and fix gains with half a dB |
+| [toitware/toit-m5stack-core2#16](https://github.com/toitware/toit-m5stack-core2/pull/16) `toit-m5stack-core2-fix-charge-current` | OPEN | - | Charge the battery with 100mA instead of 1320mA |
+| [toit-pkg/toit-oauth#13](https://github.com/toit-pkg/toit-oauth/pull/13) `toit-oauth-fix-expired-token` | OPEN | - | Let the user log in again if the token can't be refreshed |
+| [toit-pkg/toit-oauth#14](https://github.com/toit-pkg/toit-oauth/pull/14) `toit-oauth-fix-login-errors` | OPEN | - | Report errors of the login to the caller |
+| [toit-pkg/toit-oauth#15](https://github.com/toit-pkg/toit-oauth/pull/15) `toit-oauth-fix-token-requests` | OPEN | - | Send token requests as POST requests with a form |
+| [toitware/toit-png-tools#43](https://github.com/toitware/toit-png-tools/pull/43) `toit-png-tools-fix-corrupt-images` | OPEN (REVIEW_REQUIRED) | - | Decode and encode PNGs without a second task |
+| [toitware/toit-png-tools#44](https://github.com/toitware/toit-png-tools/pull/44) `toit-png-tools-fix-random-access-lines` | OPEN (REVIEW_REQUIRED) | - | Fix random access to lines that don't start a block |
+| [toitware/toit-r46ca01#11](https://github.com/toitware/toit-r46ca01/pull/11) `toit-r46ca01-fix-missing-sensor` | OPEN | - | Detect a missing temperature sensor |
+| [floitsch/toit-simple-config#7](https://github.com/floitsch/toit-simple-config/pull/7) `toit-simple-config-fix-numbers-in-lists` | OPEN | - | Convert the numbers in lists, too |
+| [floitsch/toit-telegram#6](https://github.com/floitsch/toit-telegram/pull/6) `toit-telegram-fix-channel-post` | OPEN | - | Fix the string of a channel post |
+| [toitware/ubx-message#19](https://github.com/toitware/ubx-message/pull/19) `ubx-message-fix-config-messages` | OPEN | - | Fix the bits of the configuration messages |
 
 ### Merged upstream, not released yet
 

@@ -4857,6 +4857,294 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-clear-decode-errors",
+      "repo": "toitlang/toit",
+      "pr": 3700,
+      "branch": "close2/toit:clear-decode-errors",
+      "summary": "Accept messages with line breaks in 'toit decode'",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-clear-firmware-errors",
+      "repo": "toitlang/toit",
+      "pr": 3701,
+      "branch": "close2/toit:clear-firmware-errors",
+      "summary": "Print error messages instead of stack traces in the firmware tool",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-clear-json-errors",
+      "repo": "toitlang/toit",
+      "pr": 3702,
+      "branch": "close2/toit:clear-json-errors",
+      "summary": "Say that the JSON is incomplete if it ends too early",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-clear-registry-errors",
+      "repo": "toitlang/toit",
+      "pr": 3703,
+      "branch": "close2/toit:clear-registry-errors",
+      "summary": "Report registries that can't be downloaded as normal errors",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-net-open-after-failure",
+      "repo": "toitlang/toit",
+      "pr": 3704,
+      "branch": "close2/toit:fix-net-open-after-failure",
+      "summary": "Look for a better network service after net.open failed",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-ble-hid-fix-stuck-keys",
+      "repo": "toitware/toit-ble-hid",
+      "pr": 2,
+      "branch": "close2/toit-ble-hid:fix-stuck-keys",
+      "summary": "Don't leave keys pressed when typing is interrupted",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-discord-fix-guild-create-and-typing",
+      "repo": "floitsch/toit-discord",
+      "pr": 13,
+      "branch": "close2/toit-discord:fix-guild-create-and-typing",
+      "summary": "Fix the event for new guilds, and the typing indicator",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-discord-fix-reconnect-loop",
+      "repo": "floitsch/toit-discord",
+      "pr": 14,
+      "branch": "close2/toit-discord:fix-reconnect-loop",
+      "summary": "Fix reconnecting to the gateway",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-es8388-fix-dac-power-down",
+      "repo": "toitware/toit-es8388",
+      "pr": 6,
+      "branch": "close2/toit-es8388:fix-dac-power-down",
+      "summary": "Power down the DAC, and fix gains with half a dB",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-m5stack-core2-fix-charge-current",
+      "repo": "toitware/toit-m5stack-core2",
+      "pr": 16,
+      "branch": "close2/toit-m5stack-core2:fix-charge-current",
+      "summary": "Charge the battery with 100mA instead of 1320mA",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-oauth-fix-expired-token",
+      "repo": "toit-pkg/toit-oauth",
+      "pr": 13,
+      "branch": "close2/toit-oauth:fix-expired-token",
+      "summary": "Let the user log in again if the token can't be refreshed",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-oauth-fix-login-errors",
+      "repo": "toit-pkg/toit-oauth",
+      "pr": 14,
+      "branch": "close2/toit-oauth:fix-login-errors",
+      "summary": "Report errors of the login to the caller",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-oauth-fix-token-requests",
+      "repo": "toit-pkg/toit-oauth",
+      "pr": 15,
+      "branch": "close2/toit-oauth:fix-token-requests",
+      "summary": "Send token requests as POST requests with a form",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-png-tools-fix-corrupt-images",
+      "repo": "toitware/toit-png-tools",
+      "pr": 43,
+      "branch": "close2/toit-png-tools:fix-corrupt-images",
+      "summary": "Decode and encode PNGs without a second task",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-png-tools-fix-random-access-lines",
+      "repo": "toitware/toit-png-tools",
+      "pr": 44,
+      "branch": "close2/toit-png-tools:fix-random-access-lines",
+      "summary": "Fix random access to lines that don't start a block",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-r46ca01-fix-missing-sensor",
+      "repo": "toitware/toit-r46ca01",
+      "pr": 11,
+      "branch": "close2/toit-r46ca01:fix-missing-sensor",
+      "summary": "Detect a missing temperature sensor",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-simple-config-fix-numbers-in-lists",
+      "repo": "floitsch/toit-simple-config",
+      "pr": 7,
+      "branch": "close2/toit-simple-config:fix-numbers-in-lists",
+      "summary": "Convert the numbers in lists, too",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-telegram-fix-channel-post",
+      "repo": "floitsch/toit-telegram",
+      "pr": 6,
+      "branch": "close2/toit-telegram:fix-channel-post",
+      "summary": "Fix the string of a channel post",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "ubx-message-fix-config-messages",
+      "repo": "toitware/ubx-message",
+      "pr": 19,
+      "branch": "close2/ubx-message:fix-config-messages",
+      "summary": "Fix the bits of the configuration messages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-check-global-initializers",
+      "repo": "toitlang/toit",
+      "pr": 3697,
+      "branch": "close2/toit:check-global-initializers",
+      "summary": "Check the initializers of typed globals (wrong memory accesses with -O2)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-proxied-closed-sockets",
+      "repo": "toitlang/toit",
+      "pr": 3698,
+      "branch": "close2/toit:fix-proxied-closed-sockets",
+      "summary": "Report closed sockets of network services properly",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-reserve-page-for-system-heap",
+      "repo": "toitlang/toit",
+      "pr": 3699,
+      "branch": "close2/toit:reserve-page-for-system-heap",
+      "summary": "Keep a whole page for the heap of the system process (fewer restarts when an application uses up its memory)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "esp-idf-cmpctmalloc-shrink",
+      "repo": "toitware/esp-idf",
+      "pr": 143,
+      "branch": "close2/esp-idf:cmpctmalloc-shrink",
+      "summary": "Shrink allocations when no memory is left",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "esp-idf-cmpctmalloc-clear-unlocked",
+      "repo": "toitware/esp-idf",
+      "pr": 144,
+      "branch": "close2/esp-idf:cmpctmalloc-clear-unlocked",
+      "summary": "Clear new allocations outside of the critical section",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

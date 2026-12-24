@@ -174,6 +174,20 @@ New on 2026-12-24, from the first audit of these repositories. Each fix has a te
 
 Six of the Artemis PRs conflict with your open stack: #1267, #1271, #1272, #1274, #1275, #1276. Tell us which should go first; we adapt ours if you prefer.
 
+## Newest fixes in the SDK
+
+New on 2026-12-24, most important first:
+
+- **[#3697](https://github.com/toitlang/toit/pull/3697), compiler:** the initial value of a global with a type isn't checked. With `-O1` and `-O2`, the program then reads and writes behind the object, without an error. It can make programs fail that had a wrong type without noticing.
+- **[#3699](https://github.com/toitlang/toit/pull/3699), memory:** an application that uses up its memory could still restart the ESP32, also with #3530. In QEMU, 5 of 6 runs restarted before, and 0 of 6 after.
+- **[#3695](https://github.com/toitlang/toit/pull/3695):** lists with more than 500 elements can be stored in buckets, and sent to services.
+- **[#3704](https://github.com/toitlang/toit/pull/3704), your decision:** a second `net.open` now finds the Ethernet provider if the first one was too early. The first one still fails with "wifi ssid not provided". Should `net.open` wait? That would slow down programs that use WiFi, so for now the documentation points to `ethernet.open`.
+- **[#3692](https://github.com/toitlang/toit/pull/3692), [#3693](https://github.com/toitlang/toit/pull/3693), BLE:** wrong values after an abandoned read, and a discovery that never ends. Both were tested on boards.
+- **Allocator:** [esp-idf#143](https://github.com/toitware/esp-idf/pull/143) (making an allocation smaller fails when the memory is full) and [esp-idf#144](https://github.com/toitware/esp-idf/pull/144) (clearing memory with interrupts disabled).
+- **[toit-m5stack-core2#16](https://github.com/toitware/toit-m5stack-core2/pull/16):** the battery of 390 mAh is charged with 1320 mA. Please look at this one soon if you have such a device.
+
+`tcpip-rebased` also needs [#3586](https://github.com/toitlang/toit/pull/3586): without it, the compiler crashes for `tcpip-dhcp-test` with `-O2`.
+
 ## Documentation
 
 New on 2026-12-24. We compiled all code blocks of docs.toit.io, of the toitdocs and of the READMEs, and ran those that run without hardware. Only text and example programs change, so these are easy to merge: [web-docs#608](https://github.com/toitware/web-docs/pull/608) (language guide), [web-docs#609](https://github.com/toitware/web-docs/pull/609) (tutorials; for example, one lost connection broke the chat for all users), [toit#3694](https://github.com/toitlang/toit/pull/3694) (toitdocs), and small README fixes in [pkg-cli#128](https://github.com/toitlang/pkg-cli/pull/128), [toit-supabase#35](https://github.com/toitware/toit-supabase/pull/35), [toit-resistance-to-temperature#7](https://github.com/toitware/toit-resistance-to-temperature/pull/7), [toit-si7006#11](https://github.com/toitware/toit-si7006/pull/11), [toit-cat24c32#5](https://github.com/toitware/toit-cat24c32/pull/5) and [toit-sensors#20](https://github.com/toitware/toit-sensors/pull/20).
