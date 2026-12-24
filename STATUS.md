@@ -229,6 +229,13 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3669](https://github.com/toitlang/toit/pull/3669) `dont-cache-bucket-ids` | OPEN | - | Storage: each key that was used cost 55 bytes of the system process |
 | [toitlang/toit#3670](https://github.com/toitlang/toit/pull/3670) `cancel-failed-rpcs` | OPEN | - | Resources stayed open if the client ran out of memory during a service call |
 | [toitlang/toit#3671](https://github.com/toitlang/toit/pull/3671) `esp32-hot-functions` | OPEN | - | ESP32: keep the hot functions of the VM together in flash (faster allocations, GC and messages; no RAM) |
+| [toitlang/toit#3672](https://github.com/toitlang/toit/pull/3672) `fix-toitdoc-paths` | OPEN | - | Generate documentation for non-ASCII and similar paths |
+| [toitlang/toit#3673](https://github.com/toitlang/toit/pull/3673) `fix-windows-file-paths` | OPEN | - | Fix long paths and replacing renames on Windows |
+| [toitlang/toit#3674](https://github.com/toitlang/toit/pull/3674) `fix-windows-tcp-connect` | OPEN | - | Don't block the VM while connecting on Windows |
+| [toitlang/toit#3675](https://github.com/toitlang/toit/pull/3675) `fix-windows-failed-writes` | OPEN | - | Don't hang after a failed write on Windows |
+| [toitlang/toit#3676](https://github.com/toitlang/toit/pull/3676) `fix-windows-stdio-pipes` | OPEN | - | Fix piped standard streams on Windows |
+| [toitlang/toit#3677](https://github.com/toitlang/toit/pull/3677) `fix-windows-inherited-sockets` | OPEN | - | Don't let subprocesses inherit sockets on Windows |
+| [toitlang/toit#3678](https://github.com/toitlang/toit/pull/3678) `font-dont-copy-literals` | OPEN | - | Use the data of font literals in flash directly |
 
 ### Merged upstream, not released yet
 
@@ -293,6 +300,14 @@ Keep the workaround (if any) until a release contains the change; then do the st
   - Add the syntax highlighting to the editors.
   - Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first.
   - Use the statement in the core libraries where it makes sense.
+- **Task `statemachine-missing-parts`** (open): Finish the `statemachine` syntax. It is implemented and tested on the host, but not published yet: there is no PR. Not part of `pending/all`. Details and numbers: `docs/statemachine.md`.
+  - Blocked by: Feedback of the maintainer: whether Toit should have the syntax at all, its form and names (Q15 in `FLORIAN.md`).
+  - Publish the branch, and open a draft PR that asks for feedback.
+  - Measure heap, time and size on an ESP32.
+  - Reduce the number of methods that are generated for each machine.
+  - Write the documentation for the website and a release note.
+  - Add the syntax to the formatter branches and the editors.
+  - Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first.
 
 ## ESP32 camera stack (esp32-cam package, esp32.dvp, demos)
 
@@ -474,6 +489,28 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/toit-provision#29](https://github.com/toitware/toit-provision/pull/29) `toit-provision-provision-survive-bad-requests` | OPEN (REVIEW_REQUIRED) | - | A bad request doesn't terminate the program |
 | [toitware/toit-supabase#34](https://github.com/toitware/toit-supabase/pull/34) `toit-supabase-supabase-keep-session-when-offline` | OPEN (REVIEW_REQUIRED) | - | Stay signed in if refreshing the token fails while offline |
 | [pkarsy/toit-ds3231#5](https://github.com/pkarsy/toit-ds3231/pull/5) `toit-ds3231-ds3231-fix-battery-backed-sqw` | OPEN | - | Fix the battery-backed square wave |
+| [toitware/toit-bme68x#9](https://github.com/toitware/toit-bme68x/pull/9) `toit-bme68x-bme68x-recover-from-errors` | OPEN | - | Recover if the sensor doesn't respond |
+| [toit-pkg/toit-bmx280#3](https://github.com/toit-pkg/toit-bmx280/pull/3) `toit-bmx280-bmx280-close-without-sensor` | OPEN | - | Release the bus if the sensor doesn't respond anymore |
+| [toitware/toit-cat24c32#4](https://github.com/toitware/toit-cat24c32/pull/4) `toit-cat24c32-cat24c32-fix-addresses` | OPEN | - | Fix the address checks, and the hang when the EEPROM doesn't answer |
+| [toitware/toit-e-paper#30](https://github.com/toitware/toit-e-paper/pull/30) `toit-e-paper-e-paper-refresh-three-color` | OPEN (REVIEW_REQUIRED) | - | Refresh three-color and four-gray displays |
+| [milkmansson/toit-ina3221#4](https://github.com/milkmansson/toit-ina3221/pull/4) `toit-ina3221-ina3221-fix-conversion-time` | OPEN | - | Fix the bus conversion time and the critical alert limit |
+| [toit-pkg/toit-lora#10](https://github.com/toit-pkg/toit-lora/pull/10) `toit-lora-lora-fix-receive-and-transmit` | OPEN | - | Fix receiving after corrupt packets, and failed transmissions |
+| [toit-pkg/toit-lora#11](https://github.com/toit-pkg/toit-lora/pull/11) `toit-lora-lora-wake-sx1262-from-sleep` | OPEN | - | Wake the SX1262 up after sleep |
+| [toit-pkg/toit-lora#12](https://github.com/toit-pkg/toit-lora/pull/12) `toit-lora-lorawan-fix-downlinks` | OPEN | - | Fix LoRaWAN downlinks |
+| [milkmansson/toit-mpu6050#3](https://github.com/milkmansson/toit-mpu6050/pull/3) `toit-mpu6050-mpu6050-fix-negative-values` | OPEN | - | Fix negative values, the FIFO and the DMP setup |
+| [toitware/toit-msa311#4](https://github.com/toitware/toit-msa311/pull/4) `toit-msa311-msa311-enable-axes` | OPEN | - | Enable the axes instead of disabling them |
+| [toitware/toit-openai#9](https://github.com/toitware/toit-openai/pull/9) `toit-openai-openai-fix-logprobs` | OPEN (REVIEW_REQUIRED) | - | Fix completions with `logprobs` |
+| [toitware/toit-pixel-display#115](https://github.com/toitware/toit-pixel-display/pull/115) `toit-pixel-display-pixel-display-fix-bitmap-orientation` | OPEN (REVIEW_REQUIRED) | - | Respect the orientation of bitmaps on all canvases |
+| [toitware/toit-pixel-display#116](https://github.com/toitware/toit-pixel-display/pull/116) `toit-pixel-display-pixel-display-fix-borders` | OPEN (REVIEW_REQUIRED) | - | Fix shadows on 1-bit displays, and other errors of elements |
+| [toitware/toit-pixel-display#117](https://github.com/toitware/toit-pixel-display/pull/117) `toit-pixel-display-pixel-display-fix-png-color` | OPEN (REVIEW_REQUIRED) | - | Fix the color of PNG images on displays that aren't true-color |
+| [toitware/toit-pixel-display#118](https://github.com/toitware/toit-pixel-display/pull/118) `toit-pixel-display-pixel-display-fix-slider` | OPEN (REVIEW_REQUIRED) | - | Fix sliders that draw outside their area or throw |
+| [toitware/toit-semver#14](https://github.com/toitware/toit-semver/pull/14) `toit-semver-semver-fix-with-and-large-identifiers` | OPEN | - | Fix `with --pre-release` and large identifiers |
+| [toitware/toit-sensors#19](https://github.com/toitware/toit-sensors/pull/19) `toit-sensors-sensors-fix-failed-open` | OPEN (REVIEW_REQUIRED) | - | Handle sensors that can't be opened |
+| [toitware/toit-si7006#10](https://github.com/toitware/toit-si7006/pull/10) `toit-si7006-si7006-fix-endless-wait` | OPEN | - | Don't wait forever for a measurement |
+| [toitware/sts3x-driver#10](https://github.com/toitware/sts3x-driver/pull/10) `sts3x-driver-sts3x-close-without-sensor` | OPEN | - | Release the bus if the sensor doesn't respond anymore |
+| [toitlang/pkg-tar#32](https://github.com/toitlang/pkg-tar/pull/32) `pkg-tar-tar-read-other-formats` | OPEN (REVIEW_REQUIRED) | - | Read ustar and PAX archives and detect invalid ones |
+| [toitlang/pkg-tr#4](https://github.com/toitlang/pkg-tr/pull/4) `pkg-tr-tr-fix-empty-string` | OPEN | - | Fix empty input and replacing only non-ASCII characters |
+| [toitware/toit-vcnl4040#18](https://github.com/toitware/toit-vcnl4040/pull/18) `toit-vcnl4040-vcnl4040-fix-trigger-and-white-channel` | OPEN | - | Fix the active force trigger and the white channel bits |
 
 ### Merged upstream, not released yet
 

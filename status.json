@@ -3921,6 +3921,354 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "fix-toitdoc-paths",
+      "repo": "toitlang/toit",
+      "pr": 3672,
+      "branch": "close2/toit:fix-toitdoc-paths",
+      "summary": "Generate documentation for non-ASCII and similar paths",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-windows-file-paths",
+      "repo": "toitlang/toit",
+      "pr": 3673,
+      "branch": "close2/toit:fix-windows-file-paths",
+      "summary": "Fix long paths and replacing renames on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-windows-tcp-connect",
+      "repo": "toitlang/toit",
+      "pr": 3674,
+      "branch": "close2/toit:fix-windows-tcp-connect",
+      "summary": "Don't block the VM while connecting on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-windows-failed-writes",
+      "repo": "toitlang/toit",
+      "pr": 3675,
+      "branch": "close2/toit:fix-windows-failed-writes",
+      "summary": "Don't hang after a failed write on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-windows-stdio-pipes",
+      "repo": "toitlang/toit",
+      "pr": 3676,
+      "branch": "close2/toit:fix-windows-stdio-pipes",
+      "summary": "Fix piped standard streams on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-windows-inherited-sockets",
+      "repo": "toitlang/toit",
+      "pr": 3677,
+      "branch": "close2/toit:fix-windows-inherited-sockets",
+      "summary": "Don't let subprocesses inherit sockets on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "font-dont-copy-literals",
+      "repo": "toitlang/toit",
+      "pr": 3678,
+      "branch": "close2/toit:font-dont-copy-literals",
+      "summary": "Use the data of font literals in flash directly",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-bme68x-bme68x-recover-from-errors",
+      "repo": "toitware/toit-bme68x",
+      "pr": 9,
+      "branch": "close2/toit-bme68x:bme68x-recover-from-errors",
+      "summary": "Recover if the sensor doesn't respond",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-bmx280-bmx280-close-without-sensor",
+      "repo": "toit-pkg/toit-bmx280",
+      "pr": 3,
+      "branch": "close2/toit-bmx280:bmx280-close-without-sensor",
+      "summary": "Release the bus if the sensor doesn't respond anymore",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-cat24c32-cat24c32-fix-addresses",
+      "repo": "toitware/toit-cat24c32",
+      "pr": 4,
+      "branch": "close2/toit-cat24c32:cat24c32-fix-addresses",
+      "summary": "Fix the address checks, and the hang when the EEPROM doesn't answer",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-e-paper-e-paper-refresh-three-color",
+      "repo": "toitware/toit-e-paper",
+      "pr": 30,
+      "branch": "close2/toit-e-paper:e-paper-refresh-three-color",
+      "summary": "Refresh three-color and four-gray displays",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-ina3221-ina3221-fix-conversion-time",
+      "repo": "milkmansson/toit-ina3221",
+      "pr": 4,
+      "branch": "close2/toit-ina3221:ina3221-fix-conversion-time",
+      "summary": "Fix the bus conversion time and the critical alert limit",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-lora-lora-fix-receive-and-transmit",
+      "repo": "toit-pkg/toit-lora",
+      "pr": 10,
+      "branch": "close2/toit-lora:lora-fix-receive-and-transmit",
+      "summary": "Fix receiving after corrupt packets, and failed transmissions",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-lora-lora-wake-sx1262-from-sleep",
+      "repo": "toit-pkg/toit-lora",
+      "pr": 11,
+      "branch": "close2/toit-lora:lora-wake-sx1262-from-sleep",
+      "summary": "Wake the SX1262 up after sleep",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-lora-lorawan-fix-downlinks",
+      "repo": "toit-pkg/toit-lora",
+      "pr": 12,
+      "branch": "close2/toit-lora:lorawan-fix-downlinks",
+      "summary": "Fix LoRaWAN downlinks",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-mpu6050-mpu6050-fix-negative-values",
+      "repo": "milkmansson/toit-mpu6050",
+      "pr": 3,
+      "branch": "close2/toit-mpu6050:mpu6050-fix-negative-values",
+      "summary": "Fix negative values, the FIFO and the DMP setup",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-msa311-msa311-enable-axes",
+      "repo": "toitware/toit-msa311",
+      "pr": 4,
+      "branch": "close2/toit-msa311:msa311-enable-axes",
+      "summary": "Enable the axes instead of disabling them",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-openai-openai-fix-logprobs",
+      "repo": "toitware/toit-openai",
+      "pr": 9,
+      "branch": "close2/toit-openai:openai-fix-logprobs",
+      "summary": "Fix completions with `logprobs`",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-pixel-display-pixel-display-fix-bitmap-orientation",
+      "repo": "toitware/toit-pixel-display",
+      "pr": 115,
+      "branch": "close2/toit-pixel-display:pixel-display-fix-bitmap-orientation",
+      "summary": "Respect the orientation of bitmaps on all canvases",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-pixel-display-pixel-display-fix-borders",
+      "repo": "toitware/toit-pixel-display",
+      "pr": 116,
+      "branch": "close2/toit-pixel-display:pixel-display-fix-borders",
+      "summary": "Fix shadows on 1-bit displays, and other errors of elements",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-pixel-display-pixel-display-fix-png-color",
+      "repo": "toitware/toit-pixel-display",
+      "pr": 117,
+      "branch": "close2/toit-pixel-display:pixel-display-fix-png-color",
+      "summary": "Fix the color of PNG images on displays that aren't true-color",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-pixel-display-pixel-display-fix-slider",
+      "repo": "toitware/toit-pixel-display",
+      "pr": 118,
+      "branch": "close2/toit-pixel-display:pixel-display-fix-slider",
+      "summary": "Fix sliders that draw outside their area or throw",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-semver-semver-fix-with-and-large-identifiers",
+      "repo": "toitware/toit-semver",
+      "pr": 14,
+      "branch": "close2/toit-semver:semver-fix-with-and-large-identifiers",
+      "summary": "Fix `with --pre-release` and large identifiers",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-sensors-sensors-fix-failed-open",
+      "repo": "toitware/toit-sensors",
+      "pr": 19,
+      "branch": "close2/toit-sensors:sensors-fix-failed-open",
+      "summary": "Handle sensors that can't be opened",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-si7006-si7006-fix-endless-wait",
+      "repo": "toitware/toit-si7006",
+      "pr": 10,
+      "branch": "close2/toit-si7006:si7006-fix-endless-wait",
+      "summary": "Don't wait forever for a measurement",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "sts3x-driver-sts3x-close-without-sensor",
+      "repo": "toitware/sts3x-driver",
+      "pr": 10,
+      "branch": "close2/sts3x-driver:sts3x-close-without-sensor",
+      "summary": "Release the bus if the sensor doesn't respond anymore",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-tar-tar-read-other-formats",
+      "repo": "toitlang/pkg-tar",
+      "pr": 32,
+      "branch": "close2/pkg-tar:tar-read-other-formats",
+      "summary": "Read ustar and PAX archives and detect invalid ones",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-tr-tr-fix-empty-string",
+      "repo": "toitlang/pkg-tr",
+      "pr": 4,
+      "branch": "close2/pkg-tr:tr-fix-empty-string",
+      "summary": "Fix empty input and replacing only non-ASCII characters",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-vcnl4040-vcnl4040-fix-trigger-and-white-channel",
+      "repo": "toitware/toit-vcnl4040",
+      "pr": 18,
+      "branch": "close2/toit-vcnl4040:vcnl4040-fix-trigger-and-white-channel",
+      "summary": "Fix the active force trigger and the white channel bits",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],
@@ -4108,6 +4456,21 @@
         "Add the syntax highlighting to the editors.",
         "Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first.",
         "Use the statement in the core libraries where it makes sense."
+      ]
+    },
+    {
+      "id": "statemachine-missing-parts",
+      "group": "toit-sdk",
+      "state": "open",
+      "summary": "Finish the `statemachine` syntax. It is implemented and tested on the host, but not published yet: there is no PR. Not part of `pending/all`. Details and numbers: `docs/statemachine.md`.",
+      "blocked_by": "Feedback of the maintainer: whether Toit should have the syntax at all, its form and names (Q15 in `FLORIAN.md`).",
+      "steps": [
+        "Publish the branch, and open a draft PR that asks for feedback.",
+        "Measure heap, time and size on an ESP32.",
+        "Reduce the number of methods that are generated for each machine.",
+        "Write the documentation for the website and a release note.",
+        "Add the syntax to the formatter branches and the editors.",
+        "Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first."
       ]
     }
   ],

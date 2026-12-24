@@ -17,6 +17,9 @@ What we would like you to look at, and what we would like to know. You don't nee
 | [#3656](https://github.com/toitlang/toit/pull/3656), [#3655](https://github.com/toitlang/toit/pull/3655) | Accesses to the wrong field in classes with more than 256 fields; crashes with code after endless loops at `-O2`. |
 | [mqtt#129](https://github.com/toitware/mqtt/pull/129) | The released MQTT client ends permanently if the connection breaks in the middle of a message. #130 to #134 fix more hangs of the released client. If the rewrite is released soon, they aren't needed. |
 | [toit-protobuf#40](https://github.com/toitware/toit-protobuf/pull/40), [#41](https://github.com/toitware/toit-protobuf/pull/41) | Messages with unknown fields, maps, or members of a `oneof` with the default value were read or written incorrectly, without an error. |
+| [#3673](https://github.com/toitlang/toit/pull/3673) | Windows: writing to a path of 260 characters or more can overwrite an unrelated file. Tested on Windows 11. |
+| [#3674](https://github.com/toitlang/toit/pull/3674) | Windows: connecting to a host that doesn't answer stops all tasks for 21 seconds. Tested on Windows 11. |
+| [#3678](https://github.com/toitlang/toit/pull/3678) | Fonts and icons from packages were copied to RAM, 1 to 30 KB for each font. |
 | [jaguar#734](https://github.com/toitlang/jaguar/pull/734) | `jag firmware update` has failed for every ESP32-C3 and ESP32-C6 since v1.72.0. |
 | [jaguar#736](https://github.com/toitlang/jaguar/pull/736) | `jag setup sdk <directory>` deletes everything in that directory without asking. |
 | [#3598](https://github.com/toitlang/toit/pull/3598) | `-O2` could take more than 25 minutes for programs with calls that have many arguments. |
@@ -39,6 +42,7 @@ What we would like you to look at, and what we would like to know. You don't nee
 | Q12 | `install-common-trusted-roots` doesn't include the roots of `api.stripe.com`, `api.met.no`, `opendata.dwd.de` and `api.energidataservice.dk`. Each root costs 0.6 to 1.5 KB of flash. Shall we add them? | [toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67) |
 | Q13 | Camera support (your request [#218](https://github.com/toitlang/toit/issues/218)): do you want `esp32.dvp` in Toit? If so: is the API right, should it be in the standard firmware (about 9 KB of flash) or only in envelopes with PSRAM, and should the package `esp32-cam` move to `toitlang`? | [#3437](https://github.com/toitlang/toit/pull/3437), [details](docs/camera.md) |
 | Q14 | Do you have an ESP32 board with Ethernet, for example an Olimex ESP32-POE, and could you test two fixes on it? We don't have one. | [#3663](https://github.com/toitlang/toit/pull/3663), [#3662](https://github.com/toitlang/toit/pull/3662) |
+| Q15 | A syntax for state machines: do you want this in Toit? If so: are the form and the names right, and is about 8 KB of code for a machine like the DHCP client acceptable? | [details](docs/statemachine.md) |
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 
@@ -96,6 +100,41 @@ deferred --timeout-ms=500: connection.close
 - [#3640](https://github.com/toitlang/toit/pull/3640) is the base, and useful without `deferred`: the compiler rejects correct programs that initialize a variable in a `try`. We can mark it as ready.
 
 All numbers, design decisions, tests and alternatives: [`docs/deferred.md`](docs/deferred.md).
+
+## State machines with `statemachine`
+
+You said that drivers with protocols would benefit, that new syntax is fine, and that clean code matters most. So we designed a syntax, and implemented it to see whether it works (Q15). There is no PR yet.
+
+```toit
+statemachine Door:
+  open -> none: throw "NOT_ALLOWED"   // The events, and what happens by default.
+  close -> none:
+
+  initial state closed:
+    open: become opened Time.now
+
+  state opened since/Time:            // Only exists while the door is open.
+    enter: light_.on
+    leave: light_.off                 // However the state is left.
+    close: become closed
+```
+
+From the outside, it is a normal class. It handles one event at a time, as a monitor does. A state can have a `run:` with code that takes time. It has its own task, which is canceled when the state is left. The other states don't need a task, and there are no lambdas.
+
+We rewrote the DHCP client of `tcpip-rebased` with it. In 160 random runs, it behaves exactly like the original:
+
+| | Original | `statemachine` |
+|---|---|---|
+| Lines / characters | 181 / 6,446 | 184 / 5,382 |
+| Heap with a lease | 553 bytes | 625 bytes |
+| Program for 32-bit devices | 109.8 KB | 118.3 KB |
+
+- **The size of the code is the main cost:** 8.4 KB for this program, of which 2.2 KB are only needed once. We may be able to reduce it.
+- **It is a large change:** about 3,000 lines in the compiler and the core library. The VM doesn't change.
+- **Not checked yet:** everything on an ESP32. The heap and the sizes are from the host.
+- **MQTT** wouldn't become much simpler. Most of its complexity isn't in the states.
+
+All rules, numbers, tests and open questions: [`docs/statemachine.md`](docs/statemachine.md).
 
 ## Cameras on the ESP32 (`esp32.dvp`)
 
