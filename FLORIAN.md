@@ -213,6 +213,15 @@ New on 2026-12-24, most important first:
 
 We also opened 48 PRs in packages of other authors, mostly drivers with wrong values. They need nothing from you; the list is in [STATUS.md](STATUS.md).
 
+## Editors and toitdoc
+
+New on 2026-12-24, tested with VS Code on Linux:
+
+- **[ide-tools#298](https://github.com/toitware/ide-tools/pull/298), please look at this first:** VS Code can freeze for seconds to minutes when you press Enter after a line with block parameters. The fix is one regular expression.
+- [ide-tools#299](https://github.com/toitware/ide-tools/pull/299): Run, Watch and Flash fail with spaces in paths and quotes in Wi-Fi names (also fixes [#187](https://github.com/toitware/ide-tools/issues/187)). [ide-tools#300](https://github.com/toitware/ide-tools/pull/300): language servers that are never stopped or don't start again. [ide-tools#301](https://github.com/toitware/ide-tools/pull/301): Vim.
+- [ide-tools#297](https://github.com/toitware/ide-tools/pull/297): valid code was highlighted wrongly. The copies are [web-toitdocs#346](https://github.com/toitware/web-toitdocs/pull/346) and [npm-packages#42](https://github.com/toitware/npm-packages/pull/42); merge them afterwards.
+- [web-toitdocs#345](https://github.com/toitware/web-toitdocs/pull/345): one of six search results for methods led to the wrong place. [web-toitdocs#344](https://github.com/toitware/web-toitdocs/pull/344): missing documentation.
+
 ## Documentation
 
 New on 2026-12-24. We compiled all code blocks of docs.toit.io, of the toitdocs and of the READMEs, and ran those that run without hardware. Only text and example programs change, so these are easy to merge: [web-docs#608](https://github.com/toitware/web-docs/pull/608) (language guide), [web-docs#609](https://github.com/toitware/web-docs/pull/609) (tutorials; for example, one lost connection broke the chat for all users), [toit#3694](https://github.com/toitlang/toit/pull/3694) (toitdocs), and small README fixes in [pkg-cli#128](https://github.com/toitlang/pkg-cli/pull/128), [toit-supabase#35](https://github.com/toitware/toit-supabase/pull/35), [toit-resistance-to-temperature#7](https://github.com/toitware/toit-resistance-to-temperature/pull/7), [toit-si7006#11](https://github.com/toitware/toit-si7006/pull/11), [toit-cat24c32#5](https://github.com/toitware/toit-cat24c32/pull/5) and [toit-sensors#20](https://github.com/toitware/toit-sensors/pull/20).

@@ -46,6 +46,7 @@ independent of the ones for master.
 | toitlang/toit#3734 | toitlang/toit#3561 | otherwise the new test of #3561 fails on Windows |
 | toitware/mqtt#119 | toitware/mqtt#130, toitware/mqtt#132 | contain its commits |
 | kasperl/toit-zygote#5 | kasperl/toit-zygote#6 | contains its commits |
+| toitware/ide-tools#297 | toitware/web-toitdocs#346, toitware/npm-packages#42 | copies of its highlighting |
 | toitlang/toit#3713 | toitlang/toit#3739 | contains its commits |
 | toitlang/toit#3670 | toitlang/toit#3740 | contains its commits |
 | toitware/cellular#54 | toitware/cellular#62 | contains its commits |

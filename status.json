@@ -6621,6 +6621,114 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "ide-tools-fix-highlighting",
+      "repo": "toitware/ide-tools",
+      "pr": 297,
+      "branch": "close2/ide-tools:fix-highlighting",
+      "summary": "Fix the syntax highlighting of valid programs",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "ide-tools-fix-indentation-freeze",
+      "repo": "toitware/ide-tools",
+      "pr": 298,
+      "branch": "close2/ide-tools:fix-indentation-freeze",
+      "summary": "Fix freezes when pressing enter after block parameters",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "ide-tools-fix-jaguar-commands",
+      "repo": "toitware/ide-tools",
+      "pr": 299,
+      "branch": "close2/ide-tools:fix-jaguar-commands",
+      "summary": "Run Jaguar commands without a shell",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "ide-tools-fix-language-server-clients",
+      "repo": "toitware/ide-tools",
+      "pr": 300,
+      "branch": "close2/ide-tools:fix-language-server-clients",
+      "summary": "Fix start and stop of the language servers",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "ide-tools-update-vim-syntax",
+      "repo": "toitware/ide-tools",
+      "pr": 301,
+      "branch": "close2/ide-tools:update-vim-syntax",
+      "summary": "Update the Vim syntax and the README",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "npm-packages-update-toit-mode",
+      "repo": "toitware/npm-packages",
+      "pr": 42,
+      "branch": "close2/npm-packages:update-toit-mode",
+      "summary": "Update the syntax coloring for Toit in the code block",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "web-toitdocs-fix-missing-documentation",
+      "repo": "toitware/web-toitdocs",
+      "pr": 344,
+      "branch": "close2/web-toitdocs:fix-missing-documentation",
+      "summary": "Show documentation that was missing or in the wrong place",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "web-toitdocs-fix-search-links",
+      "repo": "toitware/web-toitdocs",
+      "pr": 345,
+      "branch": "close2/web-toitdocs:fix-search-links",
+      "summary": "Link search results to the right methods",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "web-toitdocs-update-toit-mode",
+      "repo": "toitware/web-toitdocs",
+      "pr": 346,
+      "branch": "close2/web-toitdocs:update-toit-mode",
+      "summary": "Update the syntax highlighting for Toit code",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],
