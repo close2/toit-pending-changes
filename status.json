@@ -4833,6 +4833,18 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "fix-encode-large-lists",
+      "repo": "toitlang/toit",
+      "pr": 3695,
+      "branch": "close2/toit:fix-encode-large-lists",
+      "summary": "Store and send lists with more than 500 elements and maps with more than 250 entries",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

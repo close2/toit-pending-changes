@@ -252,6 +252,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3692](https://github.com/toitlang/toit/pull/3692) `fix-ble-abandoned-read` | OPEN | - | BLE: the next read no longer gets the answer of an abandoned one |
 | [toitlang/toit#3693](https://github.com/toitlang/toit/pull/3693) `fix-ble-discovery-hang` | OPEN | - | BLE: discover-characteristics no longer hangs if the connection ends |
 | [toitlang/toit#3694](https://github.com/toitlang/toit/pull/3694) `toit-fix-toitdoc-examples` | OPEN | - | Correct examples in the toitdocs |
+| [toitlang/toit#3695](https://github.com/toitlang/toit/pull/3695) `fix-encode-large-lists` | OPEN | - | Store and send lists with more than 500 elements and maps with more than 250 entries |
 
 ### Merged upstream, not released yet
 

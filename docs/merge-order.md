@@ -37,6 +37,7 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3629, toitlang/toit#3630 | toitlang/toit#3688 to #3691 | contain their commits; all are for the branch `tcpip-rebased` |
 | toitlang/toit#3689 | toitlang/toit#3690, toitlang/toit#3691 | contain its commit |
 | toitlang/toit#3687 | toitlang/toit#3692 | contains its commit |
+| toitlang/toit#3590 | toitlang/toit#3695 | contains its commit |
 | toitlang/envelopes#117 | toitlang/envelopes#118 | contains its commit |
 | toitware/toit-cert-roots#66 | toitware/toit-cert-roots#67 | contains its commits |
 | close2/toit-tls13#1 | close2/toit-tls13#2 | targets its branch |
