@@ -4725,6 +4725,114 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "pkg-cli-fix-readme-examples",
+      "repo": "toitlang/pkg-cli",
+      "pr": 128,
+      "branch": "close2/pkg-cli:fix-readme-examples",
+      "summary": "Use the current UI functions in the README",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-supabase-fix-readme-example",
+      "repo": "toitware/toit-supabase",
+      "pr": 35,
+      "branch": "close2/toit-supabase:fix-readme-example",
+      "summary": "Fix the example in the README",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-resistance-to-temperature-fix-readme-example",
+      "repo": "toitware/toit-resistance-to-temperature",
+      "pr": 7,
+      "branch": "close2/toit-resistance-to-temperature:fix-readme-example",
+      "summary": "Import the right library in the README example",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-si7006-fix-readme-example",
+      "repo": "toitware/toit-si7006",
+      "pr": 11,
+      "branch": "close2/toit-si7006:fix-readme-example",
+      "summary": "Remove an undefined variable from the README example",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-cat24c32-fix-readme-example",
+      "repo": "toitware/toit-cat24c32",
+      "pr": 5,
+      "branch": "close2/toit-cat24c32:fix-readme-example",
+      "summary": "Add the missing comma to the README example",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-sensors-fix-readme-example",
+      "repo": "toitware/toit-sensors",
+      "pr": 20,
+      "branch": "close2/toit-sensors:fix-readme-example",
+      "summary": "Install the provider in the README example",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "web-docs-fix-language-guide-mistakes",
+      "repo": "toitware/web-docs",
+      "pr": 608,
+      "branch": "close2/web-docs:fix-language-guide-mistakes",
+      "summary": "Fix mistakes in the language guide and the peripheral pages",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "web-docs-fix-tutorial-programs",
+      "repo": "toitware/web-docs",
+      "pr": 609,
+      "branch": "close2/web-docs:fix-tutorial-programs",
+      "summary": "Fix the programs of the tutorials",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-fix-toitdoc-examples",
+      "repo": "toitlang/toit",
+      "pr": 3694,
+      "branch": "close2/toit:fix-toitdoc-examples",
+      "summary": "Correct examples in the toitdocs",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

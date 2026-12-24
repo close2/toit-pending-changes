@@ -251,6 +251,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3691](https://github.com/toitlang/toit/pull/3691) `tcpip-deferred-answers` | OPEN | - | TCP/IP stack in Toit: waiting reads and writes don't hold a task |
 | [toitlang/toit#3692](https://github.com/toitlang/toit/pull/3692) `fix-ble-abandoned-read` | OPEN | - | BLE: the next read no longer gets the answer of an abandoned one |
 | [toitlang/toit#3693](https://github.com/toitlang/toit/pull/3693) `fix-ble-discovery-hang` | OPEN | - | BLE: discover-characteristics no longer hangs if the connection ends |
+| [toitlang/toit#3694](https://github.com/toitlang/toit/pull/3694) `toit-fix-toitdoc-examples` | OPEN | - | Correct examples in the toitdocs |
 
 ### Merged upstream, not released yet
 
@@ -549,6 +550,14 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/artemis#1275](https://github.com/toitware/artemis/pull/1275) `artemis-keep-devices-of-concurrent-commands` | OPEN (REVIEW_REQUIRED) | - | Keep changes to the devices file while adding devices |
 | [toitware/artemis#1276](https://github.com/toitware/artemis/pull/1276) `artemis-rename-group-without-force` | OPEN (REVIEW_REQUIRED) | - | Rename a group without needing --force |
 | [toitware/artemis#1277](https://github.com/toitware/artemis/pull/1277) `artemis-extract-image-with-partition-table` | OPEN (REVIEW_REQUIRED) | - | Use the partition table of the pod for extracted images |
+| [toitlang/pkg-cli#128](https://github.com/toitlang/pkg-cli/pull/128) `pkg-cli-fix-readme-examples` | OPEN | - | Use the current UI functions in the README |
+| [toitware/toit-supabase#35](https://github.com/toitware/toit-supabase/pull/35) `toit-supabase-fix-readme-example` | OPEN (REVIEW_REQUIRED) | - | Fix the example in the README |
+| [toitware/toit-resistance-to-temperature#7](https://github.com/toitware/toit-resistance-to-temperature/pull/7) `toit-resistance-to-temperature-fix-readme-example` | OPEN | - | Import the right library in the README example |
+| [toitware/toit-si7006#11](https://github.com/toitware/toit-si7006/pull/11) `toit-si7006-fix-readme-example` | OPEN | - | Remove an undefined variable from the README example |
+| [toitware/toit-cat24c32#5](https://github.com/toitware/toit-cat24c32/pull/5) `toit-cat24c32-fix-readme-example` | OPEN | - | Add the missing comma to the README example |
+| [toitware/toit-sensors#20](https://github.com/toitware/toit-sensors/pull/20) `toit-sensors-fix-readme-example` | OPEN (REVIEW_REQUIRED) | - | Install the provider in the README example |
+| [toitware/web-docs#608](https://github.com/toitware/web-docs/pull/608) `web-docs-fix-language-guide-mistakes` | OPEN (REVIEW_REQUIRED) | - | Fix mistakes in the language guide and the peripheral pages |
+| [toitware/web-docs#609](https://github.com/toitware/web-docs/pull/609) `web-docs-fix-tutorial-programs` | OPEN (REVIEW_REQUIRED) | - | Fix the programs of the tutorials |
 
 ### Merged upstream, not released yet
 
