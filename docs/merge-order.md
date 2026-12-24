@@ -117,3 +117,6 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3715, toitlang/toit#3718 | conflict in `dns-lookup-multi`: convert the host to lower case, and check for `.local` and `.local.` |
 | toitlang/jaguar#719, toitlang/jaguar#723 | conflict in `chanReader`: keep both changes |
 | toitlang/pkg-host#107, toitlang/pkg-host#111 | conflict in `backticks`: use the version of #107, and keep the change of `close` from #111 |
+| toitlang/toit#3436, toitlang/toit#3723 | conflict in the `sdkconfig` files: `CONFIG_MBEDTLS_ECP_RESTARTABLE` must stay off after the update, too. Regenerate the files from `sdkconfig.defaults` |
+| toitlang/toit#3436, toitlang/toit#3722 | conflict in `toit_config.h`: use the short file of #3436, and set `MBEDTLS_SSL_IN_CONTENT_LEN` to 16384 there |
+| toitlang/toit#3436, toitlang/toit#3721 | conflict in `primitive_crypto.cc`: use the version of #3436, and add the check that ChaCha20-Poly1305 keys have 32 bytes |
