@@ -5757,6 +5757,150 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "artemis-survive-missing-watchdog",
+      "repo": "toitware/artemis",
+      "pr": 1278,
+      "branch": "close2/artemis:survive-missing-watchdog",
+      "summary": "Fix the synchronization without watchdog and after being offline",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "cellular-close-refused-ublox-sockets",
+      "repo": "toitware/cellular",
+      "pr": 59,
+      "branch": "close2/cellular:close-refused-ublox-sockets",
+      "summary": "Close sockets of refused connections on u-blox SARA modems",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "cellular-fix-restart-with-running-sim800l",
+      "repo": "toitware/cellular",
+      "pr": 60,
+      "branch": "close2/cellular:fix-restart-with-running-sim800l",
+      "summary": "Keep a running SIM800L on when the program restarts",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "cellular-restore-cip-context",
+      "repo": "toitware/cellular",
+      "pr": 61,
+      "branch": "close2/cellular:restore-cip-context",
+      "summary": "Connect again after the network closed the context of SIMCom modems",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "sts3x-driver-wait-after-commands",
+      "repo": "toitware/sts3x-driver",
+      "pr": 11,
+      "branch": "close2/sts3x-driver:wait-after-commands",
+      "summary": "Wait 1 ms after each command",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-fix-ec618-extract-output",
+      "repo": "toitlang/toit",
+      "pr": 3719,
+      "branch": "close2/toit:fix-ec618-extract-output",
+      "summary": "Don't print the EC618 verification to the standard output",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-windows-com-ports-and-links",
+      "repo": "toitlang/toit",
+      "pr": 3720,
+      "branch": "close2/toit:fix-windows-com-ports-and-links",
+      "summary": "Fix serial ports above COM99 and absolute links on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-dhtxx-fix-negative-dht11-temperatures",
+      "repo": "toitware/toit-dhtxx",
+      "pr": 25,
+      "branch": "close2/toit-dhtxx:fix-negative-dht11-temperatures",
+      "summary": "Fix temperatures below zero of the DHT11 and DHT12",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-hx711-remove-furthest-outlier",
+      "repo": "toitware/toit-hx711",
+      "pr": 8,
+      "branch": "close2/toit-hx711:remove-furthest-outlier",
+      "summary": "Remove the furthest outlier in average-of-10",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-png-display-survive-failing-stream",
+      "repo": "toitware/toit-png-display",
+      "pr": 48,
+      "branch": "close2/toit-png-display:survive-failing-stream",
+      "summary": "Don't end the program when a PNG stream fails",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-watchdog-keep-replacement-watchdogs",
+      "repo": "toitware/toit-watchdog",
+      "pr": 19,
+      "branch": "close2/toit-watchdog:keep-replacement-watchdogs",
+      "summary": "Keep a new watchdog when an old one with the same ID is closed",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "ublox-gnss-driver-survive-i2c-errors",
+      "repo": "toitware/ublox-gnss-driver",
+      "pr": 24,
+      "branch": "close2/ublox-gnss-driver:survive-i2c-errors",
+      "summary": "Continue after I2C errors",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],

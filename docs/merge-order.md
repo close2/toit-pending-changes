@@ -40,6 +40,7 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3590 | toitlang/toit#3695 | contains its commit |
 | toitlang/toit#3530 | toitlang/toit#3699 | contains its commits |
 | toitlang/toit#3537 | toitlang/toit#3702 | contains its commits |
+| toitware/cellular#54 | toitware/cellular#59, toitware/cellular#61 | contain its commits |
 | toitlang/toit#3533 | toitlang/toit#3713 | contains its commits |
 | toitlang/toit#3562 | toitlang/toit#3715 | contains its commits |
 | toitlang/toit#3630 | toitlang/toit#3717 | contains its commits; for the branch `tcpip-rebased` |
@@ -78,6 +79,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3554, toitlang/toit#3714 | conflict in `pipe_posix.cc`: keep both, first `close(control_read)`, then the loop with `waitpid` |
 | toitlang/toit#3475, toitlang/toit#3631, toitlang/toit#3713 | conflict in `rpc/broker.toit`: keep the versions of #3475 and #3631, with the constant `TOO-MANY-REQUESTS-ERROR` instead of the text; run `ninja update_gold update_type_gold` |
 | davidlao2k/bmp180-driver#2, davidlao2k/bmp180-driver#3 | small conflict in `driver.toit`: keep both changes (#2 isn't ours) |
+| toitlang/toit#3715, toitlang/toit#3718 | conflict in `dns.toit`: `lower := host.to-ascii-lower`, then `if lower.ends-with ".local" or lower.ends-with ".local.":` |
 | toitlang/toit#3604, toitlang/toit#3707 | conflict in `compute-local-id` of `lock.toit`: choose the name as in #3707, and then call `to-valid-local-package-id_` of #3604 on the result |
 | toitlang/toit#3614, toitlang/toit#3616 | both add an include in `os_esp32.cc`: keep both |
 | toitware/artemis#1266, toitware/artemis#1269 | in `ContainerManager.uninstall`, put `pin-trigger-manager_.remove-job job` into the same `critical-do` as `remove_` |

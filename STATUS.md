@@ -278,6 +278,8 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3715](https://github.com/toitlang/toit/pull/3715) `toit-dns-trailing-dot-and-txt` | OPEN | - | DNS: TXT records with more than 255 bytes were cut; names with a trailing dot failed |
 | [toitlang/toit#3716](https://github.com/toitlang/toit/pull/3716) `toit-fix-equality-with-other-types` | OPEN | - | `==` of durations, times, sets and bignums threw for other types |
 | [toitlang/toit#3717](https://github.com/toitlang/toit/pull/3717) `toit-tcpip-dhcp-nak` | OPEN | - | tcpip-rebased: a refusing DHCP server led to a loop at network speed |
+| [toitlang/toit#3719](https://github.com/toitlang/toit/pull/3719) `toit-fix-ec618-extract-output` | OPEN | - | Don't print the EC618 verification to the standard output |
+| [toitlang/toit#3720](https://github.com/toitlang/toit/pull/3720) `toit-fix-windows-com-ports-and-links` | OPEN | - | Fix serial ports above COM99 and absolute links on Windows |
 
 ### Merged upstream, not released yet
 
@@ -634,6 +636,16 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [Informaticore/toit-ringbuffer#2](https://github.com/Informaticore/toit-ringbuffer/pull/2) `toit-ringbuffer-fix-std-deviation` | OPEN | - | Fix the standard deviation |
 | [Informaticore/toit-rv-3028-c7#1](https://github.com/Informaticore/toit-rv-3028-c7/pull/1) `toit-rv-3028-c7-fix-alarm-and-countdown` | OPEN | - | Fix alarms, countdown timers and several settings |
 | [harshkc03/toit-tm1637#1](https://github.com/harshkc03/toit-tm1637/pull/1) `toit-tm1637-fix-show-number` | OPEN | - | Fix compilation with current SDKs and show 0 |
+| [toitware/artemis#1278](https://github.com/toitware/artemis/pull/1278) `artemis-survive-missing-watchdog` | OPEN (REVIEW_REQUIRED) | - | Fix the synchronization without watchdog and after being offline |
+| [toitware/cellular#59](https://github.com/toitware/cellular/pull/59) `cellular-close-refused-ublox-sockets` | OPEN (REVIEW_REQUIRED) | - | Close sockets of refused connections on u-blox SARA modems |
+| [toitware/cellular#60](https://github.com/toitware/cellular/pull/60) `cellular-fix-restart-with-running-sim800l` | OPEN (REVIEW_REQUIRED) | - | Keep a running SIM800L on when the program restarts |
+| [toitware/cellular#61](https://github.com/toitware/cellular/pull/61) `cellular-restore-cip-context` | OPEN (REVIEW_REQUIRED) | - | Connect again after the network closed the context of SIMCom modems |
+| [toitware/sts3x-driver#11](https://github.com/toitware/sts3x-driver/pull/11) `sts3x-driver-wait-after-commands` | OPEN | - | Wait 1 ms after each command |
+| [toitware/toit-dhtxx#25](https://github.com/toitware/toit-dhtxx/pull/25) `toit-dhtxx-fix-negative-dht11-temperatures` | OPEN | - | Fix temperatures below zero of the DHT11 and DHT12 |
+| [toitware/toit-hx711#8](https://github.com/toitware/toit-hx711/pull/8) `toit-hx711-remove-furthest-outlier` | OPEN | - | Remove the furthest outlier in average-of-10 |
+| [toitware/toit-png-display#48](https://github.com/toitware/toit-png-display/pull/48) `toit-png-display-survive-failing-stream` | OPEN (REVIEW_REQUIRED) | - | Don't end the program when a PNG stream fails |
+| [toitware/toit-watchdog#19](https://github.com/toitware/toit-watchdog/pull/19) `toit-watchdog-keep-replacement-watchdogs` | OPEN (REVIEW_REQUIRED) | - | Keep a new watchdog when an old one with the same ID is closed |
+| [toitware/ublox-gnss-driver#24](https://github.com/toitware/ublox-gnss-driver/pull/24) `ublox-gnss-driver-survive-i2c-errors` | OPEN | - | Continue after I2C errors |
 
 ### Action needed (merged and released)
 

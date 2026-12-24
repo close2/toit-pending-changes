@@ -177,6 +177,8 @@ New on 2026-12-24, from the first audit of these repositories. Each fix has a te
 
 Six of the Artemis PRs conflict with your open stack: #1267, #1271, #1272, #1274, #1275, #1276. Tell us which should go first; we adapt ours if you prefer.
 
+New: [artemis#1278](https://github.com/toitware/artemis/pull/1278) (a device without a watchdog never left the safe mode), and for cellular [#61](https://github.com/toitware/cellular/pull/61) (SIM800L and Air780E: no connection works after the network ended the data connection), [#60](https://github.com/toitware/cellular/pull/60) (a restart of the ESP32 turned a running SIM800L off) and [#59](https://github.com/toitware/cellular/pull/59) (SARA-R4: refused connections use up all sockets). The ones for cellular were only tested with simulated modems.
+
 ## Newest fixes in the SDK
 
 New on 2026-12-24, most important first:
@@ -195,6 +197,8 @@ New on 2026-12-24, most important first:
 - **HTTP server:** it hung if a handler closed it ([pkg-http#192](https://github.com/toitlang/pkg-http/pull/192)), and answered with 500 for empty files ([pkg-http#193](https://github.com/toitlang/pkg-http/pull/193)).
 - **`tcpip-rebased`:** a refusing DHCP server led to a loop at network speed ([#3717](https://github.com/toitlang/toit/pull/3717)).
 - **Package manager:** packages on GitLab can't be installed ([#3709](https://github.com/toitlang/toit/pull/3709)). `toit pkg install` did nothing if the lock file has another hash ([#3706](https://github.com/toitlang/toit/pull/3706)) or if a constraint was changed in `package.yaml` ([#3711](https://github.com/toitlang/toit/pull/3711)), and the program was built with the old files. A pre-release of a new major version stopped everybody from installing the package ([#3708](https://github.com/toitlang/toit/pull/3708)). Damaged lock files get a clear message ([#3707](https://github.com/toitlang/toit/pull/3707)).
+- **Watchdog:** closing an old, stopped watchdog also removed the new one with the same ID, so a program that hangs wasn't restarted ([toit-watchdog#19](https://github.com/toitware/toit-watchdog/pull/19)).
+- **Windows:** serial ports above COM99, and usable results of `file.readlink` ([#3720](https://github.com/toitlang/toit/pull/3720)). **EC618:** `--output-format json` printed other lines, too ([#3719](https://github.com/toitlang/toit/pull/3719)).
 - **CI and releases:** "Re-run failed jobs" turned failed flaky tests green without running a test ([#3710](https://github.com/toitlang/toit/pull/3710)). Homebrew never got a release of Toit ([homebrew-toit#18](https://github.com/toitlang/homebrew-toit/pull/18)); **after merging it, please enable the workflow again**, since GitHub has disabled it. The signing action signs only the first of several files on Linux and macOS ([action-sign-server#29](https://github.com/toitlang/action-sign-server/pull/29)).
 - **[toit-m5stack-core2#16](https://github.com/toitware/toit-m5stack-core2/pull/16):** the battery of 390 mAh is charged with 1320 mA. Please look at this one soon if you have such a device.
 
