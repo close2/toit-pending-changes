@@ -222,6 +222,10 @@ New on 2026-12-24, tested with VS Code on Linux:
 - [ide-tools#297](https://github.com/toitware/ide-tools/pull/297): valid code was highlighted wrongly. The copies are [web-toitdocs#346](https://github.com/toitware/web-toitdocs/pull/346) and [npm-packages#42](https://github.com/toitware/npm-packages/pull/42); merge them afterwards.
 - [web-toitdocs#345](https://github.com/toitware/web-toitdocs/pull/345): one of six search results for methods led to the wrong place. [web-toitdocs#344](https://github.com/toitware/web-toitdocs/pull/344): missing documentation.
 
+## Package registry
+
+[toitware/tpkg#135](https://github.com/toitware/tpkg/pull/135) (server) and [toitlang/tpkg#62](https://github.com/toitlang/tpkg/pull/62) update go-git, go-billy and x/crypto, which have published security advisories. **After merging #135, please deploy the server again.** We didn't build the docker image, and tested nothing against pkg.toit.io.
+
 ## Documentation
 
 New on 2026-12-24. We compiled all code blocks of docs.toit.io, of the toitdocs and of the READMEs, and ran those that run without hardware. Only text and example programs change, so these are easy to merge: [web-docs#608](https://github.com/toitware/web-docs/pull/608) (language guide), [web-docs#609](https://github.com/toitware/web-docs/pull/609) (tutorials; for example, one lost connection broke the chat for all users), [toit#3694](https://github.com/toitlang/toit/pull/3694) (toitdocs), and small README fixes in [pkg-cli#128](https://github.com/toitlang/pkg-cli/pull/128), [toit-supabase#35](https://github.com/toitware/toit-supabase/pull/35), [toit-resistance-to-temperature#7](https://github.com/toitware/toit-resistance-to-temperature/pull/7), [toit-si7006#11](https://github.com/toitware/toit-si7006/pull/11), [toit-cat24c32#5](https://github.com/toitware/toit-cat24c32/pull/5) and [toit-sensors#20](https://github.com/toitware/toit-sensors/pull/20).

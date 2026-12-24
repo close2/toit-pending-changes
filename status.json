@@ -6729,6 +6729,30 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "tpkg-update-go-dependencies",
+      "repo": "toitware/tpkg",
+      "pr": 135,
+      "branch": "close2/tpkg:update-go-dependencies",
+      "summary": "Update go-git, go-billy and x/crypto",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toitlang-tpkg-update-go-dependencies",
+      "repo": "toitlang/tpkg",
+      "pr": 62,
+      "branch": "close2/toitlang-tpkg:update-go-dependencies",
+      "summary": "Update go-git, go-billy and x/crypto",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],
