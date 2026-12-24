@@ -6753,6 +6753,42 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "tpkg-fix-cross-device-toitdoc-move",
+      "repo": "toitware/tpkg",
+      "pr": 136,
+      "branch": "close2/tpkg:fix-cross-device-toitdoc-move",
+      "summary": "Fix the toitdoc cache move across file systems",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "tpkg-retry-concurrent-registration",
+      "repo": "toitware/tpkg",
+      "pr": 137,
+      "branch": "close2/tpkg:retry-concurrent-registration",
+      "summary": "Retry a package registration after a conflicting push",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "web-tpkg-show-missing-packages",
+      "repo": "toitware/web-tpkg",
+      "pr": 113,
+      "branch": "close2/web-tpkg:show-missing-packages",
+      "summary": "Show an error for unknown packages and failed requests",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],

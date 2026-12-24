@@ -264,7 +264,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3698](https://github.com/toitlang/toit/pull/3698) `toit-fix-proxied-closed-sockets` | OPEN | - | Report closed sockets of network services properly |
 | [toitlang/toit#3699](https://github.com/toitlang/toit/pull/3699) `toit-reserve-page-for-system-heap` | OPEN | - | Keep a whole page for the heap of the system process (fewer restarts when an application uses up its memory) |
 | [toitware/esp-idf#143](https://github.com/toitware/esp-idf/pull/143) `esp-idf-cmpctmalloc-shrink` | OPEN | - | Shrink allocations when no memory is left |
-| [toitware/esp-idf#144](https://github.com/toitware/esp-idf/pull/144) `esp-idf-cmpctmalloc-clear-unlocked` | OPEN | - | Clear new allocations outside of the critical section |
+| [toitware/esp-idf#144](https://github.com/toitware/esp-idf/pull/144) `esp-idf-cmpctmalloc-clear-unlocked` | unknown (HTTP 499: 499  (https://api.github.com/graphql)) | ? | Clear new allocations outside of the critical section |
 | [toitlang/toit#3705](https://github.com/toitlang/toit/pull/3705) `ec618-allocator-fixes` | OPEN | - | EC618: shrink allocations when the memory is full, correct owner after growing, clear memory without the lock. Same fixes as esp-idf#143 and #144 |
 | [toitlang/toit#3706](https://github.com/toitlang/toit/pull/3706) `toit-check-package-hashes` | OPEN | - | `toit pkg install` ignored a changed hash in the lock file and built the old files |
 | [toitlang/toit#3707](https://github.com/toitlang/toit/pull/3707) `toit-fix-pkg-install-corner-cases` | OPEN | - | Clear errors for damaged lock files; local packages that depend on the project; parallel first installs |
@@ -733,6 +733,9 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/web-toitdocs#346](https://github.com/toitware/web-toitdocs/pull/346) `web-toitdocs-update-toit-mode` | OPEN | - | Update the syntax highlighting for Toit code |
 | [toitware/tpkg#135](https://github.com/toitware/tpkg/pull/135) `tpkg-update-go-dependencies` | OPEN | - | Update go-git, go-billy and x/crypto |
 | [toitlang/tpkg#62](https://github.com/toitlang/tpkg/pull/62) `toitlang-tpkg-update-go-dependencies` | OPEN | - | Update go-git, go-billy and x/crypto |
+| [toitware/tpkg#136](https://github.com/toitware/tpkg/pull/136) `tpkg-fix-cross-device-toitdoc-move` | OPEN | - | Fix the toitdoc cache move across file systems |
+| [toitware/tpkg#137](https://github.com/toitware/tpkg/pull/137) `tpkg-retry-concurrent-registration` | OPEN | - | Retry a package registration after a conflicting push |
+| [toitware/web-tpkg#113](https://github.com/toitware/web-tpkg/pull/113) `web-tpkg-show-missing-packages` | OPEN | - | Show an error for unknown packages and failed requests |
 
 ### Action needed (merged and released)
 
