@@ -119,6 +119,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3561](https://github.com/toitlang/toit/pull/3561) `fix-dns-server-fallback` | OPEN | - | Try the next DNS server if one can't be reached. |
 | [toitlang/toit#3562](https://github.com/toitlang/toit/pull/3562) `fix-dns-decode-tolerance` | OPEN | - | Accept more valid DNS packets. |
 | [toitlang/toit#3563](https://github.com/toitlang/toit/pull/3563) `fix-dns-shared-cache-entry` | OPEN | - | Don't let callers modify the DNS cache. |
+| [toitlang/toit#3718](https://github.com/toitlang/toit/pull/3718) `fix-local-suffix-case` | OPEN | - | Use mDNS for `.local` names in any case. |
 | [toitlang/toit#3564](https://github.com/toitlang/toit/pull/3564) `fix-resolv-conf` | OPEN | - | Handle more variants of resolv.conf. |
 | [toitlang/toit#3565](https://github.com/toitlang/toit/pull/3565) `fix-esp32-stale-firmware-writer` | OPEN | - | Don't let an old firmware writer stop a newer one on the ESP32. |
 | [toitlang/toit#3566](https://github.com/toitlang/toit/pull/3566) `fix-espnow-blocked-tasks` | OPEN | - | Wake up tasks that wait for ESP-NOW when closing it. |

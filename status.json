@@ -1523,6 +1523,18 @@
       ]
     },
     {
+      "id": "fix-local-suffix-case",
+      "repo": "toitlang/toit",
+      "pr": 3718,
+      "branch": "close2/toit:fix-local-suffix-case",
+      "group": "toit-sdk",
+      "summary": "Use mDNS for `.local` names in any case.",
+      "required_for": "audit of toit-mdns of 2026-12-24; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers beyond using a release that contains it."
+      ]
+    },
+    {
       "id": "fix-resolv-conf",
       "repo": "toitlang/toit",
       "pr": 3564,
