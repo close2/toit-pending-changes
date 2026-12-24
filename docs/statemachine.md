@@ -78,7 +78,7 @@ Lines and characters are without comments, blank lines and the parsing of leases
 
 **The size of the code is the main cost.** This program is 8.4 KB larger. About 2.2 KB of that is the runtime, which is only there once, and only in programs that use a `statemachine`. The rest is for this machine: the states become classes, and each event needs a method that calls the one of the current state. Some of it could be optimized, but we don't know yet how much.
 
-The programs `cost.toit` and `diff.toit` for the measurements are in [`benchmarks/statemachine`](../benchmarks/statemachine).
+The programs `cost.toit` and `diff.toit` for the measurements are in [`benchmarks/statemachine`](../benchmarks/statemachine). `dhcp4.toit` replaces `lib/net/tcpip/dhcp4.toit` in the branch `tcpip-rebased`.
 
 ## Rules
 
@@ -129,7 +129,7 @@ This is a large change for a language feature, clearly more than `deferred`.
 
 All on the host, nothing on an ESP32.
 
-- **New tests** for the language, for tasks and races, for a connection that retries, for exceptions, for all compile errors, and for the language server. They pass with a debug build, too.
+- **New tests** for the language, for tasks and races, for a connection that retries, for exceptions, for compile errors, and for the language server. They pass with a debug build, too.
 - **The whole test suite**, including the slow tests. What fails also fails without the change (two tests that need the network), or needs programs that weren't installed (`socat`, `valgrind`, the tests of libyaml).
 - **The DHCP client:** its 5 tests, and the 160 random runs above.
 - **Races:** a connection that is closed at 150 different points in time, also while it is connecting. Nothing leaked.
