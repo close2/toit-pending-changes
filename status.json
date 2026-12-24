@@ -5901,6 +5901,78 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "toit-check-chacha20-key-size",
+      "repo": "toitlang/toit",
+      "pr": 3721,
+      "branch": "close2/toit:check-chacha20-key-size",
+      "summary": "Check the size of ChaCha20-Poly1305 keys",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-tls-16k-records",
+      "repo": "toitlang/toit",
+      "pr": 3722,
+      "branch": "close2/toit:tls-16k-records",
+      "summary": "Accept TLS records of up to 16 KB",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-tls-ecdsa-explicit-roots",
+      "repo": "toitlang/toit",
+      "pr": 3723,
+      "branch": "close2/toit:tls-ecdsa-explicit-roots",
+      "summary": "Trust explicit root certificates of ECDSA servers",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-tls-fragmented-handshake-header",
+      "repo": "toitlang/toit",
+      "pr": 3724,
+      "branch": "close2/toit:tls-fragmented-handshake-header",
+      "summary": "Accept TLS handshake messages with a split header",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-tls-no-unusable-session-state",
+      "repo": "toitlang/toit",
+      "pr": 3725,
+      "branch": "close2/toit:tls-no-unusable-session-state",
+      "summary": "Don't return a TLS session state that can't be used",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-tls-serialize-writes",
+      "repo": "toitlang/toit",
+      "pr": 3726,
+      "branch": "close2/toit:tls-serialize-writes",
+      "summary": "Let several tasks write to a TLS socket",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],
