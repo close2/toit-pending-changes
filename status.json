@@ -4317,6 +4317,42 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "fix-task-starvation",
+      "repo": "toitlang/toit",
+      "pr": 3683,
+      "branch": "close2/toit:fix-task-starvation",
+      "summary": "Let other tasks run when a wait ends while it handles messages (short sleeps kept finalizers from running, out of memory)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-dns-cache-keeps-packets",
+      "repo": "toitlang/toit",
+      "pr": 3684,
+      "branch": "close2/toit:fix-dns-cache-keeps-packets",
+      "summary": "The DNS cache keeps the addresses only, not whole responses",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "use-monotonic-clock-for-waits",
+      "repo": "toitlang/toit",
+      "pr": 3685,
+      "branch": "close2/toit:use-monotonic-clock-for-waits",
+      "summary": "Timed waits on Linux and macOS don't depend on the real-time clock",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

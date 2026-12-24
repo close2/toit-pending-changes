@@ -240,6 +240,9 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3680](https://github.com/toitlang/toit/pull/3680) `fix-ec618-second-update` | OPEN | - | EC618: withdraw a staged firmware before replacing it |
 | [toitlang/toit#3681](https://github.com/toitlang/toit/pull/3681) `fix-ec618-rs485-back-to-back` | OPEN | - | EC618: keep the RS485 driver enabled for back-to-back writes |
 | [toitlang/toit#3682](https://github.com/toitlang/toit/pull/3682) `fix-nrf5340-console-garbage` | OPEN | - | nRF5340 tool: accept garbage on the serial console |
+| [toitlang/toit#3683](https://github.com/toitlang/toit/pull/3683) `fix-task-starvation` | OPEN | - | Let other tasks run when a wait ends while it handles messages (short sleeps kept finalizers from running, out of memory) |
+| [toitlang/toit#3684](https://github.com/toitlang/toit/pull/3684) `fix-dns-cache-keeps-packets` | OPEN | - | The DNS cache keeps the addresses only, not whole responses |
+| [toitlang/toit#3685](https://github.com/toitlang/toit/pull/3685) `use-monotonic-clock-for-waits` | OPEN | - | Timed waits on Linux and macOS don't depend on the real-time clock |
 
 ### Merged upstream, not released yet
 
