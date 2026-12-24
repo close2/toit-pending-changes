@@ -46,6 +46,8 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3630 | toitlang/toit#3717 | contains its commits; for the branch `tcpip-rebased` |
 | toitlang/pkg-host#104 | toitlang/pkg-host#112 | contains its commits |
 | toitlang/pkg-http#185 | toitlang/pkg-http#192 | contains its commits |
+| toitlang/toit#3701 | toitlang/toit#3736 | contains its commit |
+| toitlang/jaguar#739 | toitlang/jaguar#743 | contains its commit |
 | toitlang/toit#3674 | toitlang/toit#3730 | contains its commit |
 | toitlang/toit#3583 | toitlang/toit#3733 | contains its commit |
 | toitlang/toit#3720 | toitlang/toit#3735 | contains its commits |
@@ -127,3 +129,4 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3436, toitlang/toit#3722 | conflict in `toit_config.h`: use the short file of #3436, and set `MBEDTLS_SSL_IN_CONTENT_LEN` to 16384 there |
 | toitlang/toit#3436, toitlang/toit#3721 | conflict in `primitive_crypto.cc`: use the version of #3436, and add the check that ChaCha20-Poly1305 keys have 32 bytes |
 | toitlang/pkg-http#186, toitlang/pkg-http#194 | conflict in `run-connection_`: keep both, and return for `is-last` after skipping the rest of the request |
+| toitware/esp-idf#144, toitware/esp-idf#145 | conflict in `page_alloc`: neither the loop that clears the pages nor the block with `free_blocks--` stays |

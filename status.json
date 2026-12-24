@@ -6477,6 +6477,102 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "action-setup-separate-windows-installs",
+      "repo": "toitlang/action-setup",
+      "pr": 12,
+      "branch": "close2/action-setup:separate-windows-installs",
+      "summary": "Install each version into its own directory on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "envelopes-report-failed-variants",
+      "repo": "toitlang/envelopes",
+      "pr": 119,
+      "branch": "close2/envelopes:report-failed-variants",
+      "summary": "Always report variants that failed to build",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "esp-idf-cmpctmalloc-free-blocks",
+      "repo": "toitware/esp-idf",
+      "pr": 145,
+      "branch": "close2/esp-idf:cmpctmalloc-free-blocks",
+      "summary": "Fix the number of free blocks in the heap statistics",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "jaguar-notice-lost-devices",
+      "repo": "toitlang/jaguar",
+      "pr": 743,
+      "branch": "close2/jaguar:notice-lost-devices",
+      "summary": "Give up when a device disappears during an upload",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "LIS3DH-fix-full-fifo",
+      "repo": "nilwes/LIS3DH",
+      "pr": 12,
+      "branch": "close2/LIS3DH:fix-full-fifo",
+      "summary": "Fix read-all when the FIFO is full",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-firmware-tool-damaged-input",
+      "repo": "toitlang/toit",
+      "pr": 3736,
+      "branch": "close2/toit:firmware-tool-damaged-input",
+      "summary": "Report damaged input files in the firmware tools",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-release-ci-details",
+      "repo": "toitlang/toit",
+      "pr": 3737,
+      "branch": "close2/toit:fix-release-ci-details",
+      "summary": "Fix small problems in the release workflows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-ccs811-fix-idle-mode-and-thresholds",
+      "repo": "milkmansson/toit-ccs811",
+      "pr": 3,
+      "branch": "close2/toit-ccs811:fix-idle-mode-and-thresholds",
+      "summary": "Fix idle mode and thresholds of the CCS811 driver",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],

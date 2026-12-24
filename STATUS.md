@@ -294,6 +294,9 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3733](https://github.com/toitlang/toit/pull/3733) `toit-fix-windows-subprocess-handles` | OPEN | - | Release the handles of finished subprocesses on Windows |
 | [toitlang/toit#3734](https://github.com/toitlang/toit/pull/3734) `toit-fix-windows-udp-sender` | OPEN | - | Return the right sender address of UDP datagrams on Windows |
 | [toitlang/toit#3735](https://github.com/toitlang/toit/pull/3735) `toit-read-windows-junctions` | OPEN | - | Read the target of junctions on Windows |
+| [toitware/esp-idf#145](https://github.com/toitware/esp-idf/pull/145) `esp-idf-cmpctmalloc-free-blocks` | OPEN | - | Fix the number of free blocks in the heap statistics |
+| [toitlang/toit#3736](https://github.com/toitlang/toit/pull/3736) `toit-firmware-tool-damaged-input` | OPEN | - | Report damaged input files in the firmware tools |
+| [toitlang/toit#3737](https://github.com/toitlang/toit/pull/3737) `toit-fix-release-ci-details` | OPEN | - | Fix small problems in the release workflows |
 
 ### Merged upstream, not released yet
 
@@ -702,6 +705,11 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [milkmansson/toit-rcwl0516#2](https://github.com/milkmansson/toit-rcwl0516/pull/2) `toit-rcwl0516-accept-pin-numbers` | OPEN | - | Fix the installation, pin numbers and stop-callbacks |
 | [milkmansson/toit-sleep-as-android#4](https://github.com/milkmansson/toit-sleep-as-android/pull/4) `toit-sleep-as-android-fix-alarm-times` | OPEN | - | Don't close the client for events with an alarm time |
 | [milkmansson/toit-tp4057#2](https://github.com/milkmansson/toit-tp4057/pull/2) `toit-tp4057-use-sampling-rate` | OPEN | - | Use the rate given to set-sampling-rate |
+| [toitlang/action-setup#12](https://github.com/toitlang/action-setup/pull/12) `action-setup-separate-windows-installs` | OPEN (REVIEW_REQUIRED) | - | Install each version into its own directory on Windows |
+| [toitlang/envelopes#119](https://github.com/toitlang/envelopes/pull/119) `envelopes-report-failed-variants` | OPEN (REVIEW_REQUIRED) | - | Always report variants that failed to build |
+| [toitlang/jaguar#743](https://github.com/toitlang/jaguar/pull/743) `jaguar-notice-lost-devices` | OPEN (REVIEW_REQUIRED) | - | Give up when a device disappears during an upload |
+| [nilwes/LIS3DH#12](https://github.com/nilwes/LIS3DH/pull/12) `LIS3DH-fix-full-fifo` | OPEN | - | Fix read-all when the FIFO is full |
+| [milkmansson/toit-ccs811#3](https://github.com/milkmansson/toit-ccs811/pull/3) `toit-ccs811-fix-idle-mode-and-thresholds` | OPEN | - | Fix idle mode and thresholds of the CCS811 driver |
 
 ### Action needed (merged and released)
 

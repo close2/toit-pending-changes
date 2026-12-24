@@ -32,6 +32,12 @@ The questions in [FLORIAN.md](../FLORIAN.md) aren't repeated here.
 
 - **D11.** BLE: if a program answers a read request too late, the answer is used for the next request. Seen on a board: the value is an old one. Options: (a) leave it, as the new Bluetooth implementation in Toit replaces this code, (b) number the requests. Recommendation: (a) if the new one comes soon.
 
+## Releases
+
+- **D14.** `ci.yml` also updates AUR and winget for pre-releases, `tar-ball.yml` doesn't. Shall these users get pre-releases? Recommendation: no.
+- **D15.** Editing the text of an old Jaguar release builds it again, and sets AUR and winget back to it (from code). Recommendation: only react to `released`.
+- **D16.** Nothing has used `action-code-sign` since 2024. Recommendation: archive it.
+
 ## Artemis
 
 - **D12.** A firmware download is cut off after 3 minutes. On slow links it takes several synchronizations. Recommendation: a timeout per received block instead, and a much larger total limit.
