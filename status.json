@@ -4365,6 +4365,282 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "envelopes-fix-esp32-psram-livelock",
+      "repo": "toitlang/envelopes",
+      "pr": 117,
+      "branch": "close2/envelopes:fix-esp32-psram-livelock",
+      "summary": "Enable the workaround for the PSRAM livelock of the ESP32",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "envelopes-restore-sdk-defaults",
+      "repo": "toitlang/envelopes",
+      "pr": 118,
+      "branch": "close2/envelopes:restore-sdk-defaults",
+      "summary": "Use the defaults of the SDK in older variants again",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "template-custom-envelope-keep-config-in-init",
+      "repo": "toitlang/template-custom-envelope",
+      "pr": 24,
+      "branch": "close2/template-custom-envelope:keep-config-in-init",
+      "summary": "Don't overwrite the configuration in `make init`",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "ublox-gnss-driver-forget-canceled-waiters",
+      "repo": "toitware/ublox-gnss-driver",
+      "pr": 23,
+      "branch": "close2/ublox-gnss-driver:forget-canceled-waiters",
+      "summary": "Forget callers that stop waiting for a location",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-observable-state-sync-client-state",
+      "repo": "toitware/toit-observable-state",
+      "pr": 6,
+      "branch": "close2/toit-observable-state:sync-client-state",
+      "summary": "Don't lose changes in the client",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "cellular-release-failed-sockets",
+      "repo": "toitware/cellular",
+      "pr": 54,
+      "branch": "close2/cellular:release-failed-sockets",
+      "summary": "Release the socket when a TCP connect fails",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "cellular-restore-quectel-context",
+      "repo": "toitware/cellular",
+      "pr": 55,
+      "branch": "close2/cellular:restore-quectel-context",
+      "summary": "Recover when the network deactivates the PDP context",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "cellular-detect-silent-modem",
+      "repo": "toitware/cellular",
+      "pr": 56,
+      "branch": "close2/cellular:detect-silent-modem",
+      "summary": "Detect that the modem doesn't answer any more",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "cellular-survive-unexpected-lines",
+      "repo": "toitware/cellular",
+      "pr": 57,
+      "branch": "close2/cellular:survive-unexpected-lines",
+      "summary": "Don't end the AT session because of an unexpected line",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "cellular-release-sim800l-reset",
+      "repo": "toitware/cellular",
+      "pr": 58,
+      "branch": "close2/cellular:release-sim800l-reset",
+      "summary": "Release the reset pin of the SIM800L after a reset",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-containers-without-triggers",
+      "repo": "toitware/artemis",
+      "pr": 1265,
+      "branch": "close2/artemis:containers-without-triggers",
+      "summary": "Handle containers without triggers",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-survive-failing-container-start",
+      "repo": "toitware/artemis",
+      "pr": 1266,
+      "branch": "close2/artemis:survive-failing-container-start",
+      "summary": "Keep Artemis alive if containers fail to start or change",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-fix-reboot",
+      "repo": "toitware/artemis",
+      "pr": 1267,
+      "branch": "close2/artemis:fix-reboot",
+      "summary": "Reboot right away and stop all containers first",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-survive-full-storage",
+      "repo": "toitware/artemis",
+      "pr": 1268,
+      "branch": "close2/artemis:survive-full-storage",
+      "summary": "Survive containers that fill up the storage",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-arm-pin-triggers",
+      "repo": "toitware/artemis",
+      "pr": 1269,
+      "branch": "close2/artemis:arm-pin-triggers",
+      "summary": "Arm pin triggers of newly installed containers",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-free-unused-container-images",
+      "repo": "toitware/artemis",
+      "pr": 1270,
+      "branch": "close2/artemis:free-unused-container-images",
+      "summary": "Free the flash of unneeded container images",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-limit-recovery-query",
+      "repo": "toitware/artemis",
+      "pr": 1271,
+      "branch": "close2/artemis:limit-recovery-query",
+      "summary": "Limit the time for the query of a recovery server",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-roll-out-own-pods",
+      "repo": "toitware/artemis",
+      "pr": 1272,
+      "branch": "close2/artemis:roll-out-own-pods",
+      "summary": "Roll out the pod of the own group to each device",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-install-container-for-goal-sdk",
+      "repo": "toitware/artemis",
+      "pr": 1273,
+      "branch": "close2/artemis:install-container-for-goal-sdk",
+      "summary": "Compile containers for the SDK of the goal",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-query-large-fleets-in-batches",
+      "repo": "toitware/artemis",
+      "pr": 1274,
+      "branch": "close2/artemis:query-large-fleets-in-batches",
+      "summary": "Query devices and events of large fleets in batches",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-keep-devices-of-concurrent-commands",
+      "repo": "toitware/artemis",
+      "pr": 1275,
+      "branch": "close2/artemis:keep-devices-of-concurrent-commands",
+      "summary": "Keep changes to the devices file while adding devices",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-rename-group-without-force",
+      "repo": "toitware/artemis",
+      "pr": 1276,
+      "branch": "close2/artemis:rename-group-without-force",
+      "summary": "Rename a group without needing --force",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "fix-ble-failed-read",
+      "repo": "toitlang/toit",
+      "pr": 3687,
+      "branch": "close2/toit:fix-ble-failed-read",
+      "summary": "Recover from failed reads of BLE characteristics",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

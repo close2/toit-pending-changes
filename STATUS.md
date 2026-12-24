@@ -244,6 +244,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3684](https://github.com/toitlang/toit/pull/3684) `fix-dns-cache-keeps-packets` | OPEN | - | The DNS cache keeps the addresses only, not whole responses |
 | [toitlang/toit#3685](https://github.com/toitlang/toit/pull/3685) `use-monotonic-clock-for-waits` | OPEN | - | Timed waits on Linux and macOS don't depend on the real-time clock |
 | [toitlang/toit#3686](https://github.com/toitlang/toit/pull/3686) `fix-wifi-open-save-leak` | OPEN | - | wifi.open --save closes the network again if the credentials can't be saved |
+| [toitlang/toit#3687](https://github.com/toitlang/toit/pull/3687) `fix-ble-failed-read` | OPEN | - | Recover from failed reads of BLE characteristics |
 
 ### Merged upstream, not released yet
 
@@ -519,6 +520,28 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/pkg-tar#32](https://github.com/toitlang/pkg-tar/pull/32) `pkg-tar-tar-read-other-formats` | OPEN (REVIEW_REQUIRED) | - | Read ustar and PAX archives and detect invalid ones |
 | [toitlang/pkg-tr#4](https://github.com/toitlang/pkg-tr/pull/4) `pkg-tr-tr-fix-empty-string` | OPEN | - | Fix empty input and replacing only non-ASCII characters |
 | [toitware/toit-vcnl4040#18](https://github.com/toitware/toit-vcnl4040/pull/18) `toit-vcnl4040-vcnl4040-fix-trigger-and-white-channel` | OPEN | - | Fix the active force trigger and the white channel bits |
+| [toitlang/envelopes#117](https://github.com/toitlang/envelopes/pull/117) `envelopes-fix-esp32-psram-livelock` | OPEN (REVIEW_REQUIRED) | - | Enable the workaround for the PSRAM livelock of the ESP32 |
+| [toitlang/envelopes#118](https://github.com/toitlang/envelopes/pull/118) `envelopes-restore-sdk-defaults` | OPEN (REVIEW_REQUIRED) | - | Use the defaults of the SDK in older variants again |
+| [toitlang/template-custom-envelope#24](https://github.com/toitlang/template-custom-envelope/pull/24) `template-custom-envelope-keep-config-in-init` | OPEN | - | Don't overwrite the configuration in `make init` |
+| [toitware/ublox-gnss-driver#23](https://github.com/toitware/ublox-gnss-driver/pull/23) `ublox-gnss-driver-forget-canceled-waiters` | OPEN | - | Forget callers that stop waiting for a location |
+| [toitware/toit-observable-state#6](https://github.com/toitware/toit-observable-state/pull/6) `toit-observable-state-sync-client-state` | OPEN | - | Don't lose changes in the client |
+| [toitware/cellular#54](https://github.com/toitware/cellular/pull/54) `cellular-release-failed-sockets` | OPEN (REVIEW_REQUIRED) | - | Release the socket when a TCP connect fails |
+| [toitware/cellular#55](https://github.com/toitware/cellular/pull/55) `cellular-restore-quectel-context` | OPEN (REVIEW_REQUIRED) | - | Recover when the network deactivates the PDP context |
+| [toitware/cellular#56](https://github.com/toitware/cellular/pull/56) `cellular-detect-silent-modem` | OPEN (REVIEW_REQUIRED) | - | Detect that the modem doesn't answer any more |
+| [toitware/cellular#57](https://github.com/toitware/cellular/pull/57) `cellular-survive-unexpected-lines` | OPEN (REVIEW_REQUIRED) | - | Don't end the AT session because of an unexpected line |
+| [toitware/cellular#58](https://github.com/toitware/cellular/pull/58) `cellular-release-sim800l-reset` | OPEN (REVIEW_REQUIRED) | - | Release the reset pin of the SIM800L after a reset |
+| [toitware/artemis#1265](https://github.com/toitware/artemis/pull/1265) `artemis-containers-without-triggers` | OPEN (REVIEW_REQUIRED) | - | Handle containers without triggers |
+| [toitware/artemis#1266](https://github.com/toitware/artemis/pull/1266) `artemis-survive-failing-container-start` | OPEN (REVIEW_REQUIRED) | - | Keep Artemis alive if containers fail to start or change |
+| [toitware/artemis#1267](https://github.com/toitware/artemis/pull/1267) `artemis-fix-reboot` | OPEN (REVIEW_REQUIRED) | - | Reboot right away and stop all containers first |
+| [toitware/artemis#1268](https://github.com/toitware/artemis/pull/1268) `artemis-survive-full-storage` | OPEN (REVIEW_REQUIRED) | - | Survive containers that fill up the storage |
+| [toitware/artemis#1269](https://github.com/toitware/artemis/pull/1269) `artemis-arm-pin-triggers` | OPEN (REVIEW_REQUIRED) | - | Arm pin triggers of newly installed containers |
+| [toitware/artemis#1270](https://github.com/toitware/artemis/pull/1270) `artemis-free-unused-container-images` | OPEN (REVIEW_REQUIRED) | - | Free the flash of unneeded container images |
+| [toitware/artemis#1271](https://github.com/toitware/artemis/pull/1271) `artemis-limit-recovery-query` | OPEN (REVIEW_REQUIRED) | - | Limit the time for the query of a recovery server |
+| [toitware/artemis#1272](https://github.com/toitware/artemis/pull/1272) `artemis-roll-out-own-pods` | OPEN (REVIEW_REQUIRED) | - | Roll out the pod of the own group to each device |
+| [toitware/artemis#1273](https://github.com/toitware/artemis/pull/1273) `artemis-install-container-for-goal-sdk` | OPEN (REVIEW_REQUIRED) | - | Compile containers for the SDK of the goal |
+| [toitware/artemis#1274](https://github.com/toitware/artemis/pull/1274) `artemis-query-large-fleets-in-batches` | OPEN (REVIEW_REQUIRED) | - | Query devices and events of large fleets in batches |
+| [toitware/artemis#1275](https://github.com/toitware/artemis/pull/1275) `artemis-keep-devices-of-concurrent-commands` | OPEN (REVIEW_REQUIRED) | - | Keep changes to the devices file while adding devices |
+| [toitware/artemis#1276](https://github.com/toitware/artemis/pull/1276) `artemis-rename-group-without-force` | OPEN (REVIEW_REQUIRED) | - | Rename a group without needing --force |
 
 ### Merged upstream, not released yet
 
