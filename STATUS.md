@@ -243,6 +243,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3683](https://github.com/toitlang/toit/pull/3683) `fix-task-starvation` | OPEN | - | Let other tasks run when a wait ends while it handles messages (short sleeps kept finalizers from running, out of memory) |
 | [toitlang/toit#3684](https://github.com/toitlang/toit/pull/3684) `fix-dns-cache-keeps-packets` | OPEN | - | The DNS cache keeps the addresses only, not whole responses |
 | [toitlang/toit#3685](https://github.com/toitlang/toit/pull/3685) `use-monotonic-clock-for-waits` | OPEN | - | Timed waits on Linux and macOS don't depend on the real-time clock |
+| [toitlang/toit#3686](https://github.com/toitlang/toit/pull/3686) `fix-wifi-open-save-leak` | OPEN | - | wifi.open --save closes the network again if the credentials can't be saved |
 
 ### Merged upstream, not released yet
 
