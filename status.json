@@ -4689,6 +4689,42 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "fix-ble-abandoned-read",
+      "repo": "toitlang/toit",
+      "pr": 3692,
+      "branch": "close2/toit:fix-ble-abandoned-read",
+      "summary": "BLE: the next read no longer gets the answer of an abandoned one",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-ble-discovery-hang",
+      "repo": "toitlang/toit",
+      "pr": 3693,
+      "branch": "close2/toit:fix-ble-discovery-hang",
+      "summary": "BLE: discover-characteristics no longer hangs if the connection ends",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "artemis-extract-image-with-partition-table",
+      "repo": "toitware/artemis",
+      "pr": 1277,
+      "branch": "close2/artemis:extract-image-with-partition-table",
+      "summary": "Use the partition table of the pod for extracted images",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],

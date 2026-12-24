@@ -249,6 +249,8 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3689](https://github.com/toitlang/toit/pull/3689) `tcpip-queued-writes` | OPEN | - | TCP/IP stack in Toit: count the overhead of small writes, keep writes whole |
 | [toitlang/toit#3690](https://github.com/toitlang/toit/pull/3690) `tcpip-share-buffers` | OPEN | - | TCP/IP stack in Toit: many connections share the buffer memory of three |
 | [toitlang/toit#3691](https://github.com/toitlang/toit/pull/3691) `tcpip-deferred-answers` | OPEN | - | TCP/IP stack in Toit: waiting reads and writes don't hold a task |
+| [toitlang/toit#3692](https://github.com/toitlang/toit/pull/3692) `fix-ble-abandoned-read` | OPEN | - | BLE: the next read no longer gets the answer of an abandoned one |
+| [toitlang/toit#3693](https://github.com/toitlang/toit/pull/3693) `fix-ble-discovery-hang` | OPEN | - | BLE: discover-characteristics no longer hangs if the connection ends |
 
 ### Merged upstream, not released yet
 
@@ -546,6 +548,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/artemis#1274](https://github.com/toitware/artemis/pull/1274) `artemis-query-large-fleets-in-batches` | OPEN (REVIEW_REQUIRED) | - | Query devices and events of large fleets in batches |
 | [toitware/artemis#1275](https://github.com/toitware/artemis/pull/1275) `artemis-keep-devices-of-concurrent-commands` | OPEN (REVIEW_REQUIRED) | - | Keep changes to the devices file while adding devices |
 | [toitware/artemis#1276](https://github.com/toitware/artemis/pull/1276) `artemis-rename-group-without-force` | OPEN (REVIEW_REQUIRED) | - | Rename a group without needing --force |
+| [toitware/artemis#1277](https://github.com/toitware/artemis/pull/1277) `artemis-extract-image-with-partition-table` | OPEN (REVIEW_REQUIRED) | - | Use the partition table of the pod for extracted images |
 
 ### Merged upstream, not released yet
 

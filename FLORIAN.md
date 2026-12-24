@@ -165,11 +165,11 @@ All numbers, design decisions, tests and what is missing: [`docs/camera.md`](doc
 
 ## Artemis, cellular and envelopes
 
-New on 2026-12-24, from the first audit of these repositories. Each fix has a test that fails without it, except for the envelopes. None of them ran on a device or with a real modem yet.
+New on 2026-12-24, from the first audit of these repositories. Each fix has a test that fails without it, except for the envelopes. The device fixes #1266 to #1270 were also tested on an ESP32. The others didn't run on a device or with a real modem yet.
 
 - **[envelopes#117](https://github.com/toitlang/envelopes/pull/117), please look at this first:** the ESP32 envelopes with PSRAM lack Espressif's workaround for a livelock of the two CPUs on chips v3.0 and newer. The workaround is part of the interrupt watchdog, which our defaults disable, and the assert that checks this isn't compiled in. We found it in the released v2.0.0 binaries; we didn't reproduce the livelock.
 - **Artemis, device:** [#1265](https://github.com/toitware/artemis/pull/1265) (a container without triggers ends Artemis at every start), [#1266](https://github.com/toitware/artemis/pull/1266) (a container that can't start does the same), [#1267](https://github.com/toitware/artemis/pull/1267) (`artemis.reboot` sleeps instead, or hangs), [#1268](https://github.com/toitware/artemis/pull/1268) (a container that fills the RTC memory or the flash).
-- **Artemis, CLI:** [#1272](https://github.com/toitware/artemis/pull/1272) (during a migration, a device can get the pod of another group), [#1273](https://github.com/toitware/artemis/pull/1273) (a container is compiled for the wrong SDK).
+- **Artemis, CLI:** [#1272](https://github.com/toitware/artemis/pull/1272) (during a migration, a device can get the pod of another group), [#1273](https://github.com/toitware/artemis/pull/1273) (a container is compiled for the wrong SDK), [#1277](https://github.com/toitware/artemis/pull/1277) (extracted images ignore the partition table of the pod).
 - **cellular:** [#54](https://github.com/toitware/cellular/pull/54) (failed connects use up all sockets), [#55](https://github.com/toitware/cellular/pull/55) (the network ends the data connection), [#56](https://github.com/toitware/cellular/pull/56) (the modem doesn't answer any more). These need a test with a real modem.
 
 Six of the Artemis PRs conflict with your open stack: #1267, #1271, #1272, #1274, #1275, #1276. Tell us which should go first; we adapt ours if you prefer.
