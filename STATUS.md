@@ -198,6 +198,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3639](https://github.com/toitlang/toit/pull/3639) `sanitizer-build-types` | OPEN | - | Add build types for AddressSanitizer and ThreadSanitizer. |
 | [toitlang/toit#3640](https://github.com/toitlang/toit/pull/3640) `definite-try-finally` | OPEN | - | Track assignments through try/finally statements. Complete on its own, but a draft because it is the base of the feedback PR #3641. Not part of `pending/all`. |
 | [toitlang/toit#3641](https://github.com/toitlang/toit/pull/3641) `deferred` | OPEN | - | Feedback PR (draft, not meant to be merged as it is): `deferred` statements for cleanup code. Not part of `pending/all`. Details and numbers: `docs/deferred.md`. |
+| [toitlang/toit#3696](https://github.com/toitlang/toit/pull/3696) `statemachine` | OPEN | - | Feedback PR (draft, not meant to be merged as it is): `statemachine`, a syntax for state machines. Its first commit is an independent fix: renaming a field that is used as `field++` overwrote the operator. Not part of `pending/all`. Details and numbers: `docs/statemachine.md`. |
 | [toitlang/toit#3642](https://github.com/toitlang/toit/pull/3642) `fix-container-stop` | OPEN | - | Stop all processes of a container, and allow stopping it twice. Contains #3468. |
 | [toitlang/toit#3643](https://github.com/toitlang/toit/pull/3643) `fix-container-reinstall` | OPEN | - | Free the old image when a container is installed again. Contains #3468 and #3642. |
 | [toitlang/toit#3644](https://github.com/toitlang/toit/pull/3644) `fix-external-client` | OPEN | - | Fix notifications and reopening of external clients. |
@@ -317,9 +318,8 @@ Keep the workaround (if any) until a release contains the change; then do the st
   - Add the syntax highlighting to the editors.
   - Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first.
   - Use the statement in the core libraries where it makes sense.
-- **Task `statemachine-missing-parts`** (open): Finish the `statemachine` syntax. It is implemented and tested on the host, but not published yet: there is no PR. Not part of `pending/all`. Details and numbers: `docs/statemachine.md`.
-  - Blocked by: Feedback of the maintainer: whether Toit should have the syntax at all, its form and names (Q15 in `FLORIAN.md`).
-  - Publish the branch, and open a draft PR that asks for feedback.
+- **Task `statemachine-missing-parts`** (open): Finish the `statemachine` syntax (toitlang/toit#3696). The PR lists these parts and offers to do them. It is implemented and only tested on the host. Details and numbers: `docs/statemachine.md`.
+  - Blocked by: Feedback on toitlang/toit#3696: whether Toit should have the syntax at all, its form and names (Q15 in `FLORIAN.md`).
   - Measure heap, time and size on an ESP32.
   - Reduce the number of methods that are generated for each machine.
   - Write the documentation for the website and a release note.

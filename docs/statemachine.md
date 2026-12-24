@@ -1,6 +1,6 @@
 # The `statemachine` syntax
 
-Everything we know about our proposal for state machines, as of 2026-12-24. It is implemented in the compiler and the core library, but there is no PR yet: first we would like to know whether Toit should have this at all (Q15 in [`FLORIAN.md`](../FLORIAN.md)).
+Everything we know about our proposal for state machines, as of 2026-12-24. It is implemented in the compiler and the core library. The draft PR [#3696](https://github.com/toitlang/toit/pull/3696) asks for feedback: first we would like to know whether Toit should have this at all (Q15 in [`FLORIAN.md`](../FLORIAN.md)).
 
 ```toit
 statemachine Door:

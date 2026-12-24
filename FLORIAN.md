@@ -42,7 +42,7 @@ What we would like you to look at, and what we would like to know. You don't nee
 | Q12 | `install-common-trusted-roots` doesn't include the roots of `api.stripe.com`, `api.met.no`, `opendata.dwd.de` and `api.energidataservice.dk`. Each root costs 0.6 to 1.5 KB of flash. Shall we add them? | [toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67) |
 | Q13 | Camera support (your request [#218](https://github.com/toitlang/toit/issues/218)): do you want `esp32.dvp` in Toit? If so: is the API right, should it be in the standard firmware (about 9 KB of flash) or only in envelopes with PSRAM, and should the package `esp32-cam` move to `toitlang`? | [#3437](https://github.com/toitlang/toit/pull/3437), [details](docs/camera.md) |
 | Q14 | Do you have an ESP32 board with Ethernet, for example an Olimex ESP32-POE, and could you test two fixes on it? We don't have one. | [#3663](https://github.com/toitlang/toit/pull/3663), [#3662](https://github.com/toitlang/toit/pull/3662) |
-| Q15 | A syntax for state machines: do you want this in Toit? If so: are the form and the names right, and is about 8 KB of code for a machine like the DHCP client acceptable? | [details](docs/statemachine.md) |
+| Q15 | A syntax for state machines: do you want this in Toit? If so: are the form and the names right, and is about 8 KB of code for a machine like the DHCP client acceptable? | [#3696](https://github.com/toitlang/toit/pull/3696), [details](docs/statemachine.md) |
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 
@@ -104,7 +104,7 @@ All numbers, design decisions, tests and alternatives: [`docs/deferred.md`](docs
 
 ## State machines with `statemachine`
 
-You said that drivers with protocols would benefit, that new syntax is fine, and that clean code matters most. So we designed a syntax, and implemented it to see whether it works (Q15). There is no PR yet.
+You said that drivers with protocols would benefit, that new syntax is fine, and that clean code matters most. So we designed a syntax, and implemented it to see whether it works. [#3696](https://github.com/toitlang/toit/pull/3696) is a draft that asks for your opinion (Q15), not for a merge.
 
 ```toit
 statemachine Door:

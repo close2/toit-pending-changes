@@ -3191,6 +3191,18 @@
       "group": "toit-sdk"
     },
     {
+      "id": "statemachine",
+      "repo": "toitlang/toit",
+      "pr": 3696,
+      "branch": "close2/toit:statemachine",
+      "summary": "Feedback PR (draft, not meant to be merged as it is): `statemachine`, a syntax for state machines. Its first commit is an independent fix: renaming a field that is used as `field++` overwrote the operator. Not part of `pending/all`. Details and numbers: `docs/statemachine.md`.",
+      "required_for": "nothing yet; wait for the answers of the maintainers",
+      "on_merged": [
+        "Optional: use `statemachine` for drivers and protocols with many states."
+      ],
+      "group": "toit-sdk"
+    },
+    {
       "id": "pkg-host-fix-close-in-canceled-task",
       "repo": "toitlang/pkg-host",
       "pr": 111,
@@ -5038,10 +5050,9 @@
       "id": "statemachine-missing-parts",
       "group": "toit-sdk",
       "state": "open",
-      "summary": "Finish the `statemachine` syntax. It is implemented and tested on the host, but not published yet: there is no PR. Not part of `pending/all`. Details and numbers: `docs/statemachine.md`.",
-      "blocked_by": "Feedback of the maintainer: whether Toit should have the syntax at all, its form and names (Q15 in `FLORIAN.md`).",
+      "summary": "Finish the `statemachine` syntax (toitlang/toit#3696). The PR lists these parts and offers to do them. It is implemented and only tested on the host. Details and numbers: `docs/statemachine.md`.",
+      "blocked_by": "Feedback on toitlang/toit#3696: whether Toit should have the syntax at all, its form and names (Q15 in `FLORIAN.md`).",
       "steps": [
-        "Publish the branch, and open a draft PR that asks for feedback.",
         "Measure heap, time and size on an ESP32.",
         "Reduce the number of methods that are generated for each machine.",
         "Write the documentation for the website and a release note.",
