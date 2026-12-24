@@ -6393,6 +6393,90 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-windows-compiler-manifest",
+      "repo": "toitlang/toit",
+      "pr": 3729,
+      "branch": "close2/toit:fix-windows-compiler-manifest",
+      "summary": "Support non-ASCII paths in the compiler on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-windows-connection-error-texts",
+      "repo": "toitlang/toit",
+      "pr": 3730,
+      "branch": "close2/toit:fix-windows-connection-error-texts",
+      "summary": "Report refused and reset connections with fixed texts on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-windows-environment",
+      "repo": "toitlang/toit",
+      "pr": 3731,
+      "branch": "close2/toit:fix-windows-environment",
+      "summary": "Fix names and empty values of environment variables on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-windows-file-stat",
+      "repo": "toitlang/toit",
+      "pr": 3732,
+      "branch": "close2/toit:fix-windows-file-stat",
+      "summary": "Fix 'stat' of cloud files and 'update-time' of open files on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-windows-subprocess-handles",
+      "repo": "toitlang/toit",
+      "pr": 3733,
+      "branch": "close2/toit:fix-windows-subprocess-handles",
+      "summary": "Release the handles of finished subprocesses on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-windows-udp-sender",
+      "repo": "toitlang/toit",
+      "pr": 3734,
+      "branch": "close2/toit:fix-windows-udp-sender",
+      "summary": "Return the right sender address of UDP datagrams on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-read-windows-junctions",
+      "repo": "toitlang/toit",
+      "pr": 3735,
+      "branch": "close2/toit:read-windows-junctions",
+      "summary": "Read the target of junctions on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],
