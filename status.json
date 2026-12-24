@@ -4269,6 +4269,54 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "fix-ec618-deep-sleep-without-timer",
+      "repo": "toitlang/toit",
+      "pr": 3679,
+      "branch": "close2/toit:fix-ec618-deep-sleep-without-timer",
+      "summary": "EC618: don't sleep forever if the deep-sleep timer expires too early",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-ec618-second-update",
+      "repo": "toitlang/toit",
+      "pr": 3680,
+      "branch": "close2/toit:fix-ec618-second-update",
+      "summary": "EC618: withdraw a staged firmware before replacing it",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-ec618-rs485-back-to-back",
+      "repo": "toitlang/toit",
+      "pr": 3681,
+      "branch": "close2/toit:fix-ec618-rs485-back-to-back",
+      "summary": "EC618: keep the RS485 driver enabled for back-to-back writes",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "fix-nrf5340-console-garbage",
+      "repo": "toitlang/toit",
+      "pr": 3682,
+      "branch": "close2/toit:fix-nrf5340-console-garbage",
+      "summary": "nRF5340 tool: accept garbage on the serial console",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

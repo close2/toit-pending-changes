@@ -194,6 +194,7 @@ A second review found no problems in these, and they don't depend on other PRs:
 | PR | why |
 |---|---|
 | [#3583](https://github.com/toitlang/toit/pull/3583), [#3584](https://github.com/toitlang/toit/pull/3584) | For Windows. Not compiled yet; wait for the CI. |
+| [#3679](https://github.com/toitlang/toit/pull/3679), [#3680](https://github.com/toitlang/toit/pull/3680), [#3681](https://github.com/toitlang/toit/pull/3681), [#3682](https://github.com/toitlang/toit/pull/3682) | For the EC618 (deep sleep without wakeup, a second update, RS485) and the nRF5340 tool. They build, but we don't have these boards. The PRs have test programs; it would help if you could run them. |
 | [#3663](https://github.com/toitlang/toit/pull/3663) | Changes how Ethernet connects. Needs a test with a real PHY; we don't have a board with one. |
 | [#3558](https://github.com/toitlang/toit/pull/3558), [#3574](https://github.com/toitlang/toit/pull/3574) | The macOS parts aren't compiled yet; wait for the CI. |
 

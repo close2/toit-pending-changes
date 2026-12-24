@@ -236,6 +236,10 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3676](https://github.com/toitlang/toit/pull/3676) `fix-windows-stdio-pipes` | OPEN | - | Fix piped standard streams on Windows |
 | [toitlang/toit#3677](https://github.com/toitlang/toit/pull/3677) `fix-windows-inherited-sockets` | OPEN | - | Don't let subprocesses inherit sockets on Windows |
 | [toitlang/toit#3678](https://github.com/toitlang/toit/pull/3678) `font-dont-copy-literals` | OPEN | - | Use the data of font literals in flash directly |
+| [toitlang/toit#3679](https://github.com/toitlang/toit/pull/3679) `fix-ec618-deep-sleep-without-timer` | OPEN | - | EC618: don't sleep forever if the deep-sleep timer expires too early |
+| [toitlang/toit#3680](https://github.com/toitlang/toit/pull/3680) `fix-ec618-second-update` | OPEN | - | EC618: withdraw a staged firmware before replacing it |
+| [toitlang/toit#3681](https://github.com/toitlang/toit/pull/3681) `fix-ec618-rs485-back-to-back` | OPEN | - | EC618: keep the RS485 driver enabled for back-to-back writes |
+| [toitlang/toit#3682](https://github.com/toitlang/toit/pull/3682) `fix-nrf5340-console-garbage` | OPEN | - | nRF5340 tool: accept garbage on the serial console |
 
 ### Merged upstream, not released yet
 
