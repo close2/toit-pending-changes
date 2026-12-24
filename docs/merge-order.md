@@ -4,10 +4,10 @@ Most PRs are independent. This page lists the others; the descriptions of these
 PRs have the same information in the section "Merge order".
 
 Suggested order: the independent fixes first (among these, #3542 before the other YAML PRs and
-#3560 before #3561), then #3468, #3469 and #3530, then
+#3560 and #3734 before #3561), then #3468, #3469 and #3530, then
 #3438, #3486, #3436 and #3437 (the update to ESP-IDF 6.1.1 conflicts with the most
 other PRs). The PRs for the BLE host are based on `floitsch/ble-host` (#3280) and
-independent of the ones for master; #3531 makes the Windows CI of the others green.
+independent of the ones for master.
 
 ## Dependencies
 
@@ -42,6 +42,10 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3537 | toitlang/toit#3702 | contains its commits |
 | toitware/cellular#54 | toitware/cellular#59, toitware/cellular#61 | contain its commits |
 | toitlang/toit#3533 | toitlang/toit#3713 | contains its commits |
+| toitlang/toit#3551 | toitlang/toit#3605 | contains its commits |
+| toitlang/toit#3734 | toitlang/toit#3561 | otherwise the new test of #3561 fails on Windows |
+| toitware/mqtt#119 | toitware/mqtt#130, toitware/mqtt#132 | contain its commits |
+| kasperl/toit-zygote#5 | kasperl/toit-zygote#6 | contains its commits |
 | toitlang/toit#3713 | toitlang/toit#3739 | contains its commits |
 | toitlang/toit#3670 | toitlang/toit#3740 | contains its commits |
 | toitware/cellular#54 | toitware/cellular#62 | contains its commits |
@@ -62,7 +66,6 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3706 | toitlang/toit#3711 | contains its commits |
 | toitlang/toit#3606 | toitlang/toit#3708 | contains its commit |
 | toitlang/toit#3550 | toitlang/toit#3709 | contains its commit |
-| toitlang/envelopes#117 | toitlang/envelopes#118 | contains its commit |
 | toitware/toit-cert-roots#66 | toitware/toit-cert-roots#67 | contains its commits |
 | close2/toit-tls13#1 | close2/toit-tls13#2 | targets its branch |
 
@@ -85,8 +88,29 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3618, toitlang/toit#3436 (also #3437, #3493) | conflict in `gpio_esp32.cc`: use `make_config` of #3618. #3437 also conflicts in `primitive.h`: keep both modules |
 | toitlang/toit#3641 (partly also #3640), toitlang/toit#3304 to #3314 | the refactoring of the frontend changes the same functions in `resolver_method.cc`, `definite.cc` and `type_check.cc`: port #3641 to it |
 | toitlang/toit#3670, toitlang/toit#3688, toitlang/toit#3691 | #3688 conflicts in `events_.toit`, #3691 in `broker.toit`: keep both changes |
-| toitlang/toit#3697 | conflict in two gold files of the type propagation with other PRs that change them: run `ninja update_type_gold` |
+| toitlang/toit #3473, #3474, #3533, #3658, #3670, #3697, #3713 | conflict in gold files of the type propagation: run `ninja update_type_gold` |
 | toitlang/toit#3691, toitlang/toit#3698 | conflict in `lib/system/base/network.toit`: keep both changes |
+| toitlang/toit#3437, toitlang/toit#3480 | both change the includes in `rtc_memory_esp32.cc`: keep both |
+| toitlang/toit#3437 with #3484, #3494, #3526, #3721, #3722, #3723 | contains #3436: same changes as for #3436 |
+| toitlang/toit#3438, toitlang/toit#3484 (also #3486) | conflict in `entropy_mixer.h`: keep the loop of #3438, and restart the context if a call fails, as in #3484. In `tls.cc`, `get_random` stays removed (#3438); the check for failed allocations belongs into `random` of `primitive_crypto_random.cc` instead |
+| toitlang/toit#3486, toitlang/toit#3494 | conflict in `rmt_esp32.cc`: use the version of #3494 |
+| toitlang/toit#3486, toitlang/toit#3526 | conflict in `wifi_esp32.cc`: `~WifiResourceGroup` must call `wifi_driver_deinit` of #3526 instead of `esp_wifi_deinit` |
+| toitlang/toit#3485, toitlang/toit#3570 | conflict in `toit_esp32.cc` (includes and `start`): keep both |
+| toitlang/toit#3469, toitlang/toit#3646 | conflict in `storage_flash_registry.toit`: same change as for #3469 and #3615 |
+| toitlang/toit#3469, toitlang/toit#3699 | conflict in `heap.h`, `os.cc` and `interpreter.cc`: same change as for #3469 and #3530 |
+| toitlang/toit#3638, toitlang/toit#3699 | conflict in `OS::allocate_pages`: same change as for #3638 and #3530 |
+| toitlang/toit#3474, toitlang/toit#3713 | conflict in `lib/system/services.toit`: same change as for #3474 and #3533 |
+| toitlang/toit#3552 with #3706, #3707, #3711 | they contain #3605: same change as for #3552 and #3605 |
+| toitlang/toit#3628, toitlang/toit#3696 | conflict in `lsp/rename.cc`: use the version of #3628, and add the links between the states (`state_links`) of #3696 to its search for participating classes |
+| toitlang/toit#3641, toitlang/toit#3696 | conflict in `ast.cc`: keep both functions |
+| toitlang/toit#3442, toitlang/toit#3723 | two fixes for the same problem: only one is needed (#3442 isn't ours) |
+| toitlang/toit#3477, toitlang/toit#3738 | conflict in `firmware_unmap`: #3477 for the ESP32, #3738 for the EC618 (#3738 isn't ours) |
+| toitlang/jaguar#723, toitlang/jaguar#729 | conflict in `chanReader`: keep both fields; in `Read`, first return `rest` as in #723, then wait with the deadline as in #729 |
+| toitlang/pkg-cli#124, toitlang/pkg-cli#125 | conflict in `cache_test.toit`: keep the tests of both |
+| toitlang/pkg-fs#20, toitlang/pkg-fs#21 | conflict in `to-relative-test.toit`: keep the tests of both |
+| toitlang/pkg-host#110, toitlang/pkg-host#104 (also #112) | conflict in `file_test.toit`: keep the tests of both |
+| pkarsy/toit-ds3231#5, pkarsy/toit-ds3231#6 | conflict in `tests/package.lock`: only the name of the local package differs, use either |
+| toitware/artemis#1266, toitware/artemis#1270 | conflict in `ContainerManager.uninstall`: `critical-do: remove_ job --message="uninstall"`, then `uninstall-image-if-unused_ job.id` |
 | toitlang/toit#3698, toitlang/toit#3740 | conflict in `lib/system/base/network.toit`: keep the call of `receive_` from #3740, and the line `if not result: return null` from #3698 |
 | toitware/cellular#55, #56, #61, toitware/cellular#62 | conflicts, see the text of #62 |
 | toitlang/toit#3665, toitlang/toit#3666 | conflict in the constructor of `BleAdapterResource`: keep `start()` of #3666, and initialize `terminating_connections_` in the constructor |
@@ -118,17 +142,14 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3543, toitlang/toit#3544 | conflict in `yaml-test.toit`: keep the tests of both |
 | toitlang/toit#3543, toitlang/toit#3545 | conflict in `yaml-test.toit`: keep the tests of both |
 | toitlang/toit#3544, toitlang/toit#3545 | conflict in `yaml-test.toit`: keep the tests of both |
-| toitlang/toit #3468, #3469, #3472, #3473, #3474, #3475, #3642, #3643, #3670 | conflict in `illegal-system-call-test.gold` (line numbers): run `ninja update_gold` |
+| toitlang/toit #3468, #3469, #3472, #3473, #3474, #3475, #3533, #3631, #3642, #3643, #3670, #3694, #3713, #3739 | conflict in `illegal-system-call-test.gold` (line numbers): run `ninja update_gold` |
 | toitlang/toit #3586 and PRs that add classes to the core libraries | `type_propagation/gold/removed-class-test.gold` contains the ids of classes: run `ninja update_type_gold` |
 | toitlang/toit#3497, toitlang/toit#3588 | conflict in `byte-order.toit`: `end := round-down byte-array.size 4`, a buffer of `min byte-array.size 512`, and the loop up to `end` |
 | toitlang/toit#3552, toitlang/toit#3605 | conflict in `tools/pkg/project/project.toit`: keep both changes; the whole change of the project belongs inside `with-package-cache-lock_` |
-| toitlang/toit#3614, toitlang/toit#3616 | conflict in the includes of `os_esp32.cc`: keep both |
 | toitlang/toit#3469, toitlang/toit#3615 | conflict in `storage_flash_registry.toit`: set `cache-sequence_` next to the call of `registry.allocate`, then the cache as in #3469 |
-| toitlang/toit#3475, toitlang/toit#3631 | conflict in `rpc/broker.toit`: the loop condition of #3475, with `tasks_++` below the creation of the task as in #3631 |
 | toitlang/toit#3638, toitlang/toit#3469 (also #3530) | conflict in `OS::allocate_pages`: keep the new signature, with the check of `FaultInjection` as the first line |
 | toitlang/toit#3556, toitlang/toit#3649 | conflict in one line of `build-esp32-image`: keep the check `if size < 0` and create the data with `ByteArray (round-up size 4096) --initial=ERASED-FLASH-BYTE_` |
 | toitlang/toit#3639, toitlang/toit#3438 (also #3436, #3437, #3486) | conflict in `tls.cc`: both check the length before `memcpy`. Use the version of #3438 |
-| toitlang/toit#3715, toitlang/toit#3718 | conflict in `dns-lookup-multi`: convert the host to lower case, and check for `.local` and `.local.` |
 | toitlang/jaguar#719, toitlang/jaguar#723 | conflict in `chanReader`: keep both changes |
 | toitlang/pkg-host#107, toitlang/pkg-host#111 | conflict in `backticks`: use the version of #107, and keep the change of `close` from #111 |
 | toitlang/toit#3436, toitlang/toit#3723 | conflict in the `sdkconfig` files: `CONFIG_MBEDTLS_ECP_RESTARTABLE` must stay off after the update, too. Regenerate the files from `sdkconfig.defaults` |

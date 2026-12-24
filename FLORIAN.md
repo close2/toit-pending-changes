@@ -11,7 +11,6 @@ What we would like you to look at, and what we would like to know. You don't nee
 | PR | why |
 |---|---|
 | [#3597](https://github.com/toitlang/toit/pull/3597) | CI only. The download limit for anonymous users makes the Zephyr CI of many PRs fail. |
-| [#3531](https://github.com/toitlang/toit/pull/3531) | CI only. Makes the Windows CI of the PRs for the BLE host green. |
 | [#3619](https://github.com/toitlang/toit/pull/3619) | Ordinary code hits this at the default `-O1`: a global that is initialized with a constant declared later can start as 0, or the VM crashes. |
 | [#3654](https://github.com/toitlang/toit/pull/3654) | Wrong results without an error, at all levels: a call that uses a default argument can do nothing and return `null`, if a subclass overrides the method. |
 | [#3656](https://github.com/toitlang/toit/pull/3656), [#3655](https://github.com/toitlang/toit/pull/3655) | Accesses to the wrong field in classes with more than 256 fields; crashes with code after endless loops at `-O2`. |
@@ -23,6 +22,8 @@ What we would like you to look at, and what we would like to know. You don't nee
 | [jaguar#734](https://github.com/toitlang/jaguar/pull/734) | `jag firmware update` has failed for every ESP32-C3 and ESP32-C6 since v1.72.0. |
 | [jaguar#736](https://github.com/toitlang/jaguar/pull/736) | `jag setup sdk <directory>` deletes everything in that directory without asking. |
 | [#3598](https://github.com/toitlang/toit/pull/3598) | `-O2` could take more than 25 minutes for programs with calls that have many arguments. |
+
+**Red checks:** most of them aren't caused by the PRs. "build" fails if its macOS job waited for more than 24 hours, the Zephyr CI needs #3597, and the PRs for the BLE host need a new run now that #3531 is merged.
 
 ## Questions
 
@@ -46,6 +47,8 @@ What we would like you to look at, and what we would like to know. You don't nee
 | Q16 | ESP32: an update while a new firmware is still on trial is written over the old, working one. If the firmware on trial is bad, there is no way back (read in the code, not tried). Shall `FirmwareWriter` refuse updates until the running firmware is validated, as [#3647](https://github.com/toitlang/toit/pull/3647) does for the EC618? | - |
 | Q17 | The device runs a container even if it was built for another SDK, which can crash (read in the code). Shall it refuse such containers with a clear error? | - |
 | Q18 | 16 smaller decisions, each with our recommendation. "Yes to all" is fine, too. | [decisions](docs/decisions.md) |
+| Q19 | **Our PRs block your macOS runners, sorry.** On 2026-12-24, about 410 of 440 queued runs in `toitlang/toit` were ours, and only 9 macOS builds finished in 24 hours. Your own runs wait behind them, also those of `master`. Shall we cancel the queued runs of our PRs, or do you prefer to do it? You could also skip macOS for pull requests. [#3719](https://github.com/toitlang/toit/pull/3719) cancels outdated EC618 runs. Until you answer, we push as little as possible. | - |
+| Q20 | [#3723](https://github.com/toitlang/toit/pull/3723) fixes the same bug as your [#3442](https://github.com/toitlang/toit/pull/3442). #3723 switches the option off and saves 3392 bytes of flash, #3442 keeps it. Which one do you want? We then close #3723 if it isn't needed. | [#3723](https://github.com/toitlang/toit/pull/3723) |
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 
