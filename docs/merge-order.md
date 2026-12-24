@@ -40,6 +40,10 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3590 | toitlang/toit#3695 | contains its commit |
 | toitlang/toit#3530 | toitlang/toit#3699 | contains its commits |
 | toitlang/toit#3537 | toitlang/toit#3702 | contains its commits |
+| toitlang/toit#3605 | toitlang/toit#3706, toitlang/toit#3707 | contain its commits |
+| toitlang/toit#3706 | toitlang/toit#3711 | contains its commits |
+| toitlang/toit#3606 | toitlang/toit#3708 | contains its commit |
+| toitlang/toit#3550 | toitlang/toit#3709 | contains its commit |
 | toitlang/envelopes#117 | toitlang/envelopes#118 | contains its commit |
 | toitware/toit-cert-roots#66 | toitware/toit-cert-roots#67 | contains its commits |
 | close2/toit-tls13#1 | close2/toit-tls13#2 | targets its branch |
@@ -66,6 +70,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3697 | conflict in two gold files of the type propagation with other PRs that change them: run `ninja update_type_gold` |
 | toitlang/toit#3691, toitlang/toit#3698 | conflict in `lib/system/base/network.toit`: keep both changes |
 | toitlang/toit#3665, toitlang/toit#3666 | conflict in the constructor of `BleAdapterResource`: keep `start()` of #3666, and initialize `terminating_connections_` in the constructor |
+| toitlang/toit#3604, toitlang/toit#3707 | conflict in `compute-local-id` of `lock.toit`: choose the name as in #3707, and then call `to-valid-local-package-id_` of #3604 on the result |
 | toitlang/toit#3614, toitlang/toit#3616 | both add an include in `os_esp32.cc`: keep both |
 | toitware/artemis#1266, toitware/artemis#1269 | in `ContainerManager.uninstall`, put `pin-trigger-manager_.remove-job job` into the same `critical-do` as `remove_` |
 | toitware/artemis#1269, toitware/artemis#1270 | conflict in `ContainerManager.uninstall`: first `remove-job`, then `uninstall-image-if-unused_` |

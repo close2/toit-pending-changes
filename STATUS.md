@@ -265,6 +265,12 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitware/esp-idf#143](https://github.com/toitware/esp-idf/pull/143) `esp-idf-cmpctmalloc-shrink` | OPEN | - | Shrink allocations when no memory is left |
 | [toitware/esp-idf#144](https://github.com/toitware/esp-idf/pull/144) `esp-idf-cmpctmalloc-clear-unlocked` | OPEN | - | Clear new allocations outside of the critical section |
 | [toitlang/toit#3705](https://github.com/toitlang/toit/pull/3705) `ec618-allocator-fixes` | OPEN | - | EC618: shrink allocations when the memory is full, correct owner after growing, clear memory without the lock. Same fixes as esp-idf#143 and #144 |
+| [toitlang/toit#3706](https://github.com/toitlang/toit/pull/3706) `toit-check-package-hashes` | OPEN | - | `toit pkg install` ignored a changed hash in the lock file and built the old files |
+| [toitlang/toit#3707](https://github.com/toitlang/toit/pull/3707) `toit-fix-pkg-install-corner-cases` | OPEN | - | Clear errors for damaged lock files; local packages that depend on the project; parallel first installs |
+| [toitlang/toit#3708](https://github.com/toitlang/toit/pull/3708) `toit-prefer-released-packages` | OPEN | - | `toit pkg install foo` failed if the newest version is a pre-release of a new major version |
+| [toitlang/toit#3709](https://github.com/toitlang/toit/pull/3709) `toit-follow-git-redirects` | OPEN | - | Packages on GitLab can't be installed, because redirects are only followed once |
+| [toitlang/toit#3710](https://github.com/toitlang/toit/pull/3710) `toit-recheck-flaky-results` | OPEN | - | CI: "Re-run failed jobs" turned failed flaky tests green without a test |
+| [toitlang/toit#3711](https://github.com/toitlang/toit/pull/3711) `toit-notice-changed-constraints` | OPEN | - | `toit pkg install` ignored constraints that were changed in package.yaml |
 
 ### Merged upstream, not released yet
 
@@ -584,6 +590,8 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [floitsch/toit-simple-config#7](https://github.com/floitsch/toit-simple-config/pull/7) `toit-simple-config-fix-numbers-in-lists` | OPEN | - | Convert the numbers in lists, too |
 | [floitsch/toit-telegram#6](https://github.com/floitsch/toit-telegram/pull/6) `toit-telegram-fix-channel-post` | OPEN | - | Fix the string of a channel post |
 | [toitware/ubx-message#19](https://github.com/toitware/ubx-message/pull/19) `ubx-message-fix-config-messages` | OPEN | - | Fix the bits of the configuration messages |
+| [toitlang/action-sign-server#29](https://github.com/toitlang/action-sign-server/pull/29) `action-sign-server-sign-all-paths` | OPEN (REVIEW_REQUIRED) | - | Only the first of several paths was signed on Linux and macOS |
+| [toitlang/homebrew-toit#18](https://github.com/toitlang/homebrew-toit/pull/18) `homebrew-toit-fix-release-updates` | OPEN | - | The formula never got a release, because the updater fails its own check |
 
 ### Merged upstream, not released yet
 

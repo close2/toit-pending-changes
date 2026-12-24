@@ -5157,6 +5157,102 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-check-package-hashes",
+      "repo": "toitlang/toit",
+      "pr": 3706,
+      "branch": "close2/toit:check-package-hashes",
+      "summary": "`toit pkg install` ignored a changed hash in the lock file and built the old files",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-pkg-install-corner-cases",
+      "repo": "toitlang/toit",
+      "pr": 3707,
+      "branch": "close2/toit:fix-pkg-install-corner-cases",
+      "summary": "Clear errors for damaged lock files; local packages that depend on the project; parallel first installs",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-prefer-released-packages",
+      "repo": "toitlang/toit",
+      "pr": 3708,
+      "branch": "close2/toit:prefer-released-packages",
+      "summary": "`toit pkg install foo` failed if the newest version is a pre-release of a new major version",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-follow-git-redirects",
+      "repo": "toitlang/toit",
+      "pr": 3709,
+      "branch": "close2/toit:follow-git-redirects",
+      "summary": "Packages on GitLab can't be installed, because redirects are only followed once",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-recheck-flaky-results",
+      "repo": "toitlang/toit",
+      "pr": 3710,
+      "branch": "close2/toit:recheck-flaky-results",
+      "summary": "CI: \"Re-run failed jobs\" turned failed flaky tests green without a test",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-notice-changed-constraints",
+      "repo": "toitlang/toit",
+      "pr": 3711,
+      "branch": "close2/toit:notice-changed-constraints",
+      "summary": "`toit pkg install` ignored constraints that were changed in package.yaml",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "action-sign-server-sign-all-paths",
+      "repo": "toitlang/action-sign-server",
+      "pr": 29,
+      "branch": "close2/action-sign-server:sign-all-paths",
+      "summary": "Only the first of several paths was signed on Linux and macOS",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "homebrew-toit-fix-release-updates",
+      "repo": "toitlang/homebrew-toit",
+      "pr": 18,
+      "branch": "close2/homebrew-toit:fix-release-updates",
+      "summary": "The formula never got a release, because the updater fails its own check",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],
