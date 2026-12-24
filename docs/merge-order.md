@@ -61,6 +61,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3670, toitlang/toit#3688, toitlang/toit#3691 | #3688 conflicts in `events_.toit`, #3691 in `broker.toit`: keep both changes |
 | toitlang/toit#3665, toitlang/toit#3666 | conflict in the constructor of `BleAdapterResource`: keep `start()` of #3666, and initialize `terminating_connections_` in the constructor |
 | toitlang/toit#3614, toitlang/toit#3616 | both add an include in `os_esp32.cc`: keep both |
+| toitware/artemis#1266, toitware/artemis#1269 | in `ContainerManager.uninstall`, put `pin-trigger-manager_.remove-job job` into the same `critical-do` as `remove_` |
 | toitware/artemis#1269, toitware/artemis#1270 | conflict in `ContainerManager.uninstall`: first `remove-job`, then `uninstall-image-if-unused_` |
 | toitware/artemis#1267, #1271, #1272, #1274, #1275, #1276 | conflict with the open stack of Artemis PRs (top #1262). Tell us which should go first, and we adapt ours |
 | toitlang/toit#3469, toitlang/toit#3478 | conflict in `system/flash/registry.toit`: call `erase_`, then create the reservation, then adjust the hole |
