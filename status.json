@@ -5973,6 +5973,54 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "pkg-http-answer-before-end-of-request",
+      "repo": "toitlang/pkg-http",
+      "pr": 194,
+      "branch": "close2/pkg-http:answer-before-end-of-request",
+      "summary": "Don't lose the response if a handler didn't read the whole request",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "jaguar-keep-bundled-containers",
+      "repo": "toitlang/jaguar",
+      "pr": 740,
+      "branch": "close2/jaguar:keep-bundled-containers",
+      "summary": "Don't stop the containers of the firmware",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "jaguar-keep-default-device-after-update",
+      "repo": "toitlang/jaguar",
+      "pr": 741,
+      "branch": "close2/jaguar:keep-default-device-after-update",
+      "summary": "Keep the default device when updating a different one",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "jaguar-protect-jaguar-container",
+      "repo": "toitlang/jaguar",
+      "pr": 742,
+      "branch": "close2/jaguar:protect-jaguar-container",
+      "summary": "Don't let Jaguar uninstall itself",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],

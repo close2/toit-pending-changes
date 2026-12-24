@@ -642,7 +642,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [milkmansson/toit-ak0991x#5](https://github.com/milkmansson/toit-ak0991x/pull/5) `toit-ak0991x-fix-single-measurements` | OPEN | - | Fix single measurements, sensitivities and temperature |
 | [Informaticore/toit-bmx160#1](https://github.com/Informaticore/toit-bmx160/pull/1) `toit-bmx160-fix-ranges` | OPEN | - | Configure the ranges of the gyroscope and the accelerometer |
 | [lightbug-io/toit-coordinate#2](https://github.com/lightbug-io/toit-coordinate/pull/2) `toit-coordinate-fix-distance-to-segment` | OPEN | - | Use the closest end when the point is beyond a line segment |
-| [ojmason/toit-csv#7](https://github.com/ojmason/toit-csv/pull/7) `toit-csv-fix-empty-last-field` | OPEN | - | Fix empty last fields before CRLF |
+| [ojmason/toit-csv#7](https://github.com/ojmason/toit-csv/pull/7) `toit-csv-fix-empty-last-field` | MERGED (2026-12-24) | not released yet | Fix empty last fields before CRLF |
 | [milkmansson/toit-gnss-driver#2](https://github.com/milkmansson/toit-gnss-driver/pull/2) `toit-gnss-driver-fix-send-sentence` | OPEN | - | Terminate sentences sent with `send-sentence` |
 | [aschober/toit-pcf8563#1](https://github.com/aschober/toit-pcf8563/pull/1) `toit-pcf8563-fix-read-time-and-weekday` | OPEN | - | Fix read-time and the alarm on Sundays |
 | [Informaticore/toit-pi4ioe5v9535#1](https://github.com/Informaticore/toit-pi4ioe5v9535/pull/1) `toit-pi4ioe5v9535-fix-pins` | OPEN | - | Read and configure the right pins |
@@ -660,6 +660,10 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/toit-png-display#48](https://github.com/toitware/toit-png-display/pull/48) `toit-png-display-survive-failing-stream` | OPEN (REVIEW_REQUIRED) | - | Don't end the program when a PNG stream fails |
 | [toitware/toit-watchdog#19](https://github.com/toitware/toit-watchdog/pull/19) `toit-watchdog-keep-replacement-watchdogs` | OPEN (REVIEW_REQUIRED) | - | Keep a new watchdog when an old one with the same ID is closed |
 | [toitware/ublox-gnss-driver#24](https://github.com/toitware/ublox-gnss-driver/pull/24) `ublox-gnss-driver-survive-i2c-errors` | OPEN | - | Continue after I2C errors |
+| [toitlang/pkg-http#194](https://github.com/toitlang/pkg-http/pull/194) `pkg-http-answer-before-end-of-request` | OPEN (REVIEW_REQUIRED) | - | Don't lose the response if a handler didn't read the whole request |
+| [toitlang/jaguar#740](https://github.com/toitlang/jaguar/pull/740) `jaguar-keep-bundled-containers` | OPEN (REVIEW_REQUIRED) | - | Don't stop the containers of the firmware |
+| [toitlang/jaguar#741](https://github.com/toitlang/jaguar/pull/741) `jaguar-keep-default-device-after-update` | OPEN (REVIEW_REQUIRED) | - | Keep the default device when updating a different one |
+| [toitlang/jaguar#742](https://github.com/toitlang/jaguar/pull/742) `jaguar-protect-jaguar-container` | OPEN (REVIEW_REQUIRED) | - | Don't let Jaguar uninstall itself |
 
 ### Action needed (merged and released)
 
@@ -706,6 +710,10 @@ Keep the workaround (if any) until a release contains the change; then do the st
 **certificate-chain-checks** (#8):
 
 - When released: Nothing for consumers beyond using a release that contains it.
+
+**toit-csv-fix-empty-last-field** (#7):
+
+- When released: Nothing.
 
 - **Task `zygote-upstream`** (open): close2/toit-zygote main has 0d07f97 (flash region URIs, bucket leaks, reset retries, portal responses), which is in no upstream PR.
   - Open a PR to kasperl/toit-zygote with 0d07f97 (after #5/#6, or stacked on #6).
