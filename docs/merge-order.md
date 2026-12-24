@@ -46,6 +46,7 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3630 | toitlang/toit#3717 | contains its commits; for the branch `tcpip-rebased` |
 | toitlang/pkg-host#104 | toitlang/pkg-host#112 | contains its commits |
 | toitlang/pkg-http#185 | toitlang/pkg-http#192 | contains its commits |
+| toit-pkg/toit-json-schema#13 | toit-pkg/toit-json-schema#14 | contains its commit |
 | toitlang/pkg-http#181 | toitlang/pkg-http#194 | contains its commit |
 | toitlang/jaguar#730, toitlang/jaguar#735 | toitlang/jaguar#740 | contains their commits |
 | toitlang/toit#3605 | toitlang/toit#3706, toitlang/toit#3707 | contain its commits |

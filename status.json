@@ -6021,6 +6021,378 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "TOIT_PCF8574-fix-compilation",
+      "repo": "xal88/TOIT_PCF8574",
+      "pr": 3,
+      "branch": "close2/TOIT_PCF8574:fix-compilation",
+      "summary": "Adapt to the i2c library of current SDKs",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "TOIT_si70xx-fix-compilation",
+      "repo": "xal88/TOIT_si70xx",
+      "pr": 2,
+      "branch": "close2/TOIT_si70xx:fix-compilation",
+      "summary": "Adapt to the i2c library of current SDKs",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "cellular-fix-number-parsing",
+      "repo": "Consibio/cellular",
+      "pr": 19,
+      "branch": "close2/cellular:fix-number-parsing",
+      "summary": "Don't use the private function int.parse_",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "fuzzy_logic-fix-shoulder-membership",
+      "repo": "davidg238/fuzzy_logic",
+      "pr": 1,
+      "branch": "close2/fuzzy_logic:fix-shoulder-membership",
+      "summary": "Give right-angled triangles full membership at their peak",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-esp-serial-flasher-fix-compilation",
+      "repo": "mikkeldamsgaard/pkg-esp-serial-flasher",
+      "pr": 2,
+      "branch": "close2/pkg-esp-serial-flasher:fix-compilation",
+      "summary": "Compile with current SDKs",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-rest-server-port-to-http-2",
+      "repo": "mikkeldamsgaard/pkg-rest-server",
+      "pr": 1,
+      "branch": "close2/pkg-rest-server:port-to-http-2",
+      "summary": "Port the package to version 2 of http",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "rtttl-player-parse-without-regexp",
+      "repo": "kaxori/rtttl-player",
+      "pr": 1,
+      "branch": "close2/rtttl-player:parse-without-regexp",
+      "summary": "Parse the tones without the regexp package",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-bh1750-support-current-ema",
+      "repo": "milkmansson/toit-bh1750",
+      "pr": 2,
+      "branch": "close2/toit-bh1750:support-current-ema",
+      "summary": "Support version 1.1 and later of ema",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-cert-client-store-certificates-safely",
+      "repo": "close2/toit-cert-client",
+      "pr": 1,
+      "branch": "close2/toit-cert-client:store-certificates-safely",
+      "summary": "Detect interrupted writes of the certificate",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-cert-service-keep-wake-ups",
+      "repo": "close2/toit-cert-service",
+      "pr": 1,
+      "branch": "close2/toit-cert-service:keep-wake-ups",
+      "summary": "Do not lose wake-ups of the daemon",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-chatbot-update-openai",
+      "repo": "floitsch/toit-chatbot",
+      "pr": 1,
+      "branch": "close2/toit-chatbot:update-openai",
+      "summary": "Update toit-openai to version 0.2.2",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-dartino-regexp-fix-compilation",
+      "repo": "erikcorry/toit-dartino-regexp",
+      "pr": 13,
+      "branch": "close2/toit-dartino-regexp:fix-compilation",
+      "summary": "Fix a compilation error in an assert",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-device-bot-update-openai",
+      "repo": "floitsch/toit-device-bot",
+      "pr": 7,
+      "branch": "close2/toit-device-bot:update-openai",
+      "summary": "Update toit-openai to version 0.2.2",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-gen-allow-repeated-it",
+      "repo": "toit-pkg/toit-gen",
+      "pr": 16,
+      "branch": "close2/toit-gen:allow-repeated-it",
+      "summary": "Allow several blocks with \"it\" or \"_\" in a function",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-gen-fix-identifiers",
+      "repo": "toit-pkg/toit-gen",
+      "pr": 17,
+      "branch": "close2/toit-gen:fix-identifiers",
+      "summary": "Generate valid and distinct names",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-gen-parenthesize-named-arguments",
+      "repo": "toit-pkg/toit-gen",
+      "pr": 18,
+      "branch": "close2/toit-gen:parenthesize-named-arguments",
+      "summary": "Parenthesize the values of named arguments",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-json-schema-fix-code-generation",
+      "repo": "toit-pkg/toit-json-schema",
+      "pr": 11,
+      "branch": "close2/toit-json-schema:fix-code-generation",
+      "summary": "Generate working code for more schemas",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-json-schema-fix-regular-expressions",
+      "repo": "toit-pkg/toit-json-schema",
+      "pr": 12,
+      "branch": "close2/toit-json-schema:fix-regular-expressions",
+      "summary": "Support character escapes in regular expressions",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-json-schema-fix-uri-resolution",
+      "repo": "toit-pkg/toit-json-schema",
+      "pr": 13,
+      "branch": "close2/toit-json-schema:fix-uri-resolution",
+      "summary": "Fix the resolution of relative URIs",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-json-schema-fix-validation",
+      "repo": "toit-pkg/toit-json-schema",
+      "pr": 14,
+      "branch": "close2/toit-json-schema:fix-validation",
+      "summary": "Fix wrong results of the validation",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-lightbug-use-monotonic-time-for-timeouts",
+      "repo": "lightbug-io/toit-lightbug",
+      "pr": 35,
+      "branch": "close2/toit-lightbug:use-monotonic-time-for-timeouts",
+      "summary": "Use the monotonic clock for message timeouts",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-melody-fix-c-sharp-4",
+      "repo": "Informaticore/toit-melody",
+      "pr": 1,
+      "branch": "close2/toit-melody:fix-c-sharp-4",
+      "summary": "Fix the frequency of C4 (C sharp)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-midi-fix-running-status-and-sysex",
+      "repo": "snej/toit-midi",
+      "pr": 1,
+      "branch": "close2/toit-midi:fix-running-status-and-sysex",
+      "summary": "Fix running status, SysEx messages and the order of the queue",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-motordriver-fix-inversion-bridging-and-status",
+      "repo": "vilaksh01/toit-motordriver",
+      "pr": 2,
+      "branch": "close2/toit-motordriver:fix-inversion-bridging-and-status",
+      "summary": "Fix the inversion, bridging and status functions",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-openapi-fix-generated-clients",
+      "repo": "toit-pkg/toit-openapi",
+      "pr": 9,
+      "branch": "close2/toit-openapi:fix-generated-clients",
+      "summary": "Handle more parameters and schema types in generated clients",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-openapi-fix-parsing",
+      "repo": "toit-pkg/toit-openapi",
+      "pr": 10,
+      "branch": "close2/toit-openapi:fix-parsing",
+      "summary": "Accept more valid OpenAPI documents",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-pwmledmixer-keep-track-of-restarted-animations",
+      "repo": "milkmansson/toit-pwmledmixer",
+      "pr": 2,
+      "branch": "close2/toit-pwmledmixer:keep-track-of-restarted-animations",
+      "summary": "Keep track of restarted animations, and count cycles in swipe",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-rcwl0516-accept-pin-numbers",
+      "repo": "milkmansson/toit-rcwl0516",
+      "pr": 2,
+      "branch": "close2/toit-rcwl0516:accept-pin-numbers",
+      "summary": "Fix the installation, pin numbers and stop-callbacks",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-sleep-as-android-fix-alarm-times",
+      "repo": "milkmansson/toit-sleep-as-android",
+      "pr": 4,
+      "branch": "close2/toit-sleep-as-android:fix-alarm-times",
+      "summary": "Don't close the client for events with an alarm time",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-tp4057-use-sampling-rate",
+      "repo": "milkmansson/toit-tp4057",
+      "pr": 2,
+      "branch": "close2/toit-tp4057:use-sampling-rate",
+      "summary": "Use the rate given to set-sampling-rate",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-fix-empty-dependencies",
+      "repo": "toitlang/toit",
+      "pr": 3728,
+      "branch": "close2/toit:fix-empty-dependencies",
+      "summary": "Accept an empty `dependencies` entry in `package.yaml`",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

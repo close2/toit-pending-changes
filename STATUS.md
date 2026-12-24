@@ -286,6 +286,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3724](https://github.com/toitlang/toit/pull/3724) `toit-tls-fragmented-handshake-header` | OPEN | - | Accept TLS handshake messages with a split header |
 | [toitlang/toit#3725](https://github.com/toitlang/toit/pull/3725) `toit-tls-no-unusable-session-state` | OPEN | - | Don't return a TLS session state that can't be used |
 | [toitlang/toit#3726](https://github.com/toitlang/toit/pull/3726) `toit-tls-serialize-writes` | OPEN | - | Let several tasks write to a TLS socket |
+| [toitlang/toit#3728](https://github.com/toitlang/toit/pull/3728) `toit-fix-empty-dependencies` | OPEN | - | Accept an empty `dependencies` entry in `package.yaml` |
 
 ### Merged upstream, not released yet
 
@@ -621,7 +622,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/toit-location#7](https://github.com/toitware/toit-location/pull/7) `toit-location-find-late-provider` | OPEN | - | A location provider that starts late was never found |
 | [pkarsy/toit-ds3231#6](https://github.com/pkarsy/toit-ds3231/pull/6) `toit-ds3231-keep-wildcards-in-alarm-spec` | OPEN | - | Changed copies of alarms with "any value" fields never triggered |
 | [andersjohnsen/ahrs#2](https://github.com/andersjohnsen/ahrs/pull/2) `ahrs-fix-nan` | OPEN | - | Fix NaN rotation when nothing has to be corrected |
-| [justind000/BH1750_Toit_driver#3](https://github.com/justind000/BH1750_Toit_driver/pull/3) `BH1750_Toit_driver-fix-high-byte` | OPEN | - | Use the high byte of the measurement |
+| [justind000/BH1750_Toit_driver#3](https://github.com/justind000/BH1750_Toit_driver/pull/3) `BH1750_Toit_driver-fix-high-byte` | MERGED (2026-12-24) | not released yet | Use the high byte of the measurement |
 | [davidlao2k/bmp180-driver#3](https://github.com/davidlao2k/bmp180-driver/pull/3) `bmp180-driver-fix-pressure` | OPEN | - | Fix the calculation of the pressure |
 | [nilwes/bno055#5](https://github.com/nilwes/bno055/pull/5) `bno055-fix-magnetometer-scale` | OPEN | - | Fix the scale of the magnetometer |
 | [kaxori/Button-Handler#2](https://github.com/kaxori/Button-Handler/pull/2) `Button-Handler-fix-default-debounce` | OPEN | - | Fix the default debounce time of ButtonService |
@@ -664,6 +665,36 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/jaguar#740](https://github.com/toitlang/jaguar/pull/740) `jaguar-keep-bundled-containers` | OPEN (REVIEW_REQUIRED) | - | Don't stop the containers of the firmware |
 | [toitlang/jaguar#741](https://github.com/toitlang/jaguar/pull/741) `jaguar-keep-default-device-after-update` | OPEN (REVIEW_REQUIRED) | - | Keep the default device when updating a different one |
 | [toitlang/jaguar#742](https://github.com/toitlang/jaguar/pull/742) `jaguar-protect-jaguar-container` | OPEN (REVIEW_REQUIRED) | - | Don't let Jaguar uninstall itself |
+| [xal88/TOIT_PCF8574#3](https://github.com/xal88/TOIT_PCF8574/pull/3) `TOIT_PCF8574-fix-compilation` | OPEN | - | Adapt to the i2c library of current SDKs |
+| [xal88/TOIT_si70xx#2](https://github.com/xal88/TOIT_si70xx/pull/2) `TOIT_si70xx-fix-compilation` | OPEN | - | Adapt to the i2c library of current SDKs |
+| [Consibio/cellular#19](https://github.com/Consibio/cellular/pull/19) `cellular-fix-number-parsing` | OPEN (REVIEW_REQUIRED) | - | Don't use the private function int.parse_ |
+| [davidg238/fuzzy_logic#1](https://github.com/davidg238/fuzzy_logic/pull/1) `fuzzy_logic-fix-shoulder-membership` | OPEN | - | Give right-angled triangles full membership at their peak |
+| [mikkeldamsgaard/pkg-esp-serial-flasher#2](https://github.com/mikkeldamsgaard/pkg-esp-serial-flasher/pull/2) `pkg-esp-serial-flasher-fix-compilation` | OPEN | - | Compile with current SDKs |
+| [mikkeldamsgaard/pkg-rest-server#1](https://github.com/mikkeldamsgaard/pkg-rest-server/pull/1) `pkg-rest-server-port-to-http-2` | OPEN | - | Port the package to version 2 of http |
+| [kaxori/rtttl-player#1](https://github.com/kaxori/rtttl-player/pull/1) `rtttl-player-parse-without-regexp` | OPEN | - | Parse the tones without the regexp package |
+| [milkmansson/toit-bh1750#2](https://github.com/milkmansson/toit-bh1750/pull/2) `toit-bh1750-support-current-ema` | OPEN | - | Support version 1.1 and later of ema |
+| [close2/toit-cert-client#1](https://github.com/close2/toit-cert-client/pull/1) `toit-cert-client-store-certificates-safely` | MERGED (2026-12-24) | not released yet | Detect interrupted writes of the certificate |
+| [close2/toit-cert-service#1](https://github.com/close2/toit-cert-service/pull/1) `toit-cert-service-keep-wake-ups` | MERGED (2026-12-24) | not released yet | Do not lose wake-ups of the daemon |
+| [floitsch/toit-chatbot#1](https://github.com/floitsch/toit-chatbot/pull/1) `toit-chatbot-update-openai` | OPEN | - | Update toit-openai to version 0.2.2 |
+| [erikcorry/toit-dartino-regexp#13](https://github.com/erikcorry/toit-dartino-regexp/pull/13) `toit-dartino-regexp-fix-compilation` | OPEN | - | Fix a compilation error in an assert |
+| [floitsch/toit-device-bot#7](https://github.com/floitsch/toit-device-bot/pull/7) `toit-device-bot-update-openai` | OPEN | - | Update toit-openai to version 0.2.2 |
+| [toit-pkg/toit-gen#16](https://github.com/toit-pkg/toit-gen/pull/16) `toit-gen-allow-repeated-it` | OPEN | - | Allow several blocks with "it" or "_" in a function |
+| [toit-pkg/toit-gen#17](https://github.com/toit-pkg/toit-gen/pull/17) `toit-gen-fix-identifiers` | OPEN | - | Generate valid and distinct names |
+| [toit-pkg/toit-gen#18](https://github.com/toit-pkg/toit-gen/pull/18) `toit-gen-parenthesize-named-arguments` | OPEN | - | Parenthesize the values of named arguments |
+| [toit-pkg/toit-json-schema#11](https://github.com/toit-pkg/toit-json-schema/pull/11) `toit-json-schema-fix-code-generation` | OPEN | - | Generate working code for more schemas |
+| [toit-pkg/toit-json-schema#12](https://github.com/toit-pkg/toit-json-schema/pull/12) `toit-json-schema-fix-regular-expressions` | OPEN | - | Support character escapes in regular expressions |
+| [toit-pkg/toit-json-schema#13](https://github.com/toit-pkg/toit-json-schema/pull/13) `toit-json-schema-fix-uri-resolution` | OPEN | - | Fix the resolution of relative URIs |
+| [toit-pkg/toit-json-schema#14](https://github.com/toit-pkg/toit-json-schema/pull/14) `toit-json-schema-fix-validation` | OPEN | - | Fix wrong results of the validation |
+| [lightbug-io/toit-lightbug#35](https://github.com/lightbug-io/toit-lightbug/pull/35) `toit-lightbug-use-monotonic-time-for-timeouts` | OPEN | - | Use the monotonic clock for message timeouts |
+| [Informaticore/toit-melody#1](https://github.com/Informaticore/toit-melody/pull/1) `toit-melody-fix-c-sharp-4` | OPEN | - | Fix the frequency of C4 (C sharp) |
+| [snej/toit-midi#1](https://github.com/snej/toit-midi/pull/1) `toit-midi-fix-running-status-and-sysex` | OPEN | - | Fix running status, SysEx messages and the order of the queue |
+| [vilaksh01/toit-motordriver#2](https://github.com/vilaksh01/toit-motordriver/pull/2) `toit-motordriver-fix-inversion-bridging-and-status` | OPEN | - | Fix the inversion, bridging and status functions |
+| [toit-pkg/toit-openapi#9](https://github.com/toit-pkg/toit-openapi/pull/9) `toit-openapi-fix-generated-clients` | OPEN | - | Handle more parameters and schema types in generated clients |
+| [toit-pkg/toit-openapi#10](https://github.com/toit-pkg/toit-openapi/pull/10) `toit-openapi-fix-parsing` | OPEN | - | Accept more valid OpenAPI documents |
+| [milkmansson/toit-pwmledmixer#2](https://github.com/milkmansson/toit-pwmledmixer/pull/2) `toit-pwmledmixer-keep-track-of-restarted-animations` | OPEN | - | Keep track of restarted animations, and count cycles in swipe |
+| [milkmansson/toit-rcwl0516#2](https://github.com/milkmansson/toit-rcwl0516/pull/2) `toit-rcwl0516-accept-pin-numbers` | OPEN | - | Fix the installation, pin numbers and stop-callbacks |
+| [milkmansson/toit-sleep-as-android#4](https://github.com/milkmansson/toit-sleep-as-android/pull/4) `toit-sleep-as-android-fix-alarm-times` | OPEN | - | Don't close the client for events with an alarm time |
+| [milkmansson/toit-tp4057#2](https://github.com/milkmansson/toit-tp4057/pull/2) `toit-tp4057-use-sampling-rate` | OPEN | - | Use the rate given to set-sampling-rate |
 
 ### Action needed (merged and released)
 
@@ -711,7 +742,19 @@ Keep the workaround (if any) until a release contains the change; then do the st
 
 - When released: Nothing for consumers beyond using a release that contains it.
 
+**BH1750_Toit_driver-fix-high-byte** (#3):
+
+- When released: Nothing.
+
 **toit-csv-fix-empty-last-field** (#7):
+
+- When released: Nothing.
+
+**toit-cert-client-store-certificates-safely** (#1):
+
+- When released: Nothing.
+
+**toit-cert-service-keep-wake-ups** (#1):
 
 - When released: Nothing.
 
