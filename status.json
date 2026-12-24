@@ -5253,6 +5253,138 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "toit-fix-long-timeouts",
+      "repo": "toitlang/toit",
+      "pr": 3712,
+      "branch": "close2/toit:fix-long-timeouts",
+      "summary": "Very long sleeps and timeouts (like int.MAX for \"no timeout\") ended at once",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-retry-refused-service-close",
+      "repo": "toitlang/toit",
+      "pr": 3713,
+      "branch": "close2/toit:retry-refused-service-close",
+      "summary": "A close that a busy service provider refuses was lost, and the resource stayed open",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-host-fork",
+      "repo": "toitlang/toit",
+      "pr": 3714,
+      "branch": "close2/toit:fix-host-fork",
+      "summary": "Host: empty environment variables for subprocesses; no zombie after a failed start",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-dns-trailing-dot-and-txt",
+      "repo": "toitlang/toit",
+      "pr": 3715,
+      "branch": "close2/toit:dns-trailing-dot-and-txt",
+      "summary": "DNS: TXT records with more than 255 bytes were cut; names with a trailing dot failed",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-equality-with-other-types",
+      "repo": "toitlang/toit",
+      "pr": 3716,
+      "branch": "close2/toit:fix-equality-with-other-types",
+      "summary": "`==` of durations, times, sets and bignums threw for other types",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-tcpip-dhcp-nak",
+      "repo": "toitlang/toit",
+      "pr": 3717,
+      "branch": "close2/toit:tcpip-dhcp-nak",
+      "summary": "tcpip-rebased: a refusing DHCP server led to a loop at network speed",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "pkg-host-fork-with-streams",
+      "repo": "toitlang/pkg-host",
+      "pr": 112,
+      "branch": "close2/pkg-host:fork-with-streams",
+      "summary": "`pipe.fork --stdout=stream` ignored the stream",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-http-close-server-in-handler",
+      "repo": "toitlang/pkg-http",
+      "pr": 192,
+      "branch": "close2/pkg-http:close-server-in-handler",
+      "summary": "The server hung if a handler closed it",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-supabase-fix-negated-logical-filters",
+      "repo": "toitware/toit-supabase",
+      "pr": 36,
+      "branch": "close2/toit-supabase:fix-negated-logical-filters",
+      "summary": "Requests with a negated `or`/`and` filter always failed",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-location-find-late-provider",
+      "repo": "toitware/toit-location",
+      "pr": 7,
+      "branch": "close2/toit-location:find-late-provider",
+      "summary": "A location provider that starts late was never found",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-ds3231-keep-wildcards-in-alarm-spec",
+      "repo": "pkarsy/toit-ds3231",
+      "pr": 6,
+      "branch": "close2/toit-ds3231:keep-wildcards-in-alarm-spec",
+      "summary": "Changed copies of alarms with \"any value\" fields never triggered",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],

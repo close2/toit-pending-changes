@@ -271,6 +271,12 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3709](https://github.com/toitlang/toit/pull/3709) `toit-follow-git-redirects` | OPEN | - | Packages on GitLab can't be installed, because redirects are only followed once |
 | [toitlang/toit#3710](https://github.com/toitlang/toit/pull/3710) `toit-recheck-flaky-results` | OPEN | - | CI: "Re-run failed jobs" turned failed flaky tests green without a test |
 | [toitlang/toit#3711](https://github.com/toitlang/toit/pull/3711) `toit-notice-changed-constraints` | OPEN | - | `toit pkg install` ignored constraints that were changed in package.yaml |
+| [toitlang/toit#3712](https://github.com/toitlang/toit/pull/3712) `toit-fix-long-timeouts` | OPEN | - | Very long sleeps and timeouts (like int.MAX for "no timeout") ended at once |
+| [toitlang/toit#3713](https://github.com/toitlang/toit/pull/3713) `toit-retry-refused-service-close` | OPEN | - | A close that a busy service provider refuses was lost, and the resource stayed open |
+| [toitlang/toit#3714](https://github.com/toitlang/toit/pull/3714) `toit-fix-host-fork` | OPEN | - | Host: empty environment variables for subprocesses; no zombie after a failed start |
+| [toitlang/toit#3715](https://github.com/toitlang/toit/pull/3715) `toit-dns-trailing-dot-and-txt` | OPEN | - | DNS: TXT records with more than 255 bytes were cut; names with a trailing dot failed |
+| [toitlang/toit#3716](https://github.com/toitlang/toit/pull/3716) `toit-fix-equality-with-other-types` | OPEN | - | `==` of durations, times, sets and bignums threw for other types |
+| [toitlang/toit#3717](https://github.com/toitlang/toit/pull/3717) `toit-tcpip-dhcp-nak` | OPEN | - | tcpip-rebased: a refusing DHCP server led to a loop at network speed |
 
 ### Merged upstream, not released yet
 
@@ -592,6 +598,11 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/ubx-message#19](https://github.com/toitware/ubx-message/pull/19) `ubx-message-fix-config-messages` | OPEN | - | Fix the bits of the configuration messages |
 | [toitlang/action-sign-server#29](https://github.com/toitlang/action-sign-server/pull/29) `action-sign-server-sign-all-paths` | OPEN (REVIEW_REQUIRED) | - | Only the first of several paths was signed on Linux and macOS |
 | [toitlang/homebrew-toit#18](https://github.com/toitlang/homebrew-toit/pull/18) `homebrew-toit-fix-release-updates` | OPEN | - | The formula never got a release, because the updater fails its own check |
+| [toitlang/pkg-host#112](https://github.com/toitlang/pkg-host/pull/112) `pkg-host-fork-with-streams` | OPEN (REVIEW_REQUIRED) | - | `pipe.fork --stdout=stream` ignored the stream |
+| [toitlang/pkg-http#192](https://github.com/toitlang/pkg-http/pull/192) `pkg-http-close-server-in-handler` | OPEN (REVIEW_REQUIRED) | - | The server hung if a handler closed it |
+| [toitware/toit-supabase#36](https://github.com/toitware/toit-supabase/pull/36) `toit-supabase-fix-negated-logical-filters` | OPEN (REVIEW_REQUIRED) | - | Requests with a negated `or`/`and` filter always failed |
+| [toitware/toit-location#7](https://github.com/toitware/toit-location/pull/7) `toit-location-find-late-provider` | OPEN | - | A location provider that starts late was never found |
+| [pkarsy/toit-ds3231#6](https://github.com/pkarsy/toit-ds3231/pull/6) `toit-ds3231-keep-wildcards-in-alarm-spec` | OPEN | - | Changed copies of alarms with "any value" fields never triggered |
 
 ### Merged upstream, not released yet
 

@@ -40,6 +40,11 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3590 | toitlang/toit#3695 | contains its commit |
 | toitlang/toit#3530 | toitlang/toit#3699 | contains its commits |
 | toitlang/toit#3537 | toitlang/toit#3702 | contains its commits |
+| toitlang/toit#3533 | toitlang/toit#3713 | contains its commits |
+| toitlang/toit#3562 | toitlang/toit#3715 | contains its commits |
+| toitlang/toit#3630 | toitlang/toit#3717 | contains its commits; for the branch `tcpip-rebased` |
+| toitlang/pkg-host#104 | toitlang/pkg-host#112 | contains its commits |
+| toitlang/pkg-http#185 | toitlang/pkg-http#192 | contains its commits |
 | toitlang/toit#3605 | toitlang/toit#3706, toitlang/toit#3707 | contain its commits |
 | toitlang/toit#3706 | toitlang/toit#3711 | contains its commits |
 | toitlang/toit#3606 | toitlang/toit#3708 | contains its commit |
@@ -70,6 +75,8 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3697 | conflict in two gold files of the type propagation with other PRs that change them: run `ninja update_type_gold` |
 | toitlang/toit#3691, toitlang/toit#3698 | conflict in `lib/system/base/network.toit`: keep both changes |
 | toitlang/toit#3665, toitlang/toit#3666 | conflict in the constructor of `BleAdapterResource`: keep `start()` of #3666, and initialize `terminating_connections_` in the constructor |
+| toitlang/toit#3554, toitlang/toit#3714 | conflict in `pipe_posix.cc`: keep both, first `close(control_read)`, then the loop with `waitpid` |
+| toitlang/toit#3475, toitlang/toit#3631, toitlang/toit#3713 | conflict in `rpc/broker.toit`: keep the versions of #3475 and #3631, with the constant `TOO-MANY-REQUESTS-ERROR` instead of the text; run `ninja update_gold update_type_gold` |
 | toitlang/toit#3604, toitlang/toit#3707 | conflict in `compute-local-id` of `lock.toit`: choose the name as in #3707, and then call `to-valid-local-package-id_` of #3604 on the result |
 | toitlang/toit#3614, toitlang/toit#3616 | both add an include in `os_esp32.cc`: keep both |
 | toitware/artemis#1266, toitware/artemis#1269 | in `ContainerManager.uninstall`, put `pin-trigger-manager_.remove-job job` into the same `critical-do` as `remove_` |
