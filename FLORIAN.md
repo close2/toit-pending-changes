@@ -192,13 +192,15 @@ New on 2026-12-24, most important first:
 - **Services:** a close that a busy provider refuses was lost, and the resource stayed open ([#3713](https://github.com/toitlang/toit/pull/3713)).
 - **Comparisons:** `==` of durations, times, sets and bignums threw for other types ([#3716](https://github.com/toitlang/toit/pull/3716)). The compiler then no longer warns about `duration == 5`.
 - **Host:** empty environment variables for subprocesses ([#3714](https://github.com/toitlang/toit/pull/3714)), and `pipe.fork --stdout=stream` ignored the stream ([pkg-host#112](https://github.com/toitlang/pkg-host/pull/112)).
-- **HTTP server:** it hung if a handler closed it ([pkg-http#192](https://github.com/toitlang/pkg-http/pull/192)).
+- **HTTP server:** it hung if a handler closed it ([pkg-http#192](https://github.com/toitlang/pkg-http/pull/192)), and answered with 500 for empty files ([pkg-http#193](https://github.com/toitlang/pkg-http/pull/193)).
 - **`tcpip-rebased`:** a refusing DHCP server led to a loop at network speed ([#3717](https://github.com/toitlang/toit/pull/3717)).
 - **Package manager:** packages on GitLab can't be installed ([#3709](https://github.com/toitlang/toit/pull/3709)). `toit pkg install` did nothing if the lock file has another hash ([#3706](https://github.com/toitlang/toit/pull/3706)) or if a constraint was changed in `package.yaml` ([#3711](https://github.com/toitlang/toit/pull/3711)), and the program was built with the old files. A pre-release of a new major version stopped everybody from installing the package ([#3708](https://github.com/toitlang/toit/pull/3708)). Damaged lock files get a clear message ([#3707](https://github.com/toitlang/toit/pull/3707)).
 - **CI and releases:** "Re-run failed jobs" turned failed flaky tests green without running a test ([#3710](https://github.com/toitlang/toit/pull/3710)). Homebrew never got a release of Toit ([homebrew-toit#18](https://github.com/toitlang/homebrew-toit/pull/18)); **after merging it, please enable the workflow again**, since GitHub has disabled it. The signing action signs only the first of several files on Linux and macOS ([action-sign-server#29](https://github.com/toitlang/action-sign-server/pull/29)).
 - **[toit-m5stack-core2#16](https://github.com/toitware/toit-m5stack-core2/pull/16):** the battery of 390 mAh is charged with 1320 mA. Please look at this one soon if you have such a device.
 
 `tcpip-rebased` also needs [#3586](https://github.com/toitlang/toit/pull/3586): without it, the compiler crashes for `tcpip-dhcp-test` with `-O2`.
+
+We also opened 29 PRs in packages of other authors, mostly drivers with wrong values. They need nothing from you; the list is in [STATUS.md](STATUS.md).
 
 ## Documentation
 

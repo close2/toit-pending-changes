@@ -5385,6 +5385,366 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "ahrs-fix-nan",
+      "repo": "andersjohnsen/ahrs",
+      "pr": 2,
+      "branch": "close2/ahrs:fix-nan",
+      "summary": "Fix NaN rotation when nothing has to be corrected",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "BH1750_Toit_driver-fix-high-byte",
+      "repo": "justind000/BH1750_Toit_driver",
+      "pr": 3,
+      "branch": "close2/BH1750_Toit_driver:fix-high-byte",
+      "summary": "Use the high byte of the measurement",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "bmp180-driver-fix-pressure",
+      "repo": "davidlao2k/bmp180-driver",
+      "pr": 3,
+      "branch": "close2/bmp180-driver:fix-pressure",
+      "summary": "Fix the calculation of the pressure",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "bno055-fix-magnetometer-scale",
+      "repo": "nilwes/bno055",
+      "pr": 5,
+      "branch": "close2/bno055:fix-magnetometer-scale",
+      "summary": "Fix the scale of the magnetometer",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "Button-Handler-fix-default-debounce",
+      "repo": "kaxori/Button-Handler",
+      "pr": 2,
+      "branch": "close2/Button-Handler:fix-default-debounce",
+      "summary": "Fix the default debounce time of ButtonService",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "callback-buttons-fix-from-pin",
+      "repo": "nas2011/callback-buttons",
+      "pr": 1,
+      "branch": "close2/callback-buttons:fix-from-pin",
+      "summary": "Fix CallbackButton.from-pin",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "cs5529-driver-fix-read",
+      "repo": "brueningf/cs5529-driver",
+      "pr": 2,
+      "branch": "close2/cs5529-driver:fix-read",
+      "summary": "Fix the conversion to Volt",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "HD44780-fix-katakana",
+      "repo": "nilwes/HD44780",
+      "pr": 14,
+      "branch": "close2/HD44780:fix-katakana",
+      "summary": "Fix Katakana characters",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "ltc4162-toit-fix-negative-currents",
+      "repo": "Informaticore/ltc4162-toit",
+      "pr": 1,
+      "branch": "close2/ltc4162-toit:fix-negative-currents",
+      "summary": "Fix negative currents, and compilation with current SDKs",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mpu6886-toit-fix-temperature",
+      "repo": "imliubo/mpu6886-toit",
+      "pr": 2,
+      "branch": "close2/mpu6886-toit:fix-temperature",
+      "summary": "Read the temperature as a signed value",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt2-fix-request-acks",
+      "repo": "nas2011/mqtt2",
+      "pr": 4,
+      "branch": "close2/mqtt2:fix-request-acks",
+      "summary": "Acknowledge responses, and close refused connections",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-binary-packing-fix-float64-and-set-byte-array",
+      "repo": "mikkeldamsgaard/pkg-binary-packing",
+      "pr": 1,
+      "branch": "close2/pkg-binary-packing:fix-float64-and-set-byte-array",
+      "summary": "Fix read-float64 and set-byte-array",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-http-send-empty-bodies",
+      "repo": "toitlang/pkg-http",
+      "pr": 193,
+      "branch": "close2/pkg-http:send-empty-bodies",
+      "summary": "Answer with an empty response for empty files",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-slip-fix-reliable-reader",
+      "repo": "mikkeldamsgaard/pkg-slip",
+      "pr": 1,
+      "branch": "close2/pkg-slip:fix-reliable-reader",
+      "summary": "Fix lost messages and an endless loop",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "scram-fix-padding",
+      "repo": "nas2011/scram",
+      "pr": 1,
+      "branch": "close2/scram:fix-padding",
+      "summary": "Fix the padding of base64 strings",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "sdcard-fix-append",
+      "repo": "nas2011/sdcard",
+      "pr": 1,
+      "branch": "close2/sdcard:fix-append",
+      "summary": "Fix `append`, which overwrote the file",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "servo-fix-frequency",
+      "repo": "andersjohnsen/servo",
+      "pr": 3,
+      "branch": "close2/servo:fix-frequency",
+      "summary": "Use the frequency of the PWM for the pulse length",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "sht31-d_driver-fix-read-status",
+      "repo": "harshkc03/sht31-d_driver",
+      "pr": 2,
+      "branch": "close2/sht31-d_driver:fix-read-status",
+      "summary": "Fix the upper byte of the status",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "tftp-ignore-duplicate-acks",
+      "repo": "davidg238/tftp",
+      "pr": 7,
+      "branch": "close2/tftp:ignore-duplicate-acks",
+      "summary": "Don't resend DATA for duplicate ACKs",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-ak0991x-fix-single-measurements",
+      "repo": "milkmansson/toit-ak0991x",
+      "pr": 5,
+      "branch": "close2/toit-ak0991x:fix-single-measurements",
+      "summary": "Fix single measurements, sensitivities and temperature",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-bmx160-fix-ranges",
+      "repo": "Informaticore/toit-bmx160",
+      "pr": 1,
+      "branch": "close2/toit-bmx160:fix-ranges",
+      "summary": "Configure the ranges of the gyroscope and the accelerometer",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-coordinate-fix-distance-to-segment",
+      "repo": "lightbug-io/toit-coordinate",
+      "pr": 2,
+      "branch": "close2/toit-coordinate:fix-distance-to-segment",
+      "summary": "Use the closest end when the point is beyond a line segment",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-csv-fix-empty-last-field",
+      "repo": "ojmason/toit-csv",
+      "pr": 7,
+      "branch": "close2/toit-csv:fix-empty-last-field",
+      "summary": "Fix empty last fields before CRLF",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-gnss-driver-fix-send-sentence",
+      "repo": "milkmansson/toit-gnss-driver",
+      "pr": 2,
+      "branch": "close2/toit-gnss-driver:fix-send-sentence",
+      "summary": "Terminate sentences sent with `send-sentence`",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-pcf8563-fix-read-time-and-weekday",
+      "repo": "aschober/toit-pcf8563",
+      "pr": 1,
+      "branch": "close2/toit-pcf8563:fix-read-time-and-weekday",
+      "summary": "Fix read-time and the alarm on Sundays",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-pi4ioe5v9535-fix-pins",
+      "repo": "Informaticore/toit-pi4ioe5v9535",
+      "pr": 1,
+      "branch": "close2/toit-pi4ioe5v9535:fix-pins",
+      "summary": "Read and configure the right pins",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-profibus-fix-compilation",
+      "repo": "Consibio/toit-profibus",
+      "pr": 1,
+      "branch": "close2/toit-profibus:fix-compilation",
+      "summary": "Fix compilation with current SDKs",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-ringbuffer-fix-std-deviation",
+      "repo": "Informaticore/toit-ringbuffer",
+      "pr": 2,
+      "branch": "close2/toit-ringbuffer:fix-std-deviation",
+      "summary": "Fix the standard deviation",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-rv-3028-c7-fix-alarm-and-countdown",
+      "repo": "Informaticore/toit-rv-3028-c7",
+      "pr": 1,
+      "branch": "close2/toit-rv-3028-c7:fix-alarm-and-countdown",
+      "summary": "Fix alarms, countdown timers and several settings",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-tm1637-fix-show-number",
+      "repo": "harshkc03/toit-tm1637",
+      "pr": 1,
+      "branch": "close2/toit-tm1637:fix-show-number",
+      "summary": "Fix compilation with current SDKs and show 0",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [],

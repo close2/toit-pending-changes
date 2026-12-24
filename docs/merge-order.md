@@ -77,6 +77,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3665, toitlang/toit#3666 | conflict in the constructor of `BleAdapterResource`: keep `start()` of #3666, and initialize `terminating_connections_` in the constructor |
 | toitlang/toit#3554, toitlang/toit#3714 | conflict in `pipe_posix.cc`: keep both, first `close(control_read)`, then the loop with `waitpid` |
 | toitlang/toit#3475, toitlang/toit#3631, toitlang/toit#3713 | conflict in `rpc/broker.toit`: keep the versions of #3475 and #3631, with the constant `TOO-MANY-REQUESTS-ERROR` instead of the text; run `ninja update_gold update_type_gold` |
+| davidlao2k/bmp180-driver#2, davidlao2k/bmp180-driver#3 | small conflict in `driver.toit`: keep both changes (#2 isn't ours) |
 | toitlang/toit#3604, toitlang/toit#3707 | conflict in `compute-local-id` of `lock.toit`: choose the name as in #3707, and then call `to-valid-local-package-id_` of #3604 on the result |
 | toitlang/toit#3614, toitlang/toit#3616 | both add an include in `os_esp32.cc`: keep both |
 | toitware/artemis#1266, toitware/artemis#1269 | in `ContainerManager.uninstall`, put `pin-trigger-manager_.remove-job job` into the same `critical-do` as `remove_` |
