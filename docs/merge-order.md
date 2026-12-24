@@ -42,6 +42,10 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3537 | toitlang/toit#3702 | contains its commits |
 | toitware/cellular#54 | toitware/cellular#59, toitware/cellular#61 | contain its commits |
 | toitlang/toit#3533 | toitlang/toit#3713 | contains its commits |
+| toitlang/toit#3713 | toitlang/toit#3739 | contains its commits |
+| toitlang/toit#3670 | toitlang/toit#3740 | contains its commits |
+| toitware/cellular#54 | toitware/cellular#62 | contains its commits |
+| toitware/mqtt#131 | toitware/mqtt#135 | contains its commits |
 | toitlang/toit#3562 | toitlang/toit#3715 | contains its commits |
 | toitlang/toit#3630 | toitlang/toit#3717 | contains its commits; for the branch `tcpip-rebased` |
 | toitlang/pkg-host#104 | toitlang/pkg-host#112 | contains its commits |
@@ -83,6 +87,8 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3670, toitlang/toit#3688, toitlang/toit#3691 | #3688 conflicts in `events_.toit`, #3691 in `broker.toit`: keep both changes |
 | toitlang/toit#3697 | conflict in two gold files of the type propagation with other PRs that change them: run `ninja update_type_gold` |
 | toitlang/toit#3691, toitlang/toit#3698 | conflict in `lib/system/base/network.toit`: keep both changes |
+| toitlang/toit#3698, toitlang/toit#3740 | conflict in `lib/system/base/network.toit`: keep the call of `receive_` from #3740, and the line `if not result: return null` from #3698 |
+| toitware/cellular#55, #56, #61, toitware/cellular#62 | conflicts, see the text of #62 |
 | toitlang/toit#3665, toitlang/toit#3666 | conflict in the constructor of `BleAdapterResource`: keep `start()` of #3666, and initialize `terminating_connections_` in the constructor |
 | toitlang/toit#3554, toitlang/toit#3714 | conflict in `pipe_posix.cc`: keep both, first `close(control_read)`, then the loop with `waitpid` |
 | toitlang/toit#3475, toitlang/toit#3631, toitlang/toit#3713 | conflict in `rpc/broker.toit`: keep the versions of #3475 and #3631, with the constant `TOO-MANY-REQUESTS-ERROR` instead of the text; run `ninja update_gold update_type_gold` |

@@ -6573,6 +6573,54 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "cellular-finish-interrupted-commands",
+      "repo": "toitware/cellular",
+      "pr": 62,
+      "branch": "close2/cellular:finish-interrupted-commands",
+      "summary": "Keep the connection and its data when a socket operation is interrupted",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-fix-interrupted-connect",
+      "repo": "toitware/mqtt",
+      "pr": 135,
+      "branch": "close2/mqtt:fix-interrupted-connect",
+      "summary": "Handle canceled tasks while connecting and publishing",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-finish-interrupted-service-cleanup",
+      "repo": "toitlang/toit",
+      "pr": 3739,
+      "branch": "close2/toit:finish-interrupted-service-cleanup",
+      "summary": "Finish the cleanup of services when it is interrupted",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-keep-interrupted-proxied-reads",
+      "repo": "toitlang/toit",
+      "pr": 3740,
+      "branch": "close2/toit:keep-interrupted-proxied-reads",
+      "summary": "Don't lose data when a read on a proxied network is interrupted",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],

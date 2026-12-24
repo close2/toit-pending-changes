@@ -297,6 +297,8 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitware/esp-idf#145](https://github.com/toitware/esp-idf/pull/145) `esp-idf-cmpctmalloc-free-blocks` | OPEN | - | Fix the number of free blocks in the heap statistics |
 | [toitlang/toit#3736](https://github.com/toitlang/toit/pull/3736) `toit-firmware-tool-damaged-input` | OPEN | - | Report damaged input files in the firmware tools |
 | [toitlang/toit#3737](https://github.com/toitlang/toit/pull/3737) `toit-fix-release-ci-details` | OPEN | - | Fix small problems in the release workflows |
+| [toitlang/toit#3739](https://github.com/toitlang/toit/pull/3739) `toit-finish-interrupted-service-cleanup` | OPEN | - | Finish the cleanup of services when it is interrupted |
+| [toitlang/toit#3740](https://github.com/toitlang/toit/pull/3740) `toit-keep-interrupted-proxied-reads` | OPEN | - | Don't lose data when a read on a proxied network is interrupted |
 
 ### Merged upstream, not released yet
 
@@ -528,9 +530,9 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/pkg-cli#127](https://github.com/toitlang/pkg-cli/pull/127) `pkg-cli-write-config-atomically` | OPEN | - | Replace the configuration file atomically. |
 | [toitlang/jaguar#733](https://github.com/toitlang/jaguar/pull/733) `jaguar-write-device-config-atomically` | OPEN (REVIEW_REQUIRED) | - | Write the configuration files atomically. |
 | [toitlang/pkg-host#111](https://github.com/toitlang/pkg-host/pull/111) `pkg-host-fix-close-in-canceled-task` | OPEN (REVIEW_REQUIRED) | - | Close pipes in canceled tasks. |
-| [toitlang/jaguar#734](https://github.com/toitlang/jaguar/pull/734) `jaguar-fix-firmware-update-for-c3-and-c6` | OPEN (REVIEW_REQUIRED) | - | Fix `jag firmware update` for the ESP32-C3 and ESP32-C6 (broken since v1.72.0). |
+| [toitlang/jaguar#734](https://github.com/toitlang/jaguar/pull/734) `jaguar-fix-firmware-update-for-c3-and-c6` | OPEN (APPROVED) | - | Fix `jag firmware update` for the ESP32-C3 and ESP32-C6 (broken since v1.72.0). |
 | [toitlang/jaguar#735](https://github.com/toitlang/jaguar/pull/735) `jaguar-keep-containers-when-running-them` | OPEN (REVIEW_REQUIRED) | - | Don't write programs to the flash that are already installed. Contains jaguar#730. |
-| [toitlang/jaguar#736](https://github.com/toitlang/jaguar/pull/736) `jaguar-keep-other-files-in-setup` | OPEN (REVIEW_REQUIRED) | - | Don't delete other files in `jag setup`. |
+| [toitlang/jaguar#736](https://github.com/toitlang/jaguar/pull/736) `jaguar-keep-other-files-in-setup` | OPEN (APPROVED) | - | Don't delete other files in `jag setup`. |
 | [toitlang/jaguar#737](https://github.com/toitlang/jaguar/pull/737) `jaguar-fix-envelope-downloads` | OPEN (REVIEW_REQUIRED) | - | Fix parallel and failing downloads of envelopes. |
 | [toitlang/jaguar#738](https://github.com/toitlang/jaguar/pull/738) `jaguar-remove-temporary-files` | OPEN (REVIEW_REQUIRED) | - | Remove temporary files, also on Windows. |
 | [toitlang/jaguar#739](https://github.com/toitlang/jaguar/pull/739) `jaguar-reach-devices-without-proxy` | OPEN (REVIEW_REQUIRED) | - | Don't use an HTTP proxy for devices in the local network. |
@@ -546,14 +548,14 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/mqtt#128](https://github.com/toitware/mqtt/pull/128) `mqtt-survive-out-of-memory` | OPEN | - | The MQTT client gave up permanently after a failed allocation |
 | [toitware/toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67) `toit-cert-roots-install-roots-without-objects` | OPEN (REVIEW_REQUIRED) | - | Installing root certificates needs a third of the memory |
 | [toitlang/pkg-dns-simple-server#12](https://github.com/toitlang/pkg-dns-simple-server/pull/12) `pkg-dns-simple-server-fix-responses-without-address` | OPEN | - | Unknown names took 10 seconds to fail on Linux |
-| [toitware/mqtt#129](https://github.com/toitware/mqtt/pull/129) `mqtt-mqtt-survive-connection-loss` | OPEN (REVIEW_REQUIRED) | - | Released client: survive connections that break at a bad time |
-| [toitware/mqtt#130](https://github.com/toitware/mqtt/pull/130) `mqtt-mqtt-fix-close` | OPEN (REVIEW_REQUIRED) | - | Released client: release everything when the client is closed |
-| [toitware/mqtt#131](https://github.com/toitware/mqtt/pull/131) `mqtt-mqtt-restore-subscriptions` | OPEN (REVIEW_REQUIRED) | - | Released client: subscribe again if the broker lost the session (after #129) |
+| [toitware/mqtt#129](https://github.com/toitware/mqtt/pull/129) `mqtt-mqtt-survive-connection-loss` | OPEN (APPROVED) | - | Released client: survive connections that break at a bad time |
+| [toitware/mqtt#130](https://github.com/toitware/mqtt/pull/130) `mqtt-mqtt-fix-close` | OPEN (APPROVED) | - | Released client: release everything when the client is closed |
+| [toitware/mqtt#131](https://github.com/toitware/mqtt/pull/131) `mqtt-mqtt-restore-subscriptions` | OPEN (APPROVED) | - | Released client: subscribe again if the broker lost the session (after #129) |
 | [toitware/mqtt#132](https://github.com/toitware/mqtt/pull/132) `mqtt-mqtt-fix-publish-in-handler` | OPEN (REVIEW_REQUIRED) | - | Released client: fix deadlock when publishing in a handler (after #130) |
 | [toitware/mqtt#133](https://github.com/toitware/mqtt/pull/133) `mqtt-mqtt-detect-silent-broker` | OPEN (REVIEW_REQUIRED) | - | Released client: detect a broker that doesn't respond |
 | [toitware/mqtt#134](https://github.com/toitware/mqtt/pull/134) `mqtt-mqtt-fix-simple-client-hang` | OPEN (REVIEW_REQUIRED) | - | Released client: fix hangs of the simple client |
-| [toitware/toit-protobuf#40](https://github.com/toitware/toit-protobuf/pull/40) `toit-protobuf-protobuf-fix-reading` | OPEN (REVIEW_REQUIRED) | - | Skip unknown fields correctly, read maps with default values |
-| [toitware/toit-protobuf#41](https://github.com/toitware/toit-protobuf/pull/41) `toit-protobuf-protobuf-fix-sizes` | OPEN (REVIEW_REQUIRED) | - | Write maps, empty messages and default values in oneofs correctly |
+| [toitware/toit-protobuf#40](https://github.com/toitware/toit-protobuf/pull/40) `toit-protobuf-protobuf-fix-reading` | MERGED (2026-12-24) | v1.5.0 | Skip unknown fields correctly, read maps with default values |
+| [toitware/toit-protobuf#41](https://github.com/toitware/toit-protobuf/pull/41) `toit-protobuf-protobuf-fix-sizes` | MERGED (2026-12-24) | v1.5.0 | Write maps, empty messages and default values in oneofs correctly |
 | [toitware/toit-provision#29](https://github.com/toitware/toit-provision/pull/29) `toit-provision-provision-survive-bad-requests` | OPEN (REVIEW_REQUIRED) | - | A bad request doesn't terminate the program |
 | [toitware/toit-supabase#34](https://github.com/toitware/toit-supabase/pull/34) `toit-supabase-supabase-keep-session-when-offline` | OPEN (REVIEW_REQUIRED) | - | Stay signed in if refreshing the token fails while offline |
 | [pkarsy/toit-ds3231#5](https://github.com/pkarsy/toit-ds3231/pull/5) `toit-ds3231-ds3231-fix-battery-backed-sqw` | OPEN | - | Fix the battery-backed square wave |
@@ -710,8 +712,18 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/jaguar#743](https://github.com/toitlang/jaguar/pull/743) `jaguar-notice-lost-devices` | OPEN (REVIEW_REQUIRED) | - | Give up when a device disappears during an upload |
 | [nilwes/LIS3DH#12](https://github.com/nilwes/LIS3DH/pull/12) `LIS3DH-fix-full-fifo` | OPEN | - | Fix read-all when the FIFO is full |
 | [milkmansson/toit-ccs811#3](https://github.com/milkmansson/toit-ccs811/pull/3) `toit-ccs811-fix-idle-mode-and-thresholds` | OPEN | - | Fix idle mode and thresholds of the CCS811 driver |
+| [toitware/cellular#62](https://github.com/toitware/cellular/pull/62) `cellular-finish-interrupted-commands` | OPEN (REVIEW_REQUIRED) | - | Keep the connection and its data when a socket operation is interrupted |
+| [toitware/mqtt#135](https://github.com/toitware/mqtt/pull/135) `mqtt-fix-interrupted-connect` | OPEN (REVIEW_REQUIRED) | - | Handle canceled tasks while connecting and publishing |
 
 ### Action needed (merged and released)
+
+**toit-protobuf-protobuf-fix-reading** (#40): merged and released in v1.5.0
+
+- Nothing.
+
+**toit-protobuf-protobuf-fix-sizes** (#41): merged and released in v1.5.0
+
+- Nothing.
 
 **toit-m5stack-core2-fix-charge-current** (#16): merged and released in v1.2.1
 
