@@ -76,7 +76,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3500](https://github.com/toitlang/toit/pull/3500) `fix-espnow-pool` | OPEN | - | Fix crashes and mixed-up datagrams in ESP-NOW. |
 | [toitlang/toit#3501](https://github.com/toitlang/toit/pull/3501) `fix-system-event-run` | OPEN | - | Fix a dead-lock when two processes use peripherals at the same time. |
 | [toitlang/toit#3502](https://github.com/toitlang/toit/pull/3502) `fix-udp-write-range` | OPEN | - | Respect the range when sending io.Data over UDP. |
-| [toitlang/toit#3503](https://github.com/toitlang/toit/pull/3503) `fix-zlib` | OPEN | - | Fix several bugs in the zlib library, and readers that hang on truncated data. |
+| [toitlang/toit#3503](https://github.com/toitlang/toit/pull/3503) `fix-zlib` | OPEN (**approved**, merges when the CI passes) | - | Fix several bugs in the zlib library, and readers that hang on truncated data. |
 | [toitlang/toit#3504](https://github.com/toitlang/toit/pull/3504) `fix-font-contains` | OPEN | - | Don't claim that a font contains characters that it doesn't have. |
 | [toitlang/toit#3505](https://github.com/toitlang/toit/pull/3505) `fix-float-round` | OPEN | - | Fix rounding of floats with a precision of 10 or more. |
 | [toitware/esp-idf#140](https://github.com/toitware/esp-idf/pull/140) `fix-rmt-disable-race` | OPEN | - | Don't hang when disabling an RMT channel that has just finished. Based on patch-head-5.4.2. |
@@ -154,7 +154,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3595](https://github.com/toitlang/toit/pull/3595) `fix-time-local-arithmetic` | OPEN | - | Keep the side of the daylight-saving change in TimeInfo arithmetic. |
 | [toitlang/toit#3596](https://github.com/toitlang/toit/pull/3596) `fix-time-parse` | OPEN | - | Make Time.parse and Duration.parse robust against bad input. |
 | [toitlang/toit#3586](https://github.com/toitlang/toit/pull/3586) `fix-removed-receiver-class` | OPEN | - | Fix a compiler crash with -O2 when a class is never instantiated. |
-| [toitlang/toit#3597](https://github.com/toitlang/toit/pull/3597) `ci-zephyr-sdk-token` | OPEN | - | CI only: authenticate the download of the Zephyr SDK. Merge early: the anonymous rate limit makes the Zephyr CI of many other PRs fail. |
+| [toitlang/toit#3597](https://github.com/toitlang/toit/pull/3597) `ci-zephyr-sdk-token` | OPEN (**approved**, merges when the CI passes) | - | CI only: authenticate the download of the Zephyr SDK. Merge early: the anonymous rate limit makes the Zephyr CI of many other PRs fail. |
 | [toitlang/toit#3599](https://github.com/toitlang/toit/pull/3599) `fix-firmware-partition-checks` | OPEN | - | Check custom partition tables in the firmware tool. |
 | [toitlang/toit#3600](https://github.com/toitlang/toit/pull/3600) `fix-kebabify-overwrite` | OPEN | - | Don't overwrite files in 'toit tool kebabify files'. |
 | [toitlang/toit#3601](https://github.com/toitlang/toit/pull/3601) `fix-lsp-stale-results` | OPEN | - | Don't return or keep outdated results in the language server. |
@@ -174,9 +174,9 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3615](https://github.com/toitlang/toit/pull/3615) `flash-bucket-power-loss` | OPEN | - | Recover flash buckets after a power loss during an update. |
 | [toitlang/toit#3616](https://github.com/toitlang/toit/pull/3616) `esp32-out-of-memory-console` | OPEN | - | Print the out-of-memory message to the configured console. |
 | [toitlang/toit#3617](https://github.com/toitlang/toit/pull/3617) `esp32-spi-internal-memory` | OPEN | - | Keep SPI objects of the ESP32 in internal memory. |
-| [toitlang/toit#3598](https://github.com/toitlang/toit/pull/3598) `limit-type-combinations` | OPEN | - | Limit the number of argument type combinations that the compiler analyzes per call with -O2. |
+| [toitlang/toit#3598](https://github.com/toitlang/toit/pull/3598) `limit-type-combinations` | OPEN (**approved**, merges when the CI passes) | - | Limit the number of argument type combinations that the compiler analyzes per call with -O2. |
 | [toitlang/toit#3618](https://github.com/toitlang/toit/pull/3618) `ulp-spawn` | OPEN | - | Feedback PR (draft, not meant to be merged as it is): run Toit code on the ULP of the original ESP32 with `ulp.spawn`. Not part of `pending/all`. Details and numbers: `docs/ulp.md`. |
-| [toitlang/toit#3619](https://github.com/toitlang/toit/pull/3619) `fix-constant-global-order` | OPEN | - | Fix globals that are initialized with constants declared later. |
+| [toitlang/toit#3619](https://github.com/toitlang/toit/pull/3619) `fix-constant-global-order` | OPEN (**approved**, merges when the CI passes) | - | Fix globals that are initialized with constants declared later. |
 | [toitlang/toit#3620](https://github.com/toitlang/toit/pull/3620) `fix-captured-parameters` | OPEN | - | Box captured parameters of blocks and lambdas. |
 | [toitlang/toit#3621](https://github.com/toitlang/toit/pull/3621) `fix-loop-intrinsic-types` | OPEN | - | Keep code after loops whose block never returns. |
 | [toitlang/toit#3622](https://github.com/toitlang/toit/pull/3622) `fix-recursive-throwing-blocks` | OPEN | - | Analyze recursive calls whose block never returns. |
@@ -213,9 +213,9 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3652](https://github.com/toitlang/toit/pull/3652) `tls-smaller-records` | OPEN | - | Ask TLS servers for records of 4 KB instead of 16 KB: half the memory for large responses, if the server supports it |
 | [toitlang/toit#3653](https://github.com/toitlang/toit/pull/3653) `small-maps-without-index` | OPEN | - | Maps and sets with up to 4 entries need a third less memory; `Map.update` on empty maps |
 | [toitware/esp-idf#142](https://github.com/toitware/esp-idf/pull/142) `esp-idf-mpi-rinv-memory` | OPEN | - | RSA on the ESP32 needs 5 KB less memory (the peak of TLS handshakes) |
-| [toitlang/toit#3654](https://github.com/toitlang/toit/pull/3654) `fix-overridden-default-arguments` | OPEN | - | Calls with default arguments did nothing and returned null, if a subclass overrides the method and the superclass is never instantiated |
-| [toitlang/toit#3655](https://github.com/toitlang/toit/pull/3655) `fix-code-after-endless-loops` | OPEN | - | Crashes of the compiler or the program with unreachable code after endless loops at -O2 |
-| [toitlang/toit#3656](https://github.com/toitlang/toit/pull/3656) `fix-large-classes` | OPEN | - | Wrong field after the first 256 fields of a class; error for more than 65535 methods |
+| [toitlang/toit#3654](https://github.com/toitlang/toit/pull/3654) `fix-overridden-default-arguments` | OPEN (**approved**, merges when the CI passes) | - | Calls with default arguments did nothing and returned null, if a subclass overrides the method and the superclass is never instantiated |
+| [toitlang/toit#3655](https://github.com/toitlang/toit/pull/3655) `fix-code-after-endless-loops` | OPEN (**approved**, merges when the CI passes) | - | Crashes of the compiler or the program with unreachable code after endless loops at -O2 |
+| [toitlang/toit#3656](https://github.com/toitlang/toit/pull/3656) `fix-large-classes` | OPEN (**approved**, merges when the CI passes) | - | Wrong field after the first 256 fields of a class; error for more than 65535 methods |
 | [toitlang/toit#3657](https://github.com/toitlang/toit/pull/3657) `fix-global-setters` | OPEN | - | `foo += 1` crashed if the global `foo` has a setter; `main` as a global |
 | [toitlang/toit#3658](https://github.com/toitlang/toit/pull/3658) `fix-setter-lookup-errors` | OPEN | - | Correct error message for failed setter calls |
 | [toitlang/toit#3659](https://github.com/toitlang/toit/pull/3659) `shrink-program-tables` | OPEN | - | Images need 200 to 700 bytes less |
@@ -232,12 +232,12 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3670](https://github.com/toitlang/toit/pull/3670) `cancel-failed-rpcs` | OPEN | - | Resources stayed open if the client ran out of memory during a service call |
 | [toitlang/toit#3671](https://github.com/toitlang/toit/pull/3671) `esp32-hot-functions` | OPEN | - | ESP32: keep the hot functions of the VM together in flash (faster allocations, GC and messages; no RAM) |
 | [toitlang/toit#3672](https://github.com/toitlang/toit/pull/3672) `fix-toitdoc-paths` | OPEN | - | Generate documentation for non-ASCII and similar paths |
-| [toitlang/toit#3673](https://github.com/toitlang/toit/pull/3673) `fix-windows-file-paths` | OPEN | - | Fix long paths and replacing renames on Windows |
-| [toitlang/toit#3674](https://github.com/toitlang/toit/pull/3674) `fix-windows-tcp-connect` | OPEN | - | Don't block the VM while connecting on Windows |
+| [toitlang/toit#3673](https://github.com/toitlang/toit/pull/3673) `fix-windows-file-paths` | OPEN (**approved**, merges when the CI passes) | - | Fix long paths and replacing renames on Windows |
+| [toitlang/toit#3674](https://github.com/toitlang/toit/pull/3674) `fix-windows-tcp-connect` | OPEN (**approved**, merges when the CI passes) | - | Don't block the VM while connecting on Windows |
 | [toitlang/toit#3675](https://github.com/toitlang/toit/pull/3675) `fix-windows-failed-writes` | OPEN | - | Don't hang after a failed write on Windows |
 | [toitlang/toit#3676](https://github.com/toitlang/toit/pull/3676) `fix-windows-stdio-pipes` | OPEN | - | Fix piped standard streams on Windows |
 | [toitlang/toit#3677](https://github.com/toitlang/toit/pull/3677) `fix-windows-inherited-sockets` | OPEN | - | Don't let subprocesses inherit sockets on Windows |
-| [toitlang/toit#3678](https://github.com/toitlang/toit/pull/3678) `font-dont-copy-literals` | OPEN | - | Use the data of font literals in flash directly |
+| [toitlang/toit#3678](https://github.com/toitlang/toit/pull/3678) `font-dont-copy-literals` | OPEN (**approved**, merges when the CI passes) | - | Use the data of font literals in flash directly |
 | [toitlang/toit#3679](https://github.com/toitlang/toit/pull/3679) `fix-ec618-deep-sleep-without-timer` | OPEN | - | EC618: don't sleep forever if the deep-sleep timer expires too early |
 | [toitlang/toit#3680](https://github.com/toitlang/toit/pull/3680) `fix-ec618-second-update` | OPEN | - | EC618: withdraw a staged firmware before replacing it |
 | [toitlang/toit#3681](https://github.com/toitlang/toit/pull/3681) `fix-ec618-rs485-back-to-back` | OPEN | - | EC618: keep the RS485 driver enabled for back-to-back writes |
@@ -260,7 +260,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3702](https://github.com/toitlang/toit/pull/3702) `toit-clear-json-errors` | OPEN | - | Say that the JSON is incomplete if it ends too early |
 | [toitlang/toit#3703](https://github.com/toitlang/toit/pull/3703) `toit-clear-registry-errors` | OPEN | - | Report registries that can't be downloaded as normal errors |
 | [toitlang/toit#3704](https://github.com/toitlang/toit/pull/3704) `toit-fix-net-open-after-failure` | OPEN | - | Look for a better network service after net.open failed |
-| [toitlang/toit#3697](https://github.com/toitlang/toit/pull/3697) `toit-check-global-initializers` | OPEN | - | Check the initializers of typed globals (wrong memory accesses with -O2) |
+| [toitlang/toit#3697](https://github.com/toitlang/toit/pull/3697) `toit-check-global-initializers` | OPEN (**approved**, merges when the CI passes) | - | Check the initializers of typed globals (wrong memory accesses with -O2) |
 | [toitlang/toit#3698](https://github.com/toitlang/toit/pull/3698) `toit-fix-proxied-closed-sockets` | OPEN | - | Report closed sockets of network services properly |
 | [toitlang/toit#3699](https://github.com/toitlang/toit/pull/3699) `toit-reserve-page-for-system-heap` | OPEN | - | Keep a whole page for the heap of the system process (fewer restarts when an application uses up its memory) |
 | [toitware/esp-idf#143](https://github.com/toitware/esp-idf/pull/143) `esp-idf-cmpctmalloc-shrink` | OPEN | - | Shrink allocations when no memory is left |
@@ -378,9 +378,9 @@ Assembled branch: `close2/toit` @ `camera-stack` (stack `camera`).
 | PR | state | release containing it | summary |
 |---|---|---|---|
 | [toitlang/toit#3436](https://github.com/toitlang/toit/pull/3436) `idf-6.1.1` | OPEN | - | Update ESP-IDF to v6.1.1 (Mbed TLS 4.1.1 / TF-PSA-Crypto 1.1.1). Uses the fork close2/esp-idf (branch patch-head-6.1.1) as the third_party/esp-idf submodule. Also ignores ESP-IDF 6's IP_EVENT_NETIF_UP/DOWN ("unhandled IP event: 10"). |
-| [toitlang/toit#3438](https://github.com/toitlang/toit/pull/3438) `crypto-fixes` | OPEN | - | Crypto, TLS certificate/AEAD and embedded runtime safety fixes. Already merged into the esp-idf-6.1.1 branch, so it ships with 3436's branch. |
+| [toitlang/toit#3438](https://github.com/toitlang/toit/pull/3438) `crypto-fixes` | OPEN (**approved**, merges when the CI passes) | - | Crypto, TLS certificate/AEAD and embedded runtime safety fixes. Already merged into the esp-idf-6.1.1 branch, so it ships with 3436's branch. |
 | [toitlang/toit#3437](https://github.com/toitlang/toit/pull/3437) `dvp` | OPEN | - | esp32.dvp parallel camera capture resource + 20 MHz PWM XCLK. This is what the esp32-cam package (close2/toit-cam) is built on. Details and numbers: `docs/camera.md`. |
-| [toitlang/toit#3451](https://github.com/toitlang/toit/pull/3451) `accept-null` | OPEN | - | ServerSocket.accept never returns null (it used to return a spurious null because of a sticky READ state bit). Reviewed: floitsch approved (2026-12-20) after the API became non-null: `accept -> Socket` (not `Socket?`), a36ae2d14 updates the tests. Not merged yet. |
+| [toitlang/toit#3451](https://github.com/toitlang/toit/pull/3451) `accept-null` | OPEN (**approved**, merges when the CI passes) | - | ServerSocket.accept never returns null (it used to return a spurious null because of a sticky READ state bit). Reviewed: floitsch approved (2026-12-20) after the API became non-null: `accept -> Socket` (not `Socket?`), a36ae2d14 updates the tests. Not merged yet. |
 | [toitlang/toit#3452](https://github.com/toitlang/toit/pull/3452) `lwip-listener-sndbuf` | MERGED (2026-12-20) | not released yet | LwipSocket::send_state read tcp_sndbuf() of a listening socket, whose pcb has no snd_buf field (out-of-bounds read, garbage WRITE bit on every listener event). |
 | [close2/esp-idf#1](https://github.com/close2/esp-idf/pull/1) `vhci-allocations` | MERGED (2026-12-23) | not released yet | bt: handle failed allocations in the VHCI driver. Based on patch-head-6.1.1. |
 | [close2/toit#1](https://github.com/close2/toit/pull/1) `esp32-assert-evaluate` | MERGED (2026-12-23) | not released yet | Evaluate assert expressions in ESP-IDF code again. Based on esp-idf-6.1.1. |
@@ -457,8 +457,8 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | PR | state | release containing it | summary |
 |---|---|---|---|
 | [toitlang/pkg-http#179](https://github.com/toitlang/pkg-http/pull/179) `http-tls-wrapper` | MERGED (2026-12-21) | not released yet | http.Client takes --tls (a TlsWrapper), so it can use a TLS implementation other than the SDK's native one, e.g. toit-tls13. |
-| [toitware/mqtt#118](https://github.com/toitware/mqtt/pull/118) `mqtt-tls-wrapper` | OPEN (APPROVED) | - | MQTT TLS transports take a TLS implementation (e.g. toit-tls13) instead of always using the SDK's native TLS. |
-| [toitware/mqtt#119](https://github.com/toitware/mqtt/pull/119) `mqtt-close-unstarted` | OPEN (APPROVED) | - | Client.close on a client that never connected threw (FullClient.tear-down_ with a null connection). |
+| [toitware/mqtt#118](https://github.com/toitware/mqtt/pull/118) `mqtt-tls-wrapper` | OPEN (**approved**) | - | MQTT TLS transports take a TLS implementation (e.g. toit-tls13) instead of always using the SDK's native TLS. |
+| [toitware/mqtt#119](https://github.com/toitware/mqtt/pull/119) `mqtt-close-unstarted` | OPEN (**approved**) | - | Client.close on a client that never connected threw (FullClient.tear-down_ with a null connection). |
 | [close2/toit-tls13#1](https://github.com/close2/toit-tls13/pull/1) `tls13-tls12` | MERGED (2026-12-23) | not released yet | TLS 1.2 client fallback (ECDHE + AES-GCM/ChaCha20) in toit-tls13; on by default, ClientConfig --no-tls12 drops it. |
 | [close2/toit-tls13#2](https://github.com/close2/toit-tls13/pull/2) `tls13-mtls` | MERGED (2026-12-23) | not released yet | Client certificates (mutual TLS, ECDSA and RSA), copy-free record decryption (~native download speed on ESP32), Web PKI trust anchors kept in flash. Stacked on #1. |
 | [kasperl/toit-zygote#5](https://github.com/kasperl/toit-zygote/pull/5) `zygote-wifi-rollback` | OPEN | - | Nested firmware Wi-Fi config lookup and rollback of unvalidated OTA images. |
@@ -469,168 +469,168 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [close2/toit-tls13#6](https://github.com/close2/toit-tls13/pull/6) `close-during-handshake` | MERGED (2026-12-23) | not released yet | Don't revive a socket that was closed during its handshake. Based on client-certificates. |
 | [close2/toit-tls13#7](https://github.com/close2/toit-tls13/pull/7) `handshake-memory` | MERGED (2026-12-23) | not released yet | Release handshake memory as soon as it isn't needed. Based on client-certificates. |
 | [close2/toit-tls13#8](https://github.com/close2/toit-tls13/pull/8) `certificate-chain-checks` | MERGED (2026-12-23) | not released yet | Report why a certificate chain is rejected, and yield between its checks. Based on client-certificates. |
-| [toitlang/pkg-http#181](https://github.com/toitlang/pkg-http/pull/181) `pkg-http-fix-server-stalled-body` | OPEN (REVIEW_REQUIRED) | - | Don't let a stalled request body block the server. |
-| [toitlang/pkg-http#182](https://github.com/toitlang/pkg-http/pull/182) `pkg-http-fix-reuse-after-incomplete-exchange` | OPEN (REVIEW_REQUIRED) | - | Don't reuse a connection after an incomplete exchange. |
-| [toitlang/pkg-http#183](https://github.com/toitlang/pkg-http/pull/183) `pkg-http-fix-websocket-close-hang` | OPEN (REVIEW_REQUIRED) | - | Don't let a peer that doesn't read block WebSocket.close. |
-| [toitlang/pkg-http#184](https://github.com/toitlang/pkg-http/pull/184) `pkg-http-fix-websocket-control-frames` | OPEN (REVIEW_REQUIRED) | - | Handle WebSocket control frames and timeouts while receiving. |
-| [toitlang/pkg-http#185](https://github.com/toitlang/pkg-http/pull/185) `pkg-http-fix-server-cancellation` | OPEN (REVIEW_REQUIRED) | - | Clean up the server if one of its tasks is canceled. |
-| [toitlang/pkg-http#186](https://github.com/toitlang/pkg-http/pull/186) `pkg-http-honor-connection-close` | OPEN (REVIEW_REQUIRED) | - | Close the connection after an exchange if the peer asks for it. |
-| [toitlang/pkg-http#187](https://github.com/toitlang/pkg-http/pull/187) `pkg-http-limit-header-size` | OPEN (REVIEW_REQUIRED) | - | Limit the size of the headers of a message. |
-| [toitlang/pkg-http#188](https://github.com/toitlang/pkg-http/pull/188) `pkg-http-fix-bodyless-responses` | OPEN (REVIEW_REQUIRED) | - | Don't send body framing for responses without a body. |
-| [toitlang/pkg-http#189](https://github.com/toitlang/pkg-http/pull/189) `pkg-http-fix-websocket-redirect-headers` | OPEN (REVIEW_REQUIRED) | - | Send the WebSocket upgrade headers only once after a redirect. |
-| [toitlang/pkg-http#190](https://github.com/toitlang/pkg-http/pull/190) `pkg-http-batch-small-writes` | OPEN (REVIEW_REQUIRED) | - | Combine small writes to the socket. |
+| [toitlang/pkg-http#181](https://github.com/toitlang/pkg-http/pull/181) `pkg-http-fix-server-stalled-body` | OPEN | - | Don't let a stalled request body block the server. |
+| [toitlang/pkg-http#182](https://github.com/toitlang/pkg-http/pull/182) `pkg-http-fix-reuse-after-incomplete-exchange` | OPEN | - | Don't reuse a connection after an incomplete exchange. |
+| [toitlang/pkg-http#183](https://github.com/toitlang/pkg-http/pull/183) `pkg-http-fix-websocket-close-hang` | OPEN | - | Don't let a peer that doesn't read block WebSocket.close. |
+| [toitlang/pkg-http#184](https://github.com/toitlang/pkg-http/pull/184) `pkg-http-fix-websocket-control-frames` | OPEN | - | Handle WebSocket control frames and timeouts while receiving. |
+| [toitlang/pkg-http#185](https://github.com/toitlang/pkg-http/pull/185) `pkg-http-fix-server-cancellation` | OPEN | - | Clean up the server if one of its tasks is canceled. |
+| [toitlang/pkg-http#186](https://github.com/toitlang/pkg-http/pull/186) `pkg-http-honor-connection-close` | OPEN | - | Close the connection after an exchange if the peer asks for it. |
+| [toitlang/pkg-http#187](https://github.com/toitlang/pkg-http/pull/187) `pkg-http-limit-header-size` | OPEN | - | Limit the size of the headers of a message. |
+| [toitlang/pkg-http#188](https://github.com/toitlang/pkg-http/pull/188) `pkg-http-fix-bodyless-responses` | OPEN | - | Don't send body framing for responses without a body. |
+| [toitlang/pkg-http#189](https://github.com/toitlang/pkg-http/pull/189) `pkg-http-fix-websocket-redirect-headers` | OPEN | - | Send the WebSocket upgrade headers only once after a redirect. |
+| [toitlang/pkg-http#190](https://github.com/toitlang/pkg-http/pull/190) `pkg-http-batch-small-writes` | OPEN | - | Combine small writes to the socket. |
 | [toitware/mqtt#121](https://github.com/toitware/mqtt/pull/121) `mqtt-fix-connect-timeout-leak` | OPEN | - | Close the network if connecting runs into the timeout. |
 | [toitware/mqtt#122](https://github.com/toitware/mqtt/pull/122) `mqtt-fix-close-in-canceled-task` | OPEN | - | Let a canceled task close the client and the broker. |
 | [toitware/mqtt#123](https://github.com/toitware/mqtt/pull/123) `mqtt-ping-silent-connections` | OPEN | - | Ping a silent broker even if the client is sending. |
 | [toitware/mqtt#124](https://github.com/toitware/mqtt/pull/124) `mqtt-keep-session-after-failed-reconnect` | OPEN | - | Keep the session if the broker rejects a reconnect. |
 | [toitware/mqtt#125](https://github.com/toitware/mqtt/pull/125) `mqtt-speed-up-codec-and-matching` | OPEN | - | Speed up encoding packets and matching topics. |
-| [toitware/toit-cert-roots#65](https://github.com/toitware/toit-cert-roots/pull/65) `toit-cert-roots-fix-get-root-from-exception` | OPEN (REVIEW_REQUIRED) | - | Fix get-root-from-exception for current SDKs. |
-| [toitware/toit-cert-roots#66](https://github.com/toitware/toit-cert-roots/pull/66) `toit-cert-roots-install-all-without-tuntrust` | OPEN (REVIEW_REQUIRED) | - | Don't install the TunTrust root with all other roots. |
-| [toitlang/jaguar#719](https://github.com/toitlang/jaguar/pull/719) `jaguar-fix-proxy-synchronization` | OPEN (REVIEW_REQUIRED) | - | Recover the UART proxy when the device doesn't respond. |
+| [toitware/toit-cert-roots#65](https://github.com/toitware/toit-cert-roots/pull/65) `toit-cert-roots-fix-get-root-from-exception` | OPEN | - | Fix get-root-from-exception for current SDKs. |
+| [toitware/toit-cert-roots#66](https://github.com/toitware/toit-cert-roots/pull/66) `toit-cert-roots-install-all-without-tuntrust` | OPEN | - | Don't install the TunTrust root with all other roots. |
+| [toitlang/jaguar#719](https://github.com/toitlang/jaguar/pull/719) `jaguar-fix-proxy-synchronization` | OPEN | - | Recover the UART proxy when the device doesn't respond. |
 | [toitlang/pkg-cli#113](https://github.com/toitlang/pkg-cli/pull/113) `pkg-cli-accept-dash-as-rest-argument` | OPEN | - | Accept a single dash as rest argument. |
-| [toitlang/jaguar#720](https://github.com/toitlang/jaguar/pull/720) `jaguar-accept-documented-settings` | OPEN (REVIEW_REQUIRED) | - | Accept documented values of 'jag.timeout' and 'jag.interval'. |
-| [toitlang/jaguar#721](https://github.com/toitlang/jaguar/pull/721) `jaguar-activate-uart-firmware-updates` | OPEN (REVIEW_REQUIRED) | - | Activate firmware updates that arrive over the UART. |
-| [toitlang/pkg-host#104](https://github.com/toitlang/pkg-host/pull/104) `pkg-host-close-files-repeatedly` | OPEN (REVIEW_REQUIRED) | - | Allow closing a file more than once. |
+| [toitlang/jaguar#720](https://github.com/toitlang/jaguar/pull/720) `jaguar-accept-documented-settings` | OPEN | - | Accept documented values of 'jag.timeout' and 'jag.interval'. |
+| [toitlang/jaguar#721](https://github.com/toitlang/jaguar/pull/721) `jaguar-activate-uart-firmware-updates` | OPEN | - | Activate firmware updates that arrive over the UART. |
+| [toitlang/pkg-host#104](https://github.com/toitlang/pkg-host/pull/104) `pkg-host-close-files-repeatedly` | OPEN | - | Allow closing a file more than once. |
 | [toitlang/pkg-cli#114](https://github.com/toitlang/pkg-cli/pull/114) `pkg-cli-complete-bash-words-with-separators` | OPEN | - | Complete bash words that contain '=' or ':'. |
 | [toitlang/pkg-cli#115](https://github.com/toitlang/pkg-cli/pull/115) `pkg-cli-complete-options-in-fish` | OPEN | - | Complete option names in fish. |
 | [toitlang/pkg-cli#116](https://github.com/toitlang/pkg-cli/pull/116) `pkg-cli-complete-zsh-values-with-colons` | OPEN | - | Complete values with colons in zsh. |
 | [toitlang/pkg-cli#117](https://github.com/toitlang/pkg-cli/pull/117) `pkg-cli-emit-tables-without-header` | OPEN | - | Emit tables without a header. |
 | [toitlang/pkg-cli#118](https://github.com/toitlang/pkg-cli/pull/118) `pkg-cli-emit-text-once` | OPEN | - | Generate the text of a UI message only once. |
-| [toitlang/pkg-desktop#8](https://github.com/toitlang/pkg-desktop/pull/8) `pkg-desktop-escape-urls-for-windows` | OPEN (REVIEW_REQUIRED) | - | Escape the whole URL when opening a browser on Windows. |
-| [toitlang/pkg-host#105](https://github.com/toitlang/pkg-host/pull/105) `pkg-host-fix-copy-into-itself` | OPEN (REVIEW_REQUIRED) | - | Refuse to copy a directory into itself. |
-| [toitlang/pkg-desktop#9](https://github.com/toitlang/pkg-desktop/pull/9) `pkg-desktop-fix-empty-xdg-variables` | OPEN (REVIEW_REQUIRED) | - | Handle empty XDG variables. |
-| [toitlang/jaguar#722](https://github.com/toitlang/jaguar/pull/722) `jaguar-fix-monitor-of-long-lines` | OPEN (REVIEW_REQUIRED) | - | Don't stop monitoring after a long line. |
-| [toitlang/jaguar#723](https://github.com/toitlang/jaguar/pull/723) `jaguar-fix-monitor-of-proxied-output` | OPEN (REVIEW_REQUIRED) | - | Keep monitoring when the proxy gets long or damaged lines. |
+| [toitlang/pkg-desktop#8](https://github.com/toitlang/pkg-desktop/pull/8) `pkg-desktop-escape-urls-for-windows` | OPEN | - | Escape the whole URL when opening a browser on Windows. |
+| [toitlang/pkg-host#105](https://github.com/toitlang/pkg-host/pull/105) `pkg-host-fix-copy-into-itself` | OPEN | - | Refuse to copy a directory into itself. |
+| [toitlang/pkg-desktop#9](https://github.com/toitlang/pkg-desktop/pull/9) `pkg-desktop-fix-empty-xdg-variables` | OPEN | - | Handle empty XDG variables. |
+| [toitlang/jaguar#722](https://github.com/toitlang/jaguar/pull/722) `jaguar-fix-monitor-of-long-lines` | OPEN | - | Don't stop monitoring after a long line. |
+| [toitlang/jaguar#723](https://github.com/toitlang/jaguar/pull/723) `jaguar-fix-monitor-of-proxied-output` | OPEN | - | Keep monitoring when the proxy gets long or damaged lines. |
 | [toitlang/pkg-cli#119](https://github.com/toitlang/pkg-cli/pull/119) `pkg-cli-fix-non-ascii-short-options` | OPEN | - | Report unknown short options with non-ASCII characters. |
-| [toitlang/pkg-fs#19](https://github.com/toitlang/pkg-fs/pull/19) `pkg-fs-fix-non-ascii-windows-paths` | OPEN (REVIEW_REQUIRED) | - | Support non-ASCII characters in Windows paths. |
-| [toitlang/pkg-host#106](https://github.com/toitlang/pkg-host/pull/106) `pkg-host-fix-parallel-mkdir` | OPEN (REVIEW_REQUIRED) | - | Allow several programs to create the same directories. |
+| [toitlang/pkg-fs#19](https://github.com/toitlang/pkg-fs/pull/19) `pkg-fs-fix-non-ascii-windows-paths` | OPEN | - | Support non-ASCII characters in Windows paths. |
+| [toitlang/pkg-host#106](https://github.com/toitlang/pkg-host/pull/106) `pkg-host-fix-parallel-mkdir` | OPEN | - | Allow several programs to create the same directories. |
 | [toitlang/pkg-cli#120](https://github.com/toitlang/pkg-cli/pull/120) `pkg-cli-fix-pattern-separators` | OPEN | - | Allow colons in the value of 'key=value' patterns. |
-| [toitlang/pkg-host#107](https://github.com/toitlang/pkg-host/pull/107) `pkg-host-fix-pipe-leaks` | OPEN (REVIEW_REQUIRED) | - | Release pipes and children of failed commands. |
-| [toitlang/pkg-fs#20](https://github.com/toitlang/pkg-fs/pull/20) `pkg-fs-fix-relative-path-to-itself` | OPEN (REVIEW_REQUIRED) | - | Return '.' as the relative path of a directory to itself. |
-| [toitlang/pkg-host#108](https://github.com/toitlang/pkg-host/pull/108) `pkg-host-fix-run-program-environment` | OPEN (REVIEW_REQUIRED) | - | Pass the environment to run-program variants. |
-| [toitlang/jaguar#724](https://github.com/toitlang/jaguar/pull/724) `jaguar-fix-schedule-order` | OPEN (REVIEW_REQUIRED) | - | Keep the order of scheduled callbacks when removing one. |
+| [toitlang/pkg-host#107](https://github.com/toitlang/pkg-host/pull/107) `pkg-host-fix-pipe-leaks` | OPEN | - | Release pipes and children of failed commands. |
+| [toitlang/pkg-fs#20](https://github.com/toitlang/pkg-fs/pull/20) `pkg-fs-fix-relative-path-to-itself` | OPEN | - | Return '.' as the relative path of a directory to itself. |
+| [toitlang/pkg-host#108](https://github.com/toitlang/pkg-host/pull/108) `pkg-host-fix-run-program-environment` | OPEN | - | Pass the environment to run-program variants. |
+| [toitlang/jaguar#724](https://github.com/toitlang/jaguar/pull/724) `jaguar-fix-schedule-order` | OPEN | - | Keep the order of scheduled callbacks when removing one. |
 | [toitlang/pkg-cli#121](https://github.com/toitlang/pkg-cli/pull/121) `pkg-cli-fix-short-options-in-examples` | OPEN | - | Support all forms of short options in examples. |
-| [toitlang/jaguar#725](https://github.com/toitlang/jaguar/pull/725) `jaguar-fix-uart-sync` | OPEN (REVIEW_REQUIRED) | - | Skip lines that only look like a sync request. |
+| [toitlang/jaguar#725](https://github.com/toitlang/jaguar/pull/725) `jaguar-fix-uart-sync` | OPEN | - | Skip lines that only look like a sync request. |
 | [toitlang/pkg-cli#122](https://github.com/toitlang/pkg-cli/pull/122) `pkg-cli-fix-ui-options` | OPEN | - | Report invalid output formats as wrong arguments. |
 | [toitlang/pkg-cli#123](https://github.com/toitlang/pkg-cli/pull/123) `pkg-cli-fix-was-provided-names` | OPEN | - | Accept snake case names in 'was-provided'. |
-| [toitlang/jaguar#726](https://github.com/toitlang/jaguar/pull/726) `jaguar-fix-watch-changes` | OPEN (REVIEW_REQUIRED) | - | Don't miss changes in 'jag watch'. |
-| [toitlang/pkg-fs#21](https://github.com/toitlang/pkg-fs/pull/21) `pkg-fs-ignore-case-of-windows-drives` | OPEN (REVIEW_REQUIRED) | - | Ignore the case of Windows drive letters. |
-| [toitlang/pkg-host#109](https://github.com/toitlang/pkg-host/pull/109) `pkg-host-keep-empty-windows-arguments` | OPEN (REVIEW_REQUIRED) | - | Keep empty arguments on Windows. |
-| [toitlang/jaguar#727](https://github.com/toitlang/jaguar/pull/727) `jaguar-offer-all-acm-ports` | OPEN (REVIEW_REQUIRED) | - | Offer all ACM ports. |
-| [toitlang/jaguar#728](https://github.com/toitlang/jaguar/pull/728) `jaguar-reach-local-devices-without-network` | OPEN (REVIEW_REQUIRED) | - | Reach local devices without a network. |
-| [toitlang/pkg-host#110](https://github.com/toitlang/pkg-host/pull/110) `pkg-host-read-files-without-known-size` | OPEN (REVIEW_REQUIRED) | - | Read files that don't report their size. |
-| [toitlang/jaguar#729](https://github.com/toitlang/jaguar/pull/729) `jaguar-refresh-proxied-identity` | OPEN (REVIEW_REQUIRED) | - | Notice when a proxied device gets a different firmware. |
-| [toitlang/jaguar#730](https://github.com/toitlang/jaguar/pull/730) `jaguar-release-flash-after-failed-upload` | OPEN (REVIEW_REQUIRED) | - | Release the flash after an interrupted upload. |
+| [toitlang/jaguar#726](https://github.com/toitlang/jaguar/pull/726) `jaguar-fix-watch-changes` | OPEN | - | Don't miss changes in 'jag watch'. |
+| [toitlang/pkg-fs#21](https://github.com/toitlang/pkg-fs/pull/21) `pkg-fs-ignore-case-of-windows-drives` | OPEN | - | Ignore the case of Windows drive letters. |
+| [toitlang/pkg-host#109](https://github.com/toitlang/pkg-host/pull/109) `pkg-host-keep-empty-windows-arguments` | OPEN | - | Keep empty arguments on Windows. |
+| [toitlang/jaguar#727](https://github.com/toitlang/jaguar/pull/727) `jaguar-offer-all-acm-ports` | OPEN | - | Offer all ACM ports. |
+| [toitlang/jaguar#728](https://github.com/toitlang/jaguar/pull/728) `jaguar-reach-local-devices-without-network` | OPEN | - | Reach local devices without a network. |
+| [toitlang/pkg-host#110](https://github.com/toitlang/pkg-host/pull/110) `pkg-host-read-files-without-known-size` | OPEN | - | Read files that don't report their size. |
+| [toitlang/jaguar#729](https://github.com/toitlang/jaguar/pull/729) `jaguar-refresh-proxied-identity` | OPEN | - | Notice when a proxied device gets a different firmware. |
+| [toitlang/jaguar#730](https://github.com/toitlang/jaguar/pull/730) `jaguar-release-flash-after-failed-upload` | OPEN | - | Release the flash after an interrupted upload. |
 | [toitlang/pkg-cli#124](https://github.com/toitlang/pkg-cli/pull/124) `pkg-cli-remove-read-only-temporary-directories` | OPEN | - | Remove temporary directories with read-only content. |
 | [toitlang/pkg-cli#125](https://github.com/toitlang/pkg-cli/pull/125) `pkg-cli-support-long-cache-keys` | OPEN | - | Support long cache keys. |
 | [toitlang/pkg-ntp#13](https://github.com/toitlang/pkg-ntp/pull/13) `pkg-ntp-support-times-after-2036` | OPEN | - | Support times after the NTP counter wraps in 2036. |
-| [toitlang/jaguar#731](https://github.com/toitlang/jaguar/pull/731) `jaguar-tolerate-failing-broadcasts` | OPEN (REVIEW_REQUIRED) | - | Keep the HTTP server running if a broadcast fails. |
-| [toitlang/jaguar#732](https://github.com/toitlang/jaguar/pull/732) `jaguar-tolerate-invalid-intervals` | OPEN (REVIEW_REQUIRED) | - | Keep the device running with an invalid container interval. |
+| [toitlang/jaguar#731](https://github.com/toitlang/jaguar/pull/731) `jaguar-tolerate-failing-broadcasts` | OPEN | - | Keep the HTTP server running if a broadcast fails. |
+| [toitlang/jaguar#732](https://github.com/toitlang/jaguar/pull/732) `jaguar-tolerate-invalid-intervals` | OPEN | - | Keep the device running with an invalid container interval. |
 | [toitlang/pkg-cli#126](https://github.com/toitlang/pkg-cli/pull/126) `pkg-cli-use-parsed-default-values` | OPEN | - | Give commands the parsed default of file and pattern options. |
 | [toitlang/pkg-cli#127](https://github.com/toitlang/pkg-cli/pull/127) `pkg-cli-write-config-atomically` | OPEN | - | Replace the configuration file atomically. |
-| [toitlang/jaguar#733](https://github.com/toitlang/jaguar/pull/733) `jaguar-write-device-config-atomically` | OPEN (REVIEW_REQUIRED) | - | Write the configuration files atomically. |
-| [toitlang/pkg-host#111](https://github.com/toitlang/pkg-host/pull/111) `pkg-host-fix-close-in-canceled-task` | OPEN (REVIEW_REQUIRED) | - | Close pipes in canceled tasks. |
-| [toitlang/jaguar#734](https://github.com/toitlang/jaguar/pull/734) `jaguar-fix-firmware-update-for-c3-and-c6` | OPEN (APPROVED) | - | Fix `jag firmware update` for the ESP32-C3 and ESP32-C6 (broken since v1.72.0). |
-| [toitlang/jaguar#735](https://github.com/toitlang/jaguar/pull/735) `jaguar-keep-containers-when-running-them` | OPEN (REVIEW_REQUIRED) | - | Don't write programs to the flash that are already installed. Contains jaguar#730. |
-| [toitlang/jaguar#736](https://github.com/toitlang/jaguar/pull/736) `jaguar-keep-other-files-in-setup` | OPEN (APPROVED) | - | Don't delete other files in `jag setup`. |
-| [toitlang/jaguar#737](https://github.com/toitlang/jaguar/pull/737) `jaguar-fix-envelope-downloads` | OPEN (REVIEW_REQUIRED) | - | Fix parallel and failing downloads of envelopes. |
-| [toitlang/jaguar#738](https://github.com/toitlang/jaguar/pull/738) `jaguar-remove-temporary-files` | OPEN (REVIEW_REQUIRED) | - | Remove temporary files, also on Windows. |
-| [toitlang/jaguar#739](https://github.com/toitlang/jaguar/pull/739) `jaguar-reach-devices-without-proxy` | OPEN (REVIEW_REQUIRED) | - | Don't use an HTTP proxy for devices in the local network. |
-| [toitlang/pkg-http#191](https://github.com/toitlang/pkg-http/pull/191) `pkg-http-websocket-receive-memory` | OPEN (REVIEW_REQUIRED) | - | `WebSocket.receive` doesn't hold the message twice |
+| [toitlang/jaguar#733](https://github.com/toitlang/jaguar/pull/733) `jaguar-write-device-config-atomically` | OPEN | - | Write the configuration files atomically. |
+| [toitlang/pkg-host#111](https://github.com/toitlang/pkg-host/pull/111) `pkg-host-fix-close-in-canceled-task` | OPEN | - | Close pipes in canceled tasks. |
+| [toitlang/jaguar#734](https://github.com/toitlang/jaguar/pull/734) `jaguar-fix-firmware-update-for-c3-and-c6` | OPEN (**approved**, merges when the CI passes) | - | Fix `jag firmware update` for the ESP32-C3 and ESP32-C6 (broken since v1.72.0). |
+| [toitlang/jaguar#735](https://github.com/toitlang/jaguar/pull/735) `jaguar-keep-containers-when-running-them` | OPEN | - | Don't write programs to the flash that are already installed. Contains jaguar#730. |
+| [toitlang/jaguar#736](https://github.com/toitlang/jaguar/pull/736) `jaguar-keep-other-files-in-setup` | OPEN (**approved**, merges when the CI passes) | - | Don't delete other files in `jag setup`. |
+| [toitlang/jaguar#737](https://github.com/toitlang/jaguar/pull/737) `jaguar-fix-envelope-downloads` | OPEN | - | Fix parallel and failing downloads of envelopes. |
+| [toitlang/jaguar#738](https://github.com/toitlang/jaguar/pull/738) `jaguar-remove-temporary-files` | OPEN | - | Remove temporary files, also on Windows. |
+| [toitlang/jaguar#739](https://github.com/toitlang/jaguar/pull/739) `jaguar-reach-devices-without-proxy` | OPEN | - | Don't use an HTTP proxy for devices in the local network. |
+| [toitlang/pkg-http#191](https://github.com/toitlang/pkg-http/pull/191) `pkg-http-websocket-receive-memory` | OPEN | - | `WebSocket.receive` doesn't hold the message twice |
 | [toitware/mqtt#126](https://github.com/toitware/mqtt/pull/126) `mqtt-retry-close-before-connack` | OPEN | - | Retry if the broker closes the connection before CONNACK (the client gave up permanently) |
-| [toitlang/pkg-modbus#42](https://github.com/toitlang/pkg-modbus/pull/42) `pkg-modbus-wrap-transaction-ids` | OPEN (REVIEW_REQUIRED) | - | Modbus TCP stopped working after 65536 requests |
-| [toitlang/pkg-modbus#43](https://github.com/toitlang/pkg-modbus/pull/43) `pkg-modbus-collect-rtu-frames` | OPEN (REVIEW_REQUIRED) | - | Modbus RTU responses with more than 105 bytes failed on the ESP32 |
-| [toitlang/pkg-modbus#44](https://github.com/toitlang/pkg-modbus/pull/44) `pkg-modbus-ignore-late-responses` | OPEN (REVIEW_REQUIRED) | - | After a timeout, Modbus requests could return the values of another request |
-| [toitlang/pkg-modbus#45](https://github.com/toitlang/pkg-modbus/pull/45) `pkg-modbus-fix-odd-byte-count` | OPEN (REVIEW_REQUIRED) | - | The last byte of odd data was written into the wrong half of the register |
-| [toitware/toit-rs485#9](https://github.com/toitware/toit-rs485/pull/9) `toit-rs485-fix-write-enable-level` | OPEN (REVIEW_REQUIRED) | - | The write-enable pin was inverted for transceivers with two pins (needs a hardware test) |
+| [toitlang/pkg-modbus#42](https://github.com/toitlang/pkg-modbus/pull/42) `pkg-modbus-wrap-transaction-ids` | OPEN | - | Modbus TCP stopped working after 65536 requests |
+| [toitlang/pkg-modbus#43](https://github.com/toitlang/pkg-modbus/pull/43) `pkg-modbus-collect-rtu-frames` | OPEN | - | Modbus RTU responses with more than 105 bytes failed on the ESP32 |
+| [toitlang/pkg-modbus#44](https://github.com/toitlang/pkg-modbus/pull/44) `pkg-modbus-ignore-late-responses` | OPEN | - | After a timeout, Modbus requests could return the values of another request |
+| [toitlang/pkg-modbus#45](https://github.com/toitlang/pkg-modbus/pull/45) `pkg-modbus-fix-odd-byte-count` | OPEN | - | The last byte of odd data was written into the wrong half of the register |
+| [toitware/toit-rs485#9](https://github.com/toitware/toit-rs485/pull/9) `toit-rs485-fix-write-enable-level` | OPEN | - | The write-enable pin was inverted for transceivers with two pins (needs a hardware test) |
 | [toitware/toit-dhtxx#24](https://github.com/toitware/toit-dhtxx/pull/24) `toit-dhtxx-fix-twos-complement-temperatures` | OPEN | - | Wrong negative temperatures with sensors that use two's complement |
 | [toitware/mqtt#127](https://github.com/toitware/mqtt/pull/127) `mqtt-decode-packets-without-copies` | OPEN | - | Receiving an MQTT message needs about half the memory |
 | [toitware/mqtt#128](https://github.com/toitware/mqtt/pull/128) `mqtt-survive-out-of-memory` | OPEN | - | The MQTT client gave up permanently after a failed allocation |
-| [toitware/toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67) `toit-cert-roots-install-roots-without-objects` | OPEN (REVIEW_REQUIRED) | - | Installing root certificates needs a third of the memory |
+| [toitware/toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67) `toit-cert-roots-install-roots-without-objects` | OPEN | - | Installing root certificates needs a third of the memory |
 | [toitlang/pkg-dns-simple-server#12](https://github.com/toitlang/pkg-dns-simple-server/pull/12) `pkg-dns-simple-server-fix-responses-without-address` | OPEN | - | Unknown names took 10 seconds to fail on Linux |
-| [toitware/mqtt#129](https://github.com/toitware/mqtt/pull/129) `mqtt-mqtt-survive-connection-loss` | OPEN (APPROVED) | - | Released client: survive connections that break at a bad time |
-| [toitware/mqtt#130](https://github.com/toitware/mqtt/pull/130) `mqtt-mqtt-fix-close` | OPEN (APPROVED) | - | Released client: release everything when the client is closed |
-| [toitware/mqtt#131](https://github.com/toitware/mqtt/pull/131) `mqtt-mqtt-restore-subscriptions` | OPEN (APPROVED) | - | Released client: subscribe again if the broker lost the session (after #129) |
-| [toitware/mqtt#132](https://github.com/toitware/mqtt/pull/132) `mqtt-mqtt-fix-publish-in-handler` | OPEN (APPROVED) | - | Released client: fix deadlock when publishing in a handler (after #130) |
-| [toitware/mqtt#133](https://github.com/toitware/mqtt/pull/133) `mqtt-mqtt-detect-silent-broker` | OPEN (APPROVED) | - | Released client: detect a broker that doesn't respond |
-| [toitware/mqtt#134](https://github.com/toitware/mqtt/pull/134) `mqtt-mqtt-fix-simple-client-hang` | OPEN (APPROVED) | - | Released client: fix hangs of the simple client |
+| [toitware/mqtt#129](https://github.com/toitware/mqtt/pull/129) `mqtt-mqtt-survive-connection-loss` | OPEN (**approved**, merges when the CI passes) | - | Released client: survive connections that break at a bad time |
+| [toitware/mqtt#130](https://github.com/toitware/mqtt/pull/130) `mqtt-mqtt-fix-close` | OPEN (**approved**, merges when the CI passes) | - | Released client: release everything when the client is closed |
+| [toitware/mqtt#131](https://github.com/toitware/mqtt/pull/131) `mqtt-mqtt-restore-subscriptions` | OPEN (**approved**, merges when the CI passes) | - | Released client: subscribe again if the broker lost the session (after #129) |
+| [toitware/mqtt#132](https://github.com/toitware/mqtt/pull/132) `mqtt-mqtt-fix-publish-in-handler` | OPEN (**approved**, merges when the CI passes) | - | Released client: fix deadlock when publishing in a handler (after #130) |
+| [toitware/mqtt#133](https://github.com/toitware/mqtt/pull/133) `mqtt-mqtt-detect-silent-broker` | OPEN (**approved**, merges when the CI passes) | - | Released client: detect a broker that doesn't respond |
+| [toitware/mqtt#134](https://github.com/toitware/mqtt/pull/134) `mqtt-mqtt-fix-simple-client-hang` | OPEN (**approved**, merges when the CI passes) | - | Released client: fix hangs of the simple client |
 | [toitware/toit-protobuf#40](https://github.com/toitware/toit-protobuf/pull/40) `toit-protobuf-protobuf-fix-reading` | MERGED (2026-12-24) | v1.5.0 | Skip unknown fields correctly, read maps with default values |
 | [toitware/toit-protobuf#41](https://github.com/toitware/toit-protobuf/pull/41) `toit-protobuf-protobuf-fix-sizes` | MERGED (2026-12-24) | v1.5.0 | Write maps, empty messages and default values in oneofs correctly |
-| [toitware/toit-provision#29](https://github.com/toitware/toit-provision/pull/29) `toit-provision-provision-survive-bad-requests` | OPEN (REVIEW_REQUIRED) | - | A bad request doesn't terminate the program |
-| [toitware/toit-supabase#34](https://github.com/toitware/toit-supabase/pull/34) `toit-supabase-supabase-keep-session-when-offline` | OPEN (REVIEW_REQUIRED) | - | Stay signed in if refreshing the token fails while offline |
+| [toitware/toit-provision#29](https://github.com/toitware/toit-provision/pull/29) `toit-provision-provision-survive-bad-requests` | OPEN | - | A bad request doesn't terminate the program |
+| [toitware/toit-supabase#34](https://github.com/toitware/toit-supabase/pull/34) `toit-supabase-supabase-keep-session-when-offline` | OPEN | - | Stay signed in if refreshing the token fails while offline |
 | [pkarsy/toit-ds3231#5](https://github.com/pkarsy/toit-ds3231/pull/5) `toit-ds3231-ds3231-fix-battery-backed-sqw` | OPEN | - | Fix the battery-backed square wave |
 | [toitware/toit-bme68x#9](https://github.com/toitware/toit-bme68x/pull/9) `toit-bme68x-bme68x-recover-from-errors` | OPEN | - | Recover if the sensor doesn't respond |
 | [toit-pkg/toit-bmx280#3](https://github.com/toit-pkg/toit-bmx280/pull/3) `toit-bmx280-bmx280-close-without-sensor` | OPEN | - | Release the bus if the sensor doesn't respond anymore |
 | [toitware/toit-cat24c32#4](https://github.com/toitware/toit-cat24c32/pull/4) `toit-cat24c32-cat24c32-fix-addresses` | OPEN | - | Fix the address checks, and the hang when the EEPROM doesn't answer |
-| [toitware/toit-e-paper#30](https://github.com/toitware/toit-e-paper/pull/30) `toit-e-paper-e-paper-refresh-three-color` | OPEN (REVIEW_REQUIRED) | - | Refresh three-color and four-gray displays |
+| [toitware/toit-e-paper#30](https://github.com/toitware/toit-e-paper/pull/30) `toit-e-paper-e-paper-refresh-three-color` | OPEN | - | Refresh three-color and four-gray displays |
 | [milkmansson/toit-ina3221#4](https://github.com/milkmansson/toit-ina3221/pull/4) `toit-ina3221-ina3221-fix-conversion-time` | OPEN | - | Fix the bus conversion time and the critical alert limit |
 | [toit-pkg/toit-lora#10](https://github.com/toit-pkg/toit-lora/pull/10) `toit-lora-lora-fix-receive-and-transmit` | OPEN | - | Fix receiving after corrupt packets, and failed transmissions |
 | [toit-pkg/toit-lora#11](https://github.com/toit-pkg/toit-lora/pull/11) `toit-lora-lora-wake-sx1262-from-sleep` | OPEN | - | Wake the SX1262 up after sleep |
 | [toit-pkg/toit-lora#12](https://github.com/toit-pkg/toit-lora/pull/12) `toit-lora-lorawan-fix-downlinks` | OPEN | - | Fix LoRaWAN downlinks |
 | [milkmansson/toit-mpu6050#3](https://github.com/milkmansson/toit-mpu6050/pull/3) `toit-mpu6050-mpu6050-fix-negative-values` | OPEN | - | Fix negative values, the FIFO and the DMP setup |
 | [toitware/toit-msa311#4](https://github.com/toitware/toit-msa311/pull/4) `toit-msa311-msa311-enable-axes` | OPEN | - | Enable the axes instead of disabling them |
-| [toitware/toit-openai#9](https://github.com/toitware/toit-openai/pull/9) `toit-openai-openai-fix-logprobs` | OPEN (REVIEW_REQUIRED) | - | Fix completions with `logprobs` |
-| [toitware/toit-pixel-display#115](https://github.com/toitware/toit-pixel-display/pull/115) `toit-pixel-display-pixel-display-fix-bitmap-orientation` | OPEN (REVIEW_REQUIRED) | - | Respect the orientation of bitmaps on all canvases |
-| [toitware/toit-pixel-display#116](https://github.com/toitware/toit-pixel-display/pull/116) `toit-pixel-display-pixel-display-fix-borders` | OPEN (REVIEW_REQUIRED) | - | Fix shadows on 1-bit displays, and other errors of elements |
-| [toitware/toit-pixel-display#117](https://github.com/toitware/toit-pixel-display/pull/117) `toit-pixel-display-pixel-display-fix-png-color` | OPEN (REVIEW_REQUIRED) | - | Fix the color of PNG images on displays that aren't true-color |
-| [toitware/toit-pixel-display#118](https://github.com/toitware/toit-pixel-display/pull/118) `toit-pixel-display-pixel-display-fix-slider` | OPEN (REVIEW_REQUIRED) | - | Fix sliders that draw outside their area or throw |
+| [toitware/toit-openai#9](https://github.com/toitware/toit-openai/pull/9) `toit-openai-openai-fix-logprobs` | OPEN | - | Fix completions with `logprobs` |
+| [toitware/toit-pixel-display#115](https://github.com/toitware/toit-pixel-display/pull/115) `toit-pixel-display-pixel-display-fix-bitmap-orientation` | OPEN | - | Respect the orientation of bitmaps on all canvases |
+| [toitware/toit-pixel-display#116](https://github.com/toitware/toit-pixel-display/pull/116) `toit-pixel-display-pixel-display-fix-borders` | OPEN | - | Fix shadows on 1-bit displays, and other errors of elements |
+| [toitware/toit-pixel-display#117](https://github.com/toitware/toit-pixel-display/pull/117) `toit-pixel-display-pixel-display-fix-png-color` | OPEN | - | Fix the color of PNG images on displays that aren't true-color |
+| [toitware/toit-pixel-display#118](https://github.com/toitware/toit-pixel-display/pull/118) `toit-pixel-display-pixel-display-fix-slider` | OPEN | - | Fix sliders that draw outside their area or throw |
 | [toitware/toit-semver#14](https://github.com/toitware/toit-semver/pull/14) `toit-semver-semver-fix-with-and-large-identifiers` | OPEN | - | Fix `with --pre-release` and large identifiers |
-| [toitware/toit-sensors#19](https://github.com/toitware/toit-sensors/pull/19) `toit-sensors-sensors-fix-failed-open` | OPEN (REVIEW_REQUIRED) | - | Handle sensors that can't be opened |
+| [toitware/toit-sensors#19](https://github.com/toitware/toit-sensors/pull/19) `toit-sensors-sensors-fix-failed-open` | OPEN | - | Handle sensors that can't be opened |
 | [toitware/toit-si7006#10](https://github.com/toitware/toit-si7006/pull/10) `toit-si7006-si7006-fix-endless-wait` | OPEN | - | Don't wait forever for a measurement |
 | [toitware/sts3x-driver#10](https://github.com/toitware/sts3x-driver/pull/10) `sts3x-driver-sts3x-close-without-sensor` | OPEN | - | Release the bus if the sensor doesn't respond anymore |
-| [toitlang/pkg-tar#32](https://github.com/toitlang/pkg-tar/pull/32) `pkg-tar-tar-read-other-formats` | OPEN (REVIEW_REQUIRED) | - | Read ustar and PAX archives and detect invalid ones |
+| [toitlang/pkg-tar#32](https://github.com/toitlang/pkg-tar/pull/32) `pkg-tar-tar-read-other-formats` | OPEN | - | Read ustar and PAX archives and detect invalid ones |
 | [toitlang/pkg-tr#4](https://github.com/toitlang/pkg-tr/pull/4) `pkg-tr-tr-fix-empty-string` | OPEN | - | Fix empty input and replacing only non-ASCII characters |
 | [toitware/toit-vcnl4040#18](https://github.com/toitware/toit-vcnl4040/pull/18) `toit-vcnl4040-vcnl4040-fix-trigger-and-white-channel` | OPEN | - | Fix the active force trigger and the white channel bits |
-| [toitlang/envelopes#117](https://github.com/toitlang/envelopes/pull/117) `envelopes-fix-esp32-psram-livelock` | CLOSED (REVIEW_REQUIRED) | - | Enable the workaround for the PSRAM livelock of the ESP32 |
-| [toitlang/envelopes#118](https://github.com/toitlang/envelopes/pull/118) `envelopes-restore-sdk-defaults` | OPEN (REVIEW_REQUIRED) | - | Use the defaults of the SDK in older variants again |
+| [toitlang/envelopes#117](https://github.com/toitlang/envelopes/pull/117) `envelopes-fix-esp32-psram-livelock` | CLOSED | - | Enable the workaround for the PSRAM livelock of the ESP32 |
+| [toitlang/envelopes#118](https://github.com/toitlang/envelopes/pull/118) `envelopes-restore-sdk-defaults` | OPEN | - | Use the defaults of the SDK in older variants again |
 | [toitlang/template-custom-envelope#24](https://github.com/toitlang/template-custom-envelope/pull/24) `template-custom-envelope-keep-config-in-init` | OPEN | - | Don't overwrite the configuration in `make init` |
 | [toitware/ublox-gnss-driver#23](https://github.com/toitware/ublox-gnss-driver/pull/23) `ublox-gnss-driver-forget-canceled-waiters` | OPEN | - | Forget callers that stop waiting for a location |
 | [toitware/toit-observable-state#6](https://github.com/toitware/toit-observable-state/pull/6) `toit-observable-state-sync-client-state` | OPEN | - | Don't lose changes in the client |
-| [toitware/cellular#54](https://github.com/toitware/cellular/pull/54) `cellular-release-failed-sockets` | OPEN (REVIEW_REQUIRED) | - | Release the socket when a TCP connect fails |
-| [toitware/cellular#55](https://github.com/toitware/cellular/pull/55) `cellular-restore-quectel-context` | OPEN (REVIEW_REQUIRED) | - | Recover when the network deactivates the PDP context |
-| [toitware/cellular#56](https://github.com/toitware/cellular/pull/56) `cellular-detect-silent-modem` | OPEN (REVIEW_REQUIRED) | - | Detect that the modem doesn't answer any more |
-| [toitware/cellular#57](https://github.com/toitware/cellular/pull/57) `cellular-survive-unexpected-lines` | OPEN (REVIEW_REQUIRED) | - | Don't end the AT session because of an unexpected line |
-| [toitware/cellular#58](https://github.com/toitware/cellular/pull/58) `cellular-release-sim800l-reset` | OPEN (REVIEW_REQUIRED) | - | Release the reset pin of the SIM800L after a reset |
-| [toitware/artemis#1265](https://github.com/toitware/artemis/pull/1265) `artemis-containers-without-triggers` | OPEN (REVIEW_REQUIRED) | - | Handle containers without triggers |
-| [toitware/artemis#1266](https://github.com/toitware/artemis/pull/1266) `artemis-survive-failing-container-start` | OPEN (REVIEW_REQUIRED) | - | Keep Artemis alive if containers fail to start or change |
-| [toitware/artemis#1267](https://github.com/toitware/artemis/pull/1267) `artemis-fix-reboot` | OPEN (REVIEW_REQUIRED) | - | Reboot right away and stop all containers first |
-| [toitware/artemis#1268](https://github.com/toitware/artemis/pull/1268) `artemis-survive-full-storage` | OPEN (REVIEW_REQUIRED) | - | Survive containers that fill up the storage |
-| [toitware/artemis#1269](https://github.com/toitware/artemis/pull/1269) `artemis-arm-pin-triggers` | OPEN (REVIEW_REQUIRED) | - | Arm pin triggers of newly installed containers |
-| [toitware/artemis#1270](https://github.com/toitware/artemis/pull/1270) `artemis-free-unused-container-images` | OPEN (REVIEW_REQUIRED) | - | Free the flash of unneeded container images |
-| [toitware/artemis#1271](https://github.com/toitware/artemis/pull/1271) `artemis-limit-recovery-query` | OPEN (REVIEW_REQUIRED) | - | Limit the time for the query of a recovery server |
-| [toitware/artemis#1272](https://github.com/toitware/artemis/pull/1272) `artemis-roll-out-own-pods` | OPEN (REVIEW_REQUIRED) | - | Roll out the pod of the own group to each device |
-| [toitware/artemis#1273](https://github.com/toitware/artemis/pull/1273) `artemis-install-container-for-goal-sdk` | OPEN (REVIEW_REQUIRED) | - | Compile containers for the SDK of the goal |
-| [toitware/artemis#1274](https://github.com/toitware/artemis/pull/1274) `artemis-query-large-fleets-in-batches` | OPEN (REVIEW_REQUIRED) | - | Query devices and events of large fleets in batches |
-| [toitware/artemis#1275](https://github.com/toitware/artemis/pull/1275) `artemis-keep-devices-of-concurrent-commands` | OPEN (REVIEW_REQUIRED) | - | Keep changes to the devices file while adding devices |
-| [toitware/artemis#1276](https://github.com/toitware/artemis/pull/1276) `artemis-rename-group-without-force` | OPEN (REVIEW_REQUIRED) | - | Rename a group without needing --force |
-| [toitware/artemis#1277](https://github.com/toitware/artemis/pull/1277) `artemis-extract-image-with-partition-table` | OPEN (REVIEW_REQUIRED) | - | Use the partition table of the pod for extracted images |
+| [toitware/cellular#54](https://github.com/toitware/cellular/pull/54) `cellular-release-failed-sockets` | OPEN | - | Release the socket when a TCP connect fails |
+| [toitware/cellular#55](https://github.com/toitware/cellular/pull/55) `cellular-restore-quectel-context` | OPEN | - | Recover when the network deactivates the PDP context |
+| [toitware/cellular#56](https://github.com/toitware/cellular/pull/56) `cellular-detect-silent-modem` | OPEN | - | Detect that the modem doesn't answer any more |
+| [toitware/cellular#57](https://github.com/toitware/cellular/pull/57) `cellular-survive-unexpected-lines` | OPEN | - | Don't end the AT session because of an unexpected line |
+| [toitware/cellular#58](https://github.com/toitware/cellular/pull/58) `cellular-release-sim800l-reset` | OPEN | - | Release the reset pin of the SIM800L after a reset |
+| [toitware/artemis#1265](https://github.com/toitware/artemis/pull/1265) `artemis-containers-without-triggers` | OPEN | - | Handle containers without triggers |
+| [toitware/artemis#1266](https://github.com/toitware/artemis/pull/1266) `artemis-survive-failing-container-start` | OPEN | - | Keep Artemis alive if containers fail to start or change |
+| [toitware/artemis#1267](https://github.com/toitware/artemis/pull/1267) `artemis-fix-reboot` | OPEN | - | Reboot right away and stop all containers first |
+| [toitware/artemis#1268](https://github.com/toitware/artemis/pull/1268) `artemis-survive-full-storage` | OPEN | - | Survive containers that fill up the storage |
+| [toitware/artemis#1269](https://github.com/toitware/artemis/pull/1269) `artemis-arm-pin-triggers` | OPEN | - | Arm pin triggers of newly installed containers |
+| [toitware/artemis#1270](https://github.com/toitware/artemis/pull/1270) `artemis-free-unused-container-images` | OPEN | - | Free the flash of unneeded container images |
+| [toitware/artemis#1271](https://github.com/toitware/artemis/pull/1271) `artemis-limit-recovery-query` | OPEN | - | Limit the time for the query of a recovery server |
+| [toitware/artemis#1272](https://github.com/toitware/artemis/pull/1272) `artemis-roll-out-own-pods` | OPEN | - | Roll out the pod of the own group to each device |
+| [toitware/artemis#1273](https://github.com/toitware/artemis/pull/1273) `artemis-install-container-for-goal-sdk` | OPEN | - | Compile containers for the SDK of the goal |
+| [toitware/artemis#1274](https://github.com/toitware/artemis/pull/1274) `artemis-query-large-fleets-in-batches` | OPEN | - | Query devices and events of large fleets in batches |
+| [toitware/artemis#1275](https://github.com/toitware/artemis/pull/1275) `artemis-keep-devices-of-concurrent-commands` | OPEN | - | Keep changes to the devices file while adding devices |
+| [toitware/artemis#1276](https://github.com/toitware/artemis/pull/1276) `artemis-rename-group-without-force` | OPEN | - | Rename a group without needing --force |
+| [toitware/artemis#1277](https://github.com/toitware/artemis/pull/1277) `artemis-extract-image-with-partition-table` | OPEN | - | Use the partition table of the pod for extracted images |
 | [toitlang/pkg-cli#128](https://github.com/toitlang/pkg-cli/pull/128) `pkg-cli-fix-readme-examples` | OPEN | - | Use the current UI functions in the README |
-| [toitware/toit-supabase#35](https://github.com/toitware/toit-supabase/pull/35) `toit-supabase-fix-readme-example` | OPEN (REVIEW_REQUIRED) | - | Fix the example in the README |
+| [toitware/toit-supabase#35](https://github.com/toitware/toit-supabase/pull/35) `toit-supabase-fix-readme-example` | OPEN | - | Fix the example in the README |
 | [toitware/toit-resistance-to-temperature#7](https://github.com/toitware/toit-resistance-to-temperature/pull/7) `toit-resistance-to-temperature-fix-readme-example` | OPEN | - | Import the right library in the README example |
 | [toitware/toit-si7006#11](https://github.com/toitware/toit-si7006/pull/11) `toit-si7006-fix-readme-example` | OPEN | - | Remove an undefined variable from the README example |
 | [toitware/toit-cat24c32#5](https://github.com/toitware/toit-cat24c32/pull/5) `toit-cat24c32-fix-readme-example` | OPEN | - | Add the missing comma to the README example |
-| [toitware/toit-sensors#20](https://github.com/toitware/toit-sensors/pull/20) `toit-sensors-fix-readme-example` | OPEN (REVIEW_REQUIRED) | - | Install the provider in the README example |
-| [toitware/web-docs#608](https://github.com/toitware/web-docs/pull/608) `web-docs-fix-language-guide-mistakes` | OPEN (REVIEW_REQUIRED) | - | Fix mistakes in the language guide and the peripheral pages |
-| [toitware/web-docs#609](https://github.com/toitware/web-docs/pull/609) `web-docs-fix-tutorial-programs` | OPEN (REVIEW_REQUIRED) | - | Fix the programs of the tutorials |
+| [toitware/toit-sensors#20](https://github.com/toitware/toit-sensors/pull/20) `toit-sensors-fix-readme-example` | OPEN | - | Install the provider in the README example |
+| [toitware/web-docs#608](https://github.com/toitware/web-docs/pull/608) `web-docs-fix-language-guide-mistakes` | OPEN | - | Fix mistakes in the language guide and the peripheral pages |
+| [toitware/web-docs#609](https://github.com/toitware/web-docs/pull/609) `web-docs-fix-tutorial-programs` | OPEN | - | Fix the programs of the tutorials |
 | [toitware/toit-ble-hid#2](https://github.com/toitware/toit-ble-hid/pull/2) `toit-ble-hid-fix-stuck-keys` | OPEN | - | Don't leave keys pressed when typing is interrupted |
 | [floitsch/toit-discord#13](https://github.com/floitsch/toit-discord/pull/13) `toit-discord-fix-guild-create-and-typing` | OPEN | - | Fix the event for new guilds, and the typing indicator |
 | [floitsch/toit-discord#14](https://github.com/floitsch/toit-discord/pull/14) `toit-discord-fix-reconnect-loop` | OPEN | - | Fix reconnecting to the gateway |
-| [toitware/toit-es8388#6](https://github.com/toitware/toit-es8388/pull/6) `toit-es8388-fix-dac-power-down` | OPEN (REVIEW_REQUIRED) | - | Power down the DAC, and fix gains with half a dB |
+| [toitware/toit-es8388#6](https://github.com/toitware/toit-es8388/pull/6) `toit-es8388-fix-dac-power-down` | OPEN | - | Power down the DAC, and fix gains with half a dB |
 | [toitware/toit-m5stack-core2#16](https://github.com/toitware/toit-m5stack-core2/pull/16) `toit-m5stack-core2-fix-charge-current` | MERGED (2026-12-24) | v1.2.1 | Charge the battery with 100mA instead of 1320mA |
 | [toit-pkg/toit-oauth#13](https://github.com/toit-pkg/toit-oauth/pull/13) `toit-oauth-fix-expired-token` | OPEN | - | Let the user log in again if the token can't be refreshed |
 | [toit-pkg/toit-oauth#14](https://github.com/toit-pkg/toit-oauth/pull/14) `toit-oauth-fix-login-errors` | OPEN | - | Report errors of the login to the caller |
 | [toit-pkg/toit-oauth#15](https://github.com/toit-pkg/toit-oauth/pull/15) `toit-oauth-fix-token-requests` | OPEN | - | Send token requests as POST requests with a form |
-| [toitware/toit-png-tools#43](https://github.com/toitware/toit-png-tools/pull/43) `toit-png-tools-fix-corrupt-images` | OPEN (REVIEW_REQUIRED) | - | Decode and encode PNGs without a second task |
-| [toitware/toit-png-tools#44](https://github.com/toitware/toit-png-tools/pull/44) `toit-png-tools-fix-random-access-lines` | OPEN (REVIEW_REQUIRED) | - | Fix random access to lines that don't start a block |
+| [toitware/toit-png-tools#43](https://github.com/toitware/toit-png-tools/pull/43) `toit-png-tools-fix-corrupt-images` | OPEN | - | Decode and encode PNGs without a second task |
+| [toitware/toit-png-tools#44](https://github.com/toitware/toit-png-tools/pull/44) `toit-png-tools-fix-random-access-lines` | OPEN | - | Fix random access to lines that don't start a block |
 | [toitware/toit-r46ca01#11](https://github.com/toitware/toit-r46ca01/pull/11) `toit-r46ca01-fix-missing-sensor` | OPEN | - | Detect a missing temperature sensor |
 | [floitsch/toit-simple-config#7](https://github.com/floitsch/toit-simple-config/pull/7) `toit-simple-config-fix-numbers-in-lists` | OPEN | - | Convert the numbers in lists, too |
 | [floitsch/toit-telegram#6](https://github.com/floitsch/toit-telegram/pull/6) `toit-telegram-fix-channel-post` | OPEN | - | Fix the string of a channel post |
 | [toitware/ubx-message#19](https://github.com/toitware/ubx-message/pull/19) `ubx-message-fix-config-messages` | OPEN | - | Fix the bits of the configuration messages |
-| [toitlang/action-sign-server#29](https://github.com/toitlang/action-sign-server/pull/29) `action-sign-server-sign-all-paths` | OPEN (REVIEW_REQUIRED) | - | Only the first of several paths was signed on Linux and macOS |
+| [toitlang/action-sign-server#29](https://github.com/toitlang/action-sign-server/pull/29) `action-sign-server-sign-all-paths` | OPEN | - | Only the first of several paths was signed on Linux and macOS |
 | [toitlang/homebrew-toit#18](https://github.com/toitlang/homebrew-toit/pull/18) `homebrew-toit-fix-release-updates` | OPEN | - | The formula never got a release, because the updater fails its own check |
-| [toitlang/pkg-host#112](https://github.com/toitlang/pkg-host/pull/112) `pkg-host-fork-with-streams` | OPEN (REVIEW_REQUIRED) | - | `pipe.fork --stdout=stream` ignored the stream |
-| [toitlang/pkg-http#192](https://github.com/toitlang/pkg-http/pull/192) `pkg-http-close-server-in-handler` | OPEN (REVIEW_REQUIRED) | - | The server hung if a handler closed it |
-| [toitware/toit-supabase#36](https://github.com/toitware/toit-supabase/pull/36) `toit-supabase-fix-negated-logical-filters` | OPEN (REVIEW_REQUIRED) | - | Requests with a negated `or`/`and` filter always failed |
+| [toitlang/pkg-host#112](https://github.com/toitlang/pkg-host/pull/112) `pkg-host-fork-with-streams` | OPEN | - | `pipe.fork --stdout=stream` ignored the stream |
+| [toitlang/pkg-http#192](https://github.com/toitlang/pkg-http/pull/192) `pkg-http-close-server-in-handler` | OPEN | - | The server hung if a handler closed it |
+| [toitware/toit-supabase#36](https://github.com/toitware/toit-supabase/pull/36) `toit-supabase-fix-negated-logical-filters` | OPEN | - | Requests with a negated `or`/`and` filter always failed |
 | [toitware/toit-location#7](https://github.com/toitware/toit-location/pull/7) `toit-location-find-late-provider` | OPEN | - | A location provider that starts late was never found |
 | [pkarsy/toit-ds3231#6](https://github.com/pkarsy/toit-ds3231/pull/6) `toit-ds3231-keep-wildcards-in-alarm-spec` | OPEN | - | Changed copies of alarms with "any value" fields never triggered |
 | [andersjohnsen/ahrs#2](https://github.com/andersjohnsen/ahrs/pull/2) `ahrs-fix-nan` | OPEN | - | Fix NaN rotation when nothing has to be corrected |
@@ -645,7 +645,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [imliubo/mpu6886-toit#2](https://github.com/imliubo/mpu6886-toit/pull/2) `mpu6886-toit-fix-temperature` | OPEN | - | Read the temperature as a signed value |
 | [nas2011/mqtt2#4](https://github.com/nas2011/mqtt2/pull/4) `mqtt2-fix-request-acks` | OPEN | - | Acknowledge responses, and close refused connections |
 | [mikkeldamsgaard/pkg-binary-packing#1](https://github.com/mikkeldamsgaard/pkg-binary-packing/pull/1) `pkg-binary-packing-fix-float64-and-set-byte-array` | OPEN | - | Fix read-float64 and set-byte-array |
-| [toitlang/pkg-http#193](https://github.com/toitlang/pkg-http/pull/193) `pkg-http-send-empty-bodies` | OPEN (REVIEW_REQUIRED) | - | Answer with an empty response for empty files |
+| [toitlang/pkg-http#193](https://github.com/toitlang/pkg-http/pull/193) `pkg-http-send-empty-bodies` | OPEN | - | Answer with an empty response for empty files |
 | [mikkeldamsgaard/pkg-slip#1](https://github.com/mikkeldamsgaard/pkg-slip/pull/1) `pkg-slip-fix-reliable-reader` | OPEN | - | Fix lost messages and an endless loop |
 | [nas2011/scram#1](https://github.com/nas2011/scram/pull/1) `scram-fix-padding` | OPEN | - | Fix the padding of base64 strings |
 | [nas2011/sdcard#1](https://github.com/nas2011/sdcard/pull/1) `sdcard-fix-append` | OPEN | - | Fix `append`, which overwrote the file |
@@ -663,23 +663,23 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [Informaticore/toit-ringbuffer#2](https://github.com/Informaticore/toit-ringbuffer/pull/2) `toit-ringbuffer-fix-std-deviation` | OPEN | - | Fix the standard deviation |
 | [Informaticore/toit-rv-3028-c7#1](https://github.com/Informaticore/toit-rv-3028-c7/pull/1) `toit-rv-3028-c7-fix-alarm-and-countdown` | OPEN | - | Fix alarms, countdown timers and several settings |
 | [harshkc03/toit-tm1637#1](https://github.com/harshkc03/toit-tm1637/pull/1) `toit-tm1637-fix-show-number` | OPEN | - | Fix compilation with current SDKs and show 0 |
-| [toitware/artemis#1278](https://github.com/toitware/artemis/pull/1278) `artemis-survive-missing-watchdog` | OPEN (REVIEW_REQUIRED) | - | Fix the synchronization without watchdog and after being offline |
-| [toitware/cellular#59](https://github.com/toitware/cellular/pull/59) `cellular-close-refused-ublox-sockets` | OPEN (REVIEW_REQUIRED) | - | Close sockets of refused connections on u-blox SARA modems |
-| [toitware/cellular#60](https://github.com/toitware/cellular/pull/60) `cellular-fix-restart-with-running-sim800l` | OPEN (REVIEW_REQUIRED) | - | Keep a running SIM800L on when the program restarts |
-| [toitware/cellular#61](https://github.com/toitware/cellular/pull/61) `cellular-restore-cip-context` | OPEN (REVIEW_REQUIRED) | - | Connect again after the network closed the context of SIMCom modems |
+| [toitware/artemis#1278](https://github.com/toitware/artemis/pull/1278) `artemis-survive-missing-watchdog` | OPEN | - | Fix the synchronization without watchdog and after being offline |
+| [toitware/cellular#59](https://github.com/toitware/cellular/pull/59) `cellular-close-refused-ublox-sockets` | OPEN | - | Close sockets of refused connections on u-blox SARA modems |
+| [toitware/cellular#60](https://github.com/toitware/cellular/pull/60) `cellular-fix-restart-with-running-sim800l` | OPEN | - | Keep a running SIM800L on when the program restarts |
+| [toitware/cellular#61](https://github.com/toitware/cellular/pull/61) `cellular-restore-cip-context` | OPEN | - | Connect again after the network closed the context of SIMCom modems |
 | [toitware/sts3x-driver#11](https://github.com/toitware/sts3x-driver/pull/11) `sts3x-driver-wait-after-commands` | OPEN | - | Wait 1 ms after each command |
 | [toitware/toit-dhtxx#25](https://github.com/toitware/toit-dhtxx/pull/25) `toit-dhtxx-fix-negative-dht11-temperatures` | OPEN | - | Fix temperatures below zero of the DHT11 and DHT12 |
 | [toitware/toit-hx711#8](https://github.com/toitware/toit-hx711/pull/8) `toit-hx711-remove-furthest-outlier` | OPEN | - | Remove the furthest outlier in average-of-10 |
-| [toitware/toit-png-display#48](https://github.com/toitware/toit-png-display/pull/48) `toit-png-display-survive-failing-stream` | OPEN (REVIEW_REQUIRED) | - | Don't end the program when a PNG stream fails |
-| [toitware/toit-watchdog#19](https://github.com/toitware/toit-watchdog/pull/19) `toit-watchdog-keep-replacement-watchdogs` | OPEN (REVIEW_REQUIRED) | - | Keep a new watchdog when an old one with the same ID is closed |
+| [toitware/toit-png-display#48](https://github.com/toitware/toit-png-display/pull/48) `toit-png-display-survive-failing-stream` | OPEN | - | Don't end the program when a PNG stream fails |
+| [toitware/toit-watchdog#19](https://github.com/toitware/toit-watchdog/pull/19) `toit-watchdog-keep-replacement-watchdogs` | OPEN | - | Keep a new watchdog when an old one with the same ID is closed |
 | [toitware/ublox-gnss-driver#24](https://github.com/toitware/ublox-gnss-driver/pull/24) `ublox-gnss-driver-survive-i2c-errors` | OPEN | - | Continue after I2C errors |
-| [toitlang/pkg-http#194](https://github.com/toitlang/pkg-http/pull/194) `pkg-http-answer-before-end-of-request` | OPEN (REVIEW_REQUIRED) | - | Don't lose the response if a handler didn't read the whole request |
-| [toitlang/jaguar#740](https://github.com/toitlang/jaguar/pull/740) `jaguar-keep-bundled-containers` | OPEN (REVIEW_REQUIRED) | - | Don't stop the containers of the firmware |
-| [toitlang/jaguar#741](https://github.com/toitlang/jaguar/pull/741) `jaguar-keep-default-device-after-update` | OPEN (REVIEW_REQUIRED) | - | Keep the default device when updating a different one |
-| [toitlang/jaguar#742](https://github.com/toitlang/jaguar/pull/742) `jaguar-protect-jaguar-container` | OPEN (REVIEW_REQUIRED) | - | Don't let Jaguar uninstall itself |
+| [toitlang/pkg-http#194](https://github.com/toitlang/pkg-http/pull/194) `pkg-http-answer-before-end-of-request` | OPEN | - | Don't lose the response if a handler didn't read the whole request |
+| [toitlang/jaguar#740](https://github.com/toitlang/jaguar/pull/740) `jaguar-keep-bundled-containers` | OPEN | - | Don't stop the containers of the firmware |
+| [toitlang/jaguar#741](https://github.com/toitlang/jaguar/pull/741) `jaguar-keep-default-device-after-update` | OPEN | - | Keep the default device when updating a different one |
+| [toitlang/jaguar#742](https://github.com/toitlang/jaguar/pull/742) `jaguar-protect-jaguar-container` | OPEN | - | Don't let Jaguar uninstall itself |
 | [xal88/TOIT_PCF8574#3](https://github.com/xal88/TOIT_PCF8574/pull/3) `TOIT_PCF8574-fix-compilation` | OPEN | - | Adapt to the i2c library of current SDKs |
 | [xal88/TOIT_si70xx#2](https://github.com/xal88/TOIT_si70xx/pull/2) `TOIT_si70xx-fix-compilation` | OPEN | - | Adapt to the i2c library of current SDKs |
-| [Consibio/cellular#19](https://github.com/Consibio/cellular/pull/19) `cellular-fix-number-parsing` | OPEN (REVIEW_REQUIRED) | - | Don't use the private function int.parse_ |
+| [Consibio/cellular#19](https://github.com/Consibio/cellular/pull/19) `cellular-fix-number-parsing` | OPEN | - | Don't use the private function int.parse_ |
 | [davidg238/fuzzy_logic#1](https://github.com/davidg238/fuzzy_logic/pull/1) `fuzzy_logic-fix-shoulder-membership` | OPEN | - | Give right-angled triangles full membership at their peak |
 | [mikkeldamsgaard/pkg-esp-serial-flasher#2](https://github.com/mikkeldamsgaard/pkg-esp-serial-flasher/pull/2) `pkg-esp-serial-flasher-fix-compilation` | OPEN | - | Compile with current SDKs |
 | [mikkeldamsgaard/pkg-rest-server#1](https://github.com/mikkeldamsgaard/pkg-rest-server/pull/1) `pkg-rest-server-port-to-http-2` | OPEN | - | Port the package to version 2 of http |
@@ -707,13 +707,13 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [milkmansson/toit-rcwl0516#2](https://github.com/milkmansson/toit-rcwl0516/pull/2) `toit-rcwl0516-accept-pin-numbers` | OPEN | - | Fix the installation, pin numbers and stop-callbacks |
 | [milkmansson/toit-sleep-as-android#4](https://github.com/milkmansson/toit-sleep-as-android/pull/4) `toit-sleep-as-android-fix-alarm-times` | OPEN | - | Don't close the client for events with an alarm time |
 | [milkmansson/toit-tp4057#2](https://github.com/milkmansson/toit-tp4057/pull/2) `toit-tp4057-use-sampling-rate` | OPEN | - | Use the rate given to set-sampling-rate |
-| [toitlang/action-setup#12](https://github.com/toitlang/action-setup/pull/12) `action-setup-separate-windows-installs` | OPEN (REVIEW_REQUIRED) | - | Install each version into its own directory on Windows |
-| [toitlang/envelopes#119](https://github.com/toitlang/envelopes/pull/119) `envelopes-report-failed-variants` | OPEN (REVIEW_REQUIRED) | - | Always report variants that failed to build |
-| [toitlang/jaguar#743](https://github.com/toitlang/jaguar/pull/743) `jaguar-notice-lost-devices` | OPEN (REVIEW_REQUIRED) | - | Give up when a device disappears during an upload |
+| [toitlang/action-setup#12](https://github.com/toitlang/action-setup/pull/12) `action-setup-separate-windows-installs` | OPEN | - | Install each version into its own directory on Windows |
+| [toitlang/envelopes#119](https://github.com/toitlang/envelopes/pull/119) `envelopes-report-failed-variants` | OPEN | - | Always report variants that failed to build |
+| [toitlang/jaguar#743](https://github.com/toitlang/jaguar/pull/743) `jaguar-notice-lost-devices` | OPEN | - | Give up when a device disappears during an upload |
 | [nilwes/LIS3DH#12](https://github.com/nilwes/LIS3DH/pull/12) `LIS3DH-fix-full-fifo` | OPEN | - | Fix read-all when the FIFO is full |
 | [milkmansson/toit-ccs811#3](https://github.com/milkmansson/toit-ccs811/pull/3) `toit-ccs811-fix-idle-mode-and-thresholds` | OPEN | - | Fix idle mode and thresholds of the CCS811 driver |
-| [toitware/cellular#62](https://github.com/toitware/cellular/pull/62) `cellular-finish-interrupted-commands` | OPEN (REVIEW_REQUIRED) | - | Keep the connection and its data when a socket operation is interrupted |
-| [toitware/mqtt#135](https://github.com/toitware/mqtt/pull/135) `mqtt-fix-interrupted-connect` | OPEN (REVIEW_REQUIRED) | - | Handle canceled tasks while connecting and publishing |
+| [toitware/cellular#62](https://github.com/toitware/cellular/pull/62) `cellular-finish-interrupted-commands` | OPEN | - | Keep the connection and its data when a socket operation is interrupted |
+| [toitware/mqtt#135](https://github.com/toitware/mqtt/pull/135) `mqtt-fix-interrupted-connect` | OPEN | - | Handle canceled tasks while connecting and publishing |
 
 ### Action needed (merged and released)
 

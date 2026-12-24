@@ -102,7 +102,7 @@ def main():
         for it in items:
             try:
                 pr = json.loads(gh("pr", "view", str(it["pr"]), "-R", it["repo"],
-                                   "--json", "state,mergedAt,mergeCommit,url,title,reviewDecision"))
+                                   "--json", "state,mergedAt,mergeCommit,url,title,latestReviews,autoMergeRequest"))
                 state = pr["state"]
                 if state == "MERGED":
                     sha = (pr.get("mergeCommit") or {}).get("oid")
@@ -112,8 +112,13 @@ def main():
                     merged.append((it, "merged and released in " + rel if rel else "merged, not released yet", bool(rel)))
                 else:
                     rel_s = "-"
-                    if pr.get("reviewDecision"):
-                        state += f" ({pr['reviewDecision']})"
+                    # Not `reviewDecision`: it is empty if the repository doesn't require reviews.
+                    reviews = {r["state"] for r in pr["latestReviews"]}
+                    if "CHANGES_REQUESTED" in reviews:
+                        state += " (changes requested)"
+                    elif "APPROVED" in reviews:
+                        waits = ", merges when the CI passes" if pr["autoMergeRequest"] else ""
+                        state += f" (**approved**{waits})" if state == "OPEN" else ""
                 url = pr["url"]
             except Exception as e:  # network or auth problem
                 state, rel_s, url = f"unknown ({e})", "?", f"https://github.com/{it['repo']}/pull/{it['pr']}"
