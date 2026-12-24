@@ -16,6 +16,7 @@ independent of the ones for master; #3531 makes the Windows CI of the others gre
 | toitlang/toit#3438 | toitlang/toit#3486 | contains its commits |
 | toitlang/toit#3438 | toitlang/toit#3436 | contains its commits |
 | toitlang/toit#3436 | toitlang/toit#3437 | contains its commits |
+| toitlang/toit#3536 | toitlang/toit#3437 | otherwise the clock for the camera is uneven at 20 MHz and missing at 27 to 40 MHz |
 | toitlang/toit#3468 | toitlang/toit#3469 | contains its commits |
 | toitlang/toit#3468 | toitlang/toit#3642 | contains its commits |
 | toitlang/toit#3642 | toitlang/toit#3643 | contains its commits |
@@ -43,6 +44,8 @@ No order, but whichever is merged second needs a change:
 
 | PRs | change |
 |---|---|
+| toitlang/toit#3436, toitlang/toit#3526 | conflict in `wifi_esp32.cc`: `~WifiResourceGroup` must call `wifi_driver_deinit` |
+| toitlang/toit#3436, toitlang/toit#3639 | conflict in `tls.cc`: use the version of #3438 |
 | toitlang/toit#3436, toitlang/toit#3480 | both change the includes in `rtc_memory_esp32.cc`: keep both |
 | toitlang/toit#3436, toitlang/toit#3484 | conflict in the crypto primitives: #3484 has to be ported to the PSA API |
 | toitlang/toit#3436, toitlang/toit#3485 | no conflict in the text, but they don't build together for chips other than the ESP32. In `toit_esp32.cc`, use `esp_aes_init` of `aes/esp_aes.h`, because `mbedtls_aes_init` of Mbed TLS 4 doesn't use the accelerator, and include `mbedtls/private/bignum.h` |
