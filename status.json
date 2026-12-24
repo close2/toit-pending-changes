@@ -4641,6 +4641,54 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "tcpip-reactor-wakeup",
+      "repo": "toitlang/toit",
+      "pr": 3688,
+      "branch": "close2/toit:tcpip-reactor-wakeup",
+      "summary": "TCP/IP stack in Toit: no new task and timer for each network event (upload 9 % faster)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "tcpip-queued-writes",
+      "repo": "toitlang/toit",
+      "pr": 3689,
+      "branch": "close2/toit:tcpip-queued-writes",
+      "summary": "TCP/IP stack in Toit: count the overhead of small writes, keep writes whole",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "tcpip-share-buffers",
+      "repo": "toitlang/toit",
+      "pr": 3690,
+      "branch": "close2/toit:tcpip-share-buffers",
+      "summary": "TCP/IP stack in Toit: many connections share the buffer memory of three",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "tcpip-deferred-answers",
+      "repo": "toitlang/toit",
+      "pr": 3691,
+      "branch": "close2/toit:tcpip-deferred-answers",
+      "summary": "TCP/IP stack in Toit: waiting reads and writes don't hold a task",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [],
