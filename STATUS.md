@@ -842,6 +842,26 @@ Assembled branch: `close2/toit` @ `pending/nebenuhr` (stack `nebenuhr`).
 - **tensor** (#3741): Build the firmware with `firmware/build.sh` of close2/entrance-sensors: `pending/all` at 76b651539 plus the patch in that directory.
 
 
+## Language server features (stack of 13 PRs to toitlang/toit; not in pending/all)
+
+| PR | state | release containing it | summary |
+|---|---|---|---|
+| [toitlang/toit#3742](https://github.com/toitlang/toit/pull/3742) `lsp-hover-signature` | OPEN | - | Show the declaration (signature) of an element in hovers |
+| [toitlang/toit#3743](https://github.com/toitlang/toit/pull/3743) `lsp-references` | OPEN | - | Find references and document highlights |
+| [toitlang/toit#3744](https://github.com/toitlang/toit/pull/3744) `lsp-workspace-symbols` | OPEN | - | Workspace symbol search |
+| [toitlang/toit#3745](https://github.com/toitlang/toit/pull/3745) `lsp-config-change` | OPEN | - | Apply configuration changes without restarting the server |
+| [toitlang/toit#3746](https://github.com/toitlang/toit/pull/3746) `lsp-semantic-tokens` | OPEN | - | Semantic tokens for all identifiers |
+| [toitlang/toit#3747](https://github.com/toitlang/toit/pull/3747) `lsp-incremental-sync` | OPEN | - | Incremental text synchronization; documents stay open when saved |
+| [toitlang/toit#3748](https://github.com/toitlang/toit/pull/3748) `lsp-signature-help` | OPEN | - | Signature help while typing the arguments of a call |
+| [toitlang/toit#3749](https://github.com/toitlang/toit/pull/3749) `lsp-inlay-hints` | OPEN | - | Inlay hints for inferred types and parameter names |
+| [toitlang/toit#3750](https://github.com/toitlang/toit/pull/3750) `lsp-completion-resolve` | OPEN | - | Signatures and documentation for completions |
+| [toitlang/toit#3751](https://github.com/toitlang/toit/pull/3751) `lsp-hover-locals` | OPEN | - | Hovers for locals and parameters, with the inferred type |
+| [toitlang/toit#3752](https://github.com/toitlang/toit/pull/3752) `lsp-type-definition` | OPEN | - | Go to type definition and to implementations |
+| [toitlang/toit#3753](https://github.com/toitlang/toit/pull/3753) `lsp-code-actions` | OPEN | - | Quick fixes: import a library for an unresolved identifier, replace deprecated operators |
+| [toitlang/toit#3754](https://github.com/toitlang/toit/pull/3754) `lsp-import-packages` | OPEN | - | Quick fixes: imports from packages, extend 'show' clauses, replace 'is!' |
+
+- toitlang/toit#3742: #3742 to #3754 are a stack (each contains the one before) and are not in `pending/all`: they conflict with #3601, #3628 and #3696 (see `docs/merge-order.md`). The branch `lsp-import-packages` of close2/toit has all of them.
+
 ## Repositories
 
 - [close2/toit-cam](https://github.com/close2/toit-cam): esp32-cam driver package (pinned tag: see pins)

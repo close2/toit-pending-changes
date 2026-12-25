@@ -68,6 +68,7 @@ independent of the ones for master.
 | toitlang/toit#3606 | toitlang/toit#3708 | contains its commit |
 | toitlang/toit#3550 | toitlang/toit#3709 | contains its commit |
 | toitware/toit-cert-roots#66 | toitware/toit-cert-roots#67 | contains its commits |
+| toitlang/toit#3742 to #3754 (language server) | each one, in this order | contains the commits of the one before |
 | close2/toit-tls13#1 | close2/toit-tls13#2 | targets its branch |
 
 ## Conflicts
@@ -108,6 +109,9 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3477, toitlang/toit#3738 | conflict in `firmware_unmap`: #3477 for the ESP32, #3738 for the EC618 (#3738 isn't ours) |
 | toitlang/jaguar#723, toitlang/jaguar#729 | conflict in `chanReader`: keep both fields; in `Read`, first return `rest` as in #723, then wait with the deadline as in #729 |
 | toitlang/pkg-cli#124, toitlang/pkg-cli#125 | conflict in `cache_test.toit`: keep the tests of both |
+| toitlang/toit#3628, toitlang/toit#3743 (and the PRs on top of it, to #3754) | conflict in `lsp/rename.cc` and `compiler.cc`: use the search of #3628; keep the mode for all references of #3743 (`only_editable`), its use of the targets of the type checker for virtual calls, and the flag for declarations in the output |
+| toitlang/toit#3601, toitlang/toit#3744 (and the PRs on top of it, to #3754) | conflict in `server.toit` and `summary.toit`: keep both changes |
+| toitlang/toit#3696, toitlang/toit#3743 and #3746 (and the PRs on top of them) | conflict in `lsp/rename.cc` and `lsp/semantic.cc`: keep both changes |
 | toitlang/pkg-fs#20, toitlang/pkg-fs#21 | conflict in `to-relative-test.toit`: keep the tests of both |
 | toitlang/pkg-host#110, toitlang/pkg-host#104 (also #112) | conflict in `file_test.toit`: keep the tests of both |
 | pkarsy/toit-ds3231#5, pkarsy/toit-ds3231#6 | conflict in `tests/package.lock`: only the name of the local package differs, use either |

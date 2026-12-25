@@ -6816,9 +6816,172 @@
         "Move `packages/gestures` to a repository of its own and publish it, when a release has the primitive and `esp32.dvp`."
       ],
       "group": "gestures"
+    },
+    {
+      "id": "lsp-hover-signature",
+      "repo": "toitlang/toit",
+      "pr": 3742,
+      "branch": "close2/toit:lsp-hover-signature",
+      "summary": "Show the declaration (signature) of an element in hovers",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
+    },
+    {
+      "id": "lsp-references",
+      "repo": "toitlang/toit",
+      "pr": 3743,
+      "branch": "close2/toit:lsp-references",
+      "summary": "Find references and document highlights",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
+    },
+    {
+      "id": "lsp-workspace-symbols",
+      "repo": "toitlang/toit",
+      "pr": 3744,
+      "branch": "close2/toit:lsp-workspace-symbols",
+      "summary": "Workspace symbol search",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
+    },
+    {
+      "id": "lsp-config-change",
+      "repo": "toitlang/toit",
+      "pr": 3745,
+      "branch": "close2/toit:lsp-config-change",
+      "summary": "Apply configuration changes without restarting the server",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
+    },
+    {
+      "id": "lsp-semantic-tokens",
+      "repo": "toitlang/toit",
+      "pr": 3746,
+      "branch": "close2/toit:lsp-semantic-tokens",
+      "summary": "Semantic tokens for all identifiers",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
+    },
+    {
+      "id": "lsp-incremental-sync",
+      "repo": "toitlang/toit",
+      "pr": 3747,
+      "branch": "close2/toit:lsp-incremental-sync",
+      "summary": "Incremental text synchronization; documents stay open when saved",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
+    },
+    {
+      "id": "lsp-signature-help",
+      "repo": "toitlang/toit",
+      "pr": 3748,
+      "branch": "close2/toit:lsp-signature-help",
+      "summary": "Signature help while typing the arguments of a call",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
+    },
+    {
+      "id": "lsp-inlay-hints",
+      "repo": "toitlang/toit",
+      "pr": 3749,
+      "branch": "close2/toit:lsp-inlay-hints",
+      "summary": "Inlay hints for inferred types and parameter names",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
+    },
+    {
+      "id": "lsp-completion-resolve",
+      "repo": "toitlang/toit",
+      "pr": 3750,
+      "branch": "close2/toit:lsp-completion-resolve",
+      "summary": "Signatures and documentation for completions",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
+    },
+    {
+      "id": "lsp-hover-locals",
+      "repo": "toitlang/toit",
+      "pr": 3751,
+      "branch": "close2/toit:lsp-hover-locals",
+      "summary": "Hovers for locals and parameters, with the inferred type",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
+    },
+    {
+      "id": "lsp-type-definition",
+      "repo": "toitlang/toit",
+      "pr": 3752,
+      "branch": "close2/toit:lsp-type-definition",
+      "summary": "Go to type definition and to implementations",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
+    },
+    {
+      "id": "lsp-code-actions",
+      "repo": "toitlang/toit",
+      "pr": 3753,
+      "branch": "close2/toit:lsp-code-actions",
+      "summary": "Quick fixes: import a library for an unresolved identifier, replace deprecated operators",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
+    },
+    {
+      "id": "lsp-import-packages",
+      "repo": "toitlang/toit",
+      "pr": 3754,
+      "branch": "close2/toit:lsp-import-packages",
+      "summary": "Quick fixes: imports from packages, extend 'show' clauses, replace 'is!'",
+      "required_for": "editor support; no project depends on it",
+      "on_merged": [
+        "Nothing for consumers. Editors get the feature with the SDK release that contains it."
+      ],
+      "group": "lsp"
     }
   ],
-  "not_in_stack": [],
+  "not_in_stack": [
+    {
+      "group": "lsp",
+      "repo": "toitlang/toit",
+      "pr": 3742,
+      "note": "#3742 to #3754 are a stack (each contains the one before) and are not in `pending/all`: they conflict with #3601, #3628 and #3696 (see `docs/merge-order.md`). The branch `lsp-import-packages` of close2/toit has all of them."
+    }
+  ],
   "repos": [
     {
       "repo": "close2/toit-cam",
@@ -6867,7 +7030,8 @@
     "ble-host": "The Toit BLE host (not by close2, needed by nebenuhr)",
     "packages": "Open changes to Toit packages",
     "nebenuhr": "nebenuhr (gitlab.com/close2/nebenuhr-toit)",
-    "gestures": "Hand gestures with an ESP32-CAM (close2/entrance-sensors, private)"
+    "gestures": "Hand gestures with an ESP32-CAM (close2/entrance-sensors, private)",
+    "lsp": "Language server features (stack of 13 PRs to toitlang/toit; not in pending/all)"
   },
   "pins": [
     {
