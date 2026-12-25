@@ -77,6 +77,9 @@ independent of the ones for master.
 | toitlang/toit#3629, toitlang/toit#3630, toitlang/toit#3688 to #3691 | toitlang/toit#3771, then toitlang/toit#3770 | contain their commits; for the branch `tcpip-rebased` |
 | toitlang/toit#3758, toitlang/toit#3636, toitlang/toit#3693 | toitlang/toit#3775 | contains their commits |
 | toitlang/toit#3708 | toitlang/toit#3774 | contains its commits |
+| toitlang/toit#3642 | toitlang/toit#3784 | contains its commits |
+| toitlang/toit#3631 | toitlang/toit#3782 | contains its commits |
+| toitlang/toit#3740 | toitlang/toit#3783 | contains its commits |
 
 ## Conflicts
 
@@ -180,3 +183,5 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3758 (also #3775), toitlang/toit#3665 and #3666 | conflict in `ble_esp32.cc`: keep the fields of both; the new wait belongs directly before `nimble_port_stop`, in #3666 into its `if (running_)` |
 | toitlang/toit#3776, toitlang/toit#3436 (also #3437) | conflict in `mbedtls_common.cc`: keep the shorter list of #3436, with the two new lines for `lo_error` and `hi_error` |
 | toitlang/toit#3762, toitlang/toit#3778 | conflict in the constructor of `rmt.SynchronizationManager`: set `channels_` before the finalizer is added |
+| toitlang/toit#3782, toitlang/toit#3571 | conflict in `objects.cc`: limit its `reduction` with `length() - initial_length()`, before it is compared |
+| toitlang/toit #3355, #3468, #3469, #3472, #3473, #3474, #3475, #3533, #3631, #3642, #3643, #3670, #3694, #3697, #3713, #3739, #3740 and #3782 with its followers | conflict in `illegal-system-call-test.gold`, which contains line numbers: run `ninja update_gold`, and `ninja update_type_gold` for the gold files of the type propagation |

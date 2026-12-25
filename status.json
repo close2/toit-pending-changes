@@ -7452,6 +7452,66 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "toit-count-lambda-stack-height",
+      "repo": "toitlang/toit",
+      "pr": 3780,
+      "branch": "close2/toit:count-lambda-stack-height",
+      "summary": "Leave enough stack for blocks and lambdas when a stack shrinks",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-faster-large-lists",
+      "repo": "toitlang/toit",
+      "pr": 3781,
+      "branch": "close2/toit:faster-large-lists",
+      "summary": "Speed up the access to lists with more than 500 elements",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-survive-out-of-memory-in-internal-tasks",
+      "repo": "toitlang/toit",
+      "pr": 3782,
+      "branch": "close2/toit:survive-out-of-memory-in-internal-tasks",
+      "summary": "Keep a process alive when its internal tasks run out of memory",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-keep-rpc-result-when-out-of-memory",
+      "repo": "toitlang/toit",
+      "pr": 3783,
+      "branch": "close2/toit:keep-rpc-result-when-out-of-memory",
+      "summary": "Don't lose the result of a remote call when out of memory",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-release-before-container-stops",
+      "repo": "toitlang/toit",
+      "pr": 3784,
+      "branch": "close2/toit:release-before-container-stops",
+      "summary": "Release the resources before a container counts as stopped",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [

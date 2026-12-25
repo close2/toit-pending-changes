@@ -325,6 +325,11 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3777](https://github.com/toitlang/toit/pull/3777) `toit-fix-redirected-standard-streams` | OPEN | - | Support redirected standard streams on Windows |
 | [toitlang/toit#3778](https://github.com/toitlang/toit/pull/3778) `toit-fix-rmt-sync-closed-channel` | OPEN | - | Don't reset an RMT sync manager with closed channels |
 | [toitlang/toit#3779](https://github.com/toitlang/toit/pull/3779) `toit-fix-uart-break-busy-loop` | OPEN | - | Don't use all CPU time after an error while waiting for a break |
+| [toitlang/toit#3780](https://github.com/toitlang/toit/pull/3780) `toit-count-lambda-stack-height` | OPEN | - | Leave enough stack for blocks and lambdas when a stack shrinks |
+| [toitlang/toit#3781](https://github.com/toitlang/toit/pull/3781) `toit-faster-large-lists` | OPEN | - | Speed up the access to lists with more than 500 elements |
+| [toitlang/toit#3782](https://github.com/toitlang/toit/pull/3782) `toit-survive-out-of-memory-in-internal-tasks` | OPEN | - | Keep a process alive when its internal tasks run out of memory |
+| [toitlang/toit#3783](https://github.com/toitlang/toit/pull/3783) `toit-keep-rpc-result-when-out-of-memory` | OPEN | - | Don't lose the result of a remote call when out of memory |
+| [toitlang/toit#3784](https://github.com/toitlang/toit/pull/3784) `toit-release-before-container-stops` | OPEN | - | Release the resources before a container counts as stopped |
 
 ### Merged upstream, not released yet
 
