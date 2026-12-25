@@ -27,7 +27,6 @@ You approved these, and auto-merge is on, but they can't merge by themselves at 
 | | Question | Where |
 |---|---|---|
 | Q4 | TCP/IP stack: when the link or the address is lost, the network stays open and `on-closed` isn't called. The old Wi-Fi service closed it. Is that intended? | [#3629](https://github.com/toitlang/toit/pull/3629) |
-| Q5 | TCP/IP stack: `accept` returns null after `close`. #3451 changes the interface so that it throws. Which one do you want? | [#3629](https://github.com/toitlang/toit/pull/3629), [#3451](https://github.com/toitlang/toit/pull/3451) |
 | Q6 | A 6 KB stack for the scheduler threads is enough (the most we measured is 4.1 KB), but saves only about 4 KB of RAM. We would only use it in an envelope for little memory. Do you want such a variant in `toitlang/envelopes`? | - |
 | Q7 | Running Toit code on the ULP of the ESP32: do you want this in Toit at all? If so: is a pass in the compiler (about 2,300 lines) the right place, is the API right, and should it be a separate envelope or the standard firmware? | [#3618](https://github.com/toitlang/toit/pull/3618), [details](docs/ulp.md) |
 | Q8 | A `deferred` statement for cleanup code: do you want this in Toit? If so: are the form and the name right, should the cleanup be protected from timeouts and cancellation by default, and are the time limits worth it? | [#3641](https://github.com/toitlang/toit/pull/3641), [details](docs/deferred.md) |
