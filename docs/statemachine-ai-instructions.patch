@@ -1,0 +1,40 @@
+diff --git a/skills/toit-conventions/SKILL.md b/skills/toit-conventions/SKILL.md
+index 2be93e8..9c7f295 100644
+--- a/skills/toit-conventions/SKILL.md
++++ b/skills/toit-conventions/SKILL.md
+@@ -286,6 +286,35 @@ class B extends:
+ 
+ Calling `super.foo` would be a mistake trying to call `foo` on 42.
+ 
++## State machines
++Use a `statemachine` instead of a class with a field for the current state if the
++object behaves differently depending on its state, or has fields that are only
++valid in some of the states. For code that goes straight on, use a function.
++```
++statemachine Door:
++  // The events, and what happens by default. Callers use them as normal methods.
++  open -> none: throw "NOT_ALLOWED"
++  close -> none:
++  abstract is-open -> bool  // Every state must implement it.
++
++  initial state closed:
++    is-open: return false
++    open: become opened Time.now
++
++  state opened since/Time:  // Parameters are fields of the state.
++    is-open: return true
++    enter: light_.on
++    leave: light_.off
++    close: become closed
++```
++- `become` leaves the method, like `return`. There can only be one in an event.
++- States don't repeat the types of the events' parameters.
++- Put code that waits into `run`. It has its own task, which is canceled when the
++  state is left. Events must be fast, because the machine handles one at a time.
++- Close and turn off things in `leave`. It always runs when the state is left.
++- States can contain states. Events that they don't implement go to the outer state.
++- `become` isn't allowed in lambdas, in `leave`, and in methods that return a value.
++
+ ## Common library idioms
+ 
+ ### Maps

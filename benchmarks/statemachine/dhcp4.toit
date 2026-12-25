@@ -1,3 +1,70 @@
+// Copyright (C) 2026 Toit contributors.
+// Use of this source code is governed by an MIT-style license that can be
+// found in the lib/LICENSE file.
+
+import .configuration
+import .deadline-queue show DeadlineEntry
+import .effects show Effects
+import .packet show PacketView
+import .stack show Stack BROADCAST-IPV4-ADDRESS
+import .wire.dhcp4 as wire
+
+DHCP-CLIENT-PORT ::= 68
+DHCP-SERVER-PORT ::= 67
+
+DHCP-INIT ::= 0
+DHCP-SELECTING ::= 1
+DHCP-REQUESTING ::= 2
+DHCP-PROBING ::= 3
+DHCP-BOUND ::= 4
+DHCP-RENEWING ::= 5
+DHCP-REBINDING ::= 6
+
+dhcp-state-name state/int -> string:
+  return ["init", "selecting", "requesting", "probing", "bound", "renewing", "rebinding"][state]
+
+/** Timing policy for the DHCP client. */
+class DhcpClientPolicy:
+  /** First retransmission interval; doubles up to $maximum-retry-us. */
+  initial-retry-us/int
+  maximum-retry-us/int
+  /** How long to wait for an ARP conflict after an ACK. */
+  probe-wait-us/int
+  /** Restart delay after a DECLINE. */
+  decline-delay-us/int
+  /** Minimum interval between renewal retransmissions. */
+  minimum-renewal-retry-us/int
+
+  constructor
+      --.initial-retry-us=2_000_000
+      --.maximum-retry-us=64_000_000
+      --.probe-wait-us=500_000
+      --.decline-delay-us=10_000_000
+      --.minimum-renewal-retry-us=60_000_000:
+    if initial-retry-us < 100_000 or maximum-retry-us < initial-retry-us or
+        probe-wait-us < 0 or decline-delay-us < 0 or minimum-renewal-retry-us < 1_000_000:
+      throw "INVALID_ARGUMENT"
+
+/** The lease currently held or being acquired. */
+class DhcpLease:
+  address/ByteArray
+  prefix-length/int
+  gateways/List
+  dns-servers/List
+  server/ByteArray
+  lease-us/int
+  renewal-us/int
+  rebinding-us/int
+  acquired-us/int
+
+  constructor .address .prefix-length .gateways .dns-servers .server
+      .lease-us .renewal-us .rebinding-us .acquired-us:
+
+  expires-us -> int: return acquired-us + lease-us
+
+  configuration -> Ipv4Configuration:
+    return Ipv4Configuration address prefix-length --gateways=gateways --dns-servers=dns-servers
+
 /**
 An RFC 2131 DHCP client for one interface.
 
@@ -270,3 +337,58 @@ statemachine DhcpClient:
         --hostname=hostname
     stack_.dhcp-transmit_ message client-address destination now_ effects_
 
+
+  /** Extracts and validates a lease from an OFFER or ACK. */
+  lease-from_ message/wire.Packet now-us/int -> DhcpLease?:
+    address := message.your-address
+    if not valid-unicast-ipv4-address address: return null
+    server := message.option-address wire.OPTION-SERVER-IDENTIFIER
+    if not server: server = message.server-address
+    if not valid-unicast-ipv4-address server: return null
+    lease-seconds := message.option-uint32 wire.OPTION-LEASE-TIME
+    if not lease-seconds or lease-seconds == 0: return null
+    mask := message.option-address wire.OPTION-SUBNET-MASK
+    prefix := mask ? (prefix-length-of_ mask) : (classful-prefix_ address)
+    if not prefix: return null
+    gateways := []
+    routers := message.option-addresses wire.OPTION-ROUTER
+    dns := message.option-addresses wire.OPTION-DNS-SERVER
+    lease-us := lease-seconds * 1_000_000
+    renewal := message.option-uint32 wire.OPTION-RENEWAL-TIME
+    rebinding := message.option-uint32 wire.OPTION-REBINDING-TIME
+    // Clamp degenerate timers instead of rejecting the lease.
+    // A timer of 0 would renew again as soon as the server has answered.
+    renewal-us := renewal and renewal > 0 ? renewal * 1_000_000 : lease-us / 2
+    rebinding-us := rebinding and rebinding > 0 ? rebinding * 1_000_000 : lease-us * 7 / 8
+    if rebinding-us >= lease-us: rebinding-us = lease-us * 7 / 8
+    if renewal-us >= rebinding-us: renewal-us = rebinding-us / 2
+    // The constructor rejects the network and broadcast addresses of the prefix.
+    // Such an answer must not take down the reactor.
+    candidate/Ipv4Configuration? := null
+    catch: candidate = Ipv4Configuration address prefix
+    if not candidate: return null
+    if routers:
+      routers.do: | router/ByteArray |
+        if gateways.size < MAX-GATEWAYS and candidate.is-on-link-unicast router: gateways.add router
+    dns-servers := []
+    if dns:
+      dns.do: | server/ByteArray |
+        if dns-servers.size < MAX-DNS-SERVERS and valid-unicast-ipv4-address server: dns-servers.add server
+    return DhcpLease address prefix gateways dns-servers server lease-us renewal-us rebinding-us now-us
+
+  static prefix-length-of_ mask/ByteArray -> int?:
+    if mask.size != 4: return null
+    value := ipv4-key mask
+    length := 0
+    while length < 32 and (value & (0x8000_0000 >> length)) != 0: length++
+    // The mask must be contiguous.
+    if value != ((0xffff_ffff << (32 - length)) & 0xffff_ffff): return null
+    if length == 0 or length > 30: return null
+    return length
+
+  static classful-prefix_ address/ByteArray -> int?:
+    first := address[0]
+    if first < 128: return 8
+    if first < 192: return 16
+    if first < 224: return 24
+    return null

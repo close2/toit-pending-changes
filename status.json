@@ -3207,7 +3207,7 @@
       "repo": "toitlang/toit",
       "pr": 3696,
       "branch": "close2/toit:statemachine",
-      "summary": "Feedback PR (draft, not meant to be merged as it is): `statemachine`, a syntax for state machines. Its first commit is an independent fix: renaming a field that is used as `field++` overwrote the operator. Not part of `pending/all`. Details and numbers: `docs/statemachine.md`.",
+      "summary": "Feedback PR (draft): `statemachine`, a syntax for state machines. Its first commit is an independent fix: renaming a field that is used as `field++` overwrote the operator. Not part of `pending/all`. Details and numbers: `docs/statemachine.md`.",
       "required_for": "nothing yet; wait for the answers of the maintainers",
       "on_merged": [
         "Optional: use `statemachine` for drivers and protocols with many states."
@@ -7651,14 +7651,13 @@
       "id": "statemachine-missing-parts",
       "group": "toit-sdk",
       "state": "open",
-      "summary": "Finish the `statemachine` syntax (toitlang/toit#3696). The PR lists these parts and offers to do them. It is implemented and only tested on the host. Details and numbers: `docs/statemachine.md`.",
+      "summary": "Finish the `statemachine` syntax (toitlang/toit#3696). Everything is prepared in branches, see `docs/statemachine.md#what-is-prepared`. There are no PRs for them, as they only make sense if the syntax is accepted.",
       "blocked_by": "Feedback on toitlang/toit#3696: whether Toit should have the syntax at all, its form and names (Q15 in `FLORIAN.md`).",
       "steps": [
-        "Measure heap, time and size on an ESP32.",
-        "Reduce the number of methods that are generated for each machine.",
-        "Write the documentation for the website and a release note.",
-        "Add the syntax to the formatter branches and the editors.",
-        "Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first."
+        "Merge toitlang/toit#3696, or the last commits of `close2/toit:statemachine-ast-resolution` if the refactoring of the frontend (toitlang/toit#3302 to #3315) is merged first.",
+        "Open a PR for the formatter (`close2/toit:statemachine-formatter`) when the formatter PRs (toitlang/toit#3188 to #3195) are merged.",
+        "Open PRs for the highlighting: the branches `statemachine` of `close2/ide-tools`, `close2/npm-packages` and `close2/web-toitdocs`. Then generate the mode of the editor on `toitlang.org` again.",
+        "When there is a release with the syntax: open a PR for the website (`close2/web-docs:statemachine`), and apply `docs/statemachine-ai-instructions.patch` to `toitlang/ai-instructions`."
       ]
     }
   ],

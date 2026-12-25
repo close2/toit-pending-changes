@@ -1,6 +1,6 @@
 # The `statemachine` syntax
 
-Everything we know about our proposal for state machines, as of 2026-12-24. It is implemented in the compiler and the core library. The draft PR [#3696](https://github.com/toitlang/toit/pull/3696) asks for feedback: first we would like to know whether Toit should have this at all (Q15 in [`FLORIAN.md`](../FLORIAN.md)).
+Everything we know about our proposal for state machines, as of 2026-12-25. It is implemented in the compiler and the core library. The draft PR [#3696](https://github.com/toitlang/toit/pull/3696) asks for feedback: first we would like to know whether Toit should have this at all (Q15 in [`FLORIAN.md`](../FLORIAN.md)). The documentation, the formatter and the support in the editors are prepared, see [below](#what-is-prepared).
 
 ```toit
 statemachine Door:
@@ -69,14 +69,27 @@ We rewrote the client, which has 7 states: [`dhcp4.toit`](../benchmarks/statemac
 | Lines of code | 181 | 184 |
 | Characters | 6,446 | 5,382 |
 | Comparisons with the state | 14 | 0 |
-| Heap while looking for a server | 225 bytes | 265 bytes |
-| Heap with a lease | 553 bytes | 625 bytes |
-| Time for a retransmission | 39.3 µs | 40.5 µs |
-| Program, as an image for 32-bit devices | 109.8 KB | 118.3 KB |
+| Heap while looking for a server, 64-bit host | 225 bytes | 265 bytes |
+| Heap while looking for a server, ESP32 | 124 bytes | 144 bytes |
+| Heap with a lease, 64-bit host | 553 bytes | 625 bytes |
+| Time for a retransmission, 64-bit host | 39.3 µs | 40.5 µs |
+| Time for a retransmission, ESP32 | 2.22 ms | 2.22 ms |
+| Program, as an image for 32-bit devices | 103.2 KB | 106.9 KB |
 
-Lines and characters are without comments, blank lines and the parsing of leases. Heap and time were measured on a 64-bit host, so the heap should be about half as much on an ESP32. They were not measured on an ESP32.
+Lines and characters are without comments, blank lines and the parsing of leases.
 
-**The size of the code is the main cost.** This program is 8.4 KB larger. About 2.2 KB of that is the runtime, which is only there once, and only in programs that use a `statemachine`. The rest is for this machine: the states become classes, and each event needs a method that calls the one of the current state. Some of it could be optimized, but we don't know yet how much.
+**The size of the code is the main cost.** This program is 3.7 KB larger. Roughly 1.5 KB of that is the runtime, which is only there once, and only in programs that use a `statemachine`. The rest is for this machine: the states become classes, and events need a method that calls the one of the current state. The same client with a class for each state, written by hand, needs 1 KB more than the original. (Earlier versions of this page said 8.4 KB. That was wrong, because the sizes were rounded to pages of 4 KB. The first version needed 4.7 KB.)
+
+### Small machines on an ESP32
+
+Measured on one board (revision 1.0) with an object that has a single value or state:
+
+| | Class | `monitor` | `statemachine` |
+|---|---|---|---|
+| Memory for each object | 12 bytes | 32 bytes | 32 bytes |
+| ... with a `run` that is active | - | - | 1,080 bytes |
+| A call that sets a value | 1.8 µs | 19.6 µs | 15.9 µs |
+| A call that changes the value or the state | 1.7 µs | 19.3 µs | 63.5 µs |
 
 The programs `cost.toit` and `diff.toit` for the measurements are in [`benchmarks/statemachine`](../benchmarks/statemachine). `dhcp4.toit` replaces `lib/net/tcpip/dhcp4.toit` in the branch `tcpip-rebased`.
 
@@ -127,28 +140,46 @@ This is a large change for a language feature, clearly more than `deferred`.
 
 ## What was tested
 
-All on the host, nothing on an ESP32.
-
-- **New tests** for the language, for tasks and races, for a connection that retries, for exceptions, for compile errors, and for the language server. They pass with a debug build, too.
+- **New tests** for the language, for tasks and races, for a connection that retries, for exceptions, for compile errors, and for the language server. They pass with a debug build, and on an ESP32. (The compile errors and the language server only exist on the host.)
 - **The whole test suite**, including the slow tests. What fails also fails without the change (two tests that need the network), or needs programs that weren't installed (`socat`, `valgrind`, the tests of libyaml).
 - **The DHCP client:** its 5 tests, and the 160 random runs above.
 - **Races:** a connection that is closed at 150 different points in time, also while it is connecting. Nothing leaked.
+- **Busy machines:** 1,500 runs of the tests with tasks at a high load. The tests don't depend on time anymore.
 - **The compiler** with several thousand programs that contain random mistakes. It crashed for two of them, which is fixed.
+- **The CI** of the PR: all jobs on Linux and Windows, and for the ESP32, pass. The two macOS jobs were still waiting for a machine.
 - **The language server** with 1,310 requests at different positions of a program.
 
-## What is missing
+## What is prepared
 
-The state is in [`STATUS.md`](../STATUS.md), task `statemachine-missing-parts`.
+| Part | Where | State |
+|---|---|---|
+| Compiler, core library, language server, tests | [#3696](https://github.com/toitlang/toit/pull/3696), `close2/toit:statemachine` | based on `master` |
+| The same on top of the refactoring of the frontend (toitlang/toit#3302 to #3315) | [`close2/toit:statemachine-ast-resolution`](https://github.com/close2/toit/tree/statemachine-ast-resolution) | on top of #3315's branch, with the current `master` merged; the whole test suite has the same result as #3696 |
+| Formatter | [`close2/toit:statemachine-formatter`](https://github.com/close2/toit/tree/statemachine-formatter) | on top of the formatter PRs (toitlang/toit#3188 to #3195); the tests of the formatter pass, the whole test suite wasn't run |
+| Documentation for the website | [`close2/web-docs:statemachine`](https://github.com/close2/web-docs/tree/statemachine), page "State machines" | the examples compile and run; needs an SDK release with the feature |
+| Syntax highlighting in VS Code and other editors | [`close2/ide-tools:statemachine`](https://github.com/close2/ide-tools/tree/statemachine) | on top of its PRs #297 and #301 |
+| Syntax highlighting on the website | [`close2/npm-packages:statemachine`](https://github.com/close2/npm-packages/tree/statemachine) | on top of its PR #42 |
+| Library documentation (toitdoc viewer) | [`close2/web-toitdocs:statemachine`](https://github.com/close2/web-toitdocs/tree/statemachine) | on top of its PR #346 |
+| Instructions for AI agents | [`statemachine-ai-instructions.patch`](statemachine-ai-instructions.patch) | a patch for `toitlang/ai-instructions` |
+| Release note | below | |
 
-- Measurements on an ESP32.
-- Fewer methods for each machine, to reduce the size of the code.
-- Documentation on the website, the formatter, and syntax highlighting.
-- The refactoring of the frontend (#3304 to #3314) changes the same files.
+There are no PRs for the other branches yet. They only make sense if the syntax is accepted.
+
+### Order
+
+1. #3696. If the refactoring of the frontend is merged first, use the last commits of `statemachine-ast-resolution` instead.
+2. The formatter, once its PRs are merged. Without it, the formatter doesn't know the new constructs.
+3. Highlighting, at any time after 1. The editor of `toitlang.org` uses a generated copy of the mode in `ide-tools`, which has to be generated again.
+4. The page for the website and the instructions for AI agents, when there is a release with the syntax.
+
+### Release note
+
+> **State machines.** `statemachine` is a new syntax for classes whose behavior depends on a state, such as drivers and protocols. Each state has its own fields and methods, and `become` changes the state. A state can have a task (`run`) that is canceled when the state is left.
 
 ## Where it doesn't help
 
 - **Protocols that go straight on**, such as requests with Modbus or 1-wire, aren't state machines.
-- **Many small objects**, for example TCP connections: each machine needs 40 to 72 bytes more than a field with a number (on a 64-bit host).
+- **Many small objects**, for example TCP connections: each machine needs more memory than a field with a number: 20 bytes on an ESP32 for the smallest one.
 - **MQTT:** most of its complexity isn't in the states.
 - **Timeouts without a task.** `run: sleep ...` works, but needs a task. Something like `after --ms=500: become x` would be nice.
 

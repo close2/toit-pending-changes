@@ -37,7 +37,7 @@ You approved these, and auto-merge is on, but they can't merge by themselves at 
 | Q12 | `install-common-trusted-roots` doesn't include the roots of `api.stripe.com`, `api.met.no`, `opendata.dwd.de` and `api.energidataservice.dk`. Each root costs 0.6 to 1.5 KB of flash. Shall we add them? | [toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67) |
 | Q13 | Camera support (your request [#218](https://github.com/toitlang/toit/issues/218)): do you want `esp32.dvp` in Toit? If so: is the API right, should it be in the standard firmware (about 9 KB of flash) or only in envelopes with PSRAM, and should the package `esp32-cam` move to `toitlang`? | [#3437](https://github.com/toitlang/toit/pull/3437), [details](docs/camera.md) |
 | Q14 | Do you have an ESP32 board with Ethernet, for example an Olimex ESP32-POE, and could you test two fixes on it? We don't have one. | [#3663](https://github.com/toitlang/toit/pull/3663), [#3662](https://github.com/toitlang/toit/pull/3662) |
-| Q15 | A syntax for state machines: do you want this in Toit? If so: are the form and the names right, and is about 8 KB of code for a machine like the DHCP client acceptable? | [#3696](https://github.com/toitlang/toit/pull/3696), [details](docs/statemachine.md) |
+| Q15 | A syntax for state machines: do you want this in Toit? If so: are the form and the names right, and is about 4 KB of code for a machine like the DHCP client acceptable? | [#3696](https://github.com/toitlang/toit/pull/3696), [details](docs/statemachine.md) |
 | Q16 | ESP32: an update while a new firmware is still on trial is written over the old, working one. If the firmware on trial is bad, there is no way back (read in the code, not tried). Shall `FirmwareWriter` refuse updates until the running firmware is validated, as [#3647](https://github.com/toitlang/toit/pull/3647) does for the EC618? | - |
 | Q17 | The device runs a container even if it was built for another SDK, which can crash (read in the code). Shall it refuse such containers with a clear error? | - |
 | Q18 | 16 smaller decisions, each with our recommendation. "Yes to all" is fine, too. | [decisions](docs/decisions.md) |
@@ -142,12 +142,14 @@ We rewrote the DHCP client of `tcpip-rebased` with it. In 160 random runs, it be
 | | Original | `statemachine` |
 |---|---|---|
 | Lines / characters | 181 / 6,446 | 184 / 5,382 |
-| Heap with a lease | 553 bytes | 625 bytes |
-| Program for 32-bit devices | 109.8 KB | 118.3 KB |
+| Heap while looking for a server, ESP32 | 124 bytes | 144 bytes |
+| Time for a retransmission, ESP32 | 2.22 ms | 2.22 ms |
+| Program for 32-bit devices | 103.2 KB | 106.9 KB |
 
-- **The size of the code is the main cost:** 8.4 KB for this program, of which 2.2 KB are only needed once. We may be able to reduce it.
+- **The size of the code is the main cost:** 3.7 KB for this program, of which roughly 1.5 KB are only needed once. (We said 8.4 KB before, which was measured wrongly.)
 - **It is a large change:** about 3,000 lines in the compiler and the core library. The VM doesn't change.
-- **Not checked yet:** everything on an ESP32. The heap and the sizes are from the host.
+- **On an ESP32:** the tests pass. A small machine needs 32 bytes, as a monitor does. A call takes about as long as with a monitor (16 µs), and one that changes the state 64 µs.
+- **Prepared, in case you want it:** the page for the website, the formatter, highlighting in the editors, and a version on top of your refactoring of the frontend. See [the list](docs/statemachine.md#what-is-prepared).
 - **MQTT** wouldn't become much simpler. Most of its complexity isn't in the states.
 
 All rules, numbers, tests and open questions: [`docs/statemachine.md`](docs/statemachine.md).
