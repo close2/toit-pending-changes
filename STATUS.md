@@ -312,6 +312,9 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3765](https://github.com/toitlang/toit/pull/3765) `toit-ble-host-long-scans` | OPEN | - | Allow BLE scans that take longer than a minute |
 | [toitlang/toit#3766](https://github.com/toitlang/toit/pull/3766) `toit-ble-host-recover-controller` | OPEN | - | Recover from a failed controller and from connections that end during their setup |
 | [toitlang/toit#3767](https://github.com/toitlang/toit/pull/3767) `toit-ble-host-session-memory` | OPEN | - | Use less memory for BLE sessions and their databases |
+| [toitware/esp-idf#146](https://github.com/toitware/esp-idf/pull/146) `esp-idf-nvs-survive-power-loss` | OPEN | - | fix(nvs): keep values when power is lost |
+| [toitlang/toit#3768](https://github.com/toitlang/toit/pull/3768) `toit-replace-host-boot-pointer-atomically` | OPEN | - | Replace the boot pointer of the host atomically |
+| [toitlang/toit#3769](https://github.com/toitlang/toit/pull/3769) `toit-survive-interrupted-flash-erase` | OPEN | - | Survive losing power while flash allocations are erased or written |
 
 ### Merged upstream, not released yet
 
@@ -765,6 +768,8 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/jaguar#744](https://github.com/toitlang/jaguar/pull/744) `jaguar-decode-crashes-of-other-chips` | OPEN | - | Decode native crashes with the firmware of the right chip |
 | [toitlang/jaguar#745](https://github.com/toitlang/jaguar/pull/745) `jaguar-keep-large-define-numbers` | OPEN | - | Keep large integers in '-D' arguments |
 | [toitlang/jaguar#746](https://github.com/toitlang/jaguar/pull/746) `jaguar-warn-uninstall-unknown-container` | OPEN | - | Warn when uninstalling a container that isn't installed |
+| [toitware/artemis#1280](https://github.com/toitware/artemis/pull/1280) `artemis-reinstall-missing-containers` | OPEN | - | Install containers again if their image is missing |
+| [toitware/artemis#1281](https://github.com/toitware/artemis/pull/1281) `artemis-survive-interrupted-log-write` | OPEN | - | Keep the messages of the flash log when power is lost |
 
 ### Action needed (merged and released)
 

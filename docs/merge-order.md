@@ -172,3 +172,4 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3740, toitlang/toit#3475 | conflict in `broker.toit`: keep the new methods of #3475 before `RpcRequestQueue_.cancel`, and the new signature of `cancel` |
 | toitlang/toit#3740, toitlang/toit#3739 (also #3355) | conflict in `lib/system/services.toit`: keep the new parameter `--if-interrupted` and the changes to closing |
 | toitlang/toit#3740, toitlang/toit#3698 | conflict in `lib/system/base/network.toit`: keep both changes |
+| toitware/artemis#1280, toitware/artemis#1269 | conflict in `ContainerManager.load`: keep both changes |

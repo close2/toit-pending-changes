@@ -193,6 +193,10 @@ New: [artemis#1278](https://github.com/toitware/artemis/pull/1278) (a device wit
 
 New on 2026-12-25, most important first:
 
+- **[esp-idf#146](https://github.com/toitware/esp-idf/pull/146), buckets on the ESP32:** a reset or a power loss at the wrong moment while a flash bucket is updated could lose the new **and** the old value. The main part is a fix that Espressif already has (0298f2c99fca). It costs 28 bytes of flash. It needs a new submodule commit in the SDK, together with the other PRs for `patch-head-5.4.2` (#140 to #145). Tested in a simulation with the real NVS sources, not on a board yet.
+- **[#3769](https://github.com/toitlang/toit/pull/3769), flash:** losing power while a container is uninstalled could leave one that looks valid but crashes the device at every start. Tested in a simulation.
+- **[#3768](https://github.com/toitlang/toit/pull/3768), host:** losing power during an upgrade could delete all containers and buckets.
+- **Artemis:** losing power could cost a page of older messages ([artemis#1281](https://github.com/toitware/artemis/pull/1281)), and a container with a missing image was never installed again ([artemis#1280](https://github.com/toitware/artemis/pull/1280)).
 - **[#3759](https://github.com/toitlang/toit/pull/3759), flash:** writing too much with a `ContainerImageWriter`, for example with a download that is longer than announced, damaged the region behind the image. Tested on a board.
 - **[#3763](https://github.com/toitlang/toit/pull/3763), TLS on the ESP32:** if a handshake failed because the memory was full, it kept the only token. No TLS connection worked after that, until the program ended. Tested on a board.
 - **[#3756](https://github.com/toitlang/toit/pull/3756), memory:** every `throw` needed a free block of 2 KB. Without it, the program got `OUT_OF_MEMORY` instead of `DEADLINE_EXCEEDED` or `CANCELED`, and each `throw` took 270 ms. It now needs a few hundred bytes. Tested on a board.

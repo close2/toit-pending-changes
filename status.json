@@ -7188,6 +7188,66 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "artemis-reinstall-missing-containers",
+      "repo": "toitware/artemis",
+      "pr": 1280,
+      "branch": "close2/artemis:reinstall-missing-containers",
+      "summary": "Install containers again if their image is missing",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-survive-interrupted-log-write",
+      "repo": "toitware/artemis",
+      "pr": 1281,
+      "branch": "close2/artemis:survive-interrupted-log-write",
+      "summary": "Keep the messages of the flash log when power is lost",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "esp-idf-nvs-survive-power-loss",
+      "repo": "toitware/esp-idf",
+      "pr": 146,
+      "branch": "close2/esp-idf:nvs-survive-power-loss",
+      "summary": "fix(nvs): keep values when power is lost",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-replace-host-boot-pointer-atomically",
+      "repo": "toitlang/toit",
+      "pr": 3768,
+      "branch": "close2/toit:replace-host-boot-pointer-atomically",
+      "summary": "Replace the boot pointer of the host atomically",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-survive-interrupted-flash-erase",
+      "repo": "toitlang/toit",
+      "pr": 3769,
+      "branch": "close2/toit:survive-interrupted-flash-erase",
+      "summary": "Survive losing power while flash allocations are erased or written",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
