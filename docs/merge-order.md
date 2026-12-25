@@ -113,7 +113,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3638, toitlang/toit#3699 | conflict in `OS::allocate_pages`: same change as for #3638 and #3530 |
 | toitlang/toit#3474, toitlang/toit#3713 | conflict in `lib/system/services.toit`: same change as for #3474 and #3533 |
 | toitlang/toit#3552 with #3706, #3707, #3711 | they contain #3605: same change as for #3552 and #3605 |
-| toitlang/toit#3628, toitlang/toit#3696 | conflict in `lsp/rename.cc`: use the version of #3628, and add the links between the states (`state_links`) of #3696 to its search for participating classes |
+| toitlang/toit#3628, toitlang/toit#3696 | conflict in `lsp/rename.cc`: use the version of #3628, and add the links between the states (`state_links`) of #3696 to its search for participating classes. The first commit of #3696 isn't needed anymore |
 | toitlang/toit#3641, toitlang/toit#3696 | conflict in `ast.cc`: keep both functions |
 | toitlang/toit#3442, toitlang/toit#3723 | two fixes for the same problem: only one is needed (#3442 isn't ours) |
 | toitlang/toit#3477, toitlang/toit#3738 | conflict in `firmware_unmap`: #3477 for the ESP32, #3738 for the EC618 (#3738 isn't ours) |

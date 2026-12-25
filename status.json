@@ -3207,7 +3207,7 @@
       "repo": "toitlang/toit",
       "pr": 3696,
       "branch": "close2/toit:statemachine",
-      "summary": "Feedback PR (draft): `statemachine`, a syntax for state machines. Its first commit is an independent fix: renaming a field that is used as `field++` overwrote the operator. Not part of `pending/all`. Details and numbers: `docs/statemachine.md`.",
+      "summary": "Feedback PR (draft): `statemachine`, a syntax for state machines. Its first commit is an independent fix: renaming a field that is used as `field++` overwrote the operator. #3628 also fixes it, so drop that commit when #3628 is merged first. Not part of `pending/all`. Details and numbers: `docs/statemachine.md`.",
       "required_for": "nothing yet; wait for the answers of the maintainers",
       "on_merged": [
         "Optional: use `statemachine` for drivers and protocols with many states."
