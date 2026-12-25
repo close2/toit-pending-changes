@@ -7524,6 +7524,54 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-openocd-port-race",
+      "repo": "toitlang/toit",
+      "pr": 3787,
+      "branch": "close2/toit:fix-openocd-port-race",
+      "summary": "Let OpenOCD choose the port of its Tcl server",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-install-ccache-binary-on-macos",
+      "repo": "toitlang/toit",
+      "pr": 3788,
+      "branch": "close2/toit:install-ccache-binary-on-macos",
+      "summary": "Install the released ccache binary on the macOS runners",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-replace-expired-tls-test-site",
+      "repo": "toitlang/toit",
+      "pr": 3789,
+      "branch": "close2/toit:replace-expired-tls-test-site",
+      "summary": "Replace a site with an expired certificate in the TLS test",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-retry-git-requests",
+      "repo": "toitlang/toit",
+      "pr": 3790,
+      "branch": "close2/toit:retry-git-requests",
+      "summary": "Try requests to git servers again if the connection fails",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [

@@ -32,7 +32,6 @@ independent of the ones for master.
 | toitware/mqtt#129 | toitware/mqtt#131 | contains its commits |
 | toitware/mqtt#130 | toitware/mqtt#132 | contains its commits |
 | toitware/mqtt#130 | toitware/mqtt#136, toitware/mqtt#137 | contain its commits |
-| toitlang/toit#3580 | toitlang/toit#3755 | contains its commits |
 | toitware/toit-sensors#19 | toitware/toit-bme68x#9 | the provider only recovers completely with both |
 | toitlang/toit#3473 | toitlang/toit#3670 | contains its commits |
 | toitlang/toit#3541 | toitlang/toit#3660 | contains its commits |
@@ -68,7 +67,9 @@ independent of the ones for master.
 | toitlang/toit#3605 | toitlang/toit#3706, toitlang/toit#3707 | contain its commits |
 | toitlang/toit#3706 | toitlang/toit#3711 | contains its commits |
 | toitlang/toit#3606 | toitlang/toit#3708 | contains its commit |
-| toitlang/toit#3550 | toitlang/toit#3709 | contains its commit |
+| toitlang/toit#3550 | toitlang/toit#3709 | contains its first commit |
+| toitlang/toit#3709 | toitlang/toit#3790 | contains its commits |
+| toitlang/toit#3280 | toitlang/toit#3786 | for the branch `floitsch/ble-host`, as #3764 to #3767 |
 | toitware/toit-cert-roots#66 | toitware/toit-cert-roots#67 | contains its commits |
 | toitlang/toit#3742 to #3754 (language server) | each one, in this order | contains the commits of the one before |
 | close2/toit-tls13#1 | close2/toit-tls13#2 | targets its branch |
@@ -172,7 +173,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3436, toitlang/toit#3721 | conflict in `primitive_crypto.cc`: use the version of #3436, and add the check that ChaCha20-Poly1305 keys have 32 bytes |
 | toitlang/pkg-http#186, toitlang/pkg-http#194 | conflict in `run-connection_`: keep both, and return for `is-last` after skipping the rest of the request |
 | toitware/esp-idf#144, toitware/esp-idf#145 | conflict in `page_alloc`: neither the loop that clears the pages nor the block with `free_blocks--` stays |
-| toitlang/toit#3580 (also #3755), toitlang/toit#3676 | conflict in `pipe_win.cc`: use the version of #3580, with `add_output_thread(thread)` instead of `CloseHandle(thread)`. In `stdio_host.cc` use the version of #3755 |
+| toitlang/toit#3755, toitlang/toit#3676 | conflict in `pipe_win.cc`: use the version of #3755, with `add_output_thread(thread)` instead of `CloseHandle(thread)`. In `stdio_host.cc` use the version of #3755 |
 | toitlang/toit#3756, toitlang/toit#3530 (also #3699) | conflict in `interpreter.cc`: use the version of #3756, with the additional arguments `0, true` of `gc` |
 | toitlang/toit#3762, toitlang/toit#3490, #3491, #3494 | conflict in the constructors in `i2s.toit`, `uart.toit` and `rmt.toit`: keep the new parameters, and add the finalizer before the resource is created |
 | toitlang/toit#3763, toitlang/toit#3532 | conflict in `lib/tls/session.toit`: keep the order of #3763; its description lists what to add from #3532 |
