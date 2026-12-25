@@ -89,7 +89,7 @@ ulp.spawn --period=(Duration --ms=5)::
 - **Cost:** about 4 KB of flash and 2 KB of RTC memory, only in firmwares that enable it.
 - **Programs are small:** a pulse counter needs 316 bytes, and by our calculation about 32 µs per run.
 - **Not checked yet:** the current consumption, and I2C with a real sensor.
-- We would do the missing parts (envelope, CI, documentation, smaller PRs) if you want the feature.
+- **Prepared, in case you want it:** the envelope, tests for the CI, a tutorial, a version for ESP-IDF 6.1.1, and a smaller first PR with only the firmware part. See [the list](docs/ulp.md#what-is-prepared).
 
 All numbers, tests, limits and alternatives: [`docs/ulp.md`](docs/ulp.md).
 

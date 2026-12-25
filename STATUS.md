@@ -175,7 +175,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3616](https://github.com/toitlang/toit/pull/3616) `esp32-out-of-memory-console` | OPEN | - | Print the out-of-memory message to the configured console. |
 | [toitlang/toit#3617](https://github.com/toitlang/toit/pull/3617) `esp32-spi-internal-memory` | OPEN | - | Keep SPI objects of the ESP32 in internal memory. |
 | [toitlang/toit#3598](https://github.com/toitlang/toit/pull/3598) `limit-type-combinations` | OPEN (**approved**, merges when the CI passes) | - | Limit the number of argument type combinations that the compiler analyzes per call with -O2. |
-| [toitlang/toit#3618](https://github.com/toitlang/toit/pull/3618) `ulp-spawn` | OPEN | - | Feedback PR (draft, not meant to be merged as it is): run Toit code on the ULP of the original ESP32 with `ulp.spawn`. Not part of `pending/all`. Details and numbers: `docs/ulp.md`. |
+| [toitlang/toit#3618](https://github.com/toitlang/toit/pull/3618) `ulp-spawn` | OPEN | - | Draft that asks for feedback: run Toit code on the ULP of the original ESP32 with `ulp.spawn`. Not part of `pending/all`. The envelope, the tutorial, the version for ESP-IDF 6.1.1 and a smaller first PR are prepared as branches. Details and numbers: `docs/ulp.md`. |
 | [toitlang/toit#3619](https://github.com/toitlang/toit/pull/3619) `fix-constant-global-order` | OPEN (**approved**, merges when the CI passes) | - | Fix globals that are initialized with constants declared later. |
 | [toitlang/toit#3620](https://github.com/toitlang/toit/pull/3620) `fix-captured-parameters` | OPEN | - | Box captured parameters of blocks and lambdas. |
 | [toitlang/toit#3621](https://github.com/toitlang/toit/pull/3621) `fix-loop-intrinsic-types` | OPEN | - | Keep code after loops whose block never returns. |
@@ -389,15 +389,12 @@ Keep the workaround (if any) until a release contains the change; then do the st
   - Move small hot parts to primitives if measurements justify it.
   - Limit the TCP buffers of all connections together instead of each one, so that several connections don't run the system process out of memory.
   - Give the results to the author of the branch as small commits with before/after numbers.
-- **Task `ulp-spawn-missing-parts`** (open): Finish `ulp.spawn` (toitlang/toit#3618). The PR lists these parts and offers to do them.
+- **Task `ulp-spawn-missing-parts`** (open): Finish `ulp.spawn` (toitlang/toit#3618). Everything except for two measurements is prepared.
   - Blocked by: Feedback on toitlang/toit#3618: whether the feature is wanted, whether the compiler is the right place, the API, and separate envelope or standard firmware.
-  - Test I2C with a real sensor (the BME280 of the hardware test rig).
-  - Measure the current consumption in deep sleep.
-  - Add a variant `esp32-ulp` to toitlang/envelopes, or enable the ULP in the standard firmware.
-  - Run the hardware tests in the CI: provide an envelope, and check the output of ulp-deep-sleep.toit and ulp-adc-error.toit automatically.
-  - Write a tutorial for the website, a release note, and a note in the documentation of gpio.Pin.
-  - Adjust to ESP-IDF 6.1.1 (toitlang/toit#3436), depending on what is merged first. It already works there.
-  - Split the PR into the firmware part and the compiler part.
+  - Test I2C with a real device: connect the two boards (13-13, 27-27, GND-GND) and run `ulp-i2c-board1.toit`.
+  - Measure the current consumption in deep sleep with `tests/hw/esp32/ulp-power.toit`.
+  - Once the feature is accepted: open PRs for `ulp-firmware`, `close2/envelopes:esp32-ulp-variant` and `close2/web-docs:ulp-tutorial`, in the order that is described in `docs/ulp.md`.
+  - If toitlang/toit#3436 is merged first: use the commits of `close2/toit:ulp-spawn-idf-6.1.1`.
 - **Task `deferred-missing-parts`** (open): Finish the `deferred` statement (toitlang/toit#3641). The PR lists these parts and offers to do them.
   - Blocked by: Feedback on toitlang/toit#3641: whether the statement is wanted, its form and name, whether the cleanup is protected by default, and the time limits.
   - Write the documentation for the website and a release note.

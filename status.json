@@ -2919,7 +2919,7 @@
       "repo": "toitlang/toit",
       "pr": 3618,
       "branch": "close2/toit:ulp-spawn-rfc",
-      "summary": "Feedback PR (draft, not meant to be merged as it is): run Toit code on the ULP of the original ESP32 with `ulp.spawn`. Not part of `pending/all`. Details and numbers: `docs/ulp.md`.",
+      "summary": "Draft that asks for feedback: run Toit code on the ULP of the original ESP32 with `ulp.spawn`. Not part of `pending/all`. The envelope, the tutorial, the version for ESP-IDF 6.1.1 and a smaller first PR are prepared as branches. Details and numbers: `docs/ulp.md`.",
       "required_for": "nothing yet; wait for the answers of the maintainers",
       "on_merged": [
         "Build or use a firmware with the ULP (`CONFIG_ULP_COPROC_ENABLED`, `CONFIG_ULP_COPROC_TYPE_FSM`, `CONFIG_ULP_COPROC_RESERVE_MEM=2048`), or the `esp32-ulp` envelope once it exists."
@@ -7624,16 +7624,13 @@
       "id": "ulp-spawn-missing-parts",
       "group": "toit-sdk",
       "state": "open",
-      "summary": "Finish `ulp.spawn` (toitlang/toit#3618). The PR lists these parts and offers to do them.",
+      "summary": "Finish `ulp.spawn` (toitlang/toit#3618). Everything except for two measurements is prepared.",
       "blocked_by": "Feedback on toitlang/toit#3618: whether the feature is wanted, whether the compiler is the right place, the API, and separate envelope or standard firmware.",
       "steps": [
-        "Test I2C with a real sensor (the BME280 of the hardware test rig).",
-        "Measure the current consumption in deep sleep.",
-        "Add a variant `esp32-ulp` to toitlang/envelopes, or enable the ULP in the standard firmware.",
-        "Run the hardware tests in the CI: provide an envelope, and check the output of ulp-deep-sleep.toit and ulp-adc-error.toit automatically.",
-        "Write a tutorial for the website, a release note, and a note in the documentation of gpio.Pin.",
-        "Adjust to ESP-IDF 6.1.1 (toitlang/toit#3436), depending on what is merged first. It already works there.",
-        "Split the PR into the firmware part and the compiler part."
+        "Test I2C with a real device: connect the two boards (13-13, 27-27, GND-GND) and run `ulp-i2c-board1.toit`.",
+        "Measure the current consumption in deep sleep with `tests/hw/esp32/ulp-power.toit`.",
+        "Once the feature is accepted: open PRs for `ulp-firmware`, `close2/envelopes:esp32-ulp-variant` and `close2/web-docs:ulp-tutorial`, in the order that is described in `docs/ulp.md`.",
+        "If toitlang/toit#3436 is merged first: use the commits of `close2/toit:ulp-spawn-idf-6.1.1`."
       ]
     },
     {
