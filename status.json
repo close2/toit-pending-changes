@@ -3087,7 +3087,7 @@
       "repo": "toitlang/toit",
       "pr": 3632,
       "branch": "close2/toit:fix-epoll-control-pipe",
-      "summary": "Don't abort if the pipe to the epoll thread is full.",
+      "summary": "Closed, replaced by #3797. Don't abort if the pipe to the epoll thread is full.",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
@@ -7639,6 +7639,18 @@
       "pr": 3796,
       "branch": "close2/toit:fix-stdin-reopen",
       "summary": "Don't cancel the stdin thread while it owns its mutex",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-close-descriptors-immediately",
+      "repo": "toitlang/toit",
+      "pr": 3797,
+      "branch": "close2/toit:close-descriptors-immediately",
+      "summary": "Close sockets and pipes before `close` returns",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."

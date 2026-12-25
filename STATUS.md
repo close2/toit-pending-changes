@@ -189,7 +189,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3629](https://github.com/toitlang/toit/pull/3629) `tcpip-driver-fixes` | OPEN | - | Fix socket wake-ups, UDP errors and Wi-Fi driver errors in the TCP/IP stack without lwIP. Based on `tcpip-rebased`. |
 | [toitlang/toit#3630](https://github.com/toitlang/toit/pull/3630) `tcpip-core-fixes` | OPEN | - | Fix protocol errors in the core of the TCP/IP stack without lwIP. Based on `tcpip-rebased`. |
 | [toitlang/toit#3631](https://github.com/toitlang/toit/pull/3631) `fix-rpc-broker-oom` | OPEN | - | Answer RPC requests that arrive while memory is short. |
-| [toitlang/toit#3632](https://github.com/toitlang/toit/pull/3632) `fix-epoll-control-pipe` | OPEN | - | Don't abort if the pipe to the epoll thread is full. |
+| [toitlang/toit#3632](https://github.com/toitlang/toit/pull/3632) `fix-epoll-control-pipe` | CLOSED | - | Closed, replaced by #3797. Don't abort if the pipe to the epoll thread is full. |
 | [toitlang/toit#3633](https://github.com/toitlang/toit/pull/3633) `fix-container-close-canceled` | OPEN | - | Close containers when their task is canceled. |
 | [toitlang/toit#3634](https://github.com/toitlang/toit/pull/3634) `fix-spawn-globals-leak` | OPEN | - | Free the globals if a process can't be started. |
 | [toitlang/toit#3635](https://github.com/toitlang/toit/pull/3635) `fix-subprocess-status-leak` | OPEN | - | Free the exit statuses of finished subprocesses. |
@@ -341,6 +341,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3794](https://github.com/toitlang/toit/pull/3794) `toit-fix-external-handler-removal` | OPEN | - | End the process of a removed external message handler |
 | [toitlang/toit#3795](https://github.com/toitlang/toit/pull/3795) `toit-fix-lost-deep-sleep` | OPEN | - | Don't lose a deep sleep or a reset |
 | [toitlang/toit#3796](https://github.com/toitlang/toit/pull/3796) `toit-fix-stdin-reopen` | OPEN | - | Don't cancel the stdin thread while it owns its mutex |
+| [toitlang/toit#3797](https://github.com/toitlang/toit/pull/3797) `toit-close-descriptors-immediately` | OPEN | - | Close sockets and pipes before `close` returns |
 
 ### Merged upstream, not released yet
 
