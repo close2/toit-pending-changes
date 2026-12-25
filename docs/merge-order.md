@@ -32,6 +32,7 @@ independent of the ones for master.
 | toitware/mqtt#129 | toitware/mqtt#131 | contains its commits |
 | toitware/mqtt#130 | toitware/mqtt#132 | contains its commits |
 | toitware/mqtt#130 | toitware/mqtt#136, toitware/mqtt#137 | contain its commits |
+| toitlang/toit#3580 | toitlang/toit#3755 | contains its commits |
 | toitware/toit-sensors#19 | toitware/toit-bme68x#9 | the provider only recovers completely with both |
 | toitlang/toit#3473 | toitlang/toit#3670 | contains its commits |
 | toitlang/toit#3541 | toitlang/toit#3660 | contains its commits |
@@ -163,3 +164,4 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3436, toitlang/toit#3721 | conflict in `primitive_crypto.cc`: use the version of #3436, and add the check that ChaCha20-Poly1305 keys have 32 bytes |
 | toitlang/pkg-http#186, toitlang/pkg-http#194 | conflict in `run-connection_`: keep both, and return for `is-last` after skipping the rest of the request |
 | toitware/esp-idf#144, toitware/esp-idf#145 | conflict in `page_alloc`: neither the loop that clears the pages nor the block with `free_blocks--` stays |
+| toitlang/toit#3580 (also #3755), toitlang/toit#3676 | conflict in `pipe_win.cc`: use the version of #3580, with `add_output_thread(thread)` instead of `CloseHandle(thread)`. In `stdio_host.cc` use the version of #3755 |

@@ -299,6 +299,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3737](https://github.com/toitlang/toit/pull/3737) `toit-fix-release-ci-details` | OPEN | - | Fix small problems in the release workflows |
 | [toitlang/toit#3739](https://github.com/toitlang/toit/pull/3739) `toit-finish-interrupted-service-cleanup` | OPEN | - | Finish the cleanup of services when it is interrupted |
 | [toitlang/toit#3740](https://github.com/toitlang/toit/pull/3740) `toit-keep-interrupted-proxied-reads` | OPEN | - | Don't lose data when a read on a proxied network is interrupted |
+| [toitlang/toit#3755](https://github.com/toitlang/toit/pull/3755) `toit-use-one-stdin-reader-on-windows` | OPEN | - | Use one reader for the standard input on Windows |
 
 ### Merged upstream, not released yet
 

@@ -6996,6 +6996,18 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "toit-use-one-stdin-reader-on-windows",
+      "repo": "toitlang/toit",
+      "pr": 3755,
+      "branch": "close2/toit:use-one-stdin-reader-on-windows",
+      "summary": "Use one reader for the standard input on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
