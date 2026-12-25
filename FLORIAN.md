@@ -44,6 +44,7 @@ You approved these, and auto-merge is on, but they can't merge by themselves at 
 | Q19 | Our PRs blocked your macOS runners, sorry. On 2026-12-24 we canceled 363 queued runs of our PRs in `toitlang/toit`. The runs of the PRs that you approved, and your own, are still there. **The canceled PRs need a new CI run before you can merge them:** we start it when you approve one, or in small groups. Would you like to skip macOS for pull requests, or run it only after an approval? | - |
 | Q20 | [#3723](https://github.com/toitlang/toit/pull/3723) fixes the same bug as your [#3442](https://github.com/toitlang/toit/pull/3442). #3723 switches the option off and saves 3392 bytes of flash, #3442 keeps it. Which one do you want? We then close #3723 if it isn't needed. | [#3723](https://github.com/toitlang/toit/pull/3723) |
 | Q21 | Small neural networks (hand signs with an ESP32-CAM, 240 ms per picture): do you want a primitive for quantized convolutions in Toit, as an option that is off by default? We would keep everything else (model format, layers) in a package. If so: is a module `tensor` right, or should it go next to `bitmap`? | [#3741](https://github.com/toitlang/toit/pull/3741), [details](docs/tensor.md) |
+| Q22 | The BLE host in Toit ([#3280](https://github.com/toitlang/toit/pull/3280)) allows only one connection as central. NimBLE allowed two, so a gateway with two sensors now gets `GATT_SERVICE_BUSY`. With `central-session-limit` = 2 it works in our simulation, and costs about 9 KB of RAM while the second connection exists. It isn't tested on a board yet. Shall we prepare that? | [#3280](https://github.com/toitlang/toit/pull/3280) |
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 
@@ -59,6 +60,17 @@ It works for us. On two classic ESP32 boards, our test with an access point and 
 - Speed and memory, on top of #3629 and #3630: [#3688](https://github.com/toitlang/toit/pull/3688) (no new task and timer for each network event; the upload rises from 732–747 to 805–812 kbit/s), [#3689](https://github.com/toitlang/toit/pull/3689) (many small writes no longer use far more memory than the buffer allows), [#3690](https://github.com/toitlang/toit/pull/3690) (many connections share the buffer memory of three) and [#3691](https://github.com/toitlang/toit/pull/3691) (a waiting read or write doesn't hold a task).
 - #3629 and #3630 don't change the speed: with each of them alone, the upload is 706 to 710 kbit/s. The combination with all our PRs for `master` is slower (602 to 608 in five runs). The reason is the flash cache: unrelated changes move the code of the VM, and hot functions then evict each other. `master` is affected as well. [#3671](https://github.com/toitlang/toit/pull/3671) keeps the hot functions together: over several random layouts, the median upload rises from 643 to 674 kbit/s, a call to a service takes 2.07 instead of 2.22 ms, and allocations are up to 24% faster. It needs no RAM and saves 1 KB of flash.
 - Next, we want to make the stack faster and use less memory. Tell us if you are already working on that.
+
+## The BLE host in Toit (`floitsch/ble-host`)
+
+We audited [#3280](https://github.com/toitlang/toit/pull/3280) with a simulated controller, and with 7 hours of random data from the other side. It holds up well: with the fixes below, no peer could end more than its own connection. Not tested on a board yet. Four small PRs for your branch, none needs more RAM:
+
+- **[#3766](https://github.com/toitlang/toit/pull/3766):** a peripheral never recovered from a failed controller, and `accept` of `ble.v2` failed if a central disappeared during the connection setup.
+- **[#3764](https://github.com/toitlang/toit/pull/3764):** in the `ble` library, one central with a small MTU made `write` fail for all, and centrals that only subscribed to indications got nothing.
+- **[#3767](https://github.com/toitlang/toit/pull/3767):** closed sessions stayed in memory. A characteristic now needs half as much memory per session.
+- **[#3765](https://github.com/toitlang/toit/pull/3765):** scans of more than a minute were refused.
+
+**Please merge [#3473](https://github.com/toitlang/toit/pull/3473) before you release the BLE host:** without it, a program that ends while it starts a scan can block BLE until the device restarts.
 
 ## Toit code on the ULP of the ESP32 (`ulp.spawn`)
 

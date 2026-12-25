@@ -308,6 +308,10 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3761](https://github.com/toitlang/toit/pull/3761) `toit-make-dns-fallback-test-robust` | OPEN | - | Use local servers in the DNS fallback test |
 | [toitlang/toit#3762](https://github.com/toitlang/toit/pull/3762) `toit-release-peripherals-after-failed-allocation` | OPEN | - | Release peripherals after a failed allocation |
 | [toitlang/toit#3763](https://github.com/toitlang/toit/pull/3763) `toit-wake-tasks-after-failed-tls-handshake` | OPEN | - | Clean up after a TLS handshake that runs out of memory |
+| [toitlang/toit#3764](https://github.com/toitlang/toit/pull/3764) `toit-ble-host-legacy-notifications` | OPEN | - | Send values of the `ble` library to every subscriber again |
+| [toitlang/toit#3765](https://github.com/toitlang/toit/pull/3765) `toit-ble-host-long-scans` | OPEN | - | Allow BLE scans that take longer than a minute |
+| [toitlang/toit#3766](https://github.com/toitlang/toit/pull/3766) `toit-ble-host-recover-controller` | OPEN | - | Recover from a failed controller and from connections that end during their setup |
+| [toitlang/toit#3767](https://github.com/toitlang/toit/pull/3767) `toit-ble-host-session-memory` | OPEN | - | Use less memory for BLE sessions and their databases |
 
 ### Merged upstream, not released yet
 

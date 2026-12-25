@@ -7140,6 +7140,54 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-ble-host-legacy-notifications",
+      "repo": "toitlang/toit",
+      "pr": 3764,
+      "branch": "close2/toit:ble-host-legacy-notifications",
+      "summary": "Send values of the `ble` library to every subscriber again",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-ble-host-long-scans",
+      "repo": "toitlang/toit",
+      "pr": 3765,
+      "branch": "close2/toit:ble-host-long-scans",
+      "summary": "Allow BLE scans that take longer than a minute",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-ble-host-recover-controller",
+      "repo": "toitlang/toit",
+      "pr": 3766,
+      "branch": "close2/toit:ble-host-recover-controller",
+      "summary": "Recover from a failed controller and from connections that end during their setup",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-ble-host-session-memory",
+      "repo": "toitlang/toit",
+      "pr": 3767,
+      "branch": "close2/toit:ble-host-session-memory",
+      "summary": "Use less memory for BLE sessions and their databases",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
