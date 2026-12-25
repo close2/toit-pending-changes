@@ -7332,6 +7332,126 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-wait-for-other-collection",
+      "repo": "toitlang/toit",
+      "pr": 3772,
+      "branch": "close2/toit:wait-for-other-collection",
+      "summary": "Wait for the garbage collection of another thread",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-close-failed-multicast-sockets",
+      "repo": "toitlang/toit",
+      "pr": 3773,
+      "branch": "close2/toit:close-failed-multicast-sockets",
+      "summary": "Close multicast sockets that can't join their group",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-find-packages-with-different-case",
+      "repo": "toitlang/toit",
+      "pr": 3774,
+      "branch": "close2/toit:find-packages-with-different-case",
+      "summary": "Find packages whose URL changed between upper and lower case",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-finish-interrupted-ble-operations",
+      "repo": "toitlang/toit",
+      "pr": 3775,
+      "branch": "close2/toit:finish-interrupted-ble-operations",
+      "summary": "Finish BLE operations that are interrupted",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-mbedtls-malloc-failure-check",
+      "repo": "toitlang/toit",
+      "pr": 3776,
+      "branch": "close2/toit:fix-mbedtls-malloc-failure-check",
+      "summary": "Don't report invalid certificates as failed allocations",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-redirected-standard-streams",
+      "repo": "toitlang/toit",
+      "pr": 3777,
+      "branch": "close2/toit:fix-redirected-standard-streams",
+      "summary": "Support redirected standard streams on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-rmt-sync-closed-channel",
+      "repo": "toitlang/toit",
+      "pr": 3778,
+      "branch": "close2/toit:fix-rmt-sync-closed-channel",
+      "summary": "Don't reset an RMT sync manager with closed channels",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-uart-break-busy-loop",
+      "repo": "toitlang/toit",
+      "pr": 3779,
+      "branch": "close2/toit:fix-uart-break-busy-loop",
+      "summary": "Don't use all CPU time after an error while waiting for a break",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "artemis-protect-new-required-containers",
+      "repo": "toitware/artemis",
+      "pr": 1282,
+      "branch": "close2/artemis:protect-new-required-containers",
+      "summary": "Protect required containers that are installed later",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-lockfile-survive-failed-mtime-updates",
+      "repo": "toitware/toit-lockfile",
+      "pr": 4,
+      "branch": "close2/toit-lockfile:survive-failed-mtime-updates",
+      "summary": "Keep updating the lock after a failed update",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [

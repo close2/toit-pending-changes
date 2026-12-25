@@ -75,6 +75,8 @@ independent of the ones for master.
 | toitlang/toit#3473 | toitlang/toit#3280 | otherwise a program that ends while it starts a scan can block BLE until the restart |
 | erikcorry/toit-dartino-regexp#13 | erikcorry/toit-dartino-regexp#14 | contains its commit |
 | toitlang/toit#3629, toitlang/toit#3630, toitlang/toit#3688 to #3691 | toitlang/toit#3771, then toitlang/toit#3770 | contain their commits; for the branch `tcpip-rebased` |
+| toitlang/toit#3758, toitlang/toit#3636, toitlang/toit#3693 | toitlang/toit#3775 | contains their commits |
+| toitlang/toit#3708 | toitlang/toit#3774 | contains its commits |
 
 ## Conflicts
 
@@ -174,4 +176,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3740, toitlang/toit#3475 | conflict in `broker.toit`: keep the new methods of #3475 before `RpcRequestQueue_.cancel`, and the new signature of `cancel` |
 | toitlang/toit#3740, toitlang/toit#3739 (also #3355) | conflict in `lib/system/services.toit`: keep the new parameter `--if-interrupted` and the changes to closing |
 | toitlang/toit#3740, toitlang/toit#3698 | conflict in `lib/system/base/network.toit`: keep both changes |
-| toitware/artemis#1280, toitware/artemis#1269 | conflict in `ContainerManager.load`: keep both changes |
+| toitware/artemis#1282, toitware/artemis#1280, toitware/artemis#1269 | conflict at the start of `ContainerManager.load`: keep all changes, the block with the connections of #1282 first |
+| toitlang/toit#3758 (also #3775), toitlang/toit#3665 and #3666 | conflict in `ble_esp32.cc`: keep the fields of both; the new wait belongs directly before `nimble_port_stop`, in #3666 into its `if (running_)` |
+| toitlang/toit#3776, toitlang/toit#3436 (also #3437) | conflict in `mbedtls_common.cc`: keep the shorter list of #3436, with the two new lines for `lo_error` and `hi_error` |
+| toitlang/toit#3762, toitlang/toit#3778 | conflict in the constructor of `rmt.SynchronizationManager`: set `channels_` before the finalizer is added |
