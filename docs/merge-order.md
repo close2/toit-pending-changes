@@ -174,6 +174,9 @@ No order, but whichever is merged second needs a change:
 | toitlang/pkg-http#186, toitlang/pkg-http#194 | conflict in `run-connection_`: keep both, and return for `is-last` after skipping the rest of the request |
 | toitware/esp-idf#144, toitware/esp-idf#145 | conflict in `page_alloc`: neither the loop that clears the pages nor the block with `free_blocks--` stays |
 | toitlang/toit#3755, toitlang/toit#3676 | conflict in `pipe_win.cc`: use the version of #3755, with `add_output_thread(thread)` instead of `CloseHandle(thread)`. In `stdio_host.cc` use the version of #3755 |
+| toitlang/toit#3755, toitlang/toit#3796 | conflict in `stdio_host.cc`: keep the Windows part of #3755, remove `cancel()` from the other part, and put the check of `reading_` inside `#ifndef TOIT_WINDOWS`. In `stdio_host.h`, keep both fields |
+| toitlang/toit#3794, the PRs for `tcpip-rebased` | conflict in `messaging.cc`: keep both `borrowed_cstr()` and the lock |
+| toitlang/toit#3794, toitlang/toit #3423, #3397, #3329 to #3331 | conflict in one line of `scheduler.cc`: keep the `if` of #3794 |
 | toitlang/toit#3756, toitlang/toit#3530 (also #3699) | conflict in `interpreter.cc`: use the version of #3756, with the additional arguments `0, true` of `gc` |
 | toitlang/toit#3762, toitlang/toit#3490, #3491, #3494 | conflict in the constructors in `i2s.toit`, `uart.toit` and `rmt.toit`: keep the new parameters, and add the finalizer before the resource is created |
 | toitlang/toit#3763, toitlang/toit#3532 | conflict in `lib/tls/session.toit`: keep the order of #3763; its description lists what to add from #3532 |

@@ -7608,6 +7608,42 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-external-handler-removal",
+      "repo": "toitlang/toit",
+      "pr": 3794,
+      "branch": "close2/toit:fix-external-handler-removal",
+      "summary": "End the process of a removed external message handler",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-lost-deep-sleep",
+      "repo": "toitlang/toit",
+      "pr": 3795,
+      "branch": "close2/toit:fix-lost-deep-sleep",
+      "summary": "Don't lose a deep sleep or a reset",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-stdin-reopen",
+      "repo": "toitlang/toit",
+      "pr": 3796,
+      "branch": "close2/toit:fix-stdin-reopen",
+      "summary": "Don't cancel the stdin thread while it owns its mutex",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
