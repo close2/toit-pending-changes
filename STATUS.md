@@ -951,7 +951,7 @@ Assembled branch: `close2/toit` @ `pending/nebenuhr` (stack `nebenuhr`).
 | [toitlang/toit#3753](https://github.com/toitlang/toit/pull/3753) `lsp-code-actions` | OPEN | - | Quick fixes: import a library for an unresolved identifier, replace deprecated operators |
 | [toitlang/toit#3754](https://github.com/toitlang/toit/pull/3754) `lsp-import-packages` | OPEN | - | Quick fixes: imports from packages, extend 'show' clauses, replace 'is!' |
 
-- toitlang/toit#3742: #3742 to #3754 are a stack (each contains the one before) and are not in `pending/all`: they conflict with #3601, #3628 and #3696 (see `docs/merge-order.md`). The branch `lsp-import-packages` of close2/toit has all of them.
+- toitlang/toit#3742: #3742 to #3754 are a stack (each contains the one before) and are not in `pending/all`: they conflict with #3601, #3628 and #3696 (see `docs/merge-order.md`). The branch `lsp-import-packages` of close2/toit has all of them. The branch `pending/lsp` of close2/toit (eb1c906b62) is the stack for the time after the other PRs are merged: the same 14 commits on top of `pending/lsp-base`, which is `toitlang:master` (e82160156b) with #3553, #3601 and #3628 merged. The conflicts with #3601 and #3628 are resolved there (see `docs/merge-order.md`). #3696 is a draft and isn't in the base; its conflict is still open.
 
 ## Repositories
 

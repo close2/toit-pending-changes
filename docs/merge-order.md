@@ -190,3 +190,22 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3762, toitlang/toit#3778 | conflict in the constructor of `rmt.SynchronizationManager`: set `channels_` before the finalizer is added |
 | toitlang/toit#3782, toitlang/toit#3571 | conflict in `objects.cc`: limit its `reduction` with `length() - initial_length()`, before it is compared |
 | toitlang/toit #3355, #3468, #3469, #3472, #3473, #3474, #3475, #3533, #3631, #3642, #3643, #3670, #3694, #3697, #3713, #3739, #3740 and #3782 with its followers | conflict in `illegal-system-call-test.gold`, which contains line numbers: run `ninja update_gold`, and `ninja update_type_gold` for the gold files of the type propagation |
+
+## The language server stack after the other PRs (`pending/lsp`)
+
+The PRs #3742 to #3754 are based on `toitlang:master`. They are meant to be merged after the other tracked PRs, and conflict with two of them. The branch `pending/lsp` of close2/toit has the stack as it has to look then:
+
+- `pending/lsp-base` is `toitlang:master` with #3553 (`fix-lsp-robustness`), #3601 (`fix-lsp-stale-results`) and #3628 (`fix-lsp-rename`) merged. No other open PR touches the files of the stack, except the draft #3696.
+- `pending/lsp` has the 14 commits of the stack on top of it, one per feature, in the order of the PRs (#3754 has two).
+
+Once the three PRs are merged upstream: `git rebase --onto upstream/master pending/lsp-base pending/lsp`, and push each commit to the branch of its PR. If the three PRs changed in review, the rebase conflicts in the same places as below.
+
+How the conflicts were resolved:
+
+- **#3628, in `lsp/rename.cc`, `lsp/rename.h`, `compiler.cc` and `resolver_method.cc`:** the search is the one of #3628. From #3743 it keeps the mode for all references (`only_editable`), the flag for declarations, the guards for import prefixes, and the class in a Toitdoc reference `$Class.member`. The fixes of #3743 that #3628 also has (named arguments, `Class.member`, the check of ranges against the source) are dropped. The targets of the type checker for virtual calls aren't used for references anymore: #3628 already uses the class of the receiver.
+- **#3601, in `server.toit` and `summary.toit`:** both changes are kept. A save that resynchronizes a document (#3747) also updates the content revision of #3601.
+- **#3553:** no conflict.
+
+Differences to the PRs as they are now: the references and the rename of a setter include the getter, renames always run after the type check, and all linked declarations (overrides, accessors, field-storing parameters) are flagged as declarations.
+
+Tested on `pending/lsp` (eb1c906b62): the 213 LSP tests (two failed under load and passed when run again) and the health check of the 314 LSP files.
