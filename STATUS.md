@@ -23,7 +23,7 @@ Build or update one with `tools/assemble.py <id>` (see `docs/assembling.md`). A 
 Repositories where one branch already contains all open changes:
 
 - `close2/toit-tls13` @ `main`: #1 to #9 are merged into main. Released as v0.4.1 (don't use v0.4.0: clients compile very slowly with -O2). Used by https-server 0.3.0, https-client 0.3.0, cert-client 0.5.0, and by nebenuhr on the branch tls13-0.4.
-- `close2/toit-zygote` @ `main`: main (released as v2.0.1, which nebenuhr uses) = #6 (stacked on #5) + 0d07f97, a fix not proposed upstream yet.
+- `close2/toit-zygote` @ `main`: main (released as v2.0.2; nebenuhr still uses v2.0.1) = #6 (stacked on #5) + 0d07f97 and the fix for malformed forms (close2/toit-zygote#1), not proposed upstream yet.
 
 ## All open close2 changes to toitlang/toit (pending/all)
 
@@ -889,4 +889,4 @@ Assembled branch: `close2/toit` @ `pending/nebenuhr` (stack `nebenuhr`).
 - [close2/pkg-http](https://github.com/close2/pkg-http): pkg-http fork (PR #179, merged upstream 2026-12-21, not released)
 - [close2/mqtt](https://github.com/close2/mqtt): mqtt fork (PRs #118, #119; stack pending/all)
 - [close2/toit-tls13](https://github.com/close2/toit-tls13): pure-Toit TLS 1.3/1.2 (own repo, PRs #1 and #2)
-- [close2/toit-zygote](https://github.com/close2/toit-zygote): toit-zygote fork; main = released v2.0.1 used by nebenuhr
+- [close2/toit-zygote](https://github.com/close2/toit-zygote): toit-zygote fork; main = released v2.0.2 (nebenuhr uses v2.0.1)

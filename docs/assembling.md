@@ -26,7 +26,7 @@ need no assembly (`single_branch` in `status.json`):
 | repository | branch | contains |
 |---|---|---|
 | close2/toit-tls13 | `client-certificates` | close2/toit-tls13#1 and #2 (stacked); #3 to #8 are only together in the local branch `all-fixes` |
-| close2/toit-zygote | `main` (tag v2.0.1) | kasperl/toit-zygote#5, #6 and 0d07f97 (not proposed yet) |
+| close2/toit-zygote | `main` (tag v2.0.2) | kasperl/toit-zygote#5, #6, 0d07f97 and close2/toit-zygote#1 (not proposed yet) |
 | close2/mqtt | `pending/all` | toitware/mqtt#118 and #119 |
 
 ## Quick start: a checkout with everything

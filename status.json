@@ -7093,7 +7093,7 @@
     },
     {
       "repo": "close2/toit-zygote",
-      "role": "toit-zygote fork; main = released v2.0.1 used by nebenuhr"
+      "role": "toit-zygote fork; main = released v2.0.2 (nebenuhr uses v2.0.1)"
     }
   ],
   "groups": {
@@ -7437,7 +7437,7 @@
       "repo": "close2/toit-zygote",
       "branch": "main",
       "group": "packages",
-      "note": "main (released as v2.0.1, which nebenuhr uses) = #6 (stacked on #5) + 0d07f97, a fix not proposed upstream yet."
+      "note": "main (released as v2.0.2; nebenuhr still uses v2.0.1) = #6 (stacked on #5) + 0d07f97 and the fix for malformed forms (close2/toit-zygote#1), not proposed upstream yet."
     }
   ]
 }
