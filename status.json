@@ -6972,6 +6972,30 @@
         "Nothing for consumers. Editors get the feature with the SDK release that contains it."
       ],
       "group": "lsp"
+    },
+    {
+      "id": "mqtt-close-connection-after-failed-allocation",
+      "repo": "toitware/mqtt",
+      "pr": 136,
+      "branch": "close2/mqtt:close-connection-after-failed-allocation",
+      "summary": "Close the connection of a client that ran out of memory",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-fix-close-after-broker-disconnects",
+      "repo": "toitware/mqtt",
+      "pr": 137,
+      "branch": "close2/mqtt:fix-close-after-broker-disconnects",
+      "summary": "Fix `close` if the broker disconnects first",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [

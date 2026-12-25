@@ -31,6 +31,7 @@ independent of the ones for master.
 | toitlang/toit#3534 | toitlang/toit#3662 | contains its commits |
 | toitware/mqtt#129 | toitware/mqtt#131 | contains its commits |
 | toitware/mqtt#130 | toitware/mqtt#132 | contains its commits |
+| toitware/mqtt#130 | toitware/mqtt#136, toitware/mqtt#137 | contain its commits |
 | toitware/toit-sensors#19 | toitware/toit-bme68x#9 | the provider only recovers completely with both |
 | toitlang/toit#3473 | toitlang/toit#3670 | contains its commits |
 | toitlang/toit#3541 | toitlang/toit#3660 | contains its commits |
