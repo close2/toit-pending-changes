@@ -44,7 +44,7 @@ You approved these, and auto-merge is on, but they can't merge by themselves at 
 | Q19 | Our PRs blocked your macOS runners, sorry. On 2026-12-24 we canceled 363 queued runs of our PRs in `toitlang/toit`. The runs of the PRs that you approved, and your own, are still there. **The canceled PRs need a new CI run before you can merge them:** we start it when you approve one, or in small groups. Would you like to skip macOS for pull requests, or run it only after an approval? | - |
 | Q20 | [#3723](https://github.com/toitlang/toit/pull/3723) fixes the same bug as your [#3442](https://github.com/toitlang/toit/pull/3442). #3723 switches the option off and saves 3392 bytes of flash, #3442 keeps it. Which one do you want? We then close #3723 if it isn't needed. | [#3723](https://github.com/toitlang/toit/pull/3723) |
 | Q21 | Small neural networks (hand signs with an ESP32-CAM, 240 ms per picture): do you want a primitive for quantized convolutions in Toit, as an option that is off by default? We would keep everything else (model format, layers) in a package. If so: is a module `tensor` right, or should it go next to `bitmap`? | [#3741](https://github.com/toitlang/toit/pull/3741), [details](docs/tensor.md) |
-| Q22 | The BLE host in Toit ([#3280](https://github.com/toitlang/toit/pull/3280)) allows only one connection as central. NimBLE allowed two, so a gateway with two sensors now gets `GATT_SERVICE_BUSY`. With `central-session-limit` = 2 it works in our simulation, and costs about 9 KB of RAM while the second connection exists. It isn't tested on a board yet. Shall we prepare that? | [#3280](https://github.com/toitlang/toit/pull/3280) |
+| Q22 | The BLE host in Toit ([#3280](https://github.com/toitlang/toit/pull/3280)) allows only one connection as central. NimBLE allowed two, so a gateway with two sensors now gets `GATT_SERVICE_BUSY`. With `central-session-limit` = 2 it works: on a board, a central with two connections finished 10 of 10 rounds without lost values. The second connection needs 17 to 21 KB of RAM while it exists. Shall two be the default, as with NimBLE? | [#3280](https://github.com/toitlang/toit/pull/3280) |
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 
@@ -65,12 +65,27 @@ It works for us. On two classic ESP32 boards, our test with an access point and 
 
 ## The BLE host in Toit (`floitsch/ble-host`)
 
-We audited [#3280](https://github.com/toitlang/toit/pull/3280) with a simulated controller, and with 7 hours of random data from the other side. It holds up well: with the fixes below, no peer could end more than its own connection. Not tested on a board yet. Four small PRs for your branch, none needs more RAM:
+We audited [#3280](https://github.com/toitlang/toit/pull/3280) with a simulated controller, and with 7 hours of random data from the other side. It holds up well: with the fixes below, no peer could end more than its own connection. We also ran it on two ESP32 boards without PSRAM. Five small PRs for your branch, none needs more RAM:
 
 - **[#3766](https://github.com/toitlang/toit/pull/3766):** a peripheral never recovered from a failed controller, and `accept` of `ble.v2` failed if a central disappeared during the connection setup.
 - **[#3764](https://github.com/toitlang/toit/pull/3764):** in the `ble` library, one central with a small MTU made `write` fail for all, and centrals that only subscribed to indications got nothing.
 - **[#3767](https://github.com/toitlang/toit/pull/3767):** closed sessions stayed in memory. A characteristic now needs half as much memory per session.
 - **[#3765](https://github.com/toitlang/toit/pull/3765):** scans of more than a minute were refused.
+- **[#3786](https://github.com/toitlang/toit/pull/3786), new:** the `ble` library returned device identifiers with the address in the other byte order than NimBLE. Programs that stored the identifier of their device couldn't connect anymore after an update.
+
+**Memory compared with NimBLE**, same programs (`ble` library), lowest free memory in KB:
+
+| | NimBLE | Toit host |
+|---|---|---|
+| adapter open | 106.8 | 139.2 |
+| peripheral, advertising | 105.2 | 114.4 |
+| peripheral, connected, 20 notifications/s: first / second time | 100.9 / 100.9 | 88.9 / 101.3 |
+| central, connected | 105.6 | 109.8 |
+| BLE, Wi-Fi and a TLS connection every 2 s, 15 minutes | 14.1 | 2.3 |
+| failed TLS connections in that run | 0 of 289 | 5 of 263 |
+
+- **It fits without PSRAM, but it is tight when BLE, Wi-Fi and TLS run together.** The peak is in the system process: its heap grows to 45 KB (NimBLE: 12 KB), and a part of that is garbage.
+- **Flash:** the firmware image grows by 45 KB, to 1625 of 1704 KB. An application that uses the `ble` library grows by 8 to 13 KB.
 
 **Please merge [#3473](https://github.com/toitlang/toit/pull/3473) before you release the BLE host:** without it, a program that ends while it starts a scan can block BLE until the device restarts.
 

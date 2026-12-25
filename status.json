@@ -7512,6 +7512,18 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-ble-host-identifier-order",
+      "repo": "toitlang/toit",
+      "pr": 3786,
+      "branch": "close2/toit:ble-host-identifier-order",
+      "summary": "Use the identifiers of the `ble` library that NimBLE uses",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
