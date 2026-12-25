@@ -750,6 +750,9 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/artemis#1279](https://github.com/toitware/artemis/pull/1279) `artemis-artemis-fix-rough-hash-code` | OPEN | - | Use the same rough hash code for roughly equal matches |
 | [toitware/mqtt#136](https://github.com/toitware/mqtt/pull/136) `mqtt-close-connection-after-failed-allocation` | OPEN | - | Close the connection of a client that ran out of memory |
 | [toitware/mqtt#137](https://github.com/toitware/mqtt/pull/137) `mqtt-fix-close-after-broker-disconnects` | OPEN | - | Fix `close` if the broker disconnects first |
+| [toitlang/jaguar#744](https://github.com/toitlang/jaguar/pull/744) `jaguar-decode-crashes-of-other-chips` | OPEN | - | Decode native crashes with the firmware of the right chip |
+| [toitlang/jaguar#745](https://github.com/toitlang/jaguar/pull/745) `jaguar-keep-large-define-numbers` | OPEN | - | Keep large integers in '-D' arguments |
+| [toitlang/jaguar#746](https://github.com/toitlang/jaguar/pull/746) `jaguar-warn-uninstall-unknown-container` | OPEN | - | Warn when uninstalling a container that isn't installed |
 
 ### Action needed (merged and released)
 

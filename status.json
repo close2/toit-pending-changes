@@ -7008,6 +7008,42 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "jaguar-decode-crashes-of-other-chips",
+      "repo": "toitlang/jaguar",
+      "pr": 744,
+      "branch": "close2/jaguar:decode-crashes-of-other-chips",
+      "summary": "Decode native crashes with the firmware of the right chip",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "jaguar-keep-large-define-numbers",
+      "repo": "toitlang/jaguar",
+      "pr": 745,
+      "branch": "close2/jaguar:keep-large-define-numbers",
+      "summary": "Keep large integers in '-D' arguments",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "jaguar-warn-uninstall-unknown-container",
+      "repo": "toitlang/jaguar",
+      "pr": 746,
+      "branch": "close2/jaguar:warn-uninstall-unknown-container",
+      "summary": "Warn when uninstalling a container that isn't installed",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [
