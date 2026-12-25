@@ -11,6 +11,7 @@ Tracks changes to Toit (and Toit packages) that are written but not yet merged o
 * [`docs/deferred.md`](docs/deferred.md): the `deferred` statement (toitlang/toit#3641): design, numbers, tests and alternatives.
 * [`docs/statemachine.md`](docs/statemachine.md): a syntax for state machines (toitlang/toit#3696): design, rules, numbers and tests.
 * [`docs/camera.md`](docs/camera.md): cameras on the ESP32 (toitlang/toit#3437): numbers, tests, design and what is missing.
+* [`docs/tensor.md`](docs/tensor.md): small neural networks on the ESP32 (toitlang/toit#3741): design, numbers, tests and what is missing.
 * [`docs/firmware.md`](docs/firmware.md): build and flash the custom firmware.
 * [`docs/migration.md`](docs/migration.md): how to bring a project onto the custom stack, and back to official releases.
 * [`AGENTS.md`](AGENTS.md): instructions for coding agents working in other repositories.
@@ -23,6 +24,7 @@ Tracks changes to Toit (and Toit packages) that are written but not yet merged o
 | `esp32-camera` | ESP-IDF 6.1.1, `esp32.dvp`, TCP `accept` fix (lwIP fix #3452 is merged) and the `esp32-cam` package with its demos |
 | `ble-host` | the Toit BLE host (toitlang/toit#3280, not ours) on top of everything else |
 | `packages` | pkg-http TLS wrapper, mqtt TLS wrapper and close fix, toit-tls13 TLS 1.2 / client certificates, toit-zygote |
+| `gestures` | the `tensor.conv2d` primitive (toitlang/toit#3741) for the hand signs of the entrance sensor |
 | `nebenuhr` | what the nebenuhr clock needs: SDK `v2.0.1-ble-host.N` built from `pending/nebenuhr` |
 
 ## A checkout with every open change

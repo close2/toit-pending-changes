@@ -4,7 +4,7 @@ What we would like you to look at, and what we would like to know. You don't nee
 
 **How to answer:** comment on the [messages issue](https://github.com/close2/toit-pending-changes/issues/1), for example "Q3: yes". New messages also arrive there, so watching that issue is enough. You can also edit this page directly.
 
-*Last update: 2026-12-24*
+*Last update: 2026-12-25*
 
 ## Approved, but still waiting
 
@@ -43,6 +43,7 @@ You approved these, and auto-merge is on, but they can't merge by themselves at 
 | Q18 | 16 smaller decisions, each with our recommendation. "Yes to all" is fine, too. | [decisions](docs/decisions.md) |
 | Q19 | Our PRs blocked your macOS runners, sorry. On 2026-12-24 we canceled 363 queued runs of our PRs in `toitlang/toit`. The runs of the PRs that you approved, and your own, are still there. **The canceled PRs need a new CI run before you can merge them:** we start it when you approve one, or in small groups. Would you like to skip macOS for pull requests, or run it only after an approval? | - |
 | Q20 | [#3723](https://github.com/toitlang/toit/pull/3723) fixes the same bug as your [#3442](https://github.com/toitlang/toit/pull/3442). #3723 switches the option off and saves 3392 bytes of flash, #3442 keeps it. Which one do you want? We then close #3723 if it isn't needed. | [#3723](https://github.com/toitlang/toit/pull/3723) |
+| Q21 | Small neural networks (hand signs with an ESP32-CAM, 240 ms per picture): do you want a primitive for quantized convolutions in Toit, as an option that is off by default? We would keep everything else (model format, layers) in a package. If so: is a module `tensor` right, or should it go next to `bitmap`? | [#3741](https://github.com/toitlang/toit/pull/3741), [details](docs/tensor.md) |
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 

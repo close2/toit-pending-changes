@@ -6801,6 +6801,21 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "tensor",
+      "repo": "toitlang/toit",
+      "pr": 3741,
+      "branch": "close2/toit:tensor-conv2d",
+      "summary": "Optional primitive `tensor.conv2d` (Kconfig `TOIT_TENSOR`, off by default): rows of a quantized 2D convolution, with ring buffers so that the tensors of a small neural network fit in internal memory. Details and numbers: `docs/tensor.md`.",
+      "required_for": "the hand signs of close2/entrance-sensors (library `packages/gestures`)",
+      "workaround_until_merged": "Build the firmware with `firmware/build.sh` of close2/entrance-sensors: `pending/all` at 76b651539 plus the patch in that directory.",
+      "on_merged": [
+        "In close2/entrance-sensors: remove the tensor part of `firmware/toit-tensor-esp32-cam.patch`, keep the toolchain `esp32-cam` with `CONFIG_TOIT_TENSOR=y`, and raise the commit in `firmware/build.sh`.",
+        "If the arguments of the primitive changed in review: adapt `conv2d` in `packages/gestures/src/tensor.toit`, and run `tests/tensor-test.toit` on the host and on the ESP32.",
+        "Move `packages/gestures` to a repository of its own and publish it, when a release has the primitive and `esp32.dvp`."
+      ],
+      "group": "gestures"
     }
   ],
   "not_in_stack": [],
@@ -6851,7 +6866,8 @@
     "esp32-camera": "ESP32 camera stack (esp32-cam package, esp32.dvp, demos)",
     "ble-host": "The Toit BLE host (not by close2, needed by nebenuhr)",
     "packages": "Open changes to Toit packages",
-    "nebenuhr": "nebenuhr (gitlab.com/close2/nebenuhr-toit)"
+    "nebenuhr": "nebenuhr (gitlab.com/close2/nebenuhr-toit)",
+    "gestures": "Hand gestures with an ESP32-CAM (close2/entrance-sensors, private)"
   },
   "pins": [
     {
@@ -7114,7 +7130,8 @@
         "close2:fix-esp32-stale-firmware-writer",
         "close2:fix-espnow-blocked-tasks",
         "close2:fix-esp32-pm-frequencies",
-        "close2:register-underscore-tests"
+        "close2:register-underscore-tests",
+        "close2:tensor-conv2d"
       ],
       "description": "Every open close2 PR to toitlang/toit that is based on master, on top of current master (ESP-IDF 6.1.1), and close2/toit#1. The local branches pending/all and fixes/all have all of them (2026-12-23); the pushed pending/all only has #3436-#3438 and #3451. Uses the ESP-IDF commit of the local branch fixes-6.1.1, which has to be pushed to close2/esp-idf first. Conflicts: see docs/assembling.md."
     },
