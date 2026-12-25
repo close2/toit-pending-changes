@@ -7656,6 +7656,30 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-super-access-to-mixin-fields",
+      "repo": "toitlang/toit",
+      "pr": 3798,
+      "branch": "close2/toit:fix-super-access-to-mixin-fields",
+      "summary": "Fix accesses to mixin fields through 'super' and in constructors",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-weak-map-cleanup",
+      "repo": "toitlang/toit",
+      "pr": 3799,
+      "branch": "close2/toit:fix-weak-map-cleanup",
+      "summary": "Fix the cleanup of weak maps that were emptied or get new keys",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [

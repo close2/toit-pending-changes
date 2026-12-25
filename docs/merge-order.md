@@ -98,7 +98,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3438, toitlang/toit#3526 | conflict in `wifi_esp32.cc`: `~WifiResourceGroup` must call `wifi_driver_deinit` of #3526 instead of `esp_wifi_deinit` |
 | toitlang/toit#3438, toitlang/toit#3494 | conflict in `rmt_esp32.cc`: use the version of #3494 |
 | toitlang/toit#3437, toitlang/toit#3493 | conflict in `gpio_esp32.cc`: keep both changes |
-| toitlang/toit#3618, toitlang/toit#3436 (also #3437, #3493) | conflict in `gpio_esp32.cc`: use `make_config` of #3618. #3437 also conflicts in `primitive.h`: keep both modules |
+| toitlang/toit#3618, toitlang/toit#3436 (also #3437, #3493) | conflict in `gpio_esp32.cc`: use `make_config` of `master` (from #3618). #3437 also conflicts in `primitive.h`: keep both modules |
 | toitlang/toit#3641 (partly also #3640), toitlang/toit#3304 to #3314 | the refactoring of the frontend changes the same functions in `resolver_method.cc`, `definite.cc` and `type_check.cc`: port #3641 to it |
 | toitlang/toit#3670, toitlang/toit#3688, toitlang/toit#3691 | #3688 conflicts in `events_.toit`, #3691 in `broker.toit`: keep both changes |
 | toitlang/toit #3473, #3474, #3533, #3658, #3670, #3697, #3713 | conflict in gold files of the type propagation: run `ninja update_type_gold` |
