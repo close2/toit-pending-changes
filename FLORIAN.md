@@ -204,6 +204,13 @@ New on 2026-12-25, most important first:
 - **[#3762](https://github.com/toitlang/toit/pull/3762), peripherals:** if a constructor (GPIO, RMT, I2S, I2C, ...) ran out of memory, the pin stayed in use until the next restart. Tested in QEMU, not on a board.
 - **Smaller ones:** `bonded-peers` read beyond its buffer if nothing uses bonding ([#3757](https://github.com/toitlang/toit/pull/3757)), and the profiler kept the scheduler busy after `uninstall` ([#3760](https://github.com/toitlang/toit/pull/3760)).
 - **[#3761](https://github.com/toitlang/toit/pull/3761), only a test:** `dns-test` sometimes failed in the CI on Windows. Merging it early avoids red runs for the other PRs.
+- **Packages:**
+  - [toit-partition-table-esp32#49](https://github.com/toitware/toit-partition-table-esp32/pull/49): the firmware tool put an app partition without an offset at an address where it can't start, and refused the tables that come with the ESP-IDF. A release of the package is needed for the SDK.
+  - [dbc#3](https://github.com/toitware/dbc/pull/3): wrong values for big-endian and multiplexed CAN signals.
+  - [mcp2518fd-driver#15](https://github.com/toitware/mcp2518fd-driver/pull/15): CAN messages overtook each other on a busy bus. Only simulated: please test it if you have the hardware.
+  - [toit-mustache#19](https://github.com/toitware/toit-mustache/pull/19): indentation, and 50 times less allocated memory for big tables.
+  - [pkg-tar#32](https://github.com/toitlang/pkg-tar/pull/32), updated: long targets of links.
+- **Updated, with more fixes:** [#3740](https://github.com/toitlang/toit/pull/3740) (interrupted `accept`), [#3736](https://github.com/toitlang/toit/pull/3736) (errors in more tools), [#3667](https://github.com/toitlang/toit/pull/3667) (late BLE replies were used for the next request), [#3660](https://github.com/toitlang/toit/pull/3660) (canceled CoAP observations), [#3526](https://github.com/toitlang/toit/pull/3526) (the Wi-Fi memory check refused too often), [#3566](https://github.com/toitlang/toit/pull/3566) (ESP-NOW after a failed allocation), [#3636](https://github.com/toitlang/toit/pull/3636) (`close` after a timeout), [#3573](https://github.com/toitlang/toit/pull/3573) (baud rate of 0).
 
 New on 2026-12-24, most important first:
 

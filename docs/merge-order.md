@@ -73,6 +73,7 @@ independent of the ones for master.
 | toitlang/toit#3742 to #3754 (language server) | each one, in this order | contains the commits of the one before |
 | close2/toit-tls13#1 | close2/toit-tls13#2 | targets its branch |
 | toitlang/toit#3473 | toitlang/toit#3280 | otherwise a program that ends while it starts a scan can block BLE until the restart |
+| erikcorry/toit-dartino-regexp#13 | erikcorry/toit-dartino-regexp#14 | contains its commit |
 
 ## Conflicts
 

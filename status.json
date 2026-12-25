@@ -7248,6 +7248,66 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "dbc-fix-generated-decoders",
+      "repo": "toitware/dbc",
+      "pr": 3,
+      "branch": "close2/dbc:fix-generated-decoders",
+      "summary": "Fix big-endian and multiplexed signals",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mcp2518fd-driver-keep-order-of-sent-messages",
+      "repo": "toitware/mcp2518fd-driver",
+      "pr": 15,
+      "branch": "close2/mcp2518fd-driver:keep-order-of-sent-messages",
+      "summary": "Send messages in the right order",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-dartino-regexp-match-utf-8-and-equal-signs",
+      "repo": "erikcorry/toit-dartino-regexp",
+      "pr": 14,
+      "branch": "close2/toit-dartino-regexp:match-utf-8-and-equal-signs",
+      "summary": "Fix '=' after quantifiers and matching of non-ASCII text",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-mustache-fix-indented-partials",
+      "repo": "toitware/toit-mustache",
+      "pr": 19,
+      "branch": "close2/toit-mustache:fix-indented-partials",
+      "summary": "Fix the indentation of partials with sections or blocks",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-partition-table-esp32-read-all-csv-tables",
+      "repo": "toitware/toit-partition-table-esp32",
+      "pr": 49,
+      "branch": "close2/toit-partition-table-esp32:read-all-csv-tables",
+      "summary": "Read all CSV tables that the ESP-IDF accepts",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [
