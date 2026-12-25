@@ -161,10 +161,10 @@ We rewrote the DHCP client of `tcpip-rebased` with it. In 160 random runs, it be
 | Lines / characters | 181 / 6,446 | 184 / 5,382 |
 | Heap while looking for a server, ESP32 | 124 bytes | 144 bytes |
 | Time for a retransmission, ESP32 | 2.22 ms | 2.22 ms |
-| Program for 32-bit devices | 103.2 KB | 106.9 KB |
+| Program for 32-bit devices | 103.2 KB | 107.0 KB |
 
-- **The size of the code is the main cost:** 3.7 KB for this program, of which roughly 1.5 KB are only needed once. (We said 8.4 KB before, which was measured wrongly.)
-- **It is a large change:** about 3,000 lines in the compiler and the core library. The VM doesn't change.
+- **The size of the code is the main cost:** 3.8 KB for this program, of which roughly 1.5 KB are only needed once. (We said 8.4 KB before, which was measured wrongly.)
+- **It is a large change:** about 3,300 lines in the compiler and the core library. The VM doesn't change.
 - **On an ESP32:** the tests pass. A small machine needs 32 bytes, as a monitor does. A call takes about as long as with a monitor (16 µs), and one that changes the state 64 µs.
 - **Prepared, in case you want it:** the page for the website, the formatter, highlighting in the editors, and a version on top of your refactoring of the frontend. See [the list](docs/statemachine.md#what-is-prepared).
 - **MQTT** wouldn't become much simpler. Most of its complexity isn't in the states.
