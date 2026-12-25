@@ -165,3 +165,9 @@ No order, but whichever is merged second needs a change:
 | toitlang/pkg-http#186, toitlang/pkg-http#194 | conflict in `run-connection_`: keep both, and return for `is-last` after skipping the rest of the request |
 | toitware/esp-idf#144, toitware/esp-idf#145 | conflict in `page_alloc`: neither the loop that clears the pages nor the block with `free_blocks--` stays |
 | toitlang/toit#3580 (also #3755), toitlang/toit#3676 | conflict in `pipe_win.cc`: use the version of #3580, with `add_output_thread(thread)` instead of `CloseHandle(thread)`. In `stdio_host.cc` use the version of #3755 |
+| toitlang/toit#3756, toitlang/toit#3530 (also #3699) | conflict in `interpreter.cc`: use the version of #3756, with the additional arguments `0, true` of `gc` |
+| toitlang/toit#3762, toitlang/toit#3490, #3491, #3494 | conflict in the constructors in `i2s.toit`, `uart.toit` and `rmt.toit`: keep the new parameters, and add the finalizer before the resource is created |
+| toitlang/toit#3763, toitlang/toit#3532 | conflict in `lib/tls/session.toit`: keep the order of #3763; its description lists what to add from #3532 |
+| toitlang/toit#3740, toitlang/toit#3475 | conflict in `broker.toit`: keep the new methods of #3475 before `RpcRequestQueue_.cancel`, and the new signature of `cancel` |
+| toitlang/toit#3740, toitlang/toit#3739 (also #3355) | conflict in `lib/system/services.toit`: keep the new parameter `--if-interrupted` and the changes to closing |
+| toitlang/toit#3740, toitlang/toit#3698 | conflict in `lib/system/base/network.toit`: keep both changes |

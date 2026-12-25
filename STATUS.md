@@ -300,6 +300,14 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3739](https://github.com/toitlang/toit/pull/3739) `toit-finish-interrupted-service-cleanup` | OPEN | - | Finish the cleanup of services when it is interrupted |
 | [toitlang/toit#3740](https://github.com/toitlang/toit/pull/3740) `toit-keep-interrupted-proxied-reads` | OPEN | - | Don't lose data when a read on a proxied network is interrupted |
 | [toitlang/toit#3755](https://github.com/toitlang/toit/pull/3755) `toit-use-one-stdin-reader-on-windows` | OPEN | - | Use one reader for the standard input on Windows |
+| [toitlang/toit#3756](https://github.com/toitlang/toit/pull/3756) `toit-exception-trace-memory` | OPEN | - | Keep the type of an error when there is little memory left |
+| [toitlang/toit#3757](https://github.com/toitlang/toit/pull/3757) `toit-fix-ble-bonded-peers` | OPEN | - | Fix the list of bonded BLE peers when nothing uses bonding |
+| [toitlang/toit#3758](https://github.com/toitlang/toit/pull/3758) `toit-fix-ble-close-while-starting` | OPEN | - | Wait for the start of NimBLE before stopping it |
+| [toitlang/toit#3759](https://github.com/toitlang/toit/pull/3759) `toit-fix-image-writer-bounds` | OPEN | - | Keep container image writes within their reservation |
+| [toitlang/toit#3760](https://github.com/toitlang/toit/pull/3760) `toit-fix-profiler-uninstall` | OPEN | - | Stop the profiler when it is uninstalled |
+| [toitlang/toit#3761](https://github.com/toitlang/toit/pull/3761) `toit-make-dns-fallback-test-robust` | OPEN | - | Use local servers in the DNS fallback test |
+| [toitlang/toit#3762](https://github.com/toitlang/toit/pull/3762) `toit-release-peripherals-after-failed-allocation` | OPEN | - | Release peripherals after a failed allocation |
+| [toitlang/toit#3763](https://github.com/toitlang/toit/pull/3763) `toit-wake-tasks-after-failed-tls-handshake` | OPEN | - | Clean up after a TLS handshake that runs out of memory |
 
 ### Merged upstream, not released yet
 

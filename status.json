@@ -7044,6 +7044,102 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "toit-exception-trace-memory",
+      "repo": "toitlang/toit",
+      "pr": 3756,
+      "branch": "close2/toit:exception-trace-memory",
+      "summary": "Keep the type of an error when there is little memory left",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-ble-bonded-peers",
+      "repo": "toitlang/toit",
+      "pr": 3757,
+      "branch": "close2/toit:fix-ble-bonded-peers",
+      "summary": "Fix the list of bonded BLE peers when nothing uses bonding",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-ble-close-while-starting",
+      "repo": "toitlang/toit",
+      "pr": 3758,
+      "branch": "close2/toit:fix-ble-close-while-starting",
+      "summary": "Wait for the start of NimBLE before stopping it",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-image-writer-bounds",
+      "repo": "toitlang/toit",
+      "pr": 3759,
+      "branch": "close2/toit:fix-image-writer-bounds",
+      "summary": "Keep container image writes within their reservation",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-profiler-uninstall",
+      "repo": "toitlang/toit",
+      "pr": 3760,
+      "branch": "close2/toit:fix-profiler-uninstall",
+      "summary": "Stop the profiler when it is uninstalled",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-make-dns-fallback-test-robust",
+      "repo": "toitlang/toit",
+      "pr": 3761,
+      "branch": "close2/toit:make-dns-fallback-test-robust",
+      "summary": "Use local servers in the DNS fallback test",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-release-peripherals-after-failed-allocation",
+      "repo": "toitlang/toit",
+      "pr": 3762,
+      "branch": "close2/toit:release-peripherals-after-failed-allocation",
+      "summary": "Release peripherals after a failed allocation",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-wake-tasks-after-failed-tls-handshake",
+      "repo": "toitlang/toit",
+      "pr": 3763,
+      "branch": "close2/toit:wake-tasks-after-failed-tls-handshake",
+      "summary": "Clean up after a TLS handshake that runs out of memory",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
