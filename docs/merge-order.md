@@ -120,7 +120,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3477, toitlang/toit#3738 | conflict in `firmware_unmap`: #3477 for the ESP32, #3738 for the EC618 (#3738 isn't ours) |
 | toitlang/jaguar#723, toitlang/jaguar#729 | conflict in `chanReader`: keep both fields; in `Read`, first return `rest` as in #723, then wait with the deadline as in #729 |
 | toitlang/pkg-cli#124, toitlang/pkg-cli#125 | conflict in `cache_test.toit`: keep the tests of both |
-| toitlang/toit#3628, toitlang/toit#3743 (and the PRs on top of it, to #3754) | conflict in `lsp/rename.cc` and `compiler.cc`: use the search of #3628; keep the mode for all references of #3743 (`only_editable`), its use of the targets of the type checker for virtual calls, and the flag for declarations in the output |
+| toitlang/toit#3628, toitlang/toit#3743 (and the PRs on top of it, to #3754) | conflict in `lsp/rename.cc`, `lsp/rename.h`, `compiler.cc` and `resolver_method.cc`: use the search of #3628; keep the mode for all references of #3743 (`only_editable`), its use of the targets of the type checker for virtual calls, the flag for declarations in the output, the check of each range against the source text, and the references of a class in `Class.member` (which the resolver now records) |
 | toitlang/toit#3601, toitlang/toit#3744 (and the PRs on top of it, to #3754) | conflict in `server.toit` and `summary.toit`: keep both changes |
 | toitlang/toit#3696, toitlang/toit#3743 and #3746 (and the PRs on top of them) | conflict in `lsp/rename.cc` and `lsp/semantic.cc`: keep both changes |
 | toitlang/pkg-fs#20, toitlang/pkg-fs#21 | conflict in `to-relative-test.toit`: keep the tests of both |
