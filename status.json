@@ -7554,7 +7554,7 @@
       "repo": "toitlang/toit",
       "pr": 3789,
       "branch": "close2/toit:replace-expired-tls-test-site",
-      "summary": "Replace a site with an expired certificate in the TLS test",
+      "summary": "Replace sites that don't work anymore in the TLS tests",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
@@ -7675,6 +7675,30 @@
       "pr": 3799,
       "branch": "close2/toit:fix-weak-map-cleanup",
       "summary": "Fix the cleanup of weak maps that were emptied or get new keys",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-faster-full-page-test",
+      "repo": "toitlang/toit",
+      "pr": 3800,
+      "branch": "close2/toit:faster-full-page-test",
+      "summary": "Compile the image tool only once in the full-page test",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-precise-windows-waits",
+      "repo": "toitlang/toit",
+      "pr": 3801,
+      "branch": "close2/toit:precise-windows-waits",
+      "summary": "Make timed waits precise on Windows",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."

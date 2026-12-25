@@ -333,7 +333,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3786](https://github.com/toitlang/toit/pull/3786) `toit-ble-host-identifier-order` | OPEN | - | Use the identifiers of the `ble` library that NimBLE uses |
 | [toitlang/toit#3787](https://github.com/toitlang/toit/pull/3787) `toit-fix-openocd-port-race` | OPEN | - | Let OpenOCD choose the port of its Tcl server |
 | [toitlang/toit#3788](https://github.com/toitlang/toit/pull/3788) `toit-install-ccache-binary-on-macos` | OPEN | - | Install the released ccache binary on the macOS runners |
-| [toitlang/toit#3789](https://github.com/toitlang/toit/pull/3789) `toit-replace-expired-tls-test-site` | OPEN | - | Replace a site with an expired certificate in the TLS test |
+| [toitlang/toit#3789](https://github.com/toitlang/toit/pull/3789) `toit-replace-expired-tls-test-site` | OPEN | - | Replace sites that don't work anymore in the TLS tests |
 | [toitlang/toit#3790](https://github.com/toitlang/toit/pull/3790) `toit-retry-git-requests` | OPEN | - | Try requests to git servers again if the connection fails |
 | [toitlang/toit#3791](https://github.com/toitlang/toit/pull/3791) `toit-fix-empty-run-length-stream` | OPEN | - | Write a valid stream when run-length encoding no data |
 | [toitlang/toit#3792](https://github.com/toitlang/toit/pull/3792) `toit-fix-fixed-point-rounding` | OPEN | - | Compare and parse FixedPoint numbers without rounding errors |
@@ -344,6 +344,8 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3797](https://github.com/toitlang/toit/pull/3797) `toit-close-descriptors-immediately` | OPEN | - | Close sockets and pipes before `close` returns |
 | [toitlang/toit#3798](https://github.com/toitlang/toit/pull/3798) `toit-fix-super-access-to-mixin-fields` | OPEN | - | Fix accesses to mixin fields through 'super' and in constructors |
 | [toitlang/toit#3799](https://github.com/toitlang/toit/pull/3799) `toit-fix-weak-map-cleanup` | OPEN | - | Fix the cleanup of weak maps that were emptied or get new keys |
+| [toitlang/toit#3800](https://github.com/toitlang/toit/pull/3800) `toit-faster-full-page-test` | OPEN | - | Compile the image tool only once in the full-page test |
+| [toitlang/toit#3801](https://github.com/toitlang/toit/pull/3801) `toit-precise-windows-waits` | OPEN | - | Make timed waits precise on Windows |
 
 ### Merged upstream, not released yet
 
