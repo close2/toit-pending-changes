@@ -72,13 +72,20 @@ We rewrote the client, which has 7 states: [`dhcp4.toit`](../benchmarks/statemac
 | Heap while looking for a server, 64-bit host | 225 bytes | 265 bytes |
 | Heap while looking for a server, ESP32 | 124 bytes | 144 bytes |
 | Heap with a lease, 64-bit host | 553 bytes | 625 bytes |
-| Time for a retransmission, 64-bit host | 39.3 µs | 40.5 µs |
-| Time for a retransmission, ESP32 | 2.22 ms | 2.22 ms |
-| Program, as an image for 32-bit devices | 103.2 KB | 107.0 KB |
+| Time for a retransmission, 64-bit host | 35.8 µs | 36.3 µs |
+| Time for a retransmission, ESP32 | 1.85 ms | 1.96 ms |
+| Program, as an image for 32-bit devices | 101.7 KB | 105.7 KB |
 
 Lines and characters are without comments, blank lines and the parsing of leases.
 
-**The size of the code is the main cost.** This program is 3.8 KB larger. Roughly 1.5 KB of that is the runtime, which is only there once, and only in programs that use a `statemachine`. The rest is for this machine: the states become classes, and events need a method that calls the one of the current state. The same client with a class for each state, written by hand, needs 1 KB more than the original. (Earlier versions of this page said 8.4 KB. That was wrong, because the sizes were rounded to pages of 4 KB. The first version needed 4.7 KB.)
+**The size of the code is the main cost.** This program is 4.0 KB larger. Part of that is the runtime, which is only there once, and only in programs that use a `statemachine`. The rest is for this machine: the states become classes, and events need a method that calls the one of the current state. The same client with a class for each state, written by hand, needs 1 KB more than the original.
+
+The time is nearly the same: the state machine is only a few percent of the work of a retransmission.
+
+The numbers changed over time:
+
+- **Size:** the first version needed 4.7 KB, and the next one 3.8 KB. Making [changes of the state cheaper](#what-a-change-of-the-state-costs) added 0.2 KB, because the code of every `enter` and `leave` is now wrapped. (The very first number, 8.4 KB, was wrong: the sizes were rounded to pages of 4 KB.)
+- **Time on the ESP32:** earlier versions of this page said 2.22 ms for both. The VM of the measurements doesn't have the checksum primitive of the TCP/IP stack, and the code in Toit that replaces it is faster now. With the runtime before the last change, the client needed 1.94 ms. The difference to 1.96 ms is smaller than what a different layout of the program in the flash can cause.
 
 ### Small machines on an ESP32
 
@@ -87,11 +94,41 @@ Measured on one board (revision 1.0) with an object that has a single value or s
 | | Class | `monitor` | `statemachine` |
 |---|---|---|---|
 | Memory for each object | 12 bytes | 32 bytes | 32 bytes |
-| ... with a `run` that is active | - | - | 1,080 bytes |
-| A call that sets a value | 1.8 µs | 19.6 µs | 15.9 µs |
-| A call that changes the value or the state | 1.7 µs | 19.3 µs | 63.5 µs |
+| ... with a `run` that is active | - | - | 1,064 bytes |
+| A call that sets a value | 1.5 µs | 19.0 µs | 10.6 µs |
+| A call that changes the value or the state | 1.8 µs | 19.0 µs | 36.2 µs |
 
-The programs for the measurements are in [`benchmarks/statemachine`](../benchmarks/statemachine): `cost.toit` and `diff.toit` for the host, `esp32-dhcp.toit` and `esp32-small.toit` for the ESP32. `dhcp4.toit` replaces `lib/net/tcpip/dhcp4.toit` in the branch `tcpip-rebased`.
+### What a change of the state costs
+
+The first version needed 63.5 µs for a change of the state on the ESP32, four times as much as for another event. We measured where the time goes, with variants of the runtime that switch off one part each ([`change-cost-variants.py`](../benchmarks/statemachine/change-cost-variants.py)). The machine has two states, and neither `enter`, `leave`, `run` nor inner states:
+
+| Variant | Time for each call | Saved |
+|---|---|---|
+| Event that doesn't change the state | 14.7 µs | |
+| Event that changes the state | 59.3 µs | |
+| The objects of the states are reused | 55.6 µs | 3.7 µs |
+| The object for the change is reused | 59.1 µs | 0.2 µs |
+| No `try` around `enter`, `leave` and the start of `run` | 52.0 µs | 7.3 µs |
+| No search for `run` code to start | 50.5 µs | 8.8 µs |
+| Only "set the new state" instead of the code for the change | 27.9 µs | 31.4 µs |
+| Flattened by hand: a number for the state, fields in the machine | 14.5 µs | 44.8 µs |
+
+So the allocations weren't the problem. Most of the time went to code that every change ran, also for states that didn't need it. Now a state only costs time for what it has:
+
+- The code of `enter` and `leave` catches its exception itself. A state without them costs a call of an empty method.
+- Only machines with a `run` look for tasks to start.
+- An event that doesn't change the state releases the machine with fewer calls.
+
+| | Before | Now | Flattened by hand |
+|---|---|---|---|
+| Event that doesn't change the state | 14.7 µs | 10.4 µs | 10.3 µs |
+| Event that changes the state | 59.3 µs | 36.0 µs | 10.3 µs |
+
+The last column shows what is left. The compiler could translate a machine to a number for the state and fields in the machine, instead of a class for each state. A change of the state would then cost as much as any other event, and the program would be smaller. We didn't do this: it is a second way to translate machines, and users wouldn't see a difference except in the numbers. The 10 µs for every event are the synchronization, which this wouldn't change.
+
+On the 64-bit host, a change of the state went from 1.9 µs to about 0.9 µs, and other events from 0.26 µs to about 0.18 µs. The host was busy, so these numbers vary by 20%. One number on the ESP32 was off, too: the call of the monitor took 42.5 µs in two of seven programs, and 18.8 µs in the others, with the same code. We don't know why.
+
+The programs for the measurements are in [`benchmarks/statemachine`](../benchmarks/statemachine): `cost.toit` and `diff.toit` for the host, `esp32-dhcp.toit` and `esp32-small.toit` for the ESP32, and `change-cost.toit` for both. `dhcp4.toit` replaces `lib/net/tcpip/dhcp4.toit` in the branch `tcpip-rebased`.
 
 ## Rules
 
@@ -139,7 +176,7 @@ The compiler also refuses these:
 - **Translation** (about 1,200 lines): the states become classes. This happens before names are resolved.
 - **Resolver** (about 700 lines): in a state, names are looked up in the state, in its outer states, and then in the machine. `become` creates the object of the new state.
 - **Synchronization** (about 300 lines): wraps events as `monitor` does with its methods, but calls inside of an event go directly to the implementation.
-- **Core library** (about 390 lines): a machine has four fields. The queues for waiting tasks are only allocated if a task has to wait.
+- **Core library** (about 430 lines): a machine has four fields. The queues for waiting tasks are only allocated if a task has to wait. A change of the state only runs code for what the states have, see [above](#what-a-change-of-the-state-costs).
 - **Language server:** completion, definition, hover, rename, selection, outline and toitdoc.
 
 This is a large change for a language feature, clearly more than `deferred`.
@@ -148,7 +185,8 @@ This is a large change for a language feature, clearly more than `deferred`.
 
 - **New tests** for the language, for tasks and races, for a connection that retries, for exceptions, for compile errors, and for the language server. They pass with a debug build. The tests of the language and of tasks also passed on an ESP32, but before the corrections from the review below.
 - **The whole test suite**, including the slow tests. Six or seven of about 1,470 tests fail: they need the network, or programs that weren't installed (`socat`, `valgrind`, the tests of libyaml).
-- **The DHCP client:** its 5 tests, and the 160 random runs above.
+- **The DHCP client:** its 5 tests, and the 160 random runs above. The random runs were repeated after changes of the state were made cheaper; the 5 tests weren't.
+- **Cheaper changes of the state:** new tests for states that only have some of `enter`, `leave` and `run`. They also pass with the runtime before the change, so the behavior is the same. All tests for state machines pass, also with a debug build. Not run again: the whole test suite, and the tests on the ESP32.
 - **Races:** a connection that is closed at 150 different points in time, also while it is connecting. Nothing leaked.
 - **Busy machines:** 1,500 runs of the tests with tasks at a high load. The tests don't depend on time anymore.
 - **A review** of our own code, after the first version was published. It found 11 mistakes in the compiler, among them crashes, and one race in the core library: an event that `run` called too late could still change the new state. All are fixed, and the ones in the compiler and the core library have tests, except for renaming at the keyword `constructor`.

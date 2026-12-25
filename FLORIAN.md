@@ -159,12 +159,12 @@ We rewrote the DHCP client of `tcpip-rebased` with it. In 160 random runs, it be
 |---|---|---|
 | Lines / characters | 181 / 6,446 | 184 / 5,382 |
 | Heap while looking for a server, ESP32 | 124 bytes | 144 bytes |
-| Time for a retransmission, ESP32 | 2.22 ms | 2.22 ms |
-| Program for 32-bit devices | 103.2 KB | 107.0 KB |
+| Time for a retransmission, ESP32 | 1.85 ms | 1.96 ms |
+| Program for 32-bit devices | 101.7 KB | 105.7 KB |
 
-- **The size of the code is the main cost:** 3.8 KB for this program, of which roughly 1.5 KB are only needed once. (We said 8.4 KB before, which was measured wrongly.)
+- **The size of the code is the main cost:** 4.0 KB for this program, of which a part is only needed once. (We said 8.4 KB before, which was measured wrongly.)
 - **It is a large change:** about 3,300 lines in the compiler and the core library. The VM doesn't change.
-- **On an ESP32:** the tests pass. A small machine needs 32 bytes, as a monitor does. A call takes about as long as with a monitor (16 µs), and one that changes the state 64 µs.
+- **On an ESP32:** the tests pass. A small machine needs 32 bytes, as a monitor does. A call takes 11 µs (monitor: 19 µs), and one that changes the state 36 µs. That was 64 µs: you said that a change of the state shouldn't be wasteful, so we [measured where the time goes](docs/statemachine.md#what-a-change-of-the-state-costs). A state now only costs time for the `enter`, `leave` and `run` it has. Translating a machine to a number for the state would bring a change down to 10 µs, but is a second way to translate machines. We didn't do it.
 - **Prepared, in case you want it:** the page for the website, the formatter, highlighting in the editors, and a version on top of your refactoring of the frontend. See [the list](docs/statemachine.md#what-is-prepared).
 - **MQTT** wouldn't become much simpler. Most of its complexity isn't in the states.
 
