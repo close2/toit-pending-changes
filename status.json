@@ -7572,6 +7572,42 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-empty-run-length-stream",
+      "repo": "toitlang/toit",
+      "pr": 3791,
+      "branch": "close2/toit:fix-empty-run-length-stream",
+      "summary": "Write a valid stream when run-length encoding no data",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-fixed-point-rounding",
+      "repo": "toitlang/toit",
+      "pr": 3792,
+      "branch": "close2/toit:fix-fixed-point-rounding",
+      "summary": "Compare and parse FixedPoint numbers without rounding errors",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-shared-register-buffers",
+      "repo": "toitlang/toit",
+      "pr": 3793,
+      "branch": "close2/toit:fix-shared-register-buffers",
+      "summary": "Don't overwrite register writes that wait for the bus",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
