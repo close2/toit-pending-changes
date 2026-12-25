@@ -7308,6 +7308,30 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "toit-tcpip-memory-guard",
+      "repo": "toitlang/toit",
+      "pr": 3770,
+      "branch": "close2/toit:tcpip-memory-guard",
+      "summary": "Limit the connections of the TCP/IP stack when memory is short",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-tcpip-small-windows",
+      "repo": "toitlang/toit",
+      "pr": 3771,
+      "branch": "close2/toit:tcpip-small-windows",
+      "summary": "Match the TCP buffer chunks to small windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [

@@ -74,6 +74,7 @@ independent of the ones for master.
 | close2/toit-tls13#1 | close2/toit-tls13#2 | targets its branch |
 | toitlang/toit#3473 | toitlang/toit#3280 | otherwise a program that ends while it starts a scan can block BLE until the restart |
 | erikcorry/toit-dartino-regexp#13 | erikcorry/toit-dartino-regexp#14 | contains its commit |
+| toitlang/toit#3629, toitlang/toit#3630, toitlang/toit#3688 to #3691 | toitlang/toit#3771, then toitlang/toit#3770 | contain their commits; for the branch `tcpip-rebased` |
 
 ## Conflicts
 
