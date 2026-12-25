@@ -91,7 +91,7 @@ Measured on one board (revision 1.0) with an object that has a single value or s
 | A call that sets a value | 1.8 µs | 19.6 µs | 15.9 µs |
 | A call that changes the value or the state | 1.7 µs | 19.3 µs | 63.5 µs |
 
-The programs `cost.toit` and `diff.toit` for the measurements are in [`benchmarks/statemachine`](../benchmarks/statemachine). `dhcp4.toit` replaces `lib/net/tcpip/dhcp4.toit` in the branch `tcpip-rebased`.
+The programs for the measurements are in [`benchmarks/statemachine`](../benchmarks/statemachine): `cost.toit` and `diff.toit` for the host, `esp32-dhcp.toit` and `esp32-small.toit` for the ESP32. `dhcp4.toit` replaces `lib/net/tcpip/dhcp4.toit` in the branch `tcpip-rebased`.
 
 ## Rules
 
