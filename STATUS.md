@@ -461,6 +461,7 @@ Keep the workaround (if any) until a release contains the change; then do the st
   - Open a PR for the formatter (`close2/toit:statemachine-formatter`) when the formatter PRs (toitlang/toit#3188 to #3195) are merged.
   - Open PRs for the highlighting: the branches `statemachine` of `close2/ide-tools`, `close2/npm-packages` and `close2/web-toitdocs`. Then generate the mode of the editor on `toitlang.org` again.
   - When there is a release with the syntax: open a PR for the website (`close2/web-docs:statemachine`), and apply `docs/statemachine-ai-instructions.patch` to `toitlang/ai-instructions`.
+  - `after` (timeouts without a task) is an extension in the branches `statemachine-after` of all these repositories, see `docs/statemachine.md#timeouts-with-after`. Add its commit to toitlang/toit#3696, or open a PR on top of it, and use these branches instead of `statemachine` for the other steps.
 
 ## ESP32 camera stack (esp32-cam package, esp32.dvp, demos)
 

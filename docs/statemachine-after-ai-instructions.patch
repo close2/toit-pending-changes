@@ -1,0 +1,27 @@
+From 7424ee435281517e1c47af62e5c10560930286df Mon Sep 17 00:00:00 2001
+From: Christian Loitsch <git@3.141.email>
+Date: Sat, 26 Dec 2026 00:58:05 +0100
+Subject: [PATCH] Explain `after` in state machines
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+---
+ skills/toit-conventions/SKILL.md | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/skills/toit-conventions/SKILL.md b/skills/toit-conventions/SKILL.md
+index 9c7f295..d45edd2 100644
+--- a/skills/toit-conventions/SKILL.md
++++ b/skills/toit-conventions/SKILL.md
+@@ -311,6 +311,9 @@ statemachine Door:
+ - States don't repeat the types of the events' parameters.
+ - Put code that waits into `run`. It has its own task, which is canceled when the
+   state is left. Events must be fast, because the machine handles one at a time.
++- For a timeout, use `after --ms=500: become other` in the state. The time starts
++  when the state is entered. It needs no task, in contrast to `run` with `sleep`.
++  An expression as time needs parentheses: `after --ms=(100 * attempt):`.
+ - Close and turn off things in `leave`. It always runs when the state is left.
+ - States can contain states. Events that they don't implement go to the outer state.
+ - `become` isn't allowed in lambdas, in `leave`, and in methods that return a value.
+-- 
+2.47.3
+

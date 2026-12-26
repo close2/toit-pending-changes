@@ -1,6 +1,6 @@
 # The `statemachine` syntax
 
-Everything we know about our proposal for state machines, as of 2026-12-25. It is implemented in the compiler and the core library. The draft PR [#3696](https://github.com/toitlang/toit/pull/3696) asks for feedback: first we would like to know whether Toit should have this at all (Q15 in [`FLORIAN.md`](../FLORIAN.md)). The documentation, the formatter and the support in the editors are prepared, see [below](#what-is-prepared).
+Everything we know about our proposal for state machines, as of 2026-12-26. It is implemented in the compiler and the core library. The draft PR [#3696](https://github.com/toitlang/toit/pull/3696) asks for feedback: first we would like to know whether Toit should have this at all (Q15 in [`FLORIAN.md`](../FLORIAN.md)). The documentation, the formatter and the support in the editors are prepared, see [below](#what-is-prepared).
 
 ```toit
 statemachine Door:
@@ -29,7 +29,7 @@ A `statemachine` is a class, and an event is a normal method call. Code that use
 | `initial state name:` | The state in which the machine, or a state with inner states, starts. |
 | `become name arguments` | Changes the state, and leaves the method. |
 
-`enter`, `leave` and `run` in a state are methods with a special meaning, as `constructor` is in a class. None of the words is reserved: they can still be names of variables, methods and classes. The only exception, as with `monitor`: a top-level function called `statemachine` can't start with a positional parameter, because `statemachine x:` declares a state machine.
+`enter`, `leave` and `run` in a state are methods with a special meaning, as `constructor` is in a class. A fourth one, `after`, is an extension in its own branches: see [Timeouts with `after`](#timeouts-with-after). None of the words is reserved: they can still be names of variables, methods and classes. The only exception, as with `monitor`: a top-level function called `statemachine` can't start with a positional parameter, because `statemachine x:` declares a state machine.
 
 ## Why
 
@@ -168,6 +168,70 @@ The compiler also refuses these:
 - Events that depend on the state, if they are called before the machine is in its initial state: in the constructor, or in the initializers of the fields of the initial state. If the call is hidden in a different method, it fails when the program runs.
 - `stringify` in a state, if the machine doesn't declare it.
 
+## Timeouts with `after`
+
+An extension on top of #3696, in the branch [`close2/toit:statemachine-after`](https://github.com/close2/toit/tree/statemachine-after). It isn't part of the PR.
+
+```toit
+statemachine Light:
+  press -> none:
+
+  initial state off:
+    press: become on
+
+  state on:
+    press: become on                 // Starts the time again.
+    after --s=30: become off
+```
+
+Without it, a timeout is `run: sleep --s=30; become off`, which needs a task for every state that waits. With `after`, all timers of a program share one task.
+
+**Rules**
+
+1. The time is written as for `sleep`: `--h`, `--m`, `--s`, `--ms` and `--us`, which can be combined. The values are integers.
+2. The time can be an expression in parentheses, as a default value of a parameter: `after --ms=(100 * attempt):`. It is evaluated when the state is entered, after `enter`, and can use the fields of the state and of the machine.
+3. The timer starts when the state is entered, and stops when it is left. A state that is entered again is a new state with a new timer. If `enter` changes the state with `become`, the timer doesn't start.
+4. The code runs as an event, if the machine is still in the state. Without a `become` it runs once.
+5. A state has at most one `after`. The timer of an outer state keeps running while the inner states change, so a second time belongs in an outer state.
+6. If the code waits with `await`, and another event leaves the state, the code ends there. This isn't an error.
+7. As with `run`: an exception that the code doesn't catch ends the program, and an active timer keeps the program and the machine alive.
+8. If the time can't be computed, the machine is in the new state without a timer, and the caller gets the exception, as for `enter`.
+
+**How it works**
+
+- For the parser, `after --ms=500:` is a method with a named parameter that has a default value. It needs no change, and the formatter handles it already.
+- The compiler turns it into two methods of the state, one for the code and one for the time in microseconds, and adds two fields for the timer. `__enter_` starts the timer, and `__leave_` stops it.
+- The runtime has one binary heap for all timers of the program. The states are its entries, so a timer needs no object of its own. One task waits for the earliest timer. It only exists while there are timers.
+- When a timer ends, its code runs in a new task. Slow code thus doesn't delay the timers of other machines. The task only exists while the code runs.
+- Programs that don't use `after` don't change: their images have the same size, and the same methods.
+
+**Cost**, with [`after-cost.toit`](../benchmarks/statemachine/after-cost.toit) and [`after-cost-run.toit`](../benchmarks/statemachine/after-cost-run.toit). A machine waits in a state for an hour, and is kicked into the same state again:
+
+| 64-bit host | `after` | `run` with `sleep` |
+|---|---|---|
+| Memory for each machine that waits | 121 bytes | 2,155 bytes |
+| Leaving the state and entering it again | 2.7 µs | 64 µs |
+
+Not measured on an ESP32 yet: both boards were in use. There, a task that waits needs about 1 KB (see [above](#small-machines-on-an-esp32)), which `after` saves for every state that waits.
+
+A small program with two `after` is 1.6 KB larger than without them, as an image for 32-bit devices. Most of that is the runtime, which is only there once. The benchmark with `run` and `sleep` is 0.5 KB larger than the one with `after`.
+
+**What was tested**
+
+- **New tests:** 20 for the behavior, among them 200 machines with timers in random order of which 80 are canceled, a state that is left while the timer's code waits for the machine, and code that is slower than the next timer. 18 compile errors. `after` in the tests of the language server.
+- **Busy machine:** 300 runs of the test, 12 at a time, at a load of 65 to 78. The first version of two tests depended on time and failed there. The runtime didn't.
+- **Debug build:** all tests for state machines.
+- **By hand:** a program whose main task ends keeps running until its timer is done.
+- **The two other branches:** the tests for state machines, and those of the formatter.
+- **Highlighting:** the three CodeMirror modes and the Vim syntax with a test program. The grammar for VS Code only got its pattern checked.
+- **Not tested:** an ESP32 (both boards were in use), the whole test suite, macOS, and Windows.
+
+**Not done**
+
+- A state can't have two `after`. An outer state is the way to get a second one.
+- There is no timer that repeats. `become` to the same state does that.
+- The values can't be floats or a `Duration`.
+
 ## Implementation
 
 `monitor` was the model. The VM and the bytecodes don't change.
@@ -207,6 +271,10 @@ This is a large change for a language feature, clearly more than `deferred`.
 | Library documentation (toitdoc viewer) | [`close2/web-toitdocs:statemachine`](https://github.com/close2/web-toitdocs/tree/statemachine) | on top of its PR #346 |
 | Instructions for AI agents | [`statemachine-ai-instructions.patch`](statemachine-ai-instructions.patch) | a patch for `toitlang/ai-instructions` |
 | Release note | below | |
+| `after`: compiler, core library, tests | [`close2/toit:statemachine-after`](https://github.com/close2/toit/tree/statemachine-after) | one commit on top of #3696, see [above](#timeouts-with-after) |
+| `after` on top of the refactoring of the frontend | [`close2/toit:statemachine-after-ast-resolution`](https://github.com/close2/toit/tree/statemachine-after-ast-resolution) | one commit on top of `statemachine-ast-resolution` |
+| `after` with the formatter | [`close2/toit:statemachine-after-formatter`](https://github.com/close2/toit/tree/statemachine-after-formatter) | on top of `statemachine-formatter`; the formatter needed no change, only a test |
+| `after` in the documentation, the highlighting and the instructions | branches `statemachine-after` of `close2/web-docs`, `close2/ide-tools`, `close2/npm-packages` and `close2/web-toitdocs`; [`statemachine-after-ai-instructions.patch`](statemachine-after-ai-instructions.patch) | each one commit on top of the branch `statemachine` |
 
 There are no PRs for the other branches yet. They only make sense if the syntax is accepted.
 
@@ -226,7 +294,6 @@ There are no PRs for the other branches yet. They only make sense if the syntax 
 - **Protocols that go straight on**, such as requests with Modbus or 1-wire, aren't state machines.
 - **Many small objects**, for example TCP connections: each machine needs more memory than a field with a number: 20 bytes on an ESP32 for the smallest one.
 - **MQTT:** most of its complexity isn't in the states.
-- **Timeouts without a task.** `run: sleep ...` works, but needs a task. Something like `after --ms=500: become x` would be nice.
 
 ## Alternatives we looked at
 

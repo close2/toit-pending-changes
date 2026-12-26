@@ -166,6 +166,7 @@ We rewrote the DHCP client of `tcpip-rebased` with it. In 160 random runs, it be
 - **It is a large change:** about 3,300 lines in the compiler and the core library. The VM doesn't change.
 - **On an ESP32:** the tests pass. A small machine needs 32 bytes, as a monitor does. A call takes 11 µs (monitor: 19 µs), and one that changes the state 36 µs. That was 64 µs: you said that a change of the state shouldn't be wasteful, so we [measured where the time goes](docs/statemachine.md#what-a-change-of-the-state-costs). A state now only costs time for the `enter`, `leave` and `run` it has. Translating a machine to a number for the state would bring a change down to 10 µs, but is a second way to translate machines. We didn't do it.
 - **Prepared, in case you want it:** the page for the website, the formatter, highlighting in the editors, and a version on top of your refactoring of the frontend. See [the list](docs/statemachine.md#what-is-prepared).
+- **New on 2026-12-26, timeouts:** `after --ms=500: become off` in a state changes it after some time, without a task for the state. It is an extension in [its own branch](docs/statemachine.md#timeouts-with-after), not in the PR. A machine that waits needs 121 bytes on a 64-bit host, instead of 2,155 with `run` and `sleep`.
 - **MQTT** wouldn't become much simpler. Most of its complexity isn't in the states.
 
 All rules, numbers, tests and open questions: [`docs/statemachine.md`](docs/statemachine.md).
