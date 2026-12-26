@@ -38,6 +38,8 @@ independent of the ones for master.
 | toitlang/toit#3629, toitlang/toit#3630 | toitlang/toit#3688 to #3691 | contain their commits; all are for the branch `tcpip-rebased` |
 | toitlang/toit#3689 | toitlang/toit#3690, toitlang/toit#3691 | contain its commit |
 | toitlang/toit#3687 | toitlang/toit#3692 | contains its commit |
+| toitlang/toit#3741 | toitlang/toit#3817, toitlang/toit#3819 | contain its commits |
+| toitlang/toit#3817 | toitlang/toit#3818 | contains its commits, and the ones of #3741 |
 | toitlang/toit#3590 | toitlang/toit#3695 | contains its commit |
 | toitlang/toit#3530 | toitlang/toit#3699 | contains its commits |
 | toitlang/toit#3537 | toitlang/toit#3702 | contains its commits |

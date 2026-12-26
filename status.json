@@ -6807,15 +6807,63 @@
       "repo": "toitlang/toit",
       "pr": 3741,
       "branch": "close2/toit:tensor-conv2d",
-      "summary": "Optional primitive `tensor.conv2d` (Kconfig `TOIT_TENSOR`, off by default): rows of a quantized 2D convolution, with ring buffers so that the tensors of a small neural network fit in internal memory. Details and numbers: `docs/tensor.md`.",
-      "required_for": "the hand signs of close2/entrance-sensors (library `packages/gestures`)",
-      "workaround_until_merged": "Build the firmware with `firmware/build.sh` of close2/entrance-sensors: `pending/all` at 76b651539 plus the patch in that directory.",
+      "summary": "Optional primitive `tensor.conv2d` (Kconfig `TOIT_TENSOR`, off by default): rows of a quantized 2D convolution, with ring buffers so that the tensors of a small neural network fit in internal memory. Since 2026-12-26 compatible with TensorFlow Lite (other arguments than before). Details and numbers: `docs/tensor.md`.",
+      "required_for": "the hand signs of close2/entrance-sensors (library `packages/gestures`), and the wake word of close2/home-mic",
+      "workaround_until_merged": "close2/entrance-sensors: build the firmware with its `firmware/build.sh`, which has the first version of the primitive. close2/home-mic: build the firmware from the branch `home-mic/firmware` of close2/toit.",
       "on_merged": [
-        "In close2/entrance-sensors: remove the tensor part of `firmware/toit-tensor-esp32-cam.patch`, keep the toolchain `esp32-cam` with `CONFIG_TOIT_TENSOR=y`, and raise the commit in `firmware/build.sh`.",
-        "If the arguments of the primitive changed in review: adapt `conv2d` in `packages/gestures/src/tensor.toit`, and run `tests/tensor-test.toit` on the host and on the ESP32.",
+        "In close2/entrance-sensors: change `conv2d` in `packages/gestures/src/tensor.toit` to the new arguments (signed values, zero points, a layout of 17 numbers), export the model of the hand signs again, and run `tests/tensor-test.toit` on the host and on the ESP32. Then remove the tensor part of `firmware/toit-tensor-esp32-cam.patch`, keep the toolchain `esp32-cam` with `CONFIG_TOIT_TENSOR=y`, and raise the commit in `firmware/build.sh`.",
+        "If the arguments changed in review: also adapt `node/src/model.toit` in close2/home-mic, and run its `tools/check_model.py`.",
         "Move `packages/gestures` to a repository of its own and publish it, when a release has the primitive and `esp32.dvp`."
       ],
       "group": "gestures"
+    },
+    {
+      "id": "tensor-esp-nn",
+      "repo": "toitlang/toit",
+      "pr": 3817,
+      "branch": "close2/toit:tensor-esp-nn",
+      "summary": "Kconfig `TOIT_TENSOR_ESP_NN` (off by default): `tensor.conv2d` uses Espressif's library ESP-NN, with the vector instructions of the ESP32-S3. 2 to 4 times as fast on the original ESP32. Not tested on a real ESP32-S3.",
+      "required_for": "speed of the wake word in close2/home-mic (it also works without)",
+      "on_merged": [
+        "Nothing. close2/home-mic already sets the option in `firmware/common.add`."
+      ],
+      "group": "home-mic"
+    },
+    {
+      "id": "tensor-two-cores",
+      "repo": "toitlang/toit",
+      "pr": 3818,
+      "branch": "close2/toit:tensor-two-cores",
+      "summary": "Kconfig `TOIT_TENSOR_TWO_CORES` (off by default): the second core computes half of a large convolution. 1.7 to 1.9 times as fast for networks that work on pictures.",
+      "required_for": "nothing; useful for close2/entrance-sensors",
+      "on_merged": [
+        "In close2/entrance-sensors: compare this option with `TOIT_TENSOR_ESP_NN` (on the original ESP32 only one of them is possible; ESP-NN was faster in the benchmark)."
+      ],
+      "group": "home-mic"
+    },
+    {
+      "id": "tensor-benchmark",
+      "repo": "toitlang/toit",
+      "pr": 3819,
+      "branch": "close2/toit:tensor-benchmark",
+      "summary": "Benchmark for `tensor.conv2d` with the layers of two real networks",
+      "required_for": "nothing",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "home-mic"
+    },
+    {
+      "id": "external-memory-placement",
+      "repo": "toitlang/toit",
+      "pr": 3820,
+      "branch": "close2/toit:external-memory-placement",
+      "summary": "`ByteArray.external` with `--alignment` and `--internal`",
+      "required_for": "speed of close2/home-mic and close2/entrance-sensors on boards with PSRAM",
+      "on_merged": [
+        "In close2/entrance-sensors: allocate tensors and scratch memory with `--internal --alignment=16`. close2/home-mic already does."
+      ],
+      "group": "home-mic"
     },
     {
       "id": "lsp-hover-signature",
@@ -7943,7 +7991,8 @@
     "packages": "Open changes to Toit packages",
     "nebenuhr": "nebenuhr (gitlab.com/close2/nebenuhr-toit)",
     "gestures": "Hand gestures with an ESP32-CAM (close2/entrance-sensors, private)",
-    "lsp": "Language server features (stack of 13 PRs to toitlang/toit; not in pending/all)"
+    "lsp": "Language server features (stack of 13 PRs to toitlang/toit; not in pending/all)",
+    "home-mic": "Microphones of a room with wake word detection on the ESP32 (close2/home-mic, private)"
   },
   "pins": [
     {
@@ -8204,7 +8253,11 @@
         "close2:fix-espnow-blocked-tasks",
         "close2:fix-esp32-pm-frequencies",
         "close2:register-underscore-tests",
-        "close2:tensor-conv2d"
+        "close2:tensor-conv2d",
+        "close2:tensor-esp-nn",
+        "close2:tensor-two-cores",
+        "close2:tensor-benchmark",
+        "close2:external-memory-placement"
       ],
       "description": "Every open close2 PR to toitlang/toit that is based on master, on top of current master (ESP-IDF 6.1.1), and close2/toit#1. The local branches pending/all and fixes/all have all of them (2026-12-23); the pushed pending/all only has #3436-#3438 and #3451. Uses the ESP-IDF commit of the local branch fixes-6.1.1, which has to be pushed to close2/esp-idf first. Conflicts: see docs/assembling.md."
     },

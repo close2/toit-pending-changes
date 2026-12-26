@@ -25,6 +25,7 @@ Tracks changes to Toit (and Toit packages) that are written but not yet merged o
 | `ble-host` | the Toit BLE host (toitlang/toit#3280, not ours) on top of everything else |
 | `packages` | pkg-http TLS wrapper, mqtt TLS wrapper and close fix, toit-tls13 TLS 1.2 / client certificates, toit-zygote |
 | `gestures` | the `tensor.conv2d` primitive (toitlang/toit#3741) for the hand signs of the entrance sensor |
+| `home-mic` | faster convolutions (#3817, #3818), aligned and internal byte arrays (#3820), for a wake word on the ESP32 |
 | `nebenuhr` | what the nebenuhr clock needs: SDK `v2.0.1-ble-host.N` built from `pending/nebenuhr` |
 
 ## A checkout with every open change
