@@ -58,7 +58,6 @@ independent of the ones for master.
 | toitlang/pkg-http#185 | toitlang/pkg-http#192 | contains its commits |
 | toitlang/toit#3701 | toitlang/toit#3736 | contains its commit |
 | toitlang/jaguar#739 | toitlang/jaguar#743 | contains its commit |
-| toitlang/toit#3674 | toitlang/toit#3730 | contains its commit |
 | toitlang/toit#3583 | toitlang/toit#3733 | contains its commit |
 | toitlang/toit#3720 | toitlang/toit#3735 | contains its commits |
 | toit-pkg/toit-json-schema#13 | toit-pkg/toit-json-schema#14 | contains its commit |
@@ -112,7 +111,6 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3469, toitlang/toit#3646 | conflict in `storage_flash_registry.toit`: same change as for #3469 and #3615 |
 | toitlang/toit#3469, toitlang/toit#3699 | conflict in `heap.h`, `os.cc` and `interpreter.cc`: same change as for #3469 and #3530 |
 | toitlang/toit#3638, toitlang/toit#3699 | conflict in `OS::allocate_pages`: same change as for #3638 and #3530 |
-| toitlang/toit#3474, toitlang/toit#3713 | conflict in `lib/system/services.toit`: same change as for #3474 and #3533 |
 | toitlang/toit#3552 with #3706, #3707, #3711 | they contain #3605: same change as for #3552 and #3605 |
 | toitlang/toit#3628, toitlang/toit#3696 | conflict in `lsp/rename.cc`: use the version of #3628, and add the links between the states (`state_links`) of #3696 to its search for participating classes. The first commit of #3696 isn't needed anymore |
 | toitlang/toit#3641, toitlang/toit#3696 | conflict in `ast.cc`: keep both functions |
@@ -146,7 +144,9 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3480, toitlang/toit#3527 | conflict in `wifi_esp32.cc`: ignore all NVS errors except the one for missing memory |
 | toitlang/toit#3507, toitlang/toit#3525 | conflict in the imports of `link.toit`: keep both |
 | toitlang/toit#3504, toitlang/toit#3539 | conflict in `font-test.toit`: keep the tests of both |
-| toitlang/toit#3474, toitlang/toit#3533 | conflict in `lib/system/services.toit`: call `invoke-close_` of #3533, and then `remove-early-notifications_` of #3474 |
+| toitlang/toit#3474, toitlang/toit#3533 (also #3713, #3739) | conflict in `lib/system/services.toit`: call `invoke-close_` of #3533, and then `remove-early-notifications_` of #3474, both in the `catch` |
+| toitlang/toit#3782, toitlang/toit#3473 (also #3670, #3740, #3783) | conflict in `broker.toit`. Keep the structure of #3782 (`call`, `send-reply`), and the methods for resources of #3473. Git doesn't show that the resources of an unwanted result must still be closed: `send-reply` sets `is-result-sent = true` after sending the result, and the task calls `catch: if next.is-canceled or not next.is-result-sent: next.close-resources` after its loop around `send-reply` |
+| toitlang/toit#3670, toitlang/toit#3739 | conflict in `ServiceManager_` in `lib/system/services.toit`: `if resource: critical-do: resource.close`, followed by the line with `on-late-cancel_` |
 | toitlang/toit#3437, toitlang/toit#3536 | conflict in `pwm_esp32.cc`: both check the frequency against the maximum. Use the version of #3536 |
 | toitlang/toit#3436, toitlang/toit#3532 | conflict in `lib/tls/session.toit`: keep the check of the cipher suite, and read the packet with `read-handshake-packet_` |
 | toitlang/toit#3438, toitlang/toit#3532 | conflict in `lib/tls/session.toit`: keep the check of the cipher suite, and read the packet with `read-handshake-packet_` |
@@ -173,7 +173,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3436, toitlang/toit#3721 | conflict in `primitive_crypto.cc`: use the version of #3436, and add the check that ChaCha20-Poly1305 keys have 32 bytes |
 | toitlang/pkg-http#186, toitlang/pkg-http#194 | conflict in `run-connection_`: keep both, and return for `is-last` after skipping the rest of the request |
 | toitware/esp-idf#144, toitware/esp-idf#145 | conflict in `page_alloc`: neither the loop that clears the pages nor the block with `free_blocks--` stays |
-| toitlang/toit#3755, toitlang/toit#3676 | conflict in `pipe_win.cc`: use the version of #3755, with `add_output_thread(thread)` instead of `CloseHandle(thread)`. In `stdio_host.cc` use the version of #3755 |
+| toitlang/toit#3755, toitlang/toit#3676 | conflict in `stdio_host.cc`: use the version of #3755 |
 | toitlang/toit#3755, toitlang/toit#3796 | conflict in `stdio_host.cc`: keep the Windows part of #3755, remove `cancel()` from the other part, and put the check of `reading_` inside `#ifndef TOIT_WINDOWS`. In `stdio_host.h`, keep both fields |
 | toitlang/toit#3797, toitlang/toit#3637 | conflict in `kqueue_bsd.cc`: `on_unregister_resource` calls `send_command(locker, cmd)`, and then takes the ticket and waits |
 | toitlang/toit#3794, the PRs for `tcpip-rebased` | conflict in `messaging.cc`: keep both `borrowed_cstr()` and the lock |

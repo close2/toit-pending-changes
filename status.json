@@ -7704,6 +7704,30 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-types-of-mixin-methods",
+      "repo": "toitlang/toit",
+      "pr": 3802,
+      "branch": "close2/toit:fix-types-of-mixin-methods",
+      "summary": "Use the types of the methods that run after mixins and abstract methods",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-tcpip-connectivity-out-of-memory",
+      "repo": "toitlang/toit",
+      "pr": 3803,
+      "branch": "close2/toit:tcpip-connectivity-out-of-memory",
+      "summary": "Keep notifying connectivity listeners after a failed allocation",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
