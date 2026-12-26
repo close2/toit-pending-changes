@@ -40,6 +40,7 @@ independent of the ones for master.
 | toitlang/toit#3687 | toitlang/toit#3692 | contains its commit |
 | toitlang/toit#3741 | toitlang/toit#3817, toitlang/toit#3819 | contain its commits |
 | toitlang/toit#3817 | toitlang/toit#3818 | contains its commits, and the ones of #3741 |
+| toitlang/toit#3830 | toitlang/toit#3836 | contains its commit |
 | toitlang/toit#3590 | toitlang/toit#3695 | contains its commit |
 | toitlang/toit#3530 | toitlang/toit#3699 | contains its commits |
 | toitlang/toit#3537 | toitlang/toit#3702 | contains its commits |

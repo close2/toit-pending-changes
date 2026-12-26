@@ -6905,6 +6905,19 @@
       "group": "home-mic"
     },
     {
+      "id": "i2s-pdm",
+      "repo": "toitlang/toit",
+      "pr": 3836,
+      "branch": "close2/toit:i2s-pdm",
+      "summary": "`i2s.Bus.pdm`: a receiver for up to eight microphones with a PDM output. Contains the commit of #3830.",
+      "required_for": "PDM microphones in close2/home-mic",
+      "workaround_until_merged": "close2/home-mic: build the firmware from the branch `home-mic/firmware` of close2/toit.",
+      "on_merged": [
+        "When all PRs of the group `home-mic` are released: in close2/home-mic, build from a release instead of the branch (`docs/node.md`)."
+      ],
+      "group": "home-mic"
+    },
+    {
       "id": "audio-keyword-features",
       "repo": "toitlang/toit",
       "pr": 3831,
@@ -8493,6 +8506,7 @@
         "close2:audio-fft-rounding",
         "close2:esp32-wifi-time",
         "close2:i2s-received-time",
+        "close2:i2s-pdm",
         "close2:audio-keyword-features"
       ],
       "description": "Every open close2 PR to toitlang/toit that is based on master, on top of current master (ESP-IDF 6.1.1), and close2/toit#1. The local branches pending/all and fixes/all have all of them (2026-12-23); the pushed pending/all only has #3436-#3438 and #3451. Uses the ESP-IDF commit of the local branch fixes-6.1.1, which has to be pushed to close2/esp-idf first. Conflicts: see docs/assembling.md."
