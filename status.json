@@ -7764,6 +7764,18 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-rmt-read-after-failure",
+      "repo": "toitlang/toit",
+      "pr": 3807,
+      "branch": "close2/toit:fix-rmt-read-after-failure",
+      "summary": "Allow a new RMT read after one that couldn't start",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
