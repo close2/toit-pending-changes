@@ -7824,6 +7824,42 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-tls-report-out-of-memory",
+      "repo": "toitlang/toit",
+      "pr": 3812,
+      "branch": "close2/toit:tls-report-out-of-memory",
+      "summary": "Report a lack of memory in TLS handshakes as such (after #3484 and #3438)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-tell-clients-about-stopped-providers",
+      "repo": "toitlang/toit",
+      "pr": 3813,
+      "branch": "close2/toit:tell-clients-about-stopped-providers",
+      "summary": "Tell clients of a network that the providing process has stopped",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-reject-block-in-compound-index",
+      "repo": "toitlang/toit",
+      "pr": 3814,
+      "branch": "close2/toit:reject-block-in-compound-index",
+      "summary": "Reject blocks as index of compound assignments, and fix a crash with `if x := block`",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
