@@ -8044,6 +8044,126 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-peripherals-used-by-several-tasks",
+      "repo": "toitlang/toit",
+      "pr": 3826,
+      "branch": "close2/toit:fix-peripherals-used-by-several-tasks",
+      "summary": "Fix peripherals that are used by several tasks",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "With #3762, whoever is second keeps both new fields in gpio.toit and spi.toit."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-default-rmt-idle-level",
+      "repo": "toitlang/toit",
+      "pr": 3827,
+      "branch": "close2/toit:fix-default-rmt-idle-level",
+      "summary": "Fix the default idle level of the deprecated rmt.Channel",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-close-lost-networks-first",
+      "repo": "toitlang/toit",
+      "pr": 3832,
+      "branch": "close2/toit:close-lost-networks-first",
+      "summary": "Finish closing a lost network before opening it again",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Test with a cellular modem that loses its connection."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-keep-firmware-of-interrupted-updates",
+      "repo": "toitlang/toit",
+      "pr": 3833,
+      "branch": "close2/toit:keep-firmware-of-interrupted-updates",
+      "summary": "Accept host firmware that was written by several writers",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-container-waiters",
+      "repo": "toitlang/toit",
+      "pr": 3834,
+      "branch": "close2/toit:fix-container-waiters",
+      "summary": "Keep containers with several waiters, and stop all of them at once",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "artemis-channels-open-concurrently",
+      "repo": "toitware/artemis",
+      "pr": 1283,
+      "branch": "close2/artemis:channels-open-concurrently",
+      "summary": "Let containers open and close a channel at the same time",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-finish-interrupted-synchronization",
+      "repo": "toitware/artemis",
+      "pr": 1284,
+      "branch": "close2/artemis:finish-interrupted-synchronization",
+      "summary": "Don't lose anything if a container goes offline during a synchronization",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Based on #1278; merge that one first."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "cellular-open-sockets-in-parallel",
+      "repo": "toitware/cellular",
+      "pr": 63,
+      "branch": "close2/cellular:open-sockets-in-parallel",
+      "summary": "Let several tasks open sockets of a modem at the same time",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Based on #62; merge that one first. Test with a real modem."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-broker-resend-all-messages",
+      "repo": "toitware/mqtt",
+      "pr": 138,
+      "branch": "close2/mqtt:broker-resend-all-messages",
+      "summary": "Send all messages again when a client reconnects to the broker",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-unsubscribe-removes-callback-first",
+      "repo": "toitware/mqtt",
+      "pr": 139,
+      "branch": "close2/mqtt:unsubscribe-removes-callback-first",
+      "summary": "Keep the callback of a task that subscribes during an unsubscribe",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [
