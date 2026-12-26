@@ -7860,6 +7860,30 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-evaluate-timezone-rules",
+      "repo": "toitlang/toit",
+      "pr": 3815,
+      "branch": "close2/toit:evaluate-timezone-rules",
+      "summary": "Follow the rules of set-timezone on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Once #3595 is merged, too: remove the exception for Windows in `time-info-test`."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-keep-failed-exit-codes",
+      "repo": "toitlang/toit",
+      "pr": 3816,
+      "branch": "close2/toit:keep-failed-exit-codes",
+      "summary": "Don't report failed programs as successful on Windows",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
