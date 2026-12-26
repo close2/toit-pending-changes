@@ -6866,6 +6866,58 @@
       "group": "home-mic"
     },
     {
+      "id": "audio-fft-rounding",
+      "repo": "toitlang/toit",
+      "pr": 3828,
+      "branch": "close2/toit:audio-fft-rounding",
+      "summary": "`audio.real-fft-q15` and `audio.complex-fft-q15` round to the nearest value instead of cutting off, which hid quiet signals.",
+      "required_for": "correct input for the wake word models of close2/home-mic",
+      "workaround_until_merged": "close2/home-mic: build the firmware from the branch `home-mic/firmware` of close2/toit.",
+      "on_merged": [
+        "When all PRs of the group `home-mic` are released: in close2/home-mic, build from a release instead of the branch (`docs/node.md`)."
+      ],
+      "group": "home-mic"
+    },
+    {
+      "id": "esp32-wifi-time",
+      "repo": "toitlang/toit",
+      "pr": 3829,
+      "branch": "close2/toit:esp32-wifi-time",
+      "summary": "`esp32.wifi-time`: the clock of the Wi-Fi access point, which all devices in the same network share. Its hardware test needs two boards and didn't run yet.",
+      "required_for": "combining the microphones of several nodes in close2/home-mic",
+      "workaround_until_merged": "close2/home-mic: build the firmware from the branch `home-mic/firmware` of close2/toit.",
+      "on_merged": [
+        "When all PRs of the group `home-mic` are released: in close2/home-mic, build from a release instead of the branch (`docs/node.md`)."
+      ],
+      "group": "home-mic"
+    },
+    {
+      "id": "i2s-received-time",
+      "repo": "toitlang/toit",
+      "pr": 3830,
+      "branch": "close2/toit:i2s-received-time",
+      "summary": "`i2s.Bus.received`: how much data arrived, and when.",
+      "required_for": "combining the microphones of several nodes in close2/home-mic",
+      "workaround_until_merged": "close2/home-mic: build the firmware from the branch `home-mic/firmware` of close2/toit.",
+      "on_merged": [
+        "When all PRs of the group `home-mic` are released: in close2/home-mic, build from a release instead of the branch (`docs/node.md`)."
+      ],
+      "group": "home-mic"
+    },
+    {
+      "id": "audio-keyword-features",
+      "repo": "toitlang/toit",
+      "pr": 3831,
+      "branch": "close2/toit:audio-keyword-features",
+      "summary": "Optional primitives `pcm_amplify`, `filterbank` and `normalize_bands` (Kconfig `TOIT_AUDIO_EXTRA`, off by default): the input of keyword models.",
+      "required_for": "speed of the wake word in close2/home-mic (without them an ESP32 is too slow)",
+      "workaround_until_merged": "close2/home-mic: build the firmware from the branch `home-mic/firmware` of close2/toit.",
+      "on_merged": [
+        "When all PRs of the group `home-mic` are released: in close2/home-mic, build from a release instead of the branch (`docs/node.md`)."
+      ],
+      "group": "home-mic"
+    },
+    {
       "id": "lsp-hover-signature",
       "repo": "toitlang/toit",
       "pr": 3742,
@@ -8317,7 +8369,11 @@
         "close2:tensor-esp-nn",
         "close2:tensor-two-cores",
         "close2:tensor-benchmark",
-        "close2:external-memory-placement"
+        "close2:external-memory-placement",
+        "close2:audio-fft-rounding",
+        "close2:esp32-wifi-time",
+        "close2:i2s-received-time",
+        "close2:audio-keyword-features"
       ],
       "description": "Every open close2 PR to toitlang/toit that is based on master, on top of current master (ESP-IDF 6.1.1), and close2/toit#1. The local branches pending/all and fixes/all have all of them (2026-12-23); the pushed pending/all only has #3436-#3438 and #3451. Uses the ESP-IDF commit of the local branch fixes-6.1.1, which has to be pushed to close2/esp-idf first. Conflicts: see docs/assembling.md."
     },

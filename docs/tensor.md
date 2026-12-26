@@ -35,7 +35,7 @@ Times on an ESP32-D0WD-V3 (revision 3.1, 240 MHz, no PSRAM) in µs:
 
 On the original ESP32, ESP-NN and the second core exclude each other. The network for the hand signs should therefore gain more from ESP-NN; that isn't measured yet.
 
-The Fourier transform of `TOIT_AUDIO_EXTRA` cuts off instead of rounding, which makes the input of wake word models less exact. A fix, and the times of I2S data and of the Wi-Fi access point, are only on the branch `home-mic/firmware` of close2/toit so far, without a PR. The same holds for three audio primitives that the wake word needs to be fast enough on an ESP32: `pcm_amplify`, `filterbank` and `normalize_bands`. With them, a node with one microphone uses 60% of the time (measured on an ESP32 without PSRAM), instead of more than there is.
+The wake word also needs changes outside of the tensors: rounding in the Fourier transform of `TOIT_AUDIO_EXTRA` (toitlang/toit#3828), and three audio primitives (toitlang/toit#3831). With them, a node with one microphone uses 60% of the time (measured on an ESP32 without PSRAM), instead of more than there is. For combining several nodes, toitlang/toit#3830 has the time of I2S data, and toitlang/toit#3829 the one of the Wi-Fi access point. The branch `home-mic/firmware` of close2/toit has everything.
 
 ## Design decisions
 

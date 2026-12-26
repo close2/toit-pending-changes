@@ -157,6 +157,10 @@ as host SDK + both ESP32 envelopes (`esp32`, `esp32-notls`), host suite 1604 of
 `valgrind/hello-world-test`); `toolchains/esp32/sdkconfig` unchanged by the
 build. `pending/all` and `camera-stack` were not built on their own.
 
+### 2026-12-26: primitives for home-mic
+
+toitlang/toit#3831 (`audio-keyword-features`) and toitlang/toit#3741 (`tensor-conv2d`) both add lines at the end of `MODULE_AUDIO` in `src/primitive.h`. Keep both: the three audio primitives, and then `MODULE_TENSOR`.
+
 ### 2026-12-21: master with #3430-#3434, #3452, #3461-#3463 merged in
 
 Merging `toitlang:master` (which squashed those PRs) into `pending/all`
