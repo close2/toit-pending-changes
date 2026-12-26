@@ -352,6 +352,13 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3805](https://github.com/toitlang/toit/pull/3805) `toit-report-names-from-many-imports` | OPEN | - | Report names that come from three or more imports |
 | [toitlang/toit#3806](https://github.com/toitlang/toit/pull/3806) `toit-mix-random-seed` | OPEN | - | Use the whole seed of the random number generator |
 | [toitlang/toit#3807](https://github.com/toitlang/toit/pull/3807) `toit-fix-rmt-read-after-failure` | OPEN | - | Allow a new RMT read after one that couldn't start |
+| [toitlang/toit#3808](https://github.com/toitlang/toit/pull/3808) `toit-report-closed-peripherals` | OPEN | - | Report the use of closed peripherals as such |
+| [toitlang/toit#3809](https://github.com/toitlang/toit/pull/3809) `toit-limit-files-of-mounts` | OPEN | - | Limit the number of open files of mounted flash and SD cards |
+| [toitlang/toit#3810](https://github.com/toitlang/toit/pull/3810) `toit-check-container-names` | OPEN | - | Reject container names that envelopes can't store |
+| [toitlang/toit#3811](https://github.com/toitlang/toit/pull/3811) `toit-fix-lone-carriage-returns` | OPEN | - | Count the indentation after a lone carriage return correctly |
+| [toitlang/toit#3812](https://github.com/toitlang/toit/pull/3812) `toit-tls-report-out-of-memory` | OPEN | - | Report a lack of memory in TLS handshakes as such (after #3484 and #3438) |
+| [toitlang/toit#3813](https://github.com/toitlang/toit/pull/3813) `toit-tell-clients-about-stopped-providers` | OPEN | - | Tell clients of a network that the providing process has stopped |
+| [toitlang/toit#3814](https://github.com/toitlang/toit/pull/3814) `toit-reject-block-in-compound-index` | OPEN | - | Reject blocks as index of compound assignments, and fix a crash with `if x := block` |
 
 ### Merged upstream, not released yet
 
