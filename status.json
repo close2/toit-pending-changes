@@ -7956,6 +7956,42 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-zlib-report-damaged-data-to-both-sides",
+      "repo": "toitlang/toit",
+      "pr": 3823,
+      "branch": "close2/toit:zlib-report-damaged-data-to-both-sides",
+      "summary": "Report damaged data to the reader and the writer of zlib coders",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-no-warning-for-changed-variables",
+      "repo": "toitlang/toit",
+      "pr": 3824,
+      "branch": "close2/toit:no-warning-for-changed-variables",
+      "summary": "Don't warn about conditions on variables that are changed later",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-small-library-errors",
+      "repo": "toitlang/toit",
+      "pr": 3825,
+      "branch": "close2/toit:fix-small-library-errors",
+      "summary": "Accept io.Data as HMAC key and authenticated data, and fix small errors",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
