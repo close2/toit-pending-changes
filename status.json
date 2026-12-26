@@ -7776,6 +7776,54 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-report-closed-peripherals",
+      "repo": "toitlang/toit",
+      "pr": 3808,
+      "branch": "close2/toit:report-closed-peripherals",
+      "summary": "Report the use of closed peripherals as such",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-limit-files-of-mounts",
+      "repo": "toitlang/toit",
+      "pr": 3809,
+      "branch": "close2/toit:limit-files-of-mounts",
+      "summary": "Limit the number of open files of mounted flash and SD cards",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-check-container-names",
+      "repo": "toitlang/toit",
+      "pr": 3810,
+      "branch": "close2/toit:check-container-names",
+      "summary": "Reject container names that envelopes can't store",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-lone-carriage-returns",
+      "repo": "toitlang/toit",
+      "pr": 3811,
+      "branch": "close2/toit:fix-lone-carriage-returns",
+      "summary": "Count the indentation after a lone carriage return correctly",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
