@@ -359,6 +359,8 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3812](https://github.com/toitlang/toit/pull/3812) `toit-tls-report-out-of-memory` | OPEN | - | Report a lack of memory in TLS handshakes as such (after #3484 and #3438) |
 | [toitlang/toit#3813](https://github.com/toitlang/toit/pull/3813) `toit-tell-clients-about-stopped-providers` | OPEN | - | Tell clients of a network that the providing process has stopped |
 | [toitlang/toit#3814](https://github.com/toitlang/toit/pull/3814) `toit-reject-block-in-compound-index` | OPEN | - | Reject blocks as index of compound assignments, and fix a crash with `if x := block` |
+| [toitlang/toit#3815](https://github.com/toitlang/toit/pull/3815) `toit-evaluate-timezone-rules` | OPEN | - | Follow the rules of set-timezone on Windows |
+| [toitlang/toit#3816](https://github.com/toitlang/toit/pull/3816) `toit-keep-failed-exit-codes` | OPEN | - | Don't report failed programs as successful on Windows |
 
 ### Merged upstream, not released yet
 
