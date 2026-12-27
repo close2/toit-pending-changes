@@ -8,43 +8,40 @@ What we would like you to look at, and what we would like to know. You don't nee
 
 ## Approved, but still waiting
 
-Thank you for the reviews! Merged so far: [#3618](https://github.com/toitlang/toit/pull/3618), [#3598](https://github.com/toitlang/toit/pull/3598), [#3673](https://github.com/toitlang/toit/pull/3673), [#3674](https://github.com/toitlang/toit/pull/3674), [#3580](https://github.com/toitlang/toit/pull/3580), [#3619](https://github.com/toitlang/toit/pull/3619), [#3678](https://github.com/toitlang/toit/pull/3678), [#3697](https://github.com/toitlang/toit/pull/3697), [#3451](https://github.com/toitlang/toit/pull/3451), [#3654](https://github.com/toitlang/toit/pull/3654), [#3656](https://github.com/toitlang/toit/pull/3656), [#3597](https://github.com/toitlang/toit/pull/3597), [#3503](https://github.com/toitlang/toit/pull/3503), [#3531](https://github.com/toitlang/toit/pull/3531), [toit-protobuf#40](https://github.com/toitware/toit-protobuf/pull/40), [toit-protobuf#41](https://github.com/toitware/toit-protobuf/pull/41), [toit-m5stack-core2#16](https://github.com/toitware/toit-m5stack-core2/pull/16).
+Thank you for the reviews! Merged so far: [#3618](https://github.com/toitlang/toit/pull/3618), [#3598](https://github.com/toitlang/toit/pull/3598), [#3673](https://github.com/toitlang/toit/pull/3673), [#3674](https://github.com/toitlang/toit/pull/3674), [#3580](https://github.com/toitlang/toit/pull/3580), [#3619](https://github.com/toitlang/toit/pull/3619), [#3678](https://github.com/toitlang/toit/pull/3678), [#3697](https://github.com/toitlang/toit/pull/3697), [#3451](https://github.com/toitlang/toit/pull/3451), [#3654](https://github.com/toitlang/toit/pull/3654), [#3656](https://github.com/toitlang/toit/pull/3656), [#3597](https://github.com/toitlang/toit/pull/3597), [#3503](https://github.com/toitlang/toit/pull/3503), [#3531](https://github.com/toitlang/toit/pull/3531), [#3655](https://github.com/toitlang/toit/pull/3655), [#3755](https://github.com/toitlang/toit/pull/3755), [#3640](https://github.com/toitlang/toit/pull/3640), [#3641](https://github.com/toitlang/toit/pull/3641), [#3723](https://github.com/toitlang/toit/pull/3723), [#3785](https://github.com/toitlang/toit/pull/3785), [#3806](https://github.com/toitlang/toit/pull/3806), [#3845](https://github.com/toitlang/toit/pull/3845), [toit-cert-roots#65](https://github.com/toitware/toit-cert-roots/pull/65), [toit-cert-roots#66](https://github.com/toitware/toit-cert-roots/pull/66), [toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67), [toit-protobuf#40](https://github.com/toitware/toit-protobuf/pull/40), [toit-protobuf#41](https://github.com/toitware/toit-protobuf/pull/41), [toit-m5stack-core2#16](https://github.com/toitware/toit-m5stack-core2/pull/16).
 
 You approved these, and auto-merge is on, but they can't merge by themselves at the moment:
 
 | PRs | what they wait for |
 |---|---|
-| [#3655](https://github.com/toitlang/toit/pull/3655) | The macOS build. The required check `combine` needs it, and the runners were blocked by our own queued runs until 2026-12-24, see Q19. |
 | [mqtt#118](https://github.com/toitware/mqtt/pull/118), [mqtt#119](https://github.com/toitware/mqtt/pull/119), [mqtt#129](https://github.com/toitware/mqtt/pull/129), [mqtt#130](https://github.com/toitware/mqtt/pull/130), [mqtt#131](https://github.com/toitware/mqtt/pull/131), [mqtt#132](https://github.com/toitware/mqtt/pull/132), [mqtt#133](https://github.com/toitware/mqtt/pull/133), [mqtt#134](https://github.com/toitware/mqtt/pull/134) | Required checks that never start: the CI of mqtt runs only for pushes, not for pull requests from forks. [mqtt#120](https://github.com/toitware/mqtt/pull/120) (yours) changes that, but its Ubuntu jobs fail. Until then, only an administrator can merge them. #130 contains #119, #131 contains #129, and #132 contains #130. |
-| [#3755](https://github.com/toitlang/toit/pull/3755) | **Please merge it soon: `master` has a regression on Windows since #3580.** `pipe.stdin.close` blocks the whole program until there is input, and 5 of 60 short programs that use `io.stdin` and `pipe.stdin` didn't end. With this PR it doesn't happen (we have merged `master` into it, so there is no conflict): thank you for extending #3580 to Windows! On a real Windows machine we found one problem that Wine doesn't show: `CancelSynchronousIo` has no effect while `io.stdin` or a subprocess reads the same input. `pipe.stdin.close` or the end of the program then blocks the VM until there is input. Everything else in it worked. |
 | [mqtt#137](https://github.com/toitware/mqtt/pull/137) | **New, please merge it right after mqtt#130:** #130 has a bug that we only found now (`close` can fail with `ASSERTION_FAILED` if the broker is faster), and #133 shows it as a failing test once both are merged. The same PR fixes the test broker for the oldest SDK of the CI. |
 | [jaguar#734](https://github.com/toitlang/jaguar/pull/734), [jaguar#736](https://github.com/toitlang/jaguar/pull/736) | The same: the workflows of Jaguar run only for pushes. |
-| [#3438](https://github.com/toitlang/toit/pull/3438) | It now also has a conflict with #3450 in `src/os_ec618.cc`, as both protect the thread map. Master's version of this file is the right one. We haven't pushed the merge, because your approval would then be for a different commit: it is ready as [`resolve-3438`](https://github.com/close2/toit/compare/ef6fa8e13a...resolve-3438). Should we push it? |
+| [#3438](https://github.com/toitlang/toit/pull/3438) | `resolve-3438` is pushed, as you asked. It needs your new approval. |
 
 **CI, new on 2026-12-27:** thank you for merging #3787, #3788, #3789, #3797 and #3801. `external-and-flaky` is still red in every run, now because of a test of toit-protobuf that needs a setup step: [#3839](https://github.com/toitlang/toit/pull/3839) skips it. Often one of the TLS tests fails as well, because badssl.com doesn't always answer: [#3841](https://github.com/toitlang/toit/pull/3841) tries again. [#3845](https://github.com/toitlang/toit/pull/3845) disables the hardware tests in the nightly run, as agreed. [#3837](https://github.com/toitlang/toit/pull/3837) is only needed when the runner is back. The nightly job `esp32-envelope-sizes` fails since #3723: [envelopes#120](https://github.com/toitlang/envelopes/pull/120) updates the patches of the variants. The 32-bit tests of the nightly run need [#3835](https://github.com/toitlang/toit/pull/3835). Jobs for macOS are often canceled, because there are too few runners.
 
-**Red checks:** most of them aren't caused by the PRs. [#3770](https://github.com/toitlang/toit/pull/3770) and [#3771](https://github.com/toitlang/toit/pull/3771) are red because of the branch `tcpip-rebased` itself; [#3629](https://github.com/toitlang/toit/pull/3629) fixes that. Many runs are canceled, see Q19. "build" fails if its macOS job waited for more than 24 hours, the Zephyr CI needs a new run now that #3597 is merged, and the PRs for the BLE host need a new run now that #3531 is merged.
+**Red checks:** most of them aren't caused by the PRs. [#3770](https://github.com/toitlang/toit/pull/3770) and [#3771](https://github.com/toitlang/toit/pull/3771) are red because of the branch `tcpip-rebased` itself; [#3629](https://github.com/toitlang/toit/pull/3629) fixes that. Many runs were canceled to free the macOS runners. "build" fails if its macOS job waited for more than 24 hours, the Zephyr CI needs a new run now that #3597 is merged, and the PRs for the BLE host need a new run now that #3531 is merged.
 
 ## Questions
 
-| | Question | Where |
+At the moment there are no open questions in a table, only the "Please decide" about the number of connections in the next section. **Thank you for the answers to Q4 to Q23 and D1 to D16!** This is what happens with them:
+
+| | Your answer | State |
 |---|---|---|
-| Q6 | A 6 KB stack for the scheduler threads is enough (the most we measured is 4.1 KB), but saves only about 4 KB of RAM. We would only use it in an envelope for little memory. Do you want such a variant in `toitlang/envelopes`? | - |
-| Q8 | A `deferred` statement for cleanup code: do you want this in Toit? If so: are the form and the name right, should the cleanup be protected from timeouts and cancellation by default, and are the time limits worth it? | [#3641](https://github.com/toitlang/toit/pull/3641), [details](docs/deferred.md) |
-| Q9 | If one of the containers that start at boot can't be started, for example because memory is short, the whole device restarts. Should the system skip it and run the others instead? It would then be missing until the next restart. | - |
-| Q10 | MQTT rewrite: if messages arrive faster than the program handles them (40 retained messages with a handler of 5 ms are enough), the client ends permanently with `CAPACITY_EXCEEDED`. A test says that this is intended. Should it rather connect again, or stop reading until there is space? | [mqtt#116](https://github.com/toitware/mqtt/pull/116) |
-| Q11 | MQTT rewrite: the default limits allow 192 KB for the queues of a client, which is more than an ESP32 has. Shall we lower them? | [mqtt#116](https://github.com/toitware/mqtt/pull/116) |
-| Q12 | `install-common-trusted-roots` doesn't include the roots of `api.stripe.com`, `api.met.no`, `opendata.dwd.de` and `api.energidataservice.dk`. Each root costs 0.6 to 1.5 KB of flash. Shall we add them? | [toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67) |
-| Q13 | Camera support (your request [#218](https://github.com/toitlang/toit/issues/218)): do you want `esp32.dvp` in Toit? If so: is the API right, should it be in the standard firmware (about 9 KB of flash) or only in envelopes with PSRAM, and should the package `esp32-cam` move to `toitlang`? | [#3437](https://github.com/toitlang/toit/pull/3437), [details](docs/camera.md) |
-| Q14 | Do you have an ESP32 board with Ethernet, for example an Olimex ESP32-POE, and could you test two fixes on it? We don't have one. | [#3663](https://github.com/toitlang/toit/pull/3663), [#3662](https://github.com/toitlang/toit/pull/3662) |
-| Q16 | ESP32: an update while a new firmware is still on trial is written over the old, working one. If the firmware on trial is bad, there is no way back (read in the code, not tried). Shall `FirmwareWriter` refuse updates until the running firmware is validated, as [#3647](https://github.com/toitlang/toit/pull/3647) does for the EC618? | - |
-| Q17 | The device runs a container even if it was built for another SDK, which can crash (read in the code). Shall it refuse such containers with a clear error? | - |
-| Q18 | 16 smaller decisions, each with our recommendation. "Yes to all" is fine, too. | [decisions](docs/decisions.md) |
-| Q19 | Our PRs blocked your macOS runners, sorry. On 2026-12-24 we canceled 363 queued runs of our PRs in `toitlang/toit`. The runs of the PRs that you approved, and your own, are still there. **The canceled PRs need a new CI run before you can merge them:** we start it when you approve one, or in small groups. Would you like to skip macOS for pull requests, or run it only after an approval? | - |
-| Q20 | [#3723](https://github.com/toitlang/toit/pull/3723) fixes the same bug as your [#3442](https://github.com/toitlang/toit/pull/3442). #3723 switches the option off and saves 3392 bytes of flash, #3442 keeps it. Which one do you want? We then close #3723 if it isn't needed. | [#3723](https://github.com/toitlang/toit/pull/3723) |
-| Q21 | Small neural networks (hand signs with an ESP32-CAM, 240 ms per picture; and since 2026-12-26 wake words, with models of the microWakeWord project, whose networks need about 2 ms per 30 ms of audio): do you want a primitive for quantized convolutions in Toit, as an option that is off by default? We would keep everything else (model format, layers) in a package. If so: is a module `tensor` right, or should it go next to `bitmap`? | [#3741](https://github.com/toitlang/toit/pull/3741) and, on top of it, [#3817](https://github.com/toitlang/toit/pull/3817) (ESP-NN), [#3818](https://github.com/toitlang/toit/pull/3818) (second core), [#3819](https://github.com/toitlang/toit/pull/3819) (benchmark); [details](docs/tensor.md) |
-| Q22 | The BLE host in Toit ([#3280](https://github.com/toitlang/toit/pull/3280)) allows only one connection as central. NimBLE allowed two, so a gateway with two sensors now gets `GATT_SERVICE_BUSY`. With `central-session-limit` = 2 it works: on a board, a central with two connections finished 10 of 10 rounds without lost values. The second connection needs 17 to 21 KB of RAM while it exists. Shall two be the default, as with NimBLE? | [#3280](https://github.com/toitlang/toit/pull/3280) |
-| Q23 | `set-random-seed`: similar seeds (`text 0`, `text 1`) give almost the same numbers, only the first 16 bytes count, and 16 zero bytes give 0 forever. The fix changes the numbers that every existing seed leads to. Is that fine? | [#3806](https://github.com/toitlang/toit/pull/3806) |
+| Q6 | An envelope variant for little memory | to do |
+| Q9 | Start `run-critical` containers first, skip others that can't start | in progress |
+| Q10, Q11 | MQTT rewrite: stop reading while the inbox is full, and lower the limits | in progress, as a PR to the branch of [mqtt#116](https://github.com/toitware/mqtt/pull/116) |
+| Q13 | Camera: module `dvp` and the changes of the API | to do, in [#3437](https://github.com/toitlang/toit/pull/3437) |
+| Q14 | You test [#3662](https://github.com/toitlang/toit/pull/3662) and [#3663](https://github.com/toitlang/toit/pull/3663) with Ethernet | waits for you, no hurry |
+| Q15 | No syntax for state machines | done, see [below](#state-machines-a-package-instead-of-the-syntax) |
+| Q16 | No update of an ESP32 while its firmware is on trial | in progress |
+| Q17 | Refuse containers for another SDK version | in progress |
+| Q18 | D1 and D3 to D16 as recommended, D2 with reserved tasks | D1 to D8, D10: in progress (D2 in [#3475](https://github.com/toitlang/toit/pull/3475)); D9, D12 to D16: to do; D11: nothing to do |
+| Q21 | `tensor` compatible with TensorFlow Lite | done, in [#3741](https://github.com/toitlang/toit/pull/3741) |
+| Q22 | Two connections as BLE central | in progress, as a PR to the branch of [#3280](https://github.com/toitlang/toit/pull/3280) |
+
+Q4, Q7, Q8, Q12, Q19, Q20 and Q23 are finished.
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 
@@ -108,30 +105,6 @@ ulp.spawn --period=(Duration --ms=5)::
 - **Prepared, in case you want it:** the envelope, tests for the CI, a tutorial, a version for ESP-IDF 6.1.1, and a smaller first PR with only the firmware part. See [the list](docs/ulp.md#what-is-prepared).
 
 All numbers, tests, limits and alternatives: [`docs/ulp.md`](docs/ulp.md).
-
-## Cleanup code with `deferred`
-
-[#3641](https://github.com/toitlang/toit/pull/3641) is a draft that asks for your opinion (Q8), not for a merge. The cleanup is next to the code that needs it, and runs when the surrounding block is left:
-
-```toit
-connection := connect
-deferred --timeout-ms=500: connection.close
-```
-
-- **Safer than `finally`:** timeouts and cancellation of the task don't interrupt the cleanup. In a `finally`, this needs `critical-do --no-respect-deadline`.
-- **It works**, on the host and on an ESP32. The VM doesn't change.
-
-| On an ESP32, per use | Added time | Stack in the cleanup | Code |
-|---|---|---|---|
-| `finally` with `critical-do` | 12.2 µs | 96 bytes | about 40 bytes |
-| `deferred` | 12.7 µs | 104 bytes | about 40 bytes |
-| `finally` with `critical-do` and `with-timeout` | 39.9 µs | 208 bytes | about 63 bytes |
-| `deferred --timeout-ms` | 33.3 µs | 112 bytes | about 48 bytes |
-
-- We would do the missing parts (documentation, formatter, syntax highlighting, using it in the core libraries) if you want the feature. We can also port it to your refactoring of the frontend (#3304 to #3314).
-- [#3640](https://github.com/toitlang/toit/pull/3640) is the base, and useful without `deferred`: the compiler rejects correct programs that initialize a variable in a `try`. We can mark it as ready.
-
-All numbers, design decisions, tests and alternatives: [`docs/deferred.md`](docs/deferred.md).
 
 ## State machines: a package instead of the syntax
 

@@ -1,5 +1,7 @@
 # Decisions
 
+**Answered on 2026-12-26:** yes to D1 and D3 to D16, as recommended. For D2, the last 4 of the 32 tasks and 8 of the 64 places in the queue are reserved for programs that have none. The state of the work is in [FLORIAN.md](../FLORIAN.md#questions).
+
 Things we found but didn't change, because they change the behavior of Toit.
 Each has the options and what we would do. An answer like "D2: yes" is enough.
 "From code" means that nobody has seen it happen; it was only read.
