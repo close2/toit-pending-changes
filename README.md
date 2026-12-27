@@ -9,7 +9,8 @@ Tracks changes to Toit (and Toit packages) that are written but not yet merged o
 * [`docs/merge-order.md`](docs/merge-order.md): which open PRs depend on or conflict with each other.
 * [`docs/ulp.md`](docs/ulp.md): Toit code on the ULP of the ESP32 (toitlang/toit#3618): numbers, tests, limits and alternatives.
 * [`docs/deferred.md`](docs/deferred.md): the `deferred` statement (toitlang/toit#3641): design, numbers, tests and alternatives.
-* [`docs/statemachine.md`](docs/statemachine.md): a syntax for state machines (toitlang/toit#3696): design, rules, numbers and tests.
+* [`docs/statemachine-package.md`](docs/statemachine-package.md): the package for state machines, and the improvements of the compiler that came out of it.
+* [`docs/statemachine.md`](docs/statemachine.md): the syntax for state machines (toitlang/toit#3696), which was rejected: design, rules, numbers and tests.
 * [`docs/camera.md`](docs/camera.md): cameras on the ESP32 (toitlang/toit#3437): numbers, tests, design and what is missing.
 * [`docs/tensor.md`](docs/tensor.md): small neural networks on the ESP32 (toitlang/toit#3741): design, numbers, tests and what is missing.
 * [`docs/firmware.md`](docs/firmware.md): build and flash the custom firmware.

@@ -202,7 +202,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3639](https://github.com/toitlang/toit/pull/3639) `sanitizer-build-types` | OPEN | - | Add build types for AddressSanitizer and ThreadSanitizer. |
 | [toitlang/toit#3640](https://github.com/toitlang/toit/pull/3640) `definite-try-finally` | MERGED (2026-12-26) | not released yet | Track assignments through try/finally statements. Complete on its own, but a draft because it is the base of the feedback PR #3641. Not part of `pending/all`. |
 | [toitlang/toit#3641](https://github.com/toitlang/toit/pull/3641) `deferred` | MERGED (2026-12-26) | not released yet | Feedback PR (draft, not meant to be merged as it is): `deferred` statements for cleanup code. Not part of `pending/all`. Details and numbers: `docs/deferred.md`. |
-| [toitlang/toit#3696](https://github.com/toitlang/toit/pull/3696) `statemachine` | OPEN | - | Feedback PR (draft): `statemachine`, a syntax for state machines. Its first commit is an independent fix: renaming a field that is used as `field++` overwrote the operator. #3628 also fixes it, so drop that commit when #3628 is merged first. Not part of `pending/all`. Details and numbers: `docs/statemachine.md`. |
+| [toitlang/toit#3696](https://github.com/toitlang/toit/pull/3696) `statemachine` | OPEN | - | Rejected on 2026-12-26 (Q15): Toit won't have a syntax for state machines. The PR is still open and can be closed. The package `close2/toit-statemachine` replaces it, see `docs/statemachine-package.md`. Its first commit is an independent fix (renaming a field that is used as `field++` overwrote the operator), which #3628 also contains. |
 | [toitlang/toit#3642](https://github.com/toitlang/toit/pull/3642) `fix-container-stop` | OPEN | - | Stop all processes of a container, and allow stopping it twice. Contains #3468. |
 | [toitlang/toit#3643](https://github.com/toitlang/toit/pull/3643) `fix-container-reinstall` | OPEN | - | Free the old image of reinstalled containers and fix uninstalling running ones. |
 | [toitlang/toit#3644](https://github.com/toitlang/toit/pull/3644) `fix-external-client` | OPEN | - | Fix notifications and reopening of external clients. |
@@ -557,13 +557,11 @@ Keep the workaround (if any) until a release contains the change; then do the st
   - Add the syntax highlighting to the editors.
   - Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first.
   - Use the statement in the core libraries where it makes sense.
-- **Task `statemachine-missing-parts`** (open): Finish the `statemachine` syntax (toitlang/toit#3696). Everything is prepared in branches, see `docs/statemachine.md#what-is-prepared`. There are no PRs for them, as they only make sense if the syntax is accepted.
-  - Blocked by: Feedback on toitlang/toit#3696: whether Toit should have the syntax at all, its form and names (Q15 in `FLORIAN.md`).
-  - Merge toitlang/toit#3696, or the last commits of `close2/toit:statemachine-ast-resolution` if the refactoring of the frontend (toitlang/toit#3302 to #3315) is merged first.
-  - Open a PR for the formatter (`close2/toit:statemachine-formatter`) when the formatter PRs (toitlang/toit#3188 to #3195) are merged.
-  - Open PRs for the highlighting: the branches `statemachine` of `close2/ide-tools`, `close2/npm-packages` and `close2/web-toitdocs`. Then generate the mode of the editor on `toitlang.org` again.
-  - When there is a release with the syntax: open a PR for the website (`close2/web-docs:statemachine`), and apply `docs/statemachine-ai-instructions.patch` to `toitlang/ai-instructions`.
-  - `after` (timeouts without a task) is an extension in the branches `statemachine-after` of all these repositories, see `docs/statemachine.md#timeouts-with-after`. Add its commit to toitlang/toit#3696, or open a PR on top of it, and use these branches instead of `statemachine` for the other steps.
+- **Task `statemachine-package`** (open): A package for state machines instead of the rejected syntax: `close2/toit-statemachine`. See `docs/statemachine-package.md`.
+  - Close toitlang/toit#3696. The branches `statemachine*` in the forks aren't needed anymore.
+  - Run the tests and the benchmark of the package on an ESP32.
+  - Tag a release of `close2/toit-statemachine` and publish it, or move the package to `toit-pkg`.
+  - Open a PR for `close2/toit:optimize-small-methods` (inlining of small methods, null checks).
 
 ## ESP32 camera stack (esp32-cam package, esp32.dvp, demos)
 

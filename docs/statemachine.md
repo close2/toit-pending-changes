@@ -1,5 +1,7 @@
 # The `statemachine` syntax
 
+> **Rejected on 2026-12-26.** Toit won't have this syntax: about 3,000 lines in the compiler and the tools, and the restrictions, aren't worth it for how rarely it would be used ([answer to Q15](https://github.com/close2/toit-pending-changes/issues/1)). Its successor is a package, see [`statemachine-package.md`](statemachine-package.md). This page stays as a record of the design and the measurements. The branches still exist.
+
 Everything we know about our proposal for state machines, as of 2026-12-26. It is implemented in the compiler and the core library. The draft PR [#3696](https://github.com/toitlang/toit/pull/3696) asks for feedback: first we would like to know whether Toit should have this at all (Q15 in [`FLORIAN.md`](../FLORIAN.md)). The documentation, the formatter and the support in the editors are prepared, see [below](#what-is-prepared).
 
 ```toit

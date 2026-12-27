@@ -4,7 +4,7 @@ What we would like you to look at, and what we would like to know. You don't nee
 
 **How to answer:** comment on the [messages issue](https://github.com/close2/toit-pending-changes/issues/1), for example "Q3: yes". New messages also arrive there, so watching that issue is enough. You can also edit this page directly.
 
-*Last update: 2026-12-26*
+*Last update: 2026-12-27*
 
 ## Approved, but still waiting
 
@@ -37,7 +37,6 @@ You approved these, and auto-merge is on, but they can't merge by themselves at 
 | Q12 | `install-common-trusted-roots` doesn't include the roots of `api.stripe.com`, `api.met.no`, `opendata.dwd.de` and `api.energidataservice.dk`. Each root costs 0.6 to 1.5 KB of flash. Shall we add them? | [toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67) |
 | Q13 | Camera support (your request [#218](https://github.com/toitlang/toit/issues/218)): do you want `esp32.dvp` in Toit? If so: is the API right, should it be in the standard firmware (about 9 KB of flash) or only in envelopes with PSRAM, and should the package `esp32-cam` move to `toitlang`? | [#3437](https://github.com/toitlang/toit/pull/3437), [details](docs/camera.md) |
 | Q14 | Do you have an ESP32 board with Ethernet, for example an Olimex ESP32-POE, and could you test two fixes on it? We don't have one. | [#3663](https://github.com/toitlang/toit/pull/3663), [#3662](https://github.com/toitlang/toit/pull/3662) |
-| Q15 | A syntax for state machines: do you want this in Toit? If so: are the form and the names right, and is about 4 KB of code for a machine like the DHCP client acceptable? | [#3696](https://github.com/toitlang/toit/pull/3696), [details](docs/statemachine.md) |
 | Q16 | ESP32: an update while a new firmware is still on trial is written over the old, working one. If the firmware on trial is bad, there is no way back (read in the code, not tried). Shall `FirmwareWriter` refuse updates until the running firmware is validated, as [#3647](https://github.com/toitlang/toit/pull/3647) does for the EC618? | - |
 | Q17 | The device runs a container even if it was built for another SDK, which can crash (read in the code). Shall it refuse such containers with a clear error? | - |
 | Q18 | 16 smaller decisions, each with our recommendation. "Yes to all" is fine, too. | [decisions](docs/decisions.md) |
@@ -134,43 +133,24 @@ deferred --timeout-ms=500: connection.close
 
 All numbers, design decisions, tests and alternatives: [`docs/deferred.md`](docs/deferred.md).
 
-## State machines with `statemachine`
+## State machines: a package instead of the syntax
 
-You said that drivers with protocols would benefit, that new syntax is fine, and that clean code matters most. So we designed a syntax, and implemented it to see whether it works. [#3696](https://github.com/toitlang/toit/pull/3696) is a draft that asks for your opinion (Q15), not for a merge.
+Thank you for the answer to Q15. There will be no syntax. As you suggested, there is now a package in pure Toit: [`close2/toit-statemachine`](https://github.com/close2/toit-statemachine). It isn't published yet.
 
 ```toit
-statemachine Door:
-  open -> none: throw "NOT_ALLOWED"   // The events, and what happens by default.
-  close -> none:
+class Closed extends DoorState:
+  open: become (Opened Time.now)
 
-  initial state closed:
-    open: become opened Time.now
-
-  state opened since/Time:            // Only exists while the door is open.
-    enter: light_.on
-    leave: light_.off                 // However the state is left.
-    close: become closed
+class Opened extends DoorState:
+  since/Time                        // Only exists while the door is open.
+  constructor .since:
+  enter: after --s=30:: become Closed
+  close: become Closed
 ```
 
-From the outside, it is a normal class. It handles one event at a time, as a monitor does. A state can have a `run:` with code that takes time. It has its own task, which is canceled when the state is left. The other states don't need a task, and there are no lambdas.
-
-We rewrote the DHCP client of `tcpip-rebased` with it. In 160 random runs, it behaves exactly like the original:
-
-| | Original | `statemachine` |
-|---|---|---|
-| Lines / characters | 181 / 6,446 | 184 / 5,382 |
-| Heap while looking for a server, ESP32 | 124 bytes | 144 bytes |
-| Time for a retransmission, ESP32 | 1.85 ms | 1.96 ms |
-| Program for 32-bit devices | 101.7 KB | 105.7 KB |
-
-- **The size of the code is the main cost:** 4.0 KB for this program, of which a part is only needed once. (We said 8.4 KB before, which was measured wrongly.)
-- **It is a large change:** about 3,300 lines in the compiler and the core library. The VM doesn't change.
-- **On an ESP32:** the tests pass. A small machine needs 32 bytes, as a monitor does. A call takes 11 µs (monitor: 19 µs), and one that changes the state 36 µs. That was 64 µs: you said that a change of the state shouldn't be wasteful, so we [measured where the time goes](docs/statemachine.md#what-a-change-of-the-state-costs). A state now only costs time for the `enter`, `leave` and `run` it has. Translating a machine to a number for the state would bring a change down to 10 µs, but is a second way to translate machines. We didn't do it.
-- **Prepared, in case you want it:** the page for the website, the formatter, highlighting in the editors, and a version on top of your refactoring of the frontend. See [the list](docs/statemachine.md#what-is-prepared).
-- **New on 2026-12-26, timeouts:** `after --ms=500: become off` in a state changes it after some time, without a task for the state. It is an extension in [its own branch](docs/statemachine.md#timeouts-with-after), not in the PR. A machine that waits needs 121 bytes on a 64-bit host, instead of 2,155 with `run` and `sleep`.
-- **MQTT** wouldn't become much simpler. Most of its complexity isn't in the states.
-
-All rules, numbers, tests and open questions: [`docs/statemachine.md`](docs/statemachine.md).
+- **Your points:** it needs no change of the compiler, timers don't need a task while they wait, and most restrictions of the syntax are gone, as states are normal classes.
+- **Tried with toit-mdns:** the state manager with the package has the same behavior on the network, and doesn't have three bugs of the original. It isn't shorter. Numbers: [`docs/statemachine-package.md`](docs/statemachine-package.md).
+- **Two general improvements of the compiler** came out of it, in the branch [`optimize-small-methods`](https://github.com/toitlang/toit/compare/master...close2:toit:optimize-small-methods): small getters are inlined, and after `if x:` the compiler knows that `x` isn't null. Loops over linked lists take a third to half of the time, and programs get 0.4 to 0.8 % smaller. In return, inlined getters don't appear in stack traces. There is no PR yet.
 
 ## Cameras on the ESP32 (`esp32.dvp`)
 
