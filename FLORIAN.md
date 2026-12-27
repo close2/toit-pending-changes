@@ -33,11 +33,13 @@ At the moment there are no open questions in a table, only two marked with "Plea
 | Q9 | Start `run-critical` containers first, skip others that can't start | in progress |
 | Q10, Q11 | MQTT rewrite: stop reading while the inbox is full, and lower the limits | ready for review: [mqtt#140](https://github.com/toitware/mqtt/pull/140), a PR to the branch of [mqtt#116](https://github.com/toitware/mqtt/pull/116). **Please decide:** is it right that a program that takes no messages during two connections ends the client? |
 | Q13 | Camera: module `dvp` and the changes of the API | in progress, in [#3437](https://github.com/toitlang/toit/pull/3437) |
+| Q13 | `esp32-cam` moves to `toit-pkg` | waits for you: could you invite `close2` with the right to create repositories? Then we transfer [`close2/toit-cam`](https://github.com/close2/toit-cam). Which name: `esp32-cam`, or `toit-esp32-cam`? |
 | Q14 | You test [#3662](https://github.com/toitlang/toit/pull/3662) and [#3663](https://github.com/toitlang/toit/pull/3663) with Ethernet | waits for you, no hurry |
 | Q15 | No syntax for state machines | done, see [below](#state-machines-a-package-instead-of-the-syntax) |
 | Q16 | No update of an ESP32 while its firmware is on trial | in progress |
 | Q17 | Refuse containers for another SDK version | in progress |
-| Q18 | D1 and D3 to D16 as recommended, D2 with reserved tasks | D1 to D8, D10: in progress (D2 in [#3475](https://github.com/toitlang/toit/pull/3475)); D9, D12 to D16: to do; D11: nothing to do |
+| Q18 | D1 and D3 to D16 as recommended, D2 with reserved tasks | D1 to D7, D10: in progress (D2 in [#3475](https://github.com/toitlang/toit/pull/3475)); D9, D12 to D16: to do; D11: nothing to do |
+| Q18, D8 | `post-json` without a large block of memory | ready for review: [pkg-http#197](https://github.com/toitlang/pkg-http/pull/197). It doesn't use `encode-stream`, as that needs chunked requests and three times the bytes; the PR explains it |
 | Q21 | `tensor` compatible with TensorFlow Lite | done, in [#3741](https://github.com/toitlang/toit/pull/3741) |
 | Q22 | Two connections as BLE central | in progress, as a PR to the branch of [#3280](https://github.com/toitlang/toit/pull/3280) |
 
