@@ -125,6 +125,7 @@ class Opened extends DoorState:
 - **Your points:** it needs no change of the compiler, timers don't need a task while they wait, and most restrictions of the syntax are gone, as states are normal classes.
 - **Tried with toit-mdns:** the state manager with the package has the same behavior on the network, and doesn't have three bugs of the original. It isn't shorter. Numbers: [`docs/statemachine-package.md`](docs/statemachine-package.md).
 - **Two general improvements of the compiler** came out of it: [#3849](https://github.com/toitlang/toit/pull/3849). Small getters are inlined, and after `if x:` the compiler knows that `x` isn't null. Walking a linked list takes a quarter to 40 % of the time, inserting into a tree 60 %, and programs get 0.4 to 0.8 % smaller. With `-O2`, inlined methods don't appear in stack traces. With `-O1`, they are complete.
+- **Please look at these first:** with `-O2` the compiler can remove code that is needed, on master. [#3852](https://github.com/toitlang/toit/pull/3852), [#3578](https://github.com/toitlang/toit/pull/3578) and [#3579](https://github.com/toitlang/toit/pull/3579) fix that. [#3620](https://github.com/toitlang/toit/pull/3620) fixes wrong values and crashes at every optimization level, if a lambda changes a parameter of a block.
 
 ## `catch` clauses for `try`: is this what you had in mind?
 

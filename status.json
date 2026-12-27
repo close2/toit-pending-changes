@@ -3259,6 +3259,16 @@
       "group": "toit-sdk"
     },
     {
+      "id": "fix-super-equals-types",
+      "repo": "toitlang/toit",
+      "pr": 3852,
+      "branch": "close2/toit:fix-type-propagation",
+      "group": "toit-sdk",
+      "summary": "Fix missing types of 'super' calls in lambdas and of '=='. With `-O2` the compiler removed code that was needed.",
+      "required_for": "the branch `devirtualize`; see `docs/statemachine-package.md`",
+      "on_merged": []
+    },
+    {
       "id": "pkg-host-fix-close-in-canceled-task",
       "repo": "toitlang/pkg-host",
       "pr": 111,

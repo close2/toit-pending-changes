@@ -72,6 +72,22 @@ The package and mdns gain nothing we can measure, as their time is in blocks and
 
 **Audits:** two independent audits found three bugs, all fixed, each with a test: `null is Object` counted as proof that the value isn't null, an assignment to the receiver in an argument (`tail.next = tail = x`) wasn't considered, and the compiler crashed for classes that are never instantiated. With the fixes, 1,986 generated programs behaved the same at `-O0`, `-O1` and `-O2`.
 
+### Tried: use the propagated types for calls
+
+Branch [`devirtualize`](https://github.com/close2/toit/tree/devirtualize), not a PR. With `-O2` the compiler compiles a program twice, and knows after the first time which classes a receiver can have. If all of them have the same method, the call becomes static, and small methods are inlined. In addition to #3849:
+
+| | #3849 | Branch |
+|---|---|---|
+| Call through an interface | 33 ns | 24.5 ns |
+| List without types, for each node | 23.5 ns | 12.7 ns |
+| Provider example of mdns, 32-bit | 87,936 B | 87,584 B |
+| `examples/hello.toit`, 32-bit | 21,684 B | 21,580 B |
+| Richards and DeltaBlue | | the same |
+
+The gain is small, and wrong types now lead to wrong calls. That's why the branch contains #3578, #3579, #3620 and #3852, and shouldn't be merged before them. With all of them, 539 generated programs behaved the same with and without optimizations, and a VM that checks the propagated types found nothing.
+
+**Bugs on master:** the audit of this branch showed that with `-O2` the compiler can already remove needed code today. Two causes were new, and are fixed in [#3852](https://github.com/toitlang/toit/pull/3852): `super` in lambdas and the shortcuts of `==`. The others are fixed in the open PRs [#3578](https://github.com/toitlang/toit/pull/3578) and [#3579](https://github.com/toitlang/toit/pull/3579). The generated programs also crashed because of the bug that [#3620](https://github.com/toitlang/toit/pull/3620) fixes: parameters of blocks that a lambda changes. This one happens at every optimization level.
+
 ## Not done
 
 - Nothing was run on an ESP32: neither the package nor the improvements of the compiler.
