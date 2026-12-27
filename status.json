@@ -8435,6 +8435,258 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "mqtt-backpressure-for-slow-consumers",
+      "repo": "toitware/mqtt",
+      "pr": 140,
+      "branch": "close2/mqtt:backpressure-for-slow-consumers",
+      "summary": "Slow the broker down when the application is slow, and lower the memory limits",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-run-ci-for-forks",
+      "repo": "toitware/mqtt",
+      "pr": 150,
+      "branch": "close2/mqtt:run-ci-for-forks",
+      "summary": "Run the CI for pull requests from forks",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-http-post-json-without-large-block",
+      "repo": "toitlang/pkg-http",
+      "pr": 197,
+      "branch": "close2/pkg-http:post-json-without-large-block",
+      "summary": "Encode JSON in small pieces in post-json",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-report-large-proxied-datagrams",
+      "repo": "toitlang/toit",
+      "pr": 3846,
+      "branch": "close2/toit:report-large-proxied-datagrams",
+      "summary": "Throw when a UDP datagram is too large for a proxied write",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-tcpip-configurable-udp-limits",
+      "repo": "toitlang/toit",
+      "pr": 3847,
+      "branch": "close2/toit:tcpip-configurable-udp-limits",
+      "summary": "Make the limits for received UDP datagrams configurable",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-ble-two-central-sessions",
+      "repo": "toitlang/toit",
+      "pr": 3848,
+      "branch": "close2/toit:ble-two-central-sessions",
+      "summary": "Allow two connections as central on the ESP32",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "artemis-firmware-download-timeout-per-block",
+      "repo": "toitware/artemis",
+      "pr": 1285,
+      "branch": "close2/artemis:firmware-download-timeout-per-block",
+      "summary": "Don't cut off slow firmware downloads after three minutes",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-retry-before-firmware-rollback",
+      "repo": "toitware/artemis",
+      "pr": 1286,
+      "branch": "close2/artemis:retry-before-firmware-rollback",
+      "summary": "Try longer to connect before a new firmware is rolled back",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "artemis-fix-arm64-ci",
+      "repo": "toitware/artemis",
+      "pr": 1287,
+      "branch": "close2/artemis:fix-arm64-ci",
+      "summary": "Run the arm64 job on Ubuntu 24.04",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "jaguar-build-only-on-release",
+      "repo": "toitlang/jaguar",
+      "pr": 747,
+      "branch": "close2/jaguar:build-only-on-release",
+      "summary": "Build releases only when they are released",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "jaguar-survive-failed-container-start",
+      "repo": "toitlang/jaguar",
+      "pr": 748,
+      "branch": "close2/jaguar:survive-failed-container-start",
+      "summary": "Keep running if a container can't be started",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "esp-idf-rmt-simple-encoder-full",
+      "repo": "toitware/esp-idf",
+      "pr": 151,
+      "branch": "close2/esp-idf:rmt-simple-encoder-full",
+      "summary": "fix(rmt): simple encoder that ends at the end of the memory sent nothing",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-free-tls-group-once",
+      "repo": "toitlang/toit",
+      "pr": 3862,
+      "branch": "close2/toit:free-tls-group-once",
+      "summary": "Give up the use of a TLS group only once",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-sha1-of-large-data",
+      "repo": "toitlang/toit",
+      "pr": 3863,
+      "branch": "close2/toit:fix-sha1-of-large-data",
+      "summary": "Fix the SHA-1 of more than 256 MB on 32-bit platforms",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-start-other-boot-containers",
+      "repo": "toitlang/toit",
+      "pr": 3864,
+      "branch": "close2/toit:start-other-boot-containers",
+      "summary": "Start the other boot containers if one can't be started",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-esp32-update-during-trial",
+      "repo": "toitlang/toit",
+      "pr": 3865,
+      "branch": "close2/toit:fix-esp32-update-during-trial",
+      "summary": "Refuse firmware updates on the ESP32 before the firmware is validated",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-refuse-containers-of-other-sdks",
+      "repo": "toitlang/toit",
+      "pr": 3866,
+      "branch": "close2/toit:refuse-containers-of-other-sdks",
+      "summary": "Refuse to run containers of another SDK",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-document-full-nvs",
+      "repo": "toitlang/toit",
+      "pr": 3867,
+      "branch": "close2/toit:document-full-nvs",
+      "summary": "Document what happens if the NVS partition is full",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-pass-options-to-default-command",
+      "repo": "toitlang/toit",
+      "pr": 3868,
+      "branch": "close2/toit:pass-options-to-default-command",
+      "summary": "Use the options in front of a source file",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-no-package-updates-for-prereleases",
+      "repo": "toitlang/toit",
+      "pr": 3869,
+      "branch": "close2/toit:no-package-updates-for-prereleases",
+      "summary": "Don't update AUR and winget for pre-releases",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-scheduler-stack-size-option",
+      "repo": "toitlang/toit",
+      "pr": 3870,
+      "branch": "close2/toit:scheduler-stack-size-option",
+      "summary": "Make the stack size of the scheduler threads configurable",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [

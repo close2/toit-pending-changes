@@ -4,7 +4,7 @@ What we would like you to look at, and what we would like to know. You don't nee
 
 **How to answer:** comment on the [messages issue](https://github.com/close2/toit-pending-changes/issues/1), for example "Q3: yes". New messages also arrive there, so watching that issue is enough. You can also edit this page directly.
 
-*Last update: 2026-12-27*
+*Last update: 2026-12-28*
 
 ## Approved, but still waiting
 
@@ -28,16 +28,16 @@ Open are [Q24](#catch-clauses-for-try-is-this-what-you-had-in-mind) about except
 
 | | Your answer | State |
 |---|---|---|
-| Q6 | An envelope variant for little memory | prepared. It needs an option for the stack size in Toit (comes soon) and [esp-idf#141](https://github.com/toitware/esp-idf/pull/141): without that PR, the allocator rounds 6 KB up to 8 KB, and nothing is saved. The most stack we measured is 4.6 KB, not 4.1 KB as we wrote. It has to run on a board first |
-| Q9 | Start `run-critical` containers first, skip others that can't start | in progress |
+| Q6 | An envelope variant for little memory | prepared. It needs an option for the stack size in Toit ([#3870](https://github.com/toitlang/toit/pull/3870)) and [esp-idf#141](https://github.com/toitware/esp-idf/pull/141): without that PR, the allocator rounds 6 KB up to 8 KB, and nothing is saved. The most stack we measured is 4.6 KB, not 4.1 KB as we wrote. It has to run on a board first |
+| Q9 | Start `run-critical` containers first, skip others that can't start | ready for review: [#3864](https://github.com/toitlang/toit/pull/3864). Works on a board, and [jaguar#748](https://github.com/toitlang/jaguar/pull/748) does the same for the containers of Jaguar |
 | Q10, Q11 | MQTT rewrite: stop reading while the inbox is full, and lower the limits | [mqtt#140](https://github.com/toitware/mqtt/pull/140), a PR to the branch of [mqtt#116](https://github.com/toitware/mqtt/pull/116). In progress: after a stall, the client reconnects only when `receive` has made space, instead of giving up |
-| Q13 | Camera: module `dvp` and the changes of the API | in progress, in [#3437](https://github.com/toitlang/toit/pull/3437) |
+| Q13 | Camera: module `dvp` and the changes of the API | ready for review, in [#3437](https://github.com/toitlang/toit/pull/3437) |
 | Q13 | `esp32-cam` moves to `toit-pkg` | done: [toit-pkg/toit-esp32-cam](https://github.com/toit-pkg/toit-esp32-cam). The version for the `dvp` API follows with [#3437](https://github.com/toitlang/toit/pull/3437) |
 | Q14 | You test [#3662](https://github.com/toitlang/toit/pull/3662) and [#3663](https://github.com/toitlang/toit/pull/3663) with Ethernet | waits for you, no hurry |
 | Q15 | No syntax for state machines | done, see [below](#state-machines-a-package-instead-of-the-syntax) |
-| Q16 | No update of an ESP32 while its firmware is on trial | in progress |
-| Q17 | Refuse containers for another SDK version | in progress |
-| Q18 | D1 and D3 to D16 as recommended, D2 with reserved tasks | D4: [#3847](https://github.com/toitlang/toit/pull/3847), D5: [#3846](https://github.com/toitlang/toit/pull/3846), D6: [#3561](https://github.com/toitlang/toit/pull/3561). D7: needs a test with two boards first. D1 to D3, D10: in progress (D2 in [#3475](https://github.com/toitlang/toit/pull/3475)); D12: [artemis#1285](https://github.com/toitware/artemis/pull/1285), D13: [artemis#1286](https://github.com/toitware/artemis/pull/1286), D15: [jaguar#747](https://github.com/toitlang/jaguar/pull/747). D14: ready, comes soon. D9: must be measured on boards first. **D16: we were wrong, please don't archive `action-code-sign` yet.** The release workflow of `toitlang/esptool` (`build_esptool.yml`) still signs its Windows files with it, and would first have to use `action-sign-server`; D11: nothing to do |
+| Q16 | No update of an ESP32 while its firmware is on trial | ready for review: [#3865](https://github.com/toitlang/toit/pull/3865). Works on a board, also with Jaguar |
+| Q17 | Refuse containers for another SDK version | ready for review: [#3866](https://github.com/toitlang/toit/pull/3866). 1250 installations on a board without a wrong decision |
+| Q18 | D1 and D3 to D16 as recommended, D2 with reserved tasks | D4: [#3847](https://github.com/toitlang/toit/pull/3847), D5: [#3846](https://github.com/toitlang/toit/pull/3846), D6: [#3561](https://github.com/toitlang/toit/pull/3561). D7: tested with two boards, no messages were lost before, so nothing needs to change. D2: [#3475](https://github.com/toitlang/toit/pull/3475), D3: [#3867](https://github.com/toitlang/toit/pull/3867), D10: [#3868](https://github.com/toitlang/toit/pull/3868). D1 follows after [#3782](https://github.com/toitlang/toit/pull/3782); D12: [artemis#1285](https://github.com/toitware/artemis/pull/1285), D13: [artemis#1286](https://github.com/toitware/artemis/pull/1286), D15: [jaguar#747](https://github.com/toitlang/jaguar/pull/747). D14: [#3869](https://github.com/toitlang/toit/pull/3869). D9: must be measured on boards first. **D16: we were wrong, please don't archive `action-code-sign` yet.** The release workflow of `toitlang/esptool` (`build_esptool.yml`) still signs its Windows files with it, and would first have to use `action-sign-server`; D11: nothing to do |
 | Q18, D8 | `post-json` without a large block of memory | ready for review: [pkg-http#197](https://github.com/toitlang/pkg-http/pull/197). It doesn't use `encode-stream`, as that needs chunked requests and three times the bytes; the PR explains it |
 | Q21 | `tensor` compatible with TensorFlow Lite | done, in [#3741](https://github.com/toitlang/toit/pull/3741) |
 | Q22 | Two connections as BLE central | ready for review: [#3848](https://github.com/toitlang/toit/pull/3848), a PR to the branch of [#3280](https://github.com/toitlang/toit/pull/3280). It also fixes a refused connection that appears with the limit of two. The controller now stays open for 3 seconds after the last connection |
