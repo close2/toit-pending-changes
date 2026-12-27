@@ -27,7 +27,7 @@ State as of 2026-12-27. Toit won't have a [syntax for state machines](statemachi
 
 ## Tried with toit-mdns
 
-The state manager of [toit-mdns](https://github.com/close2/toit-mdns) was rewritten with the package. That is an experiment in a local branch, not a release. All 32 tests pass. A scripted sequence with three seeds gave the same 31 packets as the original (order, names, types, TTLs and sizes; compared before the last changes of the package).
+The state manager of [toit-mdns](https://github.com/close2/toit-mdns) was rewritten with the package. It is in the branch `statemachine`, not released yet. All 32 tests pass. A scripted sequence with three seeds gave the same 31 packets as the original (order, names, types, TTLs and sizes; compared before the last changes of the package).
 
 Three bugs of the original can't happen anymore. A test shows each of them:
 
@@ -50,28 +50,30 @@ Parsing a packet takes 21 µs, in both versions. The code isn't shorter.
 
 ## Improvements of the compiler
 
-Branch [`close2/toit:optimize-small-methods`](https://github.com/toitlang/toit/compare/master...close2:toit:optimize-small-methods), without a PR so far:
+PR: [#3849](https://github.com/toitlang/toit/pull/3849)
 
-- **Small methods are inlined:** at most three operations on `this`, such as `return next_ == null` or `return machine as Door`, if the target of the call is known.
-- **Null checks count:** after `if x:`, `if not x: return`, `while x:` and similar, calls of `x` can be static calls or field accesses, even if the type is nullable.
+- **Small methods are inlined:** at most three operations on `this`, such as `return next_ == null` or `return machine as Door`, if the target of the call is known. With `-O1` only those that can't throw, so stack traces stay complete during development. With `-O2`, an inlined method that throws is missing in the stack trace.
+- **Null checks count:** after `if x:`, `if not x: return`, `while x:` and similar, calls of `x` can be static calls or field accesses, even if the type is nullable. The same is true after a call `x.foo` that null doesn't have.
 - **Type propagation:** fields that a class doesn't have are ignored. The types of unrelated fields were mixed in the ones of `Null_`.
 
-A cast (`as`) was never expensive: one bytecode, 1 to 2 ns. The call of the getter around it takes 8 to 10 ns.
+Both versions of the bytecodes on the same VM, 64-bit host, `-O2`, best of 5 runs:
 
-| 64-bit host, `-O2` | Before | After |
+| | Before | After |
 |---|---|---|
-| Sum of a list with 1,000 nodes, 200 times | 4.6 ms | 2.3 ms |
-| Last node of the same list, with a getter | 7.5 ms | 2.5 ms |
-| Inserting into a binary tree | 10.1 ms | 10.0 ms |
-| Provider example of mdns, 32-bit image | 88,668 B | 88,012 B |
-| `examples/hello.toit`, 32-bit image | 21,864 B | 21,760 B |
+| Last node of a list, with a getter, for each node | 42.2 ns | 10.9 ns |
+| Sum of a list, for each node | 29.7 ns | 12.2 ns |
+| Inserting into a binary tree | 941 ns | 577 ns |
+| `critical-do` | 138 ns | 100 ns |
+| `catch`, a simple call | 106 ns, 21 ns | the same |
+| Provider example of mdns, 32-bit | 88,652 B | 87,936 B |
+| `examples/hello.toit`, 32-bit | 21,848 B | 21,684 B |
 
-The package and mdns gain almost nothing in speed, as their time is in blocks and `try`. In the package, a change of the state got faster by using one `try` instead of about nine. Compiling takes a bit longer (LSP server: 2.9 s before, 3.1 s after; measured on a busy machine).
+The package and mdns gain nothing we can measure, as their time is in blocks and `try`. See [`try-catch.md`](try-catch.md#can-try-be-faster) for why those stay as they are. Compiling with `-O2` takes about 8 % longer (LSP server: 2.93 instead of 2.71 s of CPU time), with `-O1` no measurable difference.
 
-**A disadvantage:** an inlined method isn't in the stack trace anymore. If its cast fails, the trace starts at the caller.
+**Audits:** two independent audits found three bugs, all fixed, each with a test: `null is Object` counted as proof that the value isn't null, an assignment to the receiver in an argument (`tail.next = tail = x`) wasn't considered, and the compiler crashed for classes that are never instantiated. With the fixes, 1,986 generated programs behaved the same at `-O0`, `-O1` and `-O2`.
 
 ## Not done
 
 - Nothing was run on an ESP32: neither the package nor the improvements of the compiler.
-- The package isn't published in the registry.
+- The package isn't published in the registry. It is ready: a tag `v1.0.0` starts the workflow. The branch [`statemachine`](https://github.com/close2/toit-mdns/tree/statemachine) of toit-mdns is prepared as v2.2.0, and its CI can only pass after that.
 - Code in `run` that uses the fields of its state without `event: ...` isn't detected.

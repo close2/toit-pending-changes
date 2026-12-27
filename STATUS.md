@@ -202,7 +202,8 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3639](https://github.com/toitlang/toit/pull/3639) `sanitizer-build-types` | OPEN | - | Add build types for AddressSanitizer and ThreadSanitizer. |
 | [toitlang/toit#3640](https://github.com/toitlang/toit/pull/3640) `definite-try-finally` | MERGED (2026-12-26) | not released yet | Track assignments through try/finally statements. Complete on its own, but a draft because it is the base of the feedback PR #3641. Not part of `pending/all`. |
 | [toitlang/toit#3641](https://github.com/toitlang/toit/pull/3641) `deferred` | MERGED (2026-12-26) | not released yet | Feedback PR (draft, not meant to be merged as it is): `deferred` statements for cleanup code. Not part of `pending/all`. Details and numbers: `docs/deferred.md`. |
-| [toitlang/toit#3696](https://github.com/toitlang/toit/pull/3696) `statemachine` | CLOSED | - | Rejected on 2026-12-26 (Q15): Toit won't have a syntax for state machines. The PR is still open and can be closed. The package `close2/toit-statemachine` replaces it, see `docs/statemachine-package.md`. Its first commit is an independent fix (renaming a field that is used as `field++` overwrote the operator), which #3628 also contains. |
+| [toitlang/toit#3696](https://github.com/toitlang/toit/pull/3696) `statemachine` | CLOSED | - | Rejected on 2026-12-26 (Q15): Toit won't have a syntax for state machines. Closed. The package `close2/toit-statemachine` replaces it, see `docs/statemachine-package.md`. Its first commit is an independent fix (renaming a field that is used as `field++` overwrote the operator), which #3628 also contains. |
+| [toitlang/toit#3849](https://github.com/toitlang/toit/pull/3849) `optimize-small-methods` | OPEN | - | Compiler: inlines small getters, uses null checks to find the target of a call, and ignores fields that a class doesn't have in the type propagation. Lists and trees up to four times as fast, images 0.4 to 0.8 % smaller. Two audits, all findings fixed. See `docs/statemachine-package.md`. |
 | [toitlang/toit#3642](https://github.com/toitlang/toit/pull/3642) `fix-container-stop` | OPEN | - | Stop all processes of a container, and allow stopping it twice. Contains #3468. |
 | [toitlang/toit#3643](https://github.com/toitlang/toit/pull/3643) `fix-container-reinstall` | OPEN | - | Free the old image of reinstalled containers and fix uninstalling running ones. |
 | [toitlang/toit#3644](https://github.com/toitlang/toit/pull/3644) `fix-external-client` | OPEN | - | Fix notifications and reopening of external clients. |
@@ -303,7 +304,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3739](https://github.com/toitlang/toit/pull/3739) `toit-finish-interrupted-service-cleanup` | OPEN | - | Finish the cleanup of services when it is interrupted |
 | [toitlang/toit#3740](https://github.com/toitlang/toit/pull/3740) `toit-keep-interrupted-proxied-reads` | OPEN | - | Don't lose data when a read on a proxied network is interrupted |
 | [toitlang/toit#3755](https://github.com/toitlang/toit/pull/3755) `toit-use-one-stdin-reader-on-windows` | MERGED (2026-12-26) | not released yet | Use one reader for the standard input on Windows |
-| [toitlang/toit#3756](https://github.com/toitlang/toit/pull/3756) `toit-exception-trace-memory` | OPEN | - | Keep the type of an error when there is little memory left |
+| [toitlang/toit#3756](https://github.com/toitlang/toit/pull/3756) `toit-exception-trace-memory` | OPEN (**approved**, merges when the CI passes) | - | Keep the type of an error when there is little memory left |
 | [toitlang/toit#3757](https://github.com/toitlang/toit/pull/3757) `toit-fix-ble-bonded-peers` | OPEN | - | Fix the list of bonded BLE peers when nothing uses bonding |
 | [toitlang/toit#3758](https://github.com/toitlang/toit/pull/3758) `toit-fix-ble-close-while-starting` | OPEN | - | Wait for the start of NimBLE before stopping it |
 | [toitlang/toit#3759](https://github.com/toitlang/toit/pull/3759) `toit-fix-image-writer-bounds` | OPEN | - | Keep container image writes within their reservation |
@@ -324,7 +325,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3769](https://github.com/toitlang/toit/pull/3769) `toit-survive-interrupted-flash-erase` | OPEN | - | Survive losing power while flash allocations are erased or written |
 | [toitlang/toit#3770](https://github.com/toitlang/toit/pull/3770) `toit-tcpip-memory-guard` | OPEN | - | Limit the connections of the TCP/IP stack when memory is short |
 | [toitlang/toit#3771](https://github.com/toitlang/toit/pull/3771) `toit-tcpip-small-windows` | OPEN | - | Match the TCP buffer chunks to small windows |
-| [toitlang/toit#3772](https://github.com/toitlang/toit/pull/3772) `toit-wait-for-other-collection` | OPEN | - | Wait for the garbage collection of another thread |
+| [toitlang/toit#3772](https://github.com/toitlang/toit/pull/3772) `toit-wait-for-other-collection` | OPEN (**approved**, merges when the CI passes) | - | Wait for the garbage collection of another thread |
 | [toitlang/toit#3773](https://github.com/toitlang/toit/pull/3773) `toit-close-failed-multicast-sockets` | OPEN | - | Close multicast sockets that can't join their group |
 | [toitlang/toit#3774](https://github.com/toitlang/toit/pull/3774) `toit-find-packages-with-different-case` | OPEN | - | Find packages whose URL changed between upper and lower case |
 | [toitlang/toit#3775](https://github.com/toitlang/toit/pull/3775) `toit-finish-interrupted-ble-operations` | OPEN | - | Finish BLE operations that are interrupted |
@@ -332,7 +333,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3777](https://github.com/toitlang/toit/pull/3777) `toit-fix-redirected-standard-streams` | OPEN | - | Support redirected standard streams on Windows |
 | [toitlang/toit#3778](https://github.com/toitlang/toit/pull/3778) `toit-fix-rmt-sync-closed-channel` | OPEN | - | Don't reset an RMT sync manager with closed channels |
 | [toitlang/toit#3779](https://github.com/toitlang/toit/pull/3779) `toit-fix-uart-break-busy-loop` | OPEN | - | Don't use all CPU time after an error while waiting for a break |
-| [toitlang/toit#3780](https://github.com/toitlang/toit/pull/3780) `toit-count-lambda-stack-height` | OPEN | - | Leave enough stack for blocks and lambdas when a stack shrinks |
+| [toitlang/toit#3780](https://github.com/toitlang/toit/pull/3780) `toit-count-lambda-stack-height` | OPEN (**approved**, merges when the CI passes) | - | Leave enough stack for blocks and lambdas when a stack shrinks |
 | [toitlang/toit#3781](https://github.com/toitlang/toit/pull/3781) `toit-faster-large-lists` | OPEN | - | Speed up the access to lists with more than 500 elements |
 | [toitlang/toit#3782](https://github.com/toitlang/toit/pull/3782) `toit-survive-out-of-memory-in-internal-tasks` | OPEN | - | Keep a process alive when its internal tasks run out of memory |
 | [toitlang/toit#3783](https://github.com/toitlang/toit/pull/3783) `toit-keep-rpc-result-when-out-of-memory` | OPEN | - | Don't lose the result of a remote call when out of memory |
@@ -346,7 +347,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3792](https://github.com/toitlang/toit/pull/3792) `toit-fix-fixed-point-rounding` | OPEN | - | Compare and parse FixedPoint numbers without rounding errors |
 | [toitlang/toit#3793](https://github.com/toitlang/toit/pull/3793) `toit-fix-shared-register-buffers` | OPEN | - | Don't overwrite register writes that wait for the bus |
 | [toitlang/toit#3794](https://github.com/toitlang/toit/pull/3794) `toit-fix-external-handler-removal` | OPEN | - | End the process of a removed external message handler |
-| [toitlang/toit#3795](https://github.com/toitlang/toit/pull/3795) `toit-fix-lost-deep-sleep` | OPEN | - | Don't lose a deep sleep or a reset |
+| [toitlang/toit#3795](https://github.com/toitlang/toit/pull/3795) `toit-fix-lost-deep-sleep` | OPEN (**approved**, merges when the CI passes) | - | Don't lose a deep sleep or a reset |
 | [toitlang/toit#3796](https://github.com/toitlang/toit/pull/3796) `toit-fix-stdin-reopen` | OPEN | - | Don't cancel the stdin thread while it owns its mutex |
 | [toitlang/toit#3797](https://github.com/toitlang/toit/pull/3797) `toit-close-descriptors-immediately` | MERGED (2026-12-26) | not released yet | Close sockets and pipes before `close` returns |
 | [toitlang/toit#3798](https://github.com/toitlang/toit/pull/3798) `toit-fix-super-access-to-mixin-fields` | OPEN | - | Fix accesses to mixin fields through 'super' and in constructors |
@@ -562,10 +563,12 @@ Keep the workaround (if any) until a release contains the change; then do the st
   - Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first.
   - Use the statement in the core libraries where it makes sense.
 - **Task `statemachine-package`** (open): A package for state machines instead of the rejected syntax: `close2/toit-statemachine`. See `docs/statemachine-package.md`.
-  - Close toitlang/toit#3696. The branches `statemachine*` in the forks aren't needed anymore.
   - Run the tests and the benchmark of the package on an ESP32.
-  - Tag a release of `close2/toit-statemachine` and publish it, or move the package to `toit-pkg`.
-  - Open a PR for `close2/toit:optimize-small-methods` (inlining of small methods, null checks).
+  - Tag `v1.0.0` of `close2/toit-statemachine`: that publishes it. Everything else is prepared.
+  - Then merge the branch `statemachine` of `close2/toit-mdns` and tag `v2.2.0`. Its CI can't pass before the package is published.
+- **Task `try-catch`** (open): Proposal for `catch` clauses, with a prototype in `close2/toit:try-catch`. See `docs/try-catch.md`.
+  - Wait for the answer to Q24.
+  - If it is yes: one variable for the condition and the handler (renaming in editors), documentation, syntax highlighting, then a PR.
 
 ## ESP32 camera stack (esp32-cam package, esp32.dvp, demos)
 

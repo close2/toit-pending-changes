@@ -3243,7 +3243,17 @@
       "repo": "toitlang/toit",
       "pr": 3696,
       "branch": "close2/toit:statemachine",
-      "summary": "Rejected on 2026-12-26 (Q15): Toit won't have a syntax for state machines. The PR is still open and can be closed. The package `close2/toit-statemachine` replaces it, see `docs/statemachine-package.md`. Its first commit is an independent fix (renaming a field that is used as `field++` overwrote the operator), which #3628 also contains.",
+      "summary": "Rejected on 2026-12-26 (Q15): Toit won't have a syntax for state machines. Closed. The package `close2/toit-statemachine` replaces it, see `docs/statemachine-package.md`. Its first commit is an independent fix (renaming a field that is used as `field++` overwrote the operator), which #3628 also contains.",
+      "required_for": "nothing",
+      "on_merged": [],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "optimize-small-methods",
+      "repo": "toitlang/toit",
+      "pr": 3849,
+      "branch": "close2/toit:optimize-small-methods",
+      "summary": "Compiler: inlines small getters, uses null checks to find the target of a call, and ignores fields that a class doesn't have in the type propagation. Lists and trees up to four times as fast, images 0.4 to 0.8 % smaller. Two audits, all findings fixed. See `docs/statemachine-package.md`.",
       "required_for": "nothing",
       "on_merged": [],
       "group": "toit-sdk"
@@ -8617,10 +8627,9 @@
       "state": "open",
       "summary": "A package for state machines instead of the rejected syntax: `close2/toit-statemachine`. See `docs/statemachine-package.md`.",
       "steps": [
-        "Close toitlang/toit#3696. The branches `statemachine*` in the forks aren't needed anymore.",
         "Run the tests and the benchmark of the package on an ESP32.",
-        "Tag a release of `close2/toit-statemachine` and publish it, or move the package to `toit-pkg`.",
-        "Open a PR for `close2/toit:optimize-small-methods` (inlining of small methods, null checks)."
+        "Tag `v1.0.0` of `close2/toit-statemachine`: that publishes it. Everything else is prepared.",
+        "Then merge the branch `statemachine` of `close2/toit-mdns` and tag `v2.2.0`. Its CI can't pass before the package is published."
       ]
     },
     {
@@ -8651,6 +8660,16 @@
         "Changing `sdkPath` does not refresh the diagnostics.",
         "Rename ignores the uses in other open projects (also without the stack).",
         "Clean up: detached comments, and duplicated helpers in `selection.cc` and `rename.cc`."
+      ]
+    },
+    {
+      "id": "try-catch",
+      "group": "toit-sdk",
+      "state": "open",
+      "summary": "Proposal for `catch` clauses, with a prototype in `close2/toit:try-catch`. See `docs/try-catch.md`.",
+      "steps": [
+        "Wait for the answer to Q24.",
+        "If it is yes: one variable for the condition and the handler (renaming in editors), documentation, syntax highlighting, then a PR."
       ]
     }
   ],

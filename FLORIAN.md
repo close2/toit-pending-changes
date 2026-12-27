@@ -24,7 +24,7 @@ You approved these, and auto-merge is on, but they can't merge by themselves at 
 
 ## Questions
 
-At the moment there are no open questions in a table, only two marked with "Please decide": the MQTT client in this table, and the number of connections in the next section. **Thank you for the answers to Q4 to Q23 and D1 to D16!** This is what happens with them:
+Open are [Q24](#catch-clauses-for-try-is-this-what-you-had-in-mind) about exceptions, and two questions marked with "Please decide": the MQTT client in this table, and the number of connections in the next section. **Thank you for the answers to Q4 to Q23 and D1 to D16!** This is what happens with them:
 
 | | Your answer | State |
 |---|---|---|
@@ -124,7 +124,27 @@ class Opened extends DoorState:
 
 - **Your points:** it needs no change of the compiler, timers don't need a task while they wait, and most restrictions of the syntax are gone, as states are normal classes.
 - **Tried with toit-mdns:** the state manager with the package has the same behavior on the network, and doesn't have three bugs of the original. It isn't shorter. Numbers: [`docs/statemachine-package.md`](docs/statemachine-package.md).
-- **Two general improvements of the compiler** came out of it, in the branch [`optimize-small-methods`](https://github.com/toitlang/toit/compare/master...close2:toit:optimize-small-methods): small getters are inlined, and after `if x:` the compiler knows that `x` isn't null. Loops over linked lists take a third to half of the time, and programs get 0.4 to 0.8 % smaller. In return, inlined getters don't appear in stack traces. There is no PR yet.
+- **Two general improvements of the compiler** came out of it: [#3849](https://github.com/toitlang/toit/pull/3849). Small getters are inlined, and after `if x:` the compiler knows that `x` isn't null. Walking a linked list takes a quarter to 40 % of the time, inserting into a tree 60 %, and programs get 0.4 to 0.8 % smaller. With `-O2`, inlined methods don't appear in stack traces. With `-O1`, they are complete.
+
+## `catch` clauses for `try`: is this what you had in mind?
+
+In ["The future of Toit"](https://toit.io/blog/future-of-toit/) you write that you want a better way to handle exceptions, and that the design is open. We made a prototype to have something concrete to discuss. It isn't a PR:
+
+```toit
+try:
+  connect
+catch e/HttpError if e.status == 503:
+  retry
+catch e:
+  print "failed: $e"
+finally:
+  close
+```
+
+- Exceptions that no clause matches continue with their original stack trace. `return`, `break` and `continue` work in the handlers. `catch` isn't reserved, and the function `catch` still works.
+- About 400 lines in the compiler, no change of the VM. It is slightly faster than `catch:`.
+
+**Q24:** is this the direction you want, and should the `if` conditions be part of it, or only types? A short "no" is fine, too. Details: [`docs/try-catch.md`](docs/try-catch.md).
 
 ## Cameras on the ESP32 (`esp32.dvp`)
 
