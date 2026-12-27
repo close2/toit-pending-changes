@@ -186,6 +186,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3740, toitlang/toit#3475 | conflict in `broker.toit`: keep the new methods of #3475 before `RpcRequestQueue_.cancel`, and the new signature of `cancel` |
 | toitlang/toit#3740, toitlang/toit#3739 (also #3355) | conflict in `lib/system/services.toit`: keep the new parameter `--if-interrupted` and the changes to closing |
 | toitlang/toit#3740, toitlang/toit#3698 | conflict in `lib/system/base/network.toit`: keep both changes |
+| toitlang/toit#3782, toitlang/toit#3739 | conflict in `ServiceResourceProxy.close`: set `is-done` inside of the `catch`, for all exceptions except a lack of memory; otherwise `services-close-late-test` fails. In `rpc.toit`, keep both new parameters |
 | toitware/artemis#1282, toitware/artemis#1280, toitware/artemis#1269 | conflict at the start of `ContainerManager.load`: keep all changes, the block with the connections of #1282 first |
 | toitlang/toit#3758 (also #3775), toitlang/toit#3665 and #3666 | conflict in `ble_esp32.cc`: keep the fields of both; the new wait belongs directly before `nimble_port_stop`, in #3666 into its `if (running_)` |
 | toitlang/toit#3776, toitlang/toit#3436 (also #3437) | conflict in `mbedtls_common.cc`: keep the shorter list of #3436, with the two new lines for `lo_error` and `hi_error` |

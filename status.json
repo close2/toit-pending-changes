@@ -1012,10 +1012,10 @@
       "pr": 140,
       "branch": "close2/esp-idf:fix-rmt-disable-race",
       "group": "toit-sdk",
-      "summary": "Don't hang when disabling an RMT channel that has just finished. Based on patch-head-5.4.2.",
+      "summary": "Closed, replaced by toitware/esp-idf#148. Don't hang when disabling an RMT channel that has just finished. Based on patch-head-5.4.2.",
       "required_for": "stability audit of 2026-12-22; no project depends on it",
       "on_merged": [
-        "Bump the third_party/esp-idf submodule of toitlang/toit (and port the fix to close2/esp-idf patch-head-6.1.1)."
+        "Nothing."
       ]
     },
     {
@@ -5987,6 +5987,30 @@
       "group": "packages"
     },
     {
+      "id": "pkg-http-server-close-waits-for-responses",
+      "repo": "toitlang/pkg-http",
+      "pr": 195,
+      "branch": "close2/pkg-http:server-close-waits-for-responses",
+      "summary": "Let `Server.close` wait for the complete response (contains #192)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "pkg-http-client-close-while-connecting",
+      "repo": "toitlang/pkg-http",
+      "pr": 196,
+      "branch": "close2/pkg-http:client-close-while-connecting",
+      "summary": "End the request of another task when the client is closed (contains #182)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
       "id": "jaguar-keep-bundled-containers",
       "repo": "toitlang/jaguar",
       "pr": 740,
@@ -7339,6 +7363,30 @@
       "group": "toit-sdk"
     },
     {
+      "id": "esp-idf-drain-uart-tx-fifo",
+      "repo": "toitware/esp-idf",
+      "pr": 147,
+      "branch": "close2/esp-idf:drain-uart-tx-fifo",
+      "summary": "Closing a UART port during a transfer no longer damages later transfers (ESP32)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the submodule in toitlang/toit."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "esp-idf-rmt-reset-of-loop",
+      "repo": "toitware/esp-idf",
+      "pr": 148,
+      "branch": "close2/esp-idf:rmt-reset-of-loop",
+      "summary": "Wait for the real end of an aborted RMT transmission",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the submodule in toitlang/toit."
+      ],
+      "group": "toit-sdk"
+    },
+    {
       "id": "toit-replace-host-boot-pointer-atomically",
       "repo": "toitlang/toit",
       "pr": 3768,
@@ -8159,7 +8207,7 @@
       "repo": "toitlang/toit",
       "pr": 3839,
       "branch": "close2/toit:skip-protobuf-writer-test",
-      "summary": "Skip a test of toit-protobuf that needs a setup step (makes `external-and-flaky` pass again)",
+      "summary": "Skip a test of toit-protobuf that needs a setup step",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
@@ -8172,6 +8220,18 @@
       "pr": 3840,
       "branch": "close2/toit:fix-wired-hardware-tests",
       "summary": "Fix two hardware tests that fail on the ESP32",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-retry-unreachable-tls-test-sites",
+      "repo": "toitlang/toit",
+      "pr": 3841,
+      "branch": "close2/toit:retry-unreachable-tls-test-sites",
+      "summary": "Try again if a server of the TLS tests doesn't answer",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
