@@ -198,7 +198,7 @@ No order, but whichever is merged second needs a change:
 
 The PRs #3742 to #3754 are based on `toitlang:master`. They are meant to be merged after the other tracked PRs, and conflict with two of them. The branch `pending/lsp` of close2/toit has the stack as it has to look then:
 
-- `pending/lsp-base` is `toitlang:master` with #3553 (`fix-lsp-robustness`), #3601 (`fix-lsp-stale-results`) and #3628 (`fix-lsp-rename`) merged. No other open PR touches the files of the stack, except the draft #3696.
+- `pending/lsp-base` is `toitlang:master` with #3553 (`fix-lsp-robustness`), #3601 (`fix-lsp-stale-results`) and #3628 (`fix-lsp-rename`) merged. No other open PR touches the files of the stack, except #3696, which was rejected and won't be merged.
 - `pending/lsp` has the 14 commits of the stack on top of it, one per feature, in the order of the PRs (#3754 has two).
 
 Once the three PRs are merged upstream: `git rebase --onto upstream/master pending/lsp-base pending/lsp`, and push each commit to the branch of its PR. If the three PRs changed in review, the rebase conflicts in the same places as below.
@@ -211,4 +211,4 @@ How the conflicts were resolved:
 
 Differences to the PRs as they are now: the references and the rename of a setter include the getter, renames always run after the type check, and all linked declarations (overrides, accessors, field-storing parameters) are flagged as declarations.
 
-Tested on `pending/lsp` (eb1c906b62): the 213 LSP tests (two failed under load and passed when run again) and the health check of the 314 LSP files.
+Tested on `pending/lsp` (eb1c906b62; 3941cac907 only changes `code-action-compiler-test`, which passes): the 213 LSP tests (two failed under load and passed when run again) and the health check of the 314 LSP files.
