@@ -8673,7 +8673,7 @@
       "id": "try-catch",
       "group": "toit-sdk",
       "state": "open",
-      "summary": "Proposal for `catch` clauses, with a prototype in `close2/toit:try-catch`. See `docs/try-catch.md`.",
+      "summary": "Proposal for `catch` clauses, with prototypes in `close2/toit:try-catch` and `close2/toit:try-catch-short` (clauses of methods, and fallbacks of expressions). See `docs/try-catch.md`.",
       "steps": [
         "Wait for the answer to Q24.",
         "If it is yes: one variable for the condition and the handler (renaming in editors), documentation, syntax highlighting, then a PR."

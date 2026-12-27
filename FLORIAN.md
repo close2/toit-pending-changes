@@ -143,9 +143,19 @@ finally:
 ```
 
 - Exceptions that no clause matches continue with their original stack trace. `return`, `break` and `continue` work in the handlers. `catch` isn't reserved, and the function `catch` still works.
-- About 400 lines in the compiler, no change of the VM. It is slightly faster than `catch:`.
+- About 400 lines in the compiler, no change of the VM. It is slightly faster than `catch:`, but takes 9 bytes more for each use, and about 30 more with a condition.
+- This is mostly the syntax of Java. **Two shorter forms** work in a second prototype. They are as fast, and take up to 13 bytes more than the same code today, or about 40 with a condition:
 
-**Q24:** is this the direction you want, and should the `if` conditions be part of it, or only types? A short "no" is fine, too. Details: [`docs/try-catch.md`](docs/try-catch.md).
+```toit
+fetch url -> string?:
+  return (client.get url).body
+catch e:                                // Protects the whole method, without `try`.
+  return null
+
+port := int.parse text catch: 8080      // A fallback for an expression.
+```
+
+**Q24:** is this the direction you want, and should the `if` conditions be part of it, or only types? Do you like one of the shorter forms? A short "no" is fine, too. Details: [`docs/try-catch.md`](docs/try-catch.md).
 
 ## Cameras on the ESP32 (`esp32.dvp`)
 
