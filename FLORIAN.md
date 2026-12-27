@@ -28,7 +28,7 @@ At the moment there are no open questions in a table, only two marked with "Plea
 
 | | Your answer | State |
 |---|---|---|
-| Q6 | An envelope variant for little memory | in progress |
+| Q6 | An envelope variant for little memory | prepared. It needs an option for the stack size in Toit (comes soon) and [esp-idf#141](https://github.com/toitware/esp-idf/pull/141): without that PR, the allocator rounds 6 KB up to 8 KB, and nothing is saved. The most stack we measured is 4.6 KB, not 4.1 KB as we wrote. It has to run on a board first |
 | Q9 | Start `run-critical` containers first, skip others that can't start | in progress |
 | Q10, Q11 | MQTT rewrite: stop reading while the inbox is full, and lower the limits | ready for review: [mqtt#140](https://github.com/toitware/mqtt/pull/140), a PR to the branch of [mqtt#116](https://github.com/toitware/mqtt/pull/116). **Please decide:** is it right that a program that takes no messages during two connections ends the client? |
 | Q13 | Camera: module `dvp` and the changes of the API | in progress, in [#3437](https://github.com/toitlang/toit/pull/3437) |
@@ -37,7 +37,7 @@ At the moment there are no open questions in a table, only two marked with "Plea
 | Q15 | No syntax for state machines | done, see [below](#state-machines-a-package-instead-of-the-syntax) |
 | Q16 | No update of an ESP32 while its firmware is on trial | in progress |
 | Q17 | Refuse containers for another SDK version | in progress |
-| Q18 | D1 and D3 to D16 as recommended, D2 with reserved tasks | D4: [#3847](https://github.com/toitlang/toit/pull/3847), D5: [#3846](https://github.com/toitlang/toit/pull/3846), D6: [#3561](https://github.com/toitlang/toit/pull/3561). D7: needs a test with two boards first. D1 to D3, D10: in progress (D2 in [#3475](https://github.com/toitlang/toit/pull/3475)); D9, D12 to D16: in progress; D11: nothing to do |
+| Q18 | D1 and D3 to D16 as recommended, D2 with reserved tasks | D4: [#3847](https://github.com/toitlang/toit/pull/3847), D5: [#3846](https://github.com/toitlang/toit/pull/3846), D6: [#3561](https://github.com/toitlang/toit/pull/3561). D7: needs a test with two boards first. D1 to D3, D10: in progress (D2 in [#3475](https://github.com/toitlang/toit/pull/3475)); D12: [artemis#1285](https://github.com/toitware/artemis/pull/1285), D13: [artemis#1286](https://github.com/toitware/artemis/pull/1286), D15: [jaguar#747](https://github.com/toitlang/jaguar/pull/747). D14: ready, comes soon. D9: must be measured on boards first. **D16: we were wrong, please don't archive `action-code-sign` yet.** The release workflow of `toitlang/esptool` (`build_esptool.yml`) still signs its Windows files with it, and would first have to use `action-sign-server`; D11: nothing to do |
 | Q18, D8 | `post-json` without a large block of memory | ready for review: [pkg-http#197](https://github.com/toitlang/pkg-http/pull/197). It doesn't use `encode-stream`, as that needs chunked requests and three times the bytes; the PR explains it |
 | Q21 | `tensor` compatible with TensorFlow Lite | done, in [#3741](https://github.com/toitlang/toit/pull/3741) |
 | Q22 | Two connections as BLE central | ready for review: [#3848](https://github.com/toitlang/toit/pull/3848), a PR to the branch of [#3280](https://github.com/toitlang/toit/pull/3280). It also fixes a refused connection that appears with the limit of two. The controller now stays open for 3 seconds after the last connection |

@@ -38,7 +38,7 @@ The questions in [FLORIAN.md](../FLORIAN.md) aren't repeated here.
 
 - **D14.** `ci.yml` also updates AUR and winget for pre-releases, `tar-ball.yml` doesn't. Shall these users get pre-releases? Recommendation: no.
 - **D15.** Editing the text of an old Jaguar release builds it again, and sets AUR and winget back to it (from code). Recommendation: only react to `released`.
-- **D16.** Nothing has used `action-code-sign` since 2024. Recommendation: archive it.
+- **D16.** (Wrong, see the correction in [FLORIAN.md](../FLORIAN.md#questions): `toitlang/esptool` still uses it.) Nothing has used `action-code-sign` since 2024. Recommendation: archive it.
 
 ## Artemis
 
