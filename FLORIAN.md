@@ -25,14 +25,14 @@ You approved these, and auto-merge is on, but they can't merge by themselves at 
 
 ## Questions
 
-At the moment there are no open questions in a table, only the "Please decide" about the number of connections in the next section. **Thank you for the answers to Q4 to Q23 and D1 to D16!** This is what happens with them:
+At the moment there are no open questions in a table, only two marked with "Please decide": the MQTT client in this table, and the number of connections in the next section. **Thank you for the answers to Q4 to Q23 and D1 to D16!** This is what happens with them:
 
 | | Your answer | State |
 |---|---|---|
 | Q6 | An envelope variant for little memory | to do |
 | Q9 | Start `run-critical` containers first, skip others that can't start | in progress |
-| Q10, Q11 | MQTT rewrite: stop reading while the inbox is full, and lower the limits | in progress, as a PR to the branch of [mqtt#116](https://github.com/toitware/mqtt/pull/116) |
-| Q13 | Camera: module `dvp` and the changes of the API | to do, in [#3437](https://github.com/toitlang/toit/pull/3437) |
+| Q10, Q11 | MQTT rewrite: stop reading while the inbox is full, and lower the limits | ready for review: [mqtt#140](https://github.com/toitware/mqtt/pull/140), a PR to the branch of [mqtt#116](https://github.com/toitware/mqtt/pull/116). **Please decide:** is it right that a program that takes no messages during two connections ends the client? |
+| Q13 | Camera: module `dvp` and the changes of the API | in progress, in [#3437](https://github.com/toitlang/toit/pull/3437) |
 | Q14 | You test [#3662](https://github.com/toitlang/toit/pull/3662) and [#3663](https://github.com/toitlang/toit/pull/3663) with Ethernet | waits for you, no hurry |
 | Q15 | No syntax for state machines | done, see [below](#state-machines-a-package-instead-of-the-syntax) |
 | Q16 | No update of an ESP32 while its firmware is on trial | in progress |
