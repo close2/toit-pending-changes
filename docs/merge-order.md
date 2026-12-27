@@ -211,4 +211,6 @@ How the conflicts were resolved:
 
 Differences to the PRs as they are now: the references and the rename of a setter include the getter, renames always run after the type check, and all linked declarations (overrides, accessors, field-storing parameters) are flagged as declarations.
 
-Tested on `pending/lsp` (eb1c906b62; 3941cac907 only changes `code-action-compiler-test`, which passes): the 213 LSP tests (two failed under load and passed when run again) and the health check of the 314 LSP files.
+Two fixes differ because of the other PRs: `rename-projects-compiler-test` has three more tests in `pending/lsp` (linked interfaces, refused renames, named arguments), as these need #3628. #3745 has a guard in `Compiler.analyze` against a compiler that can't be started; `pending/lsp` uses the one of #3553 instead.
+
+Tested on `pending/lsp` (efd0728bd7): all 211 LSP tests, including the slow ones, and the health check of the 314 LSP files. The completion test for setters was changed after the full run, and passes.

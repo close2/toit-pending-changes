@@ -1126,21 +1126,18 @@ Assembled branch: `close2/toit` @ `pending/nebenuhr` (stack `nebenuhr`).
 
 - **Task `lsp-stack-rebase`** (open): Merge the language server stack (toitlang/toit#3742 to #3754) after the other PRs, from the branch `pending/lsp`.
   - Blocked by: toitlang/toit#3553, #3601 and #3628 must be merged first.
-  - Fix the findings of the audit of 2026-12-27 (task `lsp-audit-findings`).
+  - Fix the open findings of the audits of 2026-12-27 (task `lsp-audit-findings`).
   - `git rebase --onto upstream/master pending/lsp-base pending/lsp` (see `docs/merge-order.md`).
   - Build, and run the LSP tests and the health check.
   - Push each commit to the branch of its PR (#3754 has two), and update the descriptions: the parts about conflicts are then outdated.
-- **Task `lsp-audit-findings`** (open): Fix the findings of the audit of `pending/lsp` (3941cac907) of 2026-12-27.
-  - Rename and references miss overrides in files that import the interface, but not the file of the cursor.
-  - Rename applies partial edits if the compiler refuses the rename for one of the programs (for example, because a class links the method to one of the SDK).
-  - Rename applies partial edits if a compiler run crashes or times out.
-  - Hover, signature help and workspace symbols use outdated summaries if a file is in two projects.
-  - Type definition and implementation can suppress diagnostics in other projects.
-  - `prepareRename` on a named argument of a virtual call returns the range of the declaration (also in #3628).
-  - Changing `sdkPath` does not refresh the diagnostics.
-  - Rename ignores the uses in other open projects (also without the stack).
-  - Clean up: detached comments, and duplicated helpers in `selection.cc` and `rename.cc`.
-- toitlang/toit#3742: #3742 to #3754 are a stack (each contains the one before) and are not in `pending/all`: they conflict with #3601 and #3628 (see `docs/merge-order.md`). The branch `lsp-import-packages` of close2/toit has all of them. The branch `pending/lsp` of close2/toit (3941cac907) is the stack for the time after the other PRs are merged: the same 14 commits on top of `pending/lsp-base`, which is `toitlang:master` (e82160156b) with #3553, #3601 and #3628 merged. The conflicts with #3601 and #3628 are resolved there (see `docs/merge-order.md`). #3696 also conflicts, but it was rejected and won't be merged.
+- **Task `lsp-audit-findings`** (open): Fix the open findings of the second audit of `pending/lsp` of 2026-12-27. The findings of the first audit are fixed in `pending/lsp` and in the PRs (`prepareRename` on named arguments, and the parts that need #3628, only in `pending/lsp`), and so are a crash of completions and renames that were blocked by deleted files.
+  - An edit while a rename or a reference search runs can mix the locations of two identifiers, if the client does not cancel the request.
+  - Cancelling a request while it analyzes an edited document can leave outdated diagnostics in the files that import it.
+  - An assertion fails if analyses of a file in two projects overlap (`analyze-projects_` in `server.toit`).
+  - The compiler crashes with the cursor directly before `--no-`, on `x--no-foo`, and on `super.foo` in a toplevel function (also without the stack).
+  - Renames are slow with many overrides and importers: the entry points are computed again for each declaration.
+  - A rename misses the uses in files with some syntax errors, without a warning.
+- toitlang/toit#3742: #3742 to #3754 are a stack (each contains the one before) and are not in `pending/all`: they conflict with #3601 and #3628 (see `docs/merge-order.md`). The branch `lsp-import-packages` of close2/toit has all of them. The branch `pending/lsp` of close2/toit (efd0728bd7) is the stack for the time after the other PRs are merged: the same 14 commits on top of `pending/lsp-base`, which is `toitlang:master` (e82160156b) with #3553, #3601 and #3628 merged. The conflicts with #3601 and #3628 are resolved there (see `docs/merge-order.md`). #3696 also conflicts, but it was rejected and won't be merged.
 
 ## Microphones of a room with wake word detection on the ESP32 (close2/home-mic, private)
 
