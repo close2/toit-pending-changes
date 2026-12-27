@@ -3147,7 +3147,7 @@
       "repo": "toitlang/toit",
       "pr": 3637,
       "branch": "close2/toit:fix-kqueue-control-pipe",
-      "summary": "Don't miss commands for the event thread on macOS.",
+      "summary": "Closed, replaced by #3797. Don't miss commands for the event thread on macOS.",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
@@ -8112,6 +8112,66 @@
       "pr": 3834,
       "branch": "close2/toit:fix-container-waiters",
       "summary": "Keep containers with several waiters, and stop all of them at once",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-debug-tests",
+      "repo": "toitlang/toit",
+      "pr": 3835,
+      "branch": "close2/toit:fix-debug-tests",
+      "summary": "Fix the tests that fail in the 32-bit debug build",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-hardware-tests-workflow",
+      "repo": "toitlang/toit",
+      "pr": 3837,
+      "branch": "close2/toit:hardware-tests-workflow",
+      "summary": "Run the hardware tests in their own workflow",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Rebase #3737."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-touch-wakeup-s2-s3",
+      "repo": "toitlang/toit",
+      "pr": 3838,
+      "branch": "close2/toit:fix-touch-wakeup-s2-s3",
+      "summary": "Use the sleep channel for touch wakeups on the ESP32-S2 and ESP32-S3",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-skip-protobuf-writer-test",
+      "repo": "toitlang/toit",
+      "pr": 3839,
+      "branch": "close2/toit:skip-protobuf-writer-test",
+      "summary": "Skip a test of toit-protobuf that needs a setup step (makes `external-and-flaky` pass again)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-wired-hardware-tests",
+      "repo": "toitlang/toit",
+      "pr": 3840,
+      "branch": "close2/toit:fix-wired-hardware-tests",
+      "summary": "Fix two hardware tests that fail on the ESP32",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
