@@ -275,6 +275,42 @@
       ]
     },
     {
+      "id": "close2-esp-idf-spi-slave-dma-6.1.1",
+      "repo": "close2/esp-idf",
+      "pr": 5,
+      "branch": "close2/esp-idf:spi-slave-dma-6.1.1",
+      "summary": "6.1.1 version of toitware/esp-idf#149 and #150. Used by toitlang/toit#3436.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "close2-esp-idf-drain-uart-tx-fifo-6.1.1",
+      "repo": "close2/esp-idf",
+      "pr": 6,
+      "branch": "close2/esp-idf:drain-uart-tx-fifo-6.1.1",
+      "summary": "6.1.1 version of toitware/esp-idf#147. Used by toitlang/toit#3436.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "close2-esp-idf-rmt-reset-of-loop-6.1.1",
+      "repo": "close2/esp-idf",
+      "pr": 7,
+      "branch": "close2/esp-idf:rmt-reset-of-loop-6.1.1",
+      "summary": "6.1.1 version of toitware/esp-idf#148. Used by toitlang/toit#3436.",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
       "id": "esp32-assert-evaluate",
       "repo": "close2/toit",
       "pr": 1,
@@ -7387,6 +7423,30 @@
       "group": "toit-sdk"
     },
     {
+      "id": "esp-idf-spi-slave-dma-end-of-transfer",
+      "repo": "toitware/esp-idf",
+      "pr": 149,
+      "branch": "close2/esp-idf:spi-slave-dma-end-of-transfer",
+      "summary": "SPI targets with DMA lose data after a transfer that fills the buffer (ESP32)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the submodule in toitlang/toit."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "esp-idf-spi-slave-dma-channels",
+      "repo": "toitware/esp-idf",
+      "pr": 150,
+      "branch": "close2/esp-idf:spi-slave-dma-channels",
+      "summary": "SPI targets with DMA don't wait for the other SPI host (ESP32, contains #149)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Update the submodule in toitlang/toit."
+      ],
+      "group": "toit-sdk"
+    },
+    {
       "id": "toit-replace-host-boot-pointer-atomically",
       "repo": "toitlang/toit",
       "pr": 3768,
@@ -8232,6 +8292,42 @@
       "pr": 3841,
       "branch": "close2/toit:retry-unreachable-tls-test-sites",
       "summary": "Try again if a server of the TLS tests doesn't answer",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-keep-message-order",
+      "repo": "toitlang/toit",
+      "pr": 3842,
+      "branch": "close2/toit:keep-message-order",
+      "summary": "Handle messages in the order in which they arrive",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-fix-kqueue-revoked-terminal",
+      "repo": "toitlang/toit",
+      "pr": 3843,
+      "branch": "close2/toit:fix-kqueue-revoked-terminal",
+      "summary": "Don't abort if macOS already removed the events of a closed terminal",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-notify-remaining-ble-clients",
+      "repo": "toitlang/toit",
+      "pr": 3844,
+      "branch": "close2/toit:notify-remaining-ble-clients",
+      "summary": "Notify the remaining BLE clients if one of them disconnects",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
