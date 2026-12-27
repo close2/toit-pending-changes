@@ -387,6 +387,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3842](https://github.com/toitlang/toit/pull/3842) `toit-keep-message-order` | OPEN | - | Handle messages in the order in which they arrive |
 | [toitlang/toit#3843](https://github.com/toitlang/toit/pull/3843) `toit-fix-kqueue-revoked-terminal` | OPEN | - | Don't abort if macOS already removed the events of a closed terminal |
 | [toitlang/toit#3844](https://github.com/toitlang/toit/pull/3844) `toit-notify-remaining-ble-clients` | OPEN | - | Notify the remaining BLE clients if one of them disconnects |
+| [toitlang/toit#3845](https://github.com/toitlang/toit/pull/3845) `toit-disable-hw-tests` | OPEN | - | Don't run the hardware tests in the nightly CI, as their runner is offline |
 
 ### Merged upstream, not released yet
 
@@ -906,6 +907,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [milkmansson/toit-tp4057#2](https://github.com/milkmansson/toit-tp4057/pull/2) `toit-tp4057-use-sampling-rate` | OPEN | - | Use the rate given to set-sampling-rate |
 | [toitlang/action-setup#12](https://github.com/toitlang/action-setup/pull/12) `action-setup-separate-windows-installs` | OPEN | - | Install each version into its own directory on Windows |
 | [toitlang/envelopes#119](https://github.com/toitlang/envelopes/pull/119) `envelopes-report-failed-variants` | OPEN | - | Always report variants that failed to build |
+| [toitlang/envelopes#120](https://github.com/toitlang/envelopes/pull/120) `envelopes-update-patches` | OPEN | - | Update variant patches for current Toit (needed since toitlang/toit#3723) |
 | [toitlang/jaguar#743](https://github.com/toitlang/jaguar/pull/743) `jaguar-notice-lost-devices` | OPEN | - | Give up when a device disappears during an upload |
 | [nilwes/LIS3DH#12](https://github.com/nilwes/LIS3DH/pull/12) `LIS3DH-fix-full-fifo` | OPEN | - | Fix read-all when the FIFO is full |
 | [milkmansson/toit-ccs811#3](https://github.com/milkmansson/toit-ccs811/pull/3) `toit-ccs811-fix-idle-mode-and-thresholds` | OPEN | - | Fix idle mode and thresholds of the CCS811 driver |

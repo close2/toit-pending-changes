@@ -6563,6 +6563,18 @@
       "group": "packages"
     },
     {
+      "id": "envelopes-update-patches",
+      "repo": "toitlang/envelopes",
+      "pr": 120,
+      "branch": "close2/envelopes:update-patches-2026-12-27",
+      "summary": "Update variant patches for current Toit (needed since toitlang/toit#3723)",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
       "id": "esp-idf-cmpctmalloc-free-blocks",
       "repo": "toitware/esp-idf",
       "pr": 145,
@@ -8328,6 +8340,18 @@
       "pr": 3844,
       "branch": "close2/toit:notify-remaining-ble-clients",
       "summary": "Notify the remaining BLE clients if one of them disconnects",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-disable-hw-tests",
+      "repo": "toitlang/toit",
+      "pr": 3845,
+      "branch": "close2/toit:disable-hw-tests",
+      "summary": "Don't run the hardware tests in the nightly CI, as their runner is offline",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
