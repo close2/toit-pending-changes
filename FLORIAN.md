@@ -30,9 +30,9 @@ Open are [Q24](#catch-clauses-for-try-is-this-what-you-had-in-mind) about except
 |---|---|---|
 | Q6 | An envelope variant for little memory | prepared. It needs an option for the stack size in Toit (comes soon) and [esp-idf#141](https://github.com/toitware/esp-idf/pull/141): without that PR, the allocator rounds 6 KB up to 8 KB, and nothing is saved. The most stack we measured is 4.6 KB, not 4.1 KB as we wrote. It has to run on a board first |
 | Q9 | Start `run-critical` containers first, skip others that can't start | in progress |
-| Q10, Q11 | MQTT rewrite: stop reading while the inbox is full, and lower the limits | ready for review: [mqtt#140](https://github.com/toitware/mqtt/pull/140), a PR to the branch of [mqtt#116](https://github.com/toitware/mqtt/pull/116). **Please decide:** is it right that a program that takes no messages during two connections ends the client? |
+| Q10, Q11 | MQTT rewrite: stop reading while the inbox is full, and lower the limits | [mqtt#140](https://github.com/toitware/mqtt/pull/140), a PR to the branch of [mqtt#116](https://github.com/toitware/mqtt/pull/116). In progress: after a stall, the client reconnects only when `receive` has made space, instead of giving up |
 | Q13 | Camera: module `dvp` and the changes of the API | in progress, in [#3437](https://github.com/toitlang/toit/pull/3437) |
-| Q13 | `esp32-cam` moves to `toit-pkg` | waits for you: could you invite `close2` with the right to create repositories? Then we transfer [`close2/toit-cam`](https://github.com/close2/toit-cam). Which name: `esp32-cam`, or `toit-esp32-cam`? |
+| Q13 | `esp32-cam` moves to `toit-pkg` | done: [toit-pkg/toit-esp32-cam](https://github.com/toit-pkg/toit-esp32-cam). The version for the `dvp` API follows with [#3437](https://github.com/toitlang/toit/pull/3437) |
 | Q14 | You test [#3662](https://github.com/toitlang/toit/pull/3662) and [#3663](https://github.com/toitlang/toit/pull/3663) with Ethernet | waits for you, no hurry |
 | Q15 | No syntax for state machines | done, see [below](#state-machines-a-package-instead-of-the-syntax) |
 | Q16 | No update of an ESP32 while its firmware is on trial | in progress |

@@ -3,13 +3,13 @@
 ## Onto the custom stack (today)
 
 1. Build and flash the firmware from `docs/firmware.md`. Projects that run with the `toit` host tool need a host SDK that matches (`make sdk` in the same checkout).
-2. Camera projects: depend on `github.com/close2/toit-cam` (package name `esp32-cam`). It is not in the package registry yet, so `toit pkg install esp32-cam` does not find it. Declare it by URL and pin it in `package.lock`:
+2. Camera projects: depend on `github.com/toit-pkg/toit-esp32-cam` (package name `esp32-cam`). It is not in the package registry yet, so `toit pkg install esp32-cam` does not find it. Declare it by URL and pin it in `package.lock`:
 
    ```yaml
    # package.yaml
    dependencies:
      esp32-cam:
-       url: github.com/close2/toit-cam
+       url: github.com/toit-pkg/toit-esp32-cam
        version: ^0.1.1
    ```
    ```yaml
@@ -18,7 +18,7 @@
      esp32-cam: toit-cam
    packages:
      toit-cam:
-       url: github.com/close2/toit-cam
+       url: github.com/toit-pkg/toit-esp32-cam
        name: esp32-cam
        version: 0.1.1
        hash: 2fa9c846cf91bcaa8d2fd32bf1635666208cd215

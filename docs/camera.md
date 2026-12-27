@@ -7,7 +7,7 @@ The support has two parts:
 | Part | Where | What it does |
 |---|---|---|
 | `esp32.dvp` | the PR | Receives frames from any camera with a parallel 8-bit interface (DVP). It knows nothing about specific sensors. |
-| `esp32-cam` | the package [close2/toit-cam](https://github.com/close2/toit-cam), written in Toit | Configures the sensor over I2C, generates its clock with `gpio.pwm`, and has the pins of eight common boards. So far for the OV2640. |
+| `esp32-cam` | the package [toit-pkg/toit-esp32-cam](https://github.com/toit-pkg/toit-esp32-cam), written in Toit | Configures the sensor over I2C, generates its clock with `gpio.pwm`, and has the pins of eight common boards. So far for the OV2640. |
 
 With the package, a picture needs a few lines:
 
