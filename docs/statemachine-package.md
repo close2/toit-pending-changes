@@ -1,6 +1,6 @@
 # The package `statemachine`
 
-State as of 2026-12-27. Toit won't have a [syntax for state machines](statemachine.md), but a package in pure Toit is welcome (answer to Q15). It is in [`close2/toit-statemachine`](https://github.com/close2/toit-statemachine). The README there describes how to use it. This page has the comparisons, and what isn't done.
+State as of 2026-12-28. Toit won't have a [syntax for state machines](statemachine.md), but a package in pure Toit is welcome (answer to Q15). It is in [`close2/toit-statemachine`](https://github.com/close2/toit-statemachine). The README there describes how to use it. This page has the comparisons, and what isn't done.
 
 ## Compared to the syntax
 
@@ -48,6 +48,35 @@ A fourth one isn't about states, and still exists: `unregister-service` doesn't 
 
 Parsing a packet takes 21 µs, in both versions. The code isn't shorter.
 
+## Tried with MQTT
+
+The rewrite of the MQTT package ([mqtt#116](https://github.com/toitware/mqtt/pull/116), with MQTT 5 on top) has two versions of the same client and broker: with monitors ([mqtt#159](https://github.com/toitware/mqtt/pull/159) is the last PR of the stack), and with the package, in the branch [`mqtt/statemachine`](https://github.com/close2/mqtt/compare/mqtt/24-delivery-references...mqtt/statemachine). All tests pass with both, also the ones with Mosquitto. The branch is only for comparing.
+
+"First" is with version 1.0.0 as prepared, plus the fixes #1 and #2. "Now" is with [#3](https://github.com/close2/toit-statemachine/pull/3). 64-bit host, `-O2`, master at f11379eea9:
+
+| | Monitors | First | Now |
+|---|---|---|---|
+| Lines of code | 1,515 | 1,655 | 1,649 |
+| Program: client, broker | 78.9 KB, 62.6 KB | 86.1 KB, 66.4 KB | 87.6 KB, 67.5 KB |
+| Memory of a connected client, with its side in the broker | 12.9 KB | 19.4 KB | 14.6 KB |
+| Publish with QoS 1, and receive it again | 0.30 ms | 0.37 ms | 0.36 ms |
+| Lose the connection, connect again, and publish | 0.41 ms | 0.70 ms | 0.61 ms |
+| Client while the heap is full again and again | all runs finish | all 8 runs crash | more than 1,000 runs finish |
+| Broker while the heap is full again and again | all runs finish | 2 of 8 runs hang, 4 lose connection slots | 12 runs finish |
+
+With the branch `devirtualize` all times are about 5 % shorter, for both versions.
+
+- **Better:** about ten fields and flags are gone, late events of an old connection can't change anything, and the states close what they own.
+- **Worse:** size and speed. Most of the code isn't about states.
+- **Result:** keep the monitors for MQTT. The package is better for programs with more states and less traffic.
+- **Compared to the syntax:** there is no MQTT version with it, so this is an estimate. The methods that only pass an event on to the state would go away. But it has no `own` and no regions, so the connection would be closed by hand.
+
+Changes of the package that came out of it:
+
+- [#1](https://github.com/close2/toit-statemachine/pull/1): a program hung if a state was left while its task waited in `await`.
+- [#2](https://github.com/close2/toit-statemachine/pull/2): `run --background`.
+- [#3](https://github.com/close2/toit-statemachine/pull/3), contains the other two: the machine repeats its own steps when the memory runs out, `failed` handles the exceptions of a state and its inner states, and `await --deadline`. A change of the state then takes 2.4 instead of 1.7 µs, and a machine needs 120 instead of 86 B. The tables on this page are from before.
+
 ## Improvements of the compiler
 
 PR: [#3849](https://github.com/toitlang/toit/pull/3849)
@@ -91,5 +120,5 @@ The gain is small, and wrong types now lead to wrong calls. That's why the branc
 ## Not done
 
 - Nothing was run on an ESP32: neither the package nor the improvements of the compiler.
-- The package isn't published in the registry. It is ready: a tag `v1.0.0` starts the workflow. The branch [`statemachine`](https://github.com/close2/toit-mdns/tree/statemachine) of toit-mdns is prepared as v2.2.0, and its CI can only pass after that.
+- The package isn't published in the registry. #1 to #3 should be merged first. Then a tag `v1.0.0` starts the workflow. The branch [`statemachine`](https://github.com/close2/toit-mdns/tree/statemachine) of toit-mdns is prepared as v2.2.0, and its CI can only pass after that.
 - Code in `run` that uses the fields of its state without `event: ...` isn't detected.

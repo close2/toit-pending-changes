@@ -8461,6 +8461,258 @@
       "group": "packages"
     },
     {
+      "id": "statemachine-await-deadlock",
+      "repo": "close2/toit-statemachine",
+      "pr": 1,
+      "branch": "close2/toit-statemachine:fix-await-deadlock",
+      "summary": "A program hung if a state was left while its task waited in `await`.",
+      "required_for": "version 1.0.0 of the package",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "statemachine-run-background",
+      "repo": "close2/toit-statemachine",
+      "pr": 2,
+      "branch": "close2/toit-statemachine:run-background",
+      "summary": "`run --background`: tasks of a state that don't keep the program alive.",
+      "required_for": "version 1.0.0 of the package",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "statemachine-full-heap",
+      "repo": "close2/toit-statemachine",
+      "pr": 3,
+      "branch": "close2/toit-statemachine:full-heap",
+      "summary": "State machines keep working when the memory runs out for a while. Adds `failed` and `await --deadline`. Contains #1 and #2.",
+      "required_for": "version 1.0.0 of the package",
+      "on_merged": [
+        "Publish the package, see the task `statemachine-package`."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-07-integrate-fixes",
+      "repo": "toitware/mqtt",
+      "pr": 141,
+      "branch": "close2/mqtt:mqtt/07-integrate-fixes",
+      "summary": "Combine the open fixes for the owned API.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-08-version-independent-core",
+      "repo": "toitware/mqtt",
+      "pr": 142,
+      "branch": "close2/mqtt:mqtt/08-version-independent-core",
+      "summary": "Separate packets from their encoding.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-09-v5-client",
+      "repo": "toitware/mqtt",
+      "pr": 143,
+      "branch": "close2/mqtt:mqtt/09-v5-client",
+      "summary": "Add a client for MQTT 5.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-10-v5-broker",
+      "repo": "toitware/mqtt",
+      "pr": 144,
+      "branch": "close2/mqtt:mqtt/10-v5-broker",
+      "summary": "Add a broker for MQTT 5.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-11-qos-2",
+      "repo": "toitware/mqtt",
+      "pr": 145,
+      "branch": "close2/mqtt:mqtt/11-qos-2",
+      "summary": "Support QoS 2.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-12-v5-features",
+      "repo": "toitware/mqtt",
+      "pr": 146,
+      "branch": "close2/mqtt:mqtt/12-v5-features",
+      "summary": "Support topic aliases, shared subscriptions, and AUTH packets.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-13-audit-fixes",
+      "repo": "toitware/mqtt",
+      "pr": 147,
+      "branch": "close2/mqtt:mqtt/13-audit-fixes",
+      "summary": "Fix memory and security problems of the client and the broker.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-14-conformance",
+      "repo": "toitware/mqtt",
+      "pr": 148,
+      "branch": "close2/mqtt:mqtt/14-conformance",
+      "summary": "Fix differences from the MQTT specifications.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-15-out-of-memory",
+      "repo": "toitware/mqtt",
+      "pr": 149,
+      "branch": "close2/mqtt:mqtt/15-out-of-memory",
+      "summary": "Recover reliably after running out of memory.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-16-minor-fixes",
+      "repo": "toitware/mqtt",
+      "pr": 151,
+      "branch": "close2/mqtt:mqtt/16-minor-fixes",
+      "summary": "Limit the keep-alive of clients.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-17-full-subscribers",
+      "repo": "toitware/mqtt",
+      "pr": 152,
+      "branch": "close2/mqtt:mqtt/17-full-subscribers",
+      "summary": "Don't let offline subscribers stop publishers.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-18-skip-large-messages",
+      "repo": "toitware/mqtt",
+      "pr": 153,
+      "branch": "close2/mqtt:mqtt/18-skip-large-messages",
+      "summary": "Skip messages that are too large, instead of ending the client.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-19-session-owners",
+      "repo": "toitware/mqtt",
+      "pr": 154,
+      "branch": "close2/mqtt:mqtt/19-session-owners",
+      "summary": "Don't let users take over sessions of each other.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-20-close-waits",
+      "repo": "toitware/mqtt",
+      "pr": 155,
+      "branch": "close2/mqtt:mqtt/20-close-waits",
+      "summary": "Let 'close' wait until everything is cleaned up.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-21-client-host",
+      "repo": "toitware/mqtt",
+      "pr": 156,
+      "branch": "close2/mqtt:mqtt/21-client-host",
+      "summary": "Add constructors for clients that connect to a host.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-22-logger",
+      "repo": "toitware/mqtt",
+      "pr": 157,
+      "branch": "close2/mqtt:mqtt/22-logger",
+      "summary": "Log connections and failures.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-23-internal-libraries",
+      "repo": "toitware/mqtt",
+      "pr": 158,
+      "branch": "close2/mqtt:mqtt/23-internal-libraries",
+      "summary": "Mark internal libraries with an underscore.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-24-delivery-references",
+      "repo": "toitware/mqtt",
+      "pr": 159,
+      "branch": "close2/mqtt:mqtt/24-delivery-references",
+      "summary": "Never keep a delivery without its payload.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
       "id": "pkg-http-post-json-without-large-block",
       "repo": "toitlang/pkg-http",
       "pr": 197,
@@ -8889,6 +9141,7 @@
       "state": "open",
       "summary": "A package for state machines instead of the rejected syntax: `close2/toit-statemachine`. See `docs/statemachine-package.md`.",
       "steps": [
+        "Merge #1 to #3 of `close2/toit-statemachine` (#3 contains the other two). Without them, a program can hang, or end when the memory runs out.",
         "Run the tests and the benchmark of the package on an ESP32.",
         "Tag `v1.0.0` of `close2/toit-statemachine`: that publishes it. Everything else is prepared.",
         "Then merge the branch `statemachine` of `close2/toit-mdns` and tag `v2.2.0`. Its CI can't pass before the package is published."
