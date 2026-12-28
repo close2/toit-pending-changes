@@ -6,6 +6,26 @@ What we would like you to look at, and what we would like to know. You don't nee
 
 *Last update: 2026-12-28*
 
+## Merge these first
+
+If you only have a few minutes. State of the checks on 2026-12-28; "ready" means that GitHub allows the merge.
+
+| | PR | why | state |
+|---|---|---|---|
+| 1 | [#3872](https://github.com/toitlang/toit/pull/3872) | `tls2-test` fails in every new CI run since github.com changed its certificate, and it is part of the required checks. So it also stops auto-merge | ready |
+| 2 | [#3505](https://github.com/toitlang/toit/pull/3505), [#3557](https://github.com/toitlang/toit/pull/3557) | you approved them, but auto-merge is off | ready |
+| 3 | [#3625](https://github.com/toitlang/toit/pull/3625) | the compiler rejects valid programs | ready |
+| 4 | [#3852](https://github.com/toitlang/toit/pull/3852) | with `-O2`, the compiler removes code that is needed | ready |
+| 5 | [#3862](https://github.com/toitlang/toit/pull/3862) | with little memory, closing a TLS connection can free data that others still use | after 1 |
+| 6 | [#3501](https://github.com/toitlang/toit/pull/3501) | two processes that open peripherals at the same time restart the ESP32 (13 of 13 starts in our test) | after 1 |
+| 7 | [#3466](https://github.com/toitlang/toit/pull/3466) | two processes that run out of memory at the same time crash the VM | needs a new CI run |
+| 8 | [#3621](https://github.com/toitlang/toit/pull/3621), [#3624](https://github.com/toitlang/toit/pull/3624) | the compiler generates wrong code: a `return` after a loop is removed with `-O2`, and arguments are evaluated in the wrong order | need a new CI run |
+| 9 | [#3473](https://github.com/toitlang/toit/pull/3473) | Wi-Fi stays on after a timeout. [#3670](https://github.com/toitlang/toit/pull/3670), [#3740](https://github.com/toitlang/toit/pull/3740) and the BLE host wait for it | needs a new CI run |
+
+- **Approved, but stuck:** [#3798](https://github.com/toitlang/toit/pull/3798), [#3802](https://github.com/toitlang/toit/pull/3802) and [#3663](https://github.com/toitlang/toit/pull/3663) have auto-merge, but their required check `combine` was canceled together with the macOS jobs. They need a new CI run, best after [#3872](https://github.com/toitlang/toit/pull/3872). "Update branch" is enough.
+- **Speed, small changes:** [#3875](https://github.com/toitlang/toit/pull/3875) (the garbage collector on the host; programs that allocate a lot take 15 to 23% less time), [#3781](https://github.com/toitlang/toit/pull/3781) (lists with more than 500 elements) and [#3878](https://github.com/toitlang/toit/pull/3878) (list slices, new).
+- **For Kasper, branch `native-cc`:** first [#3877](https://github.com/toitlang/toit/pull/3877) (fixes the link error on Windows, which makes the CI of the branch red), then [#3876](https://github.com/toitlang/toit/pull/3876) (large lists and external byte arrays in native code: two benchmarks take 36% less time).
+
 ## Approved, but still waiting
 
 Thank you for the reviews! Merged so far: [#3618](https://github.com/toitlang/toit/pull/3618), [#3598](https://github.com/toitlang/toit/pull/3598), [#3673](https://github.com/toitlang/toit/pull/3673), [#3674](https://github.com/toitlang/toit/pull/3674), [#3580](https://github.com/toitlang/toit/pull/3580), [#3619](https://github.com/toitlang/toit/pull/3619), [#3678](https://github.com/toitlang/toit/pull/3678), [#3697](https://github.com/toitlang/toit/pull/3697), [#3451](https://github.com/toitlang/toit/pull/3451), [#3654](https://github.com/toitlang/toit/pull/3654), [#3656](https://github.com/toitlang/toit/pull/3656), [#3597](https://github.com/toitlang/toit/pull/3597), [#3503](https://github.com/toitlang/toit/pull/3503), [#3531](https://github.com/toitlang/toit/pull/3531), [#3655](https://github.com/toitlang/toit/pull/3655), [#3755](https://github.com/toitlang/toit/pull/3755), [#3640](https://github.com/toitlang/toit/pull/3640), [#3641](https://github.com/toitlang/toit/pull/3641), [#3723](https://github.com/toitlang/toit/pull/3723), [#3785](https://github.com/toitlang/toit/pull/3785), [#3806](https://github.com/toitlang/toit/pull/3806), [#3845](https://github.com/toitlang/toit/pull/3845), [#3438](https://github.com/toitlang/toit/pull/3438), [toit-cert-roots#65](https://github.com/toitware/toit-cert-roots/pull/65), [toit-cert-roots#66](https://github.com/toitware/toit-cert-roots/pull/66), [toit-cert-roots#67](https://github.com/toitware/toit-cert-roots/pull/67), [toit-protobuf#40](https://github.com/toitware/toit-protobuf/pull/40), [toit-protobuf#41](https://github.com/toitware/toit-protobuf/pull/41), [toit-m5stack-core2#16](https://github.com/toitware/toit-m5stack-core2/pull/16).
