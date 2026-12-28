@@ -31,10 +31,10 @@
       "repo": "toitlang/toit",
       "pr": 3437,
       "branch": "close2/toit:esp32-dvp",
-      "summary": "esp32.dvp parallel camera capture resource + 20 MHz PWM XCLK. This is what the esp32-cam package (close2/toit-cam) is built on. Details and numbers: `docs/camera.md`.",
-      "required_for": "close2/toit-cam and all three demos",
+      "summary": "`dvp`: parallel camera capture resource + 20 MHz PWM XCLK. This is what the esp32-cam package (toit-pkg/toit-esp32-cam) is built on. Details and numbers: `docs/camera.md`.",
+      "required_for": "toit-pkg/toit-esp32-cam and all three demos",
       "on_merged": [
-        "Raise `environment: sdk:` in close2/toit-cam package.yaml (and the demos) to the first release containing it and drop the 'custom firmware' note from their READMEs.",
+        "Raise `environment: sdk:` in toit-pkg/toit-esp32-cam package.yaml (and the demos) to the first release containing it and drop the 'custom firmware' note from their READMEs.",
         "Publish esp32-cam to the package registry (it is not in it yet; demos currently pin it by url + hash in package.lock) and switch the demos to `toit pkg install esp32-cam`."
       ],
       "group": "esp32-camera"
@@ -46,7 +46,7 @@
       "branch": "close2/toit:fix-tcp-accept-spurious-null",
       "summary": "ServerSocket.accept never returns null (it used to return a spurious null because of a sticky READ state bit). Reviewed: floitsch approved (2026-12-20) after the API became non-null: `accept -> Socket` (not `Socket?`), a36ae2d14 updates the tests. Not merged yet.",
       "required_for": "nothing hard; removes a workaround",
-      "workaround_until_merged": "Servers skip a null from `accept`. Locations (grep for `WORKAROUND(toitlang/toit#3451)`): close2/toit-cam `examples/mjpeg-server.toit` (committed on main after v0.1.0, so not in the tag); close2/esp32-cam-web-studio `main.toit` (loop `while true: socket := server.accept; if not socket: continue`). Without it a server exits on the first spurious null.",
+      "workaround_until_merged": "Servers skip a null from `accept`. Locations (grep for `WORKAROUND(toitlang/toit#3451)`): toit-pkg/toit-esp32-cam `examples/mjpeg-server.toit` (committed on main after v0.1.0, so not in the tag); close2/esp32-cam-web-studio `main.toit` (loop `while true: socket := server.accept; if not socket: continue`). Without it a server exits on the first spurious null.",
       "on_merged": [
         "The API is non-null (`accept -> Socket`): revert the workaround in the places listed under workaround_until_merged and loop with `while true: socket := server.accept` (`while socket := server.accept:` now compiles with a 'condition always true' warning), but only once the project no longer supports older SDKs. In toit-cam this is the commit 'mjpeg-server: skip spurious null...'.",
         "Retest the web-studio demo on a board."
@@ -8963,6 +8963,18 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-esp32-cam-dvp-api",
+      "repo": "toit-pkg/toit-esp32-cam",
+      "pr": 1,
+      "branch": "toit-pkg/toit-esp32-cam:dvp-api",
+      "summary": "Use the new dvp library",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [
@@ -8975,7 +8987,7 @@
   ],
   "repos": [
     {
-      "repo": "close2/toit-cam",
+      "repo": "toit-pkg/toit-esp32-cam",
       "role": "esp32-cam driver package (pinned tag: see pins)"
     },
     {
@@ -9017,7 +9029,7 @@
   ],
   "groups": {
     "toit-sdk": "All open close2 changes to toitlang/toit (pending/all)",
-    "esp32-camera": "ESP32 camera stack (esp32-cam package, esp32.dvp, demos)",
+    "esp32-camera": "ESP32 camera stack (esp32-cam package, dvp, demos)",
     "ble-host": "The Toit BLE host (not by close2, needed by nebenuhr)",
     "packages": "Open changes to Toit packages",
     "nebenuhr": "nebenuhr (gitlab.com/close2/nebenuhr-toit)",
@@ -9028,7 +9040,7 @@
   "pins": [
     {
       "group": "esp32-camera",
-      "repo": "close2/toit-cam",
+      "repo": "toit-pkg/toit-esp32-cam",
       "package": "esp32-cam",
       "tag": "v0.1.1",
       "hash": "2fa9c846cf91bcaa8d2fd32bf1635666208cd215",

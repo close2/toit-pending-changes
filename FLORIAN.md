@@ -32,7 +32,7 @@ Open are [Q24](#catch-clauses-for-try-is-this-what-you-had-in-mind) about except
 | Q9 | Start `run-critical` containers first, skip others that can't start | ready for review: [#3864](https://github.com/toitlang/toit/pull/3864). Works on a board, and [jaguar#748](https://github.com/toitlang/jaguar/pull/748) does the same for the containers of Jaguar |
 | Q10, Q11 | MQTT rewrite: stop reading while the inbox is full, and lower the limits | [mqtt#140](https://github.com/toitware/mqtt/pull/140), a PR to the branch of [mqtt#116](https://github.com/toitware/mqtt/pull/116). In progress: after a stall, the client reconnects only when `receive` has made space, instead of giving up |
 | Q13 | Camera: module `dvp` and the changes of the API | ready for review, in [#3437](https://github.com/toitlang/toit/pull/3437) |
-| Q13 | `esp32-cam` moves to `toit-pkg` | done: [toit-pkg/toit-esp32-cam](https://github.com/toit-pkg/toit-esp32-cam). The version for the `dvp` API follows with [#3437](https://github.com/toitlang/toit/pull/3437) |
+| Q13 | `esp32-cam` moves to `toit-pkg` | done: [toit-pkg/toit-esp32-cam](https://github.com/toit-pkg/toit-esp32-cam). The version for the `dvp` API is [toit-esp32-cam#1](https://github.com/toit-pkg/toit-esp32-cam/pull/1), to be merged after [#3437](https://github.com/toitlang/toit/pull/3437) |
 | Q14 | You test [#3662](https://github.com/toitlang/toit/pull/3662) and [#3663](https://github.com/toitlang/toit/pull/3663) with Ethernet | waits for you, no hurry |
 | Q15 | No syntax for state machines | done, see [below](#state-machines-a-package-instead-of-the-syntax) |
 | Q16 | No update of an ESP32 while its firmware is on trial | ready for review: [#3865](https://github.com/toitlang/toit/pull/3865). Works on a board, also with Jaguar |
@@ -159,9 +159,9 @@ port := int.parse text catch: 8080      // A fallback for an expression.
 
 **Q24:** is this the direction you want, and should the `if` conditions be part of it, or only types? Do you like one of the shorter forms? A short "no" is fine, too. Details: [`docs/try-catch.md`](docs/try-catch.md).
 
-## Cameras on the ESP32 (`esp32.dvp`)
+## Cameras on the ESP32 (`dvp`)
 
-[#3437](https://github.com/toitlang/toit/pull/3437) makes the ESP32-CAM work (Q13). The firmware only receives the frames. Everything about the sensor and the board is in a package written in Toit, [`esp32-cam`](https://github.com/close2/toit-cam):
+[#3437](https://github.com/toitlang/toit/pull/3437) makes the ESP32-CAM work (Q13). The firmware only receives the frames. Everything about the sensor and the board is in a package written in Toit, [`esp32-cam`](https://github.com/toit-pkg/toit-esp32-cam):
 
 ```toit
 camera := Camera --pins=PinConfig.AI-THINKER --frame-size=FRAMESIZE-VGA
@@ -170,7 +170,7 @@ camera.capture: | frame/Frame |
   print "$frame.bytes.size bytes"  // Not copied; only valid in this block.
 ```
 
-- **It works** on an ESP32-CAM with an OV2640 sensor, as JPEG and with raw pixels. Two other ESP32 boards passed a loopback test.
+- **It works** on an ESP32-CAM with an OV2640 sensor, as JPEG and with raw pixels. Two other ESP32 boards passed a loopback test. Tested again on 2026-12-28 with the new API: 31 minutes of live video with 29,358 pictures, none damaged, no memory lost.
 
 | JPEG, on the ESP32-CAM | Frames per second | Dropped |
 |---|---|---|
@@ -180,7 +180,7 @@ camera.capture: | frame/Frame |
 | 640x480, as live video over Wi-Fi | about 23 | not measured |
 
 - **Cost:** about 9 KB of flash. While the camera runs, 35 KB of internal RAM on the original ESP32. Larger pictures need PSRAM.
-- **Easier to review than it looks:** GitHub shows 107 files, because the PR contains #3438 and #3436 (ESP-IDF 6.1.1), which have to be merged first. The camera support itself is [17 files](https://github.com/close2/toit/compare/esp-idf-6.1.1...esp32-dvp).
+- **Easier to review than it looks:** GitHub shows many files, because the PR contains #3436 (ESP-IDF 6.1.1), which has to be merged first. The camera support itself is [17 files](https://github.com/close2/toit/compare/esp-idf-6.1.1...esp32-dvp).
 - **Not tested with a camera:** the ESP32-S3 and the ESP32-P4. The P4 is switched off by default.
 
 All numbers, design decisions, tests and what is missing: [`docs/camera.md`](docs/camera.md).

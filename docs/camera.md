@@ -1,4 +1,4 @@
-# Cameras on the ESP32 (`esp32.dvp`)
+# Cameras on the ESP32 (`dvp`)
 
 Everything we know about [toitlang/toit#3437](https://github.com/toitlang/toit/pull/3437), as of 2026-12-23. It implements the feature request [#218](https://github.com/toitlang/toit/issues/218) (support for the ESP32-CAM). In contrast to the PRs for `ulp.spawn` and `deferred`, it is meant to be merged.
 
@@ -6,7 +6,7 @@ The support has two parts:
 
 | Part | Where | What it does |
 |---|---|---|
-| `esp32.dvp` | the PR | Receives frames from any camera with a parallel 8-bit interface (DVP). It knows nothing about specific sensors. |
+| `dvp` | the PR | Receives frames from any camera with a parallel 8-bit interface (DVP). It knows nothing about specific sensors. |
 | `esp32-cam` | the package [toit-pkg/toit-esp32-cam](https://github.com/toit-pkg/toit-esp32-cam), written in Toit | Configures the sensor over I2C, generates its clock with `gpio.pwm`, and has the pins of eight common boards. So far for the OV2640. |
 
 With the package, a picture needs a few lines:
@@ -59,7 +59,7 @@ The PR also changes `gpio.pwm`, so that it can generate the clock of 20 MHz that
 
 ## Size of the change
 
-GitHub shows 107 files, because the PR contains the commits of [#3438](https://github.com/toitlang/toit/pull/3438) and [#3436](https://github.com/toitlang/toit/pull/3436) (ESP-IDF 6.1.1). **The camera support itself is 17 files with about 3,500 new lines:** 2,183 in `dvp_esp32.cc`, 424 in `lib/esp32/dvp.toit`, and 610 in tests. See [only these changes](https://github.com/close2/toit/compare/esp-idf-6.1.1...esp32-dvp).
+GitHub shows many more files, because the PR contains the commits of [#3436](https://github.com/toitlang/toit/pull/3436) (ESP-IDF 6.1.1). **The camera support itself is 17 files with about 3,900 new lines:** 2,259 in `dvp_esp32.cc`, 518 in `lib/dvp.toit`, and 902 in tests. See [only these changes](https://github.com/close2/toit/compare/esp-idf-6.1.1...esp32-dvp).
 
 ## Numbers
 
@@ -101,7 +101,11 @@ The firmware with PSRAM and ESP-IDF 6.1.1, together with the web demo, is 29 KB 
 - **On the host:** tests of the arguments, and the tests of the package.
 - **Demos on the ESP32-CAM:** [tests and measurements over the serial port](https://github.com/close2/esp32-cam-cli-showcase), [a web page with live video](https://github.com/close2/esp32-cam-web-studio), and [a motion detector that encrypts its pictures](https://github.com/close2/esp32-cam-edge-motion).
 
-The measurements are from 2026-12-19. The branch has been updated since then with newer versions of the PRs it is based on, and the camera wasn't tested again. The code for the camera didn't change.
+The measurements above are from 2026-12-19. On 2026-12-28, the current version with ESP-IDF 6.1.1 and the new API ran on an ESP32-CAM with 2 MB of usable PSRAM:
+
+- **Live video over Wi-Fi for 31 minutes:** 29,358 pictures at 640x480, none damaged, no memory lost. The network limited it to 15.8 pictures per second.
+- **126 changes** of size, format and buffers, 200 times open and close, 20 deep sleeps, and 100 containers killed while capturing: no errors, no memory lost.
+- **Limit:** while the flash is written, the PSRAM can't be used, so frames are dropped. With a write every 30 ms, uncompressed pictures of 320x240 and larger don't arrive until the writes end.
 
 ## What is missing
 
@@ -110,11 +114,11 @@ The measurements are from 2026-12-19. The branch has been updated since then wit
 - **Other sensors:** only the OV2640 has a driver.
 - **PSRAM:** the default firmware doesn't use it. `esp32-spiram` in `toitlang/envelopes` does. Without PSRAM, only small pictures fit; we haven't tested that.
 - **#218 also asks for** saving pictures to an SD card. We haven't tried that together with the camera.
-- **Publishing the package:** only makes sense when a release has `esp32.dvp`. Task `registry-publication` in [`STATUS.md`](../STATUS.md).
+- **Publishing the package:** only makes sense when a release has `dvp`. Task `registry-publication` in [`STATUS.md`](../STATUS.md).
 
 ## Merge order
 
-[#3438](https://github.com/toitlang/toit/pull/3438), then [#3436](https://github.com/toitlang/toit/pull/3436), then [#3437](https://github.com/toitlang/toit/pull/3437). The conflicts with other PRs are in [`merge-order.md`](merge-order.md).
+[#3436](https://github.com/toitlang/toit/pull/3436), then [#3437](https://github.com/toitlang/toit/pull/3437). The conflicts with other PRs are in [`merge-order.md`](merge-order.md).
 
 ## Trying it
 
