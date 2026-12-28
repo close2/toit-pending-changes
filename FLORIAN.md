@@ -24,7 +24,7 @@ If you only have a few minutes. State of the checks on 2026-12-28; "ready" means
 
 - **Approved, but stuck:** [#3798](https://github.com/toitlang/toit/pull/3798), [#3802](https://github.com/toitlang/toit/pull/3802) and [#3663](https://github.com/toitlang/toit/pull/3663) have auto-merge, but their required check `combine` was canceled together with the macOS jobs. They need a new CI run, best after [#3872](https://github.com/toitlang/toit/pull/3872). "Update branch" is enough.
 - **Speed, small changes:** [#3875](https://github.com/toitlang/toit/pull/3875) (the garbage collector on the host; programs that allocate a lot take 15 to 23% less time), [#3781](https://github.com/toitlang/toit/pull/3781) (lists with more than 500 elements) and [#3878](https://github.com/toitlang/toit/pull/3878) (list slices, new).
-- **For Kasper, branch `native-cc`:** first [#3877](https://github.com/toitlang/toit/pull/3877) (fixes the link error on Windows, which makes the CI of the branch red), then [#3876](https://github.com/toitlang/toit/pull/3876) (large lists and external byte arrays in native code: two benchmarks take 36% less time).
+- **For Kasper, native code** (independent of each other): [#3879](https://github.com/toitlang/toit/pull/3879) (small primitives without a call: seven benchmarks take 6 to 40% less time), [#3876](https://github.com/toitlang/toit/pull/3876) (large lists and external byte arrays: two benchmarks take 36% less time) and [#3880](https://github.com/toitlang/toit/pull/3880) (GCC 15 as an alternative to Clang). Kasper has already fixed the link error on Windows, so #3877 is closed.
 
 ## Approved, but still waiting
 
