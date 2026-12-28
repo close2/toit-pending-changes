@@ -8975,6 +8975,18 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "toit-fix-tls-test-github-root",
+      "repo": "toitlang/toit",
+      "pr": 3872,
+      "branch": "close2/toit:fix-tls-test-github-root",
+      "summary": "Fix the TLS test after GitHub changed its certificate",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
