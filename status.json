@@ -8939,6 +8939,30 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-pixel-strip-reliable-rmt-defaults",
+      "repo": "toitware/toit-pixel-strip",
+      "pr": 41,
+      "branch": "close2/toit-pixel-strip:reliable-rmt-defaults",
+      "summary": "Use DMA for RMT strips on the ESP32-S3",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "toit-s3-dynamic-wifi-buffers",
+      "repo": "toitlang/toit",
+      "pr": 3871,
+      "branch": "close2/toit:s3-dynamic-wifi-buffers",
+      "summary": "Allocate the Wi-Fi transmit buffers of the ESP32-S3 when needed",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
