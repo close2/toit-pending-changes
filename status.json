@@ -8987,6 +8987,90 @@
         "Nothing."
       ],
       "group": "toit-sdk"
+    },
+    {
+      "id": "toit-keep-timer-when-target-fails",
+      "repo": "toitlang/toit",
+      "pr": 3888,
+      "branch": "close2/toit:keep-timer-when-target-fails",
+      "summary": "Don't lose a timer if setting its target fails",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-resume-waiting-tasks-after-exception",
+      "repo": "toitlang/toit",
+      "pr": 3889,
+      "branch": "close2/toit:resume-waiting-tasks-after-exception",
+      "summary": "Don't lose waiting tasks if one of them gets an exception",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-catch-without-blocks",
+      "repo": "toitlang/toit",
+      "pr": 3890,
+      "branch": "close2/toit:catch-without-blocks",
+      "summary": "Use less stack for a catch without blocks",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-use-less-stack-for-tasks",
+      "repo": "toitlang/toit",
+      "pr": 3891,
+      "branch": "close2/toit:use-less-stack-for-tasks",
+      "summary": "Use less stack at the start of a task",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-handle-rpc-cancel-inline",
+      "repo": "toitlang/toit",
+      "pr": 3892,
+      "branch": "close2/toit:handle-rpc-cancel-inline",
+      "summary": "Handle the cancelation of an RPC directly",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "esp-idf-fix-rmt-early-threshold",
+      "repo": "toitware/esp-idf",
+      "pr": 153,
+      "branch": "close2/esp-idf:fix-rmt-early-threshold",
+      "summary": "fix(rmt): enable the threshold interrupt after the first encoding",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "envelopes-update-patches-idf-6.1.1",
+      "repo": "toitlang/envelopes",
+      "pr": 121,
+      "branch": "close2/envelopes:update-patches-idf-6.1.1",
+      "summary": "Update variant patches for ESP-IDF 6.1.1",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [

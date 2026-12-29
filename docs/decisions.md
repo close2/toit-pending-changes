@@ -1,6 +1,6 @@
 # Decisions
 
-**Answered on 2026-12-26:** yes to D1 and D3 to D16, as recommended. For D2, the last 4 of the 32 tasks and 8 of the 64 places in the queue are reserved for programs that have none. The state of the work is in [FLORIAN.md](../FLORIAN.md#questions).
+**Answered on 2026-12-26:** yes to D1 and D3 to D16, as recommended. For D2, the last 4 of the 32 tasks and 8 of the 64 places in the queue are reserved for programs that have none. D1 was dropped on 2026-12-28: the system process should run out of memory and restart, unless avoiding it is trivial and cheap; user containers can handle it themselves. The state of the work is in [FLORIAN.md](../FLORIAN.md#questions).
 
 Things we found but didn't change, because they change the behavior of Toit.
 Each has the options and what we would do. An answer like "D2: yes" is enough.
