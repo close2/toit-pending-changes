@@ -140,7 +140,6 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3740, toitlang/toit#3698 | conflict in `lib/system/base/network.toit`: keep both changes |
 | toitware/artemis#1282, toitware/artemis#1280, toitware/artemis#1269 | conflict at the start of `ContainerManager.load`: keep all changes, the block with the connections of #1282 first |
 | toitlang/toit#3758 (also #3775), toitlang/toit#3665 and #3666 | conflict in `ble_esp32.cc`: keep the fields of both; the new wait belongs directly before `nimble_port_stop`, in #3666 into its `if (running_)` |
-| toitlang/toit#3776, toitlang/toit#3436 (also #3437) | conflict in `mbedtls_common.cc`: keep the shorter list of #3436, with the two new lines for `lo_error` and `hi_error` |
 | toitlang/toit #3355, #3468, #3469, #3472, #3473, #3474, #3475, #3533, #3631, #3642, #3643, #3670, #3694, #3697, #3713, #3739 and #3740 | conflict in `illegal-system-call-test.gold`, which contains line numbers: run `ninja update_gold`, and `ninja update_type_gold` for the gold files of the type propagation |
 
 ## The language server stack after the other PRs (`pending/lsp`)
