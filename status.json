@@ -9071,6 +9071,30 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "toit-ethernet-clock-output",
+      "repo": "toitlang/toit",
+      "pr": 3900,
+      "branch": "close2/toit:ethernet-clock-output",
+      "summary": "Let the ESP32 output the clock of the Ethernet PHY again",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "envelopes-eth-clock-out",
+      "repo": "toitlang/envelopes",
+      "pr": 122,
+      "branch": "close2/envelopes:eth-clock-out",
+      "summary": "Update the Ethernet variants for ESP-IDF 6.1.1",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
     }
   ],
   "not_in_stack": [

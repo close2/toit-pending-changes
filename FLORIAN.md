@@ -8,20 +8,14 @@ What we would like you to look at, and what we would like to know. You don't nee
 
 ## Merge these first
 
-If you only have a few minutes. State of the checks on 2026-12-29; "ready" means that GitHub allows the merge.
+Everything that was in this list is approved and has auto-merge now, thank you! What is left:
 
-| | PR | why | state |
-|---|---|---|---|
-| 1 | [#3505](https://github.com/toitlang/toit/pull/3505) | you approved it, but auto-merge is off | ready |
-| 2 | [#3625](https://github.com/toitlang/toit/pull/3625) | the compiler rejects valid programs | ready |
-| 3 | [#3501](https://github.com/toitlang/toit/pull/3501) | two processes that open peripherals at the same time restart the ESP32 (13 of 13 starts in our test) | updated for master |
-| 4 | [#3862](https://github.com/toitlang/toit/pull/3862) | with little memory, closing a TLS connection can free data that others still use | needs a new CI run |
-| 5 | [#3466](https://github.com/toitlang/toit/pull/3466) | two processes that run out of memory at the same time crash the VM | needs a new CI run |
-| 6 | [#3621](https://github.com/toitlang/toit/pull/3621), [#3624](https://github.com/toitlang/toit/pull/3624) | the compiler generates wrong code: a `return` after a loop is removed with `-O2`, and arguments are evaluated in the wrong order | need a new CI run |
-| 7 | [#3473](https://github.com/toitlang/toit/pull/3473) | Wi-Fi stays on after a timeout. [#3670](https://github.com/toitlang/toit/pull/3670), [#3740](https://github.com/toitlang/toit/pull/3740) and the BLE host wait for it | updated for master |
+| PR | why | state |
+|---|---|---|
+| [#3475](https://github.com/toitlang/toit/pull/3475) | one process can't take all tasks that process RPC calls | approved, and updated for #3887, but auto-merge is off |
+| [#3900](https://github.com/toitlang/toit/pull/3900), then [envelopes#122](https://github.com/toitlang/envelopes/pull/122) | your answer to Q25: Ethernet works again on boards that need the clock of the ESP32 | new. A test on your Olimex board would be good, as we have no board with Ethernet |
+| [#3889](https://github.com/toitlang/toit/pull/3889) | only the test for the fixes of #3887 is left, as you asked | updated |
 
-- **Approved, but stuck:** [#3663](https://github.com/toitlang/toit/pull/3663) and [#3577](https://github.com/toitlang/toit/pull/3577) have auto-merge, but their required checks are red from before #3872. They need a new CI run.
-- **Speed, small changes:** [#3875](https://github.com/toitlang/toit/pull/3875) (the garbage collector on the host; programs that allocate a lot take 15 to 23% less time), [#3781](https://github.com/toitlang/toit/pull/3781) (lists with more than 500 elements) and [#3878](https://github.com/toitlang/toit/pull/3878) (list slices, new).
 - **For Kasper, native code** (independent of each other): [#3879](https://github.com/toitlang/toit/pull/3879) (small primitives without a call: seven benchmarks take 6 to 40% less time), [#3876](https://github.com/toitlang/toit/pull/3876) (large lists and external byte arrays: two benchmarks take 36% less time), [#3884](https://github.com/toitlang/toit/pull/3884) (operations on a float and an integer: one benchmark takes 33% less time), [#3883](https://github.com/toitlang/toit/pull/3883) (allocation without a call: programs that allocate many instances take 6 to 14% less time) and [#3880](https://github.com/toitlang/toit/pull/3880) (GCC 15 as an alternative to Clang). [#3882](https://github.com/toitlang/toit/pull/3882) fixes the three tests that fail on Windows on `native-envelopes`. [#3590](https://github.com/toitlang/toit/pull/3590) is needed there too: without it, the firmware tool runs out of memory when an envelope has many containers (18 in our test).
 
 ## Approved, but still waiting
@@ -42,7 +36,7 @@ You approved these, and auto-merge is on, but they can't merge by themselves at 
 
 ## Questions
 
-Open are [Q24](#catch-clauses-for-try-is-this-what-you-had-in-mind) about exceptions, [Q25](#q25-the-clock-of-ethernet-variants-with-esp-idf-6) about Ethernet, and two questions marked with "Please decide": the MQTT client in this table, and the number of connections in the next section. **Thank you for the answers to Q4 to Q23 and D1 to D16!** This is what happens with them:
+Open are [Q24](#catch-clauses-for-try-is-this-what-you-had-in-mind) about exceptions, and two questions marked with "Please decide": the MQTT client in this table, and the number of connections in the next section. **Thank you for the answers to Q4 to Q23 and D1 to D16!** This is what happens with them:
 
 | | Your answer | State |
 |---|---|---|
@@ -58,17 +52,9 @@ Open are [Q24](#catch-clauses-for-try-is-this-what-you-had-in-mind) about except
 | Q18, D8 | `post-json` without a large block of memory | ready for review: [pkg-http#197](https://github.com/toitlang/pkg-http/pull/197). It doesn't use `encode-stream`, as that needs chunked requests and three times the bytes; the PR explains it |
 | Q21 | `tensor` compatible with TensorFlow Lite | done, in [#3741](https://github.com/toitlang/toit/pull/3741) |
 | Q22 | Two connections as BLE central | ready for review: [#3848](https://github.com/toitlang/toit/pull/3848), a PR to the branch of [#3280](https://github.com/toitlang/toit/pull/3280). It also fixes a refused connection that appears with the limit of two. The controller now stays open for 3 seconds after the last connection |
+| Q25 | The clock of Ethernet: an argument of the provider, with an option of the firmware as default | ready for review: [#3900](https://github.com/toitlang/toit/pull/3900) and [envelopes#122](https://github.com/toitlang/envelopes/pull/122) |
 
 Q4, Q7, Q8, Q12, Q19, Q20 and Q23 are finished.
-
-### Q25: the clock of Ethernet variants with ESP-IDF 6
-
-Five envelope variants (`esp32-eth-clk-out0` and `-out17`, both also with `-spiram`, and `esp32-sedisto`) let the ESP32 generate the clock for the Ethernet PHY. ESP-IDF 6 removed the option for that, and Toit always uses an external clock. So Ethernet won't work with these variants after #3436. **Please decide:**
-
-- (a) an option of the firmware configuration in Toit, which these variants set. Programs don't change. **Our recommendation.**
-- (b) a parameter of the Ethernet provider. Then the variants aren't needed any more, but programs must pass it.
-
-[envelopes#121](https://github.com/toitlang/envelopes/pull/121) updates the patches of the other 17 variants; without it, they can't be built.
 
 ## The TCP/IP stack without lwIP (`tcpip-rebased`)
 
@@ -226,13 +212,13 @@ New: [artemis#1278](https://github.com/toitware/artemis/pull/1278) (a device wit
 New on 2026-12-25, most important first:
 
 - **[#3793](https://github.com/toitlang/toit/pull/3793), I2C and SPI registers:** if two tasks write registers of the same device while the bus is busy, one write was lost and the other was sent twice, without an error.
-- **Little memory:** as you decided, the system process runs out of memory and restarts, and #3699, #3782, #3783 and #3486 are closed. The small fixes from #3782 are now (#3887 has the fixes of #3889) [#3888](https://github.com/toitlang/toit/pull/3888), [#3890](https://github.com/toitlang/toit/pull/3890), [#3891](https://github.com/toitlang/toit/pull/3891) and [#3892](https://github.com/toitlang/toit/pull/3892). Still open: [#3784](https://github.com/toitlang/toit/pull/3784) (`Container.stop` returned before the resources were released, so that Bluetooth or a pin could still be in use).
+- **Little memory:** as you decided, the system process runs out of memory and restarts, and #3699, #3782, #3783 and #3486 are closed. The small fixes from #3782 are now [#3888](https://github.com/toitlang/toit/pull/3888), [#3890](https://github.com/toitlang/toit/pull/3890), [#3891](https://github.com/toitlang/toit/pull/3891) and [#3892](https://github.com/toitlang/toit/pull/3892). Still open: [#3784](https://github.com/toitlang/toit/pull/3784) (`Container.stop` returned before the resources were released, so that Bluetooth or a pin could still be in use).
 - **[#3781](https://github.com/toitlang/toit/pull/3781), speed:** lists with more than 500 elements are 15% faster on the ESP32, and faster than in v2.0.0 again.
 - **[#3772](https://github.com/toitlang/toit/pull/3772), VM, devices with two cores:** if two processes ran out of memory at the same time, one of them failed although there was enough garbage. If that was the system process, the device restarted. A new test fails in 10 of 10 runs on `master`. On two boards, 229 of 480 attempts failed without the fix, and none with it. It costs 4 bytes of RAM and 160 bytes of flash. The test of [#3466](https://github.com/toitlang/toit/pull/3466) is now reliable, too.
 - **[esp-idf#146](https://github.com/toitware/esp-idf/pull/146), buckets on the ESP32:** a reset or a power loss at the wrong moment while a flash bucket is updated could lose the new **and** the old value. The main part is a fix that Espressif already has (0298f2c99fca). Tested on two boards with 1468 resets: 19 lost values without the fix, none with it. It costs 48 bytes of flash. It needs a new submodule commit in the SDK, together with the other PRs for `patch-head-5.4.2` (#140 to #145). Tested in a simulation with the real NVS sources, not on a board yet.
 - **[#3768](https://github.com/toitlang/toit/pull/3768), host:** losing power during an upgrade could delete all containers and buckets.
 - **Artemis:** losing power could cost a page of older messages ([artemis#1281](https://github.com/toitware/artemis/pull/1281)), and a container with a missing image was never installed again ([artemis#1280](https://github.com/toitware/artemis/pull/1280)).
-- **[#3812](https://github.com/toitlang/toit/pull/3812), TLS with little memory:** a handshake that ran out of memory reported an unknown root certificate. Now it reports the lack of memory. A refused certificate is still always refused: about 90000 handshakes with failing allocations were tried, on the host. Please merge [#3484](https://github.com/toitlang/toit/pull/3484) first.
+- **[#3812](https://github.com/toitlang/toit/pull/3812), TLS with little memory:** a handshake that ran out of memory reported an unknown root certificate. Now it reports the lack of memory. A refused certificate is still always refused: about 90000 handshakes with failing allocations were tried, on the host. It contains #3484.
 - **[#3813](https://github.com/toitlang/toit/pull/3813), networks:** `on-closed` of a network was never called if the process that provides it stopped, so a program could wait forever.
 - **[#3814](https://github.com/toitlang/toit/pull/3814), compiler:** `a[block] += 1` was accepted and gave the operators a wrong value, and `if x := block:` crashed the compiler.
 - **Windows, new on 2026-12-26:** The test of [#3676](https://github.com/toitlang/toit/pull/3676) did nothing in the test suite; now it runs. We also ran the complete test suite with all our PRs on Windows 11: no new failure.
