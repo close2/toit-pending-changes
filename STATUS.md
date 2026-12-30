@@ -9,10 +9,10 @@ Build or update one with `tools/assemble.py <id>` (see `docs/assembling.md`). A 
 | id | branch | sources | state |
 |---|---|---|---|
 | `camera` | `close2/toit` @ `camera-stack` | `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null` | **stale**: close2:esp32-dvp (+231), close2:fix-tcp-accept-spurious-null (+31) |
-| `all` | `close2/toit` @ `pending/all` | `toitlang:master`, `close2:fix-preexisting-crypto-and-runtime-bugs`, `close2:esp-idf-6.1.1`, `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null`, `close2:fix-gc-target-ownership`, `close2:fix-spawn-oom`, `close2:fix-container-bookkeeping`, `close2:system-oom-recoverable`, `close2:fix-dns-decoding`, `close2:fix-tcp-connect-leak`, `close2:fix-log-service-death`, `close2:fix-abandoned-resources`, `close2:fix-early-notifications`, `close2:fix-rpc-worker-limit`, `close2:fix-wifi-scan`, `close2:fix-firmware-map`, `close2:flash-erase-steps`, `close2:fix-small-native-leaks`, `close2:fix-esp32-error-paths`, `close2:lwip-reserved-memory`, `close2:fix-udp-limits`, `close2:fix-lwip-error-names`, `close2:crypto-malloc-failed`, `close2:esp32-crypto-interrupts-at-boot`, `close2:periph-i2c`, `close2:periph-spi`, `close2:periph-sd-format`, `close2:periph-i2s`, `close2:periph-uart`, `close2:periph-touch`, `close2:periph-gpio`, `close2:periph-rmt`, `close2:fix-abandoned-monitor-waits`, `close2:fix-collection-bounds`, `close2:fix-io-buffer-reader`, `close2:fix-text-helpers`, `close2:fix-tcp-dangling-pcb`, `close2:fix-espnow-pool`, `close2:fix-system-event-run`, `close2:fix-udp-write-range`, `close2:fix-zlib`, `close2:fix-font-contains`, `close2:fix-float-round`, `close2:fix-bitmap-clipping`, `close2:fix-spare-chunk-comparison`, `close2:crc-table-memory`, `close2:fix-float-parse`, `close2:wifi-memory-probe`, `close2:wifi-damaged-nvs`, `close2:fix-system-oom-restart`, `close2:esp32-aes-out-of-memory`, `close2:esp32-assert-evaluate`, `close2:tls-session-robustness`, `close2:fix-service-close-after-timeout`, `close2:fix-ethernet-link-loss`, `close2:fix-wifi-credentials`, `close2:fix-esp32-pwm-udp`, `close2:json-stream-errors`, `close2:fix-set-timezone-race`, `close2:fix-font-glyph-terminator`, `close2:fix-ubjson-malformed-input`, `close2:fix-coap-hangs`, `close2:fix-yaml-encoder`, `close2:fix-yaml-bad-input`, `close2:fix-yaml-flow-parsing`, `close2:fix-yaml-alias-expansion`, `close2:yaml-parser-allocations`, `close2:fix-x509-common-name`, `close2:fix-ip-address-parse`, `close2:fix-audio-fir-write-index`, `close2:fix-pkg-git-packs`, `close2:fix-pkg-interrupted-install`, `close2:fix-pkg-robustness`, `close2:fix-lsp-robustness`, `close2:fix-fork-file-descriptors`, `close2:fix-file-current-directory`, `close2:fix-firmware-tool`, `close2:fix-image-assets-two-word-sizes`, `close2:fix-udp-empty-datagram`, `close2:fix-close-during-use`, `close2:fix-dns-answers`, `close2:fix-dns-server-fallback`, `close2:fix-dns-decode-tolerance`, `close2:fix-dns-shared-cache-entry`, `close2:fix-resolv-conf`, `close2:fix-esp32-stale-firmware-writer`, `close2:fix-espnow-blocked-tasks`, `close2:fix-esp32-pm-frequencies`, `close2:register-underscore-tests`, `close2:tensor-conv2d`, `close2:tensor-esp-nn`, `close2:tensor-two-cores`, `close2:tensor-benchmark`, `close2:external-memory-placement`, `close2:audio-fft-rounding`, `close2:esp32-wifi-time`, `close2:i2s-received-time`, `close2:i2s-pdm`, `close2:audio-keyword-features` | **stale**: toitlang:master (+153), close2:fix-preexisting-crypto-and-runtime-bugs (+9), close2:esp-idf-6.1.1 (+111), close2:esp32-dvp (+202), close2:fix-tcp-accept-spurious-null (+3), close2:fix-gc-target-ownership (+108), close2:fix-spawn-oom (+4), close2:fix-container-bookkeeping (+78), close2:system-oom-recoverable (+112), close2:fix-dns-decoding (+4), close2:fix-tcp-connect-leak (+5), close2:fix-log-service-death (+148), close2:fix-abandoned-resources (+146), close2:fix-early-notifications (+154), close2:fix-rpc-worker-limit (+152), close2:fix-wifi-scan (+103), close2:fix-firmware-map (+4), close2:flash-erase-steps (+4), close2:fix-small-native-leaks (+5), close2:fix-esp32-error-paths (+102), close2:lwip-reserved-memory (+4), close2:fix-udp-limits (+4), close2:fix-lwip-error-names (+4), close2:crypto-malloc-failed (+108), close2:esp32-crypto-interrupts-at-boot (+5), close2:periph-i2c (+4), close2:periph-spi (+4), close2:periph-sd-format (+4), close2:periph-i2s (+102), close2:periph-uart (+107), close2:periph-touch (+4), close2:periph-gpio (+21), close2:periph-rmt (+103), close2:fix-abandoned-monitor-waits (+4), close2:fix-collection-bounds (+4), close2:fix-io-buffer-reader (+4), close2:fix-text-helpers (+6), close2:fix-tcp-dangling-pcb (+4), close2:fix-espnow-pool (+4), close2:fix-system-event-run (+109), close2:fix-udp-write-range (+4), close2:fix-zlib (+7), close2:fix-font-contains (+5), close2:fix-float-round (+4), close2:fix-bitmap-clipping (+5), close2:fix-spare-chunk-comparison (+5), close2:crc-table-memory (+4), close2:fix-float-parse (+4), close2:wifi-memory-probe (+105), close2:wifi-damaged-nvs (+4), close2:fix-system-oom-restart (+47), close2:esp32-aes-out-of-memory (+42), close2:esp32-assert-evaluate (+1), close2:tls-session-robustness (+50), close2:fix-service-close-after-timeout (+146), close2:fix-ethernet-link-loss (+6), close2:fix-wifi-credentials (+3), close2:fix-esp32-pwm-udp (+107), close2:json-stream-errors (+4), close2:fix-set-timezone-race (+3), close2:fix-font-glyph-terminator (+72), close2:fix-ubjson-malformed-input (+3), close2:fix-coap-hangs (+4), close2:fix-yaml-encoder (+3), close2:fix-yaml-bad-input (+5), close2:fix-yaml-flow-parsing (+4), close2:fix-yaml-alias-expansion (+3), close2:yaml-parser-allocations (+3), close2:fix-x509-common-name (+3), close2:fix-ip-address-parse (+4), close2:fix-audio-fir-write-index (+3), close2:fix-pkg-git-packs (+4), close2:fix-pkg-interrupted-install (+107), close2:fix-pkg-robustness (+3), close2:fix-lsp-robustness (+4), close2:fix-fork-file-descriptors (+3), close2:fix-file-current-directory (+3), close2:fix-firmware-tool (+3), close2:fix-image-assets-two-word-sizes (+3), close2:fix-udp-empty-datagram (+4), close2:fix-close-during-use (+3), close2:fix-dns-answers (+107), close2:fix-dns-server-fallback (+146), close2:fix-dns-decode-tolerance (+3), close2:fix-dns-shared-cache-entry (+3), close2:fix-resolv-conf (+4), close2:fix-esp32-stale-firmware-writer (+143), close2:fix-espnow-blocked-tasks (+5), close2:fix-esp32-pm-frequencies (+3), close2:register-underscore-tests (+5), close2:tensor-conv2d (+8), close2:tensor-esp-nn (+108), close2:tensor-two-cores (+110), close2:tensor-benchmark (+9), close2:external-memory-placement (+20), close2:audio-fft-rounding (+20), close2:esp32-wifi-time (+20), close2:i2s-received-time (+20), close2:i2s-pdm (+21), close2:audio-keyword-features (+20) |
-| `ble-host-on-master` | `close2/toit` @ `pending/ble-host-on-master` | `toitlang:floitsch/ble-host`, `close2:ble-late-events`, `close2:ble-timeouts`, `close2:ble-slow-application`, `close2:ble-legacy-shim`, `close2:ble-v2-lifetime`, `close2:ble-service-admission`, `close2:ble-controller-low-memory`, `close2:ble-connect-cancel`, `close2:ble-acl-length`, `close2:ble-indication-timeout`, `close2:ble-notification-budget`, `close2:ble-bond-registry`, `close2:ble-pairing-attempts`, `close2:ble-legacy-reflection`, `close2:ble-return-credits`, `close2:ble-slow-reader`, `close2:fix-ble-windows-tests`, `toitlang:master` | **stale**: toitlang:floitsch/ble-host (+1), close2:ble-late-events (+1), close2:ble-timeouts (+1), close2:ble-slow-application (+2), close2:ble-legacy-shim (+2), close2:ble-v2-lifetime (+2), close2:ble-service-admission (+1), close2:ble-controller-low-memory (+1), close2:ble-connect-cancel (+1), close2:ble-acl-length (+1), close2:ble-indication-timeout (+1), close2:ble-notification-budget (+1), close2:ble-bond-registry (+1), close2:ble-pairing-attempts (+2), close2:ble-legacy-reflection (+1), close2:ble-return-credits (+2), close2:ble-slow-reader (+3), close2:fix-ble-windows-tests (+2), toitlang:master (+153) |
+| `all` | `close2/toit` @ `pending/all` | `toitlang:master`, `close2:fix-preexisting-crypto-and-runtime-bugs`, `close2:esp-idf-6.1.1`, `close2:esp32-dvp`, `close2:fix-tcp-accept-spurious-null`, `close2:fix-gc-target-ownership`, `close2:fix-spawn-oom`, `close2:fix-container-bookkeeping`, `close2:system-oom-recoverable`, `close2:fix-dns-decoding`, `close2:fix-tcp-connect-leak`, `close2:fix-log-service-death`, `close2:fix-abandoned-resources`, `close2:fix-early-notifications`, `close2:fix-rpc-worker-limit`, `close2:fix-wifi-scan`, `close2:fix-firmware-map`, `close2:flash-erase-steps`, `close2:fix-small-native-leaks`, `close2:fix-esp32-error-paths`, `close2:lwip-reserved-memory`, `close2:fix-udp-limits`, `close2:fix-lwip-error-names`, `close2:crypto-malloc-failed`, `close2:esp32-crypto-interrupts-at-boot`, `close2:periph-i2c`, `close2:periph-spi`, `close2:periph-sd-format`, `close2:periph-i2s`, `close2:periph-uart`, `close2:periph-touch`, `close2:periph-gpio`, `close2:periph-rmt`, `close2:fix-abandoned-monitor-waits`, `close2:fix-collection-bounds`, `close2:fix-io-buffer-reader`, `close2:fix-text-helpers`, `close2:fix-tcp-dangling-pcb`, `close2:fix-espnow-pool`, `close2:fix-system-event-run`, `close2:fix-udp-write-range`, `close2:fix-zlib`, `close2:fix-font-contains`, `close2:fix-float-round`, `close2:fix-bitmap-clipping`, `close2:fix-spare-chunk-comparison`, `close2:crc-table-memory`, `close2:fix-float-parse`, `close2:wifi-memory-probe`, `close2:wifi-damaged-nvs`, `close2:fix-system-oom-restart`, `close2:esp32-aes-out-of-memory`, `close2:esp32-assert-evaluate`, `close2:tls-session-robustness`, `close2:fix-service-close-after-timeout`, `close2:fix-ethernet-link-loss`, `close2:fix-wifi-credentials`, `close2:fix-esp32-pwm-udp`, `close2:json-stream-errors`, `close2:fix-set-timezone-race`, `close2:fix-font-glyph-terminator`, `close2:fix-ubjson-malformed-input`, `close2:fix-coap-hangs`, `close2:fix-yaml-encoder`, `close2:fix-yaml-bad-input`, `close2:fix-yaml-flow-parsing`, `close2:fix-yaml-alias-expansion`, `close2:yaml-parser-allocations`, `close2:fix-x509-common-name`, `close2:fix-ip-address-parse`, `close2:fix-audio-fir-write-index`, `close2:fix-pkg-git-packs`, `close2:fix-pkg-interrupted-install`, `close2:fix-pkg-robustness`, `close2:fix-lsp-robustness`, `close2:fix-fork-file-descriptors`, `close2:fix-file-current-directory`, `close2:fix-firmware-tool`, `close2:fix-image-assets-two-word-sizes`, `close2:fix-udp-empty-datagram`, `close2:fix-close-during-use`, `close2:fix-dns-answers`, `close2:fix-dns-server-fallback`, `close2:fix-dns-decode-tolerance`, `close2:fix-dns-shared-cache-entry`, `close2:fix-resolv-conf`, `close2:fix-esp32-stale-firmware-writer`, `close2:fix-espnow-blocked-tasks`, `close2:fix-esp32-pm-frequencies`, `close2:register-underscore-tests`, `close2:tensor-conv2d`, `close2:tensor-esp-nn`, `close2:tensor-two-cores`, `close2:tensor-benchmark`, `close2:external-memory-placement`, `close2:audio-fft-rounding`, `close2:esp32-wifi-time`, `close2:i2s-received-time`, `close2:i2s-pdm`, `close2:audio-keyword-features` | **stale**: toitlang:master (+157), close2:fix-preexisting-crypto-and-runtime-bugs (+9), close2:esp-idf-6.1.1 (+111), close2:esp32-dvp (+202), close2:fix-tcp-accept-spurious-null (+3), close2:fix-gc-target-ownership (+108), close2:fix-spawn-oom (+4), close2:fix-container-bookkeeping (+78), close2:system-oom-recoverable (+112), close2:fix-dns-decoding (+4), close2:fix-tcp-connect-leak (+5), close2:fix-log-service-death (+162), close2:fix-abandoned-resources (+160), close2:fix-early-notifications (+168), close2:fix-rpc-worker-limit (+152), close2:fix-wifi-scan (+103), close2:fix-firmware-map (+156), close2:flash-erase-steps (+4), close2:fix-small-native-leaks (+5), close2:fix-esp32-error-paths (+102), close2:lwip-reserved-memory (+4), close2:fix-udp-limits (+4), close2:fix-lwip-error-names (+4), close2:crypto-malloc-failed (+108), close2:esp32-crypto-interrupts-at-boot (+5), close2:periph-i2c (+4), close2:periph-spi (+4), close2:periph-sd-format (+4), close2:periph-i2s (+102), close2:periph-uart (+107), close2:periph-touch (+4), close2:periph-gpio (+21), close2:periph-rmt (+103), close2:fix-abandoned-monitor-waits (+4), close2:fix-collection-bounds (+4), close2:fix-io-buffer-reader (+4), close2:fix-text-helpers (+6), close2:fix-tcp-dangling-pcb (+4), close2:fix-espnow-pool (+4), close2:fix-system-event-run (+109), close2:fix-udp-write-range (+4), close2:fix-zlib (+7), close2:fix-font-contains (+5), close2:fix-float-round (+4), close2:fix-bitmap-clipping (+5), close2:fix-spare-chunk-comparison (+5), close2:crc-table-memory (+4), close2:fix-float-parse (+4), close2:wifi-memory-probe (+105), close2:wifi-damaged-nvs (+4), close2:fix-system-oom-restart (+47), close2:esp32-aes-out-of-memory (+42), close2:esp32-assert-evaluate (+1), close2:tls-session-robustness (+50), close2:fix-service-close-after-timeout (+160), close2:fix-ethernet-link-loss (+6), close2:fix-wifi-credentials (+3), close2:fix-esp32-pwm-udp (+107), close2:json-stream-errors (+4), close2:fix-set-timezone-race (+3), close2:fix-font-glyph-terminator (+72), close2:fix-ubjson-malformed-input (+3), close2:fix-coap-hangs (+4), close2:fix-yaml-encoder (+3), close2:fix-yaml-bad-input (+5), close2:fix-yaml-flow-parsing (+4), close2:fix-yaml-alias-expansion (+3), close2:yaml-parser-allocations (+3), close2:fix-x509-common-name (+3), close2:fix-ip-address-parse (+4), close2:fix-audio-fir-write-index (+3), close2:fix-pkg-git-packs (+4), close2:fix-pkg-interrupted-install (+107), close2:fix-pkg-robustness (+3), close2:fix-lsp-robustness (+4), close2:fix-fork-file-descriptors (+3), close2:fix-file-current-directory (+3), close2:fix-firmware-tool (+3), close2:fix-image-assets-two-word-sizes (+3), close2:fix-udp-empty-datagram (+4), close2:fix-close-during-use (+3), close2:fix-dns-answers (+107), close2:fix-dns-server-fallback (+146), close2:fix-dns-decode-tolerance (+3), close2:fix-dns-shared-cache-entry (+3), close2:fix-resolv-conf (+4), close2:fix-esp32-stale-firmware-writer (+143), close2:fix-espnow-blocked-tasks (+5), close2:fix-esp32-pm-frequencies (+3), close2:register-underscore-tests (+5), close2:tensor-conv2d (+8), close2:tensor-esp-nn (+162), close2:tensor-two-cores (+166), close2:tensor-benchmark (+9), close2:external-memory-placement (+20), close2:audio-fft-rounding (+20), close2:esp32-wifi-time (+20), close2:i2s-received-time (+20), close2:i2s-pdm (+21), close2:audio-keyword-features (+20) |
+| `ble-host-on-master` | `close2/toit` @ `pending/ble-host-on-master` | `toitlang:floitsch/ble-host`, `close2:ble-late-events`, `close2:ble-timeouts`, `close2:ble-slow-application`, `close2:ble-legacy-shim`, `close2:ble-v2-lifetime`, `close2:ble-service-admission`, `close2:ble-controller-low-memory`, `close2:ble-connect-cancel`, `close2:ble-acl-length`, `close2:ble-indication-timeout`, `close2:ble-notification-budget`, `close2:ble-bond-registry`, `close2:ble-pairing-attempts`, `close2:ble-legacy-reflection`, `close2:ble-return-credits`, `close2:ble-slow-reader`, `close2:fix-ble-windows-tests`, `toitlang:master` | **stale**: toitlang:floitsch/ble-host (+1), close2:ble-late-events (+1), close2:ble-timeouts (+1), close2:ble-slow-application (+2), close2:ble-legacy-shim (+2), close2:ble-v2-lifetime (+2), close2:ble-service-admission (+1), close2:ble-controller-low-memory (+1), close2:ble-connect-cancel (+1), close2:ble-acl-length (+1), close2:ble-indication-timeout (+1), close2:ble-notification-budget (+1), close2:ble-bond-registry (+1), close2:ble-pairing-attempts (+2), close2:ble-legacy-reflection (+1), close2:ble-return-credits (+2), close2:ble-slow-reader (+3), close2:fix-ble-windows-tests (+2), toitlang:master (+157) |
 | `nebenuhr` | `close2/toit` @ `pending/nebenuhr` | `close2:pending/all`, `close2:pending/ble-host-on-master` | up to date |
-| `mqtt` | `close2/mqtt` @ `pending/all` | `toitware:main`, `close2:tls-wrapper`, `close2:fix-close-unstarted` | up to date |
+| `mqtt` | `close2/mqtt` @ `pending/all` | `toitware:main`, `close2:tls-wrapper`, `close2:fix-close-unstarted` | **stale**: toitware:main (+1) |
 
 - `camera`: esp32-dvp (which already contains esp-idf-6.1.1 and fix-preexisting-crypto-and-runtime-bugs) + fix-tcp-accept-spurious-null. #3452 (lwIP listener sndbuf) is merged upstream since 2026-12-20 and no longer a source. Clean merges.
 - `all`: Every open close2 PR to toitlang/toit that is based on master, on top of current master (ESP-IDF 6.1.1), and close2/toit#1. The local branches pending/all and fixes/all have all of them (2026-12-23); the pushed pending/all only has #3436-#3438 and #3451. Uses the ESP-IDF commit of the local branch fixes-6.1.1, which has to be pushed to close2/esp-idf first. Conflicts: see docs/assembling.md.
@@ -23,7 +23,7 @@ Build or update one with `tools/assemble.py <id>` (see `docs/assembling.md`). A 
 Repositories where one branch already contains all open changes:
 
 - `close2/toit-tls13` @ `main`: #1 to #9 are merged into main. Released as v0.4.1 (don't use v0.4.0: clients compile very slowly with -O2). Used by https-server 0.3.0, https-client 0.3.0, cert-client 0.5.0, and by nebenuhr on the branch tls13-0.4.
-- `close2/toit-zygote` @ `main`: main (released as v2.0.2; nebenuhr still uses v2.0.1) = #6 (stacked on #5) + 0d07f97 and the fix for malformed forms (close2/toit-zygote#1), not proposed upstream yet.
+- `close2/toit-zygote` @ `main`: main (released as v2.0.2; nebenuhr still uses v2.0.1) = #5 and #6 + 0d07f97 and the fix for malformed forms (close2/toit-zygote#1). It stays unchanged as the reference while the task zygote-upstream brings it upstream.
 
 ## All open close2 changes to toitlang/toit (pending/all)
 
@@ -256,7 +256,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3689](https://github.com/toitlang/toit/pull/3689) `tcpip-queued-writes` | OPEN | - | TCP/IP stack in Toit: count the overhead of small writes, keep writes whole |
 | [toitlang/toit#3690](https://github.com/toitlang/toit/pull/3690) `tcpip-share-buffers` | OPEN | - | TCP/IP stack in Toit: many connections share the buffer memory of three |
 | [toitlang/toit#3691](https://github.com/toitlang/toit/pull/3691) `tcpip-deferred-answers` | OPEN | - | TCP/IP stack in Toit: waiting reads and writes don't hold a task |
-| [toitlang/toit#3692](https://github.com/toitlang/toit/pull/3692) `fix-ble-abandoned-read` | OPEN (**approved**) | - | BLE: the next read no longer gets the answer of an abandoned one |
+| [toitlang/toit#3692](https://github.com/toitlang/toit/pull/3692) `fix-ble-abandoned-read` | OPEN (**approved**, merges when the CI passes) | - | BLE: the next read no longer gets the answer of an abandoned one |
 | [toitlang/toit#3693](https://github.com/toitlang/toit/pull/3693) `fix-ble-discovery-hang` | MERGED (2026-12-30) | not released yet | BLE: discover-characteristics no longer hangs if the connection ends |
 | [toitlang/toit#3694](https://github.com/toitlang/toit/pull/3694) `toit-fix-toitdoc-examples` | OPEN (**approved**, merges when the CI passes) | - | Correct examples in the toitdocs |
 | [toitlang/toit#3695](https://github.com/toitlang/toit/pull/3695) `fix-encode-large-lists` | OPEN | - | Store and send lists with more than 500 elements and maps with more than 250 entries |
@@ -329,7 +329,7 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3772](https://github.com/toitlang/toit/pull/3772) `toit-wait-for-other-collection` | MERGED (2026-12-27) | not released yet | Wait for the garbage collection of another thread |
 | [toitlang/toit#3773](https://github.com/toitlang/toit/pull/3773) `toit-close-failed-multicast-sockets` | OPEN | - | Close multicast sockets that can't join their group |
 | [toitlang/toit#3774](https://github.com/toitlang/toit/pull/3774) `toit-find-packages-with-different-case` | MERGED (2026-12-29) | not released yet | Find packages whose URL changed between upper and lower case |
-| [toitlang/toit#3775](https://github.com/toitlang/toit/pull/3775) `toit-finish-interrupted-ble-operations` | OPEN (**approved**) | - | Finish BLE operations that are interrupted |
+| [toitlang/toit#3775](https://github.com/toitlang/toit/pull/3775) `toit-finish-interrupted-ble-operations` | MERGED (2026-12-30) | not released yet | Finish BLE operations that are interrupted |
 | [toitlang/toit#3776](https://github.com/toitlang/toit/pull/3776) `toit-fix-mbedtls-malloc-failure-check` | CLOSED | - | Don't report invalid certificates as failed allocations |
 | [toitlang/toit#3777](https://github.com/toitlang/toit/pull/3777) `toit-fix-redirected-standard-streams` | OPEN | - | Support redirected standard streams on Windows |
 | [toitlang/toit#3778](https://github.com/toitlang/toit/pull/3778) `toit-fix-rmt-sync-closed-channel` | OPEN | - | Don't reset an RMT sync manager with closed channels |
@@ -411,7 +411,8 @@ Assembled branch: `close2/toit` @ `pending/all` (stack `all`).
 | [toitlang/toit#3891](https://github.com/toitlang/toit/pull/3891) `toit-use-less-stack-for-tasks` | MERGED (2026-12-30) | not released yet | Use less stack at the start of a task |
 | [toitlang/toit#3892](https://github.com/toitlang/toit/pull/3892) `toit-handle-rpc-cancel-inline` | MERGED (2026-12-29) | not released yet | Handle the cancelation of an RPC directly |
 | [toitware/esp-idf#153](https://github.com/toitware/esp-idf/pull/153) `esp-idf-fix-rmt-early-threshold` | OPEN | - | fix(rmt): enable the threshold interrupt after the first encoding |
-| [toitlang/toit#3900](https://github.com/toitlang/toit/pull/3900) `toit-ethernet-clock-output` | OPEN | - | Let the ESP32 output the clock of the Ethernet PHY again |
+| [toitlang/toit#3900](https://github.com/toitlang/toit/pull/3900) `toit-ethernet-clock-output` | OPEN (**approved**, merges when the CI passes) | - | Let the ESP32 output the clock of the Ethernet PHY again |
+| [toitlang/toit#3906](https://github.com/toitlang/toit/pull/3906) `toit-gc-preemption-count` | OPEN | - | Only wait for the threads that a collection has asked to stop |
 
 ### Merged upstream, not released yet
 
@@ -823,6 +824,10 @@ Keep the workaround (if any) until a release contains the change; then do the st
 
 - When released: Nothing.
 
+**toit-finish-interrupted-ble-operations** (#3775):
+
+- When released: Nothing.
+
 **toit-fix-uart-break-busy-loop** (#3779):
 
 - When released: Nothing.
@@ -1008,7 +1013,7 @@ Assembled branch: `close2/toit` @ `camera-stack` (stack `camera`).
 |---|---|---|---|
 | [toitlang/toit#3436](https://github.com/toitlang/toit/pull/3436) `idf-6.1.1` | MERGED (2026-12-28) | not released yet | Update ESP-IDF to v6.1.1 (Mbed TLS 4.1.1 / TF-PSA-Crypto 1.1.1). Uses the fork close2/esp-idf (branch patch-head-6.1.1) as the third_party/esp-idf submodule. Also ignores ESP-IDF 6's IP_EVENT_NETIF_UP/DOWN ("unhandled IP event: 10"). |
 | [toitlang/toit#3438](https://github.com/toitlang/toit/pull/3438) `crypto-fixes` | MERGED (2026-12-27) | not released yet | Crypto, TLS certificate/AEAD and embedded runtime safety fixes. Already merged into the esp-idf-6.1.1 branch, so it ships with 3436's branch. |
-| [toitlang/toit#3437](https://github.com/toitlang/toit/pull/3437) `dvp` | OPEN | - | `dvp`: parallel camera capture resource + 20 MHz PWM XCLK. This is what the esp32-cam package (toit-pkg/toit-esp32-cam) is built on. Details and numbers: `docs/camera.md`. |
+| [toitlang/toit#3437](https://github.com/toitlang/toit/pull/3437) `dvp` | MERGED (2026-12-30) | not released yet | `dvp`: parallel camera capture resource + 20 MHz PWM XCLK. This is what the esp32-cam package (toit-pkg/toit-esp32-cam) is built on. Details and numbers: `docs/camera.md`. |
 | [toitlang/toit#3451](https://github.com/toitlang/toit/pull/3451) `accept-null` | MERGED (2026-12-25) | not released yet | ServerSocket.accept never returns null (it used to return a spurious null because of a sticky READ state bit). Reviewed: floitsch approved (2026-12-20) after the API became non-null: `accept -> Socket` (not `Socket?`), a36ae2d14 updates the tests. Not merged yet. |
 | [toitlang/toit#3452](https://github.com/toitlang/toit/pull/3452) `lwip-listener-sndbuf` | MERGED (2026-12-20) | not released yet | LwipSocket::send_state read tcp_sndbuf() of a listening socket, whose pcb has no snd_buf field (out-of-bounds read, garbage WRITE bit on every listener event). |
 | [close2/esp-idf#1](https://github.com/close2/esp-idf/pull/1) `vhci-allocations` | MERGED (2026-12-23) | not released yet | bt: handle failed allocations in the VHCI driver. Based on patch-head-6.1.1. |
@@ -1026,6 +1031,11 @@ Keep the workaround (if any) until a release contains the change; then do the st
 **crypto-fixes** (#3438):
 
 - When released: Nothing for consumers beyond using a release that contains it.
+
+**dvp** (#3437):
+
+- When released: Raise `environment: sdk:` in toit-pkg/toit-esp32-cam package.yaml (and the demos) to the first release containing it and drop the 'custom firmware' note from their READMEs.
+- When released: Publish esp32-cam to the package registry (it is not in it yet; demos currently pin it by url + hash in package.lock) and switch the demos to `toit pkg install esp32-cam`.
 
 **accept-null** (#3451):
 
@@ -1096,29 +1106,29 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 
 | PR | state | release containing it | summary |
 |---|---|---|---|
-| [toitlang/pkg-http#179](https://github.com/toitlang/pkg-http/pull/179) `http-tls-wrapper` | MERGED (2026-12-21) | not released yet | http.Client takes --tls (a TlsWrapper), so it can use a TLS implementation other than the SDK's native one, e.g. toit-tls13. |
+| [toitlang/pkg-http#179](https://github.com/toitlang/pkg-http/pull/179) `http-tls-wrapper` | MERGED (2026-12-21) | v2.17.0 | http.Client takes --tls (a TlsWrapper), so it can use a TLS implementation other than the SDK's native one, e.g. toit-tls13. |
 | [toitware/mqtt#118](https://github.com/toitware/mqtt/pull/118) `mqtt-tls-wrapper` | OPEN (**approved**) | - | MQTT TLS transports take a TLS implementation (e.g. toit-tls13) instead of always using the SDK's native TLS. |
 | [toitware/mqtt#119](https://github.com/toitware/mqtt/pull/119) `mqtt-close-unstarted` | OPEN (**approved**) | - | Client.close on a client that never connected threw (FullClient.tear-down_ with a null connection). |
 | [close2/toit-tls13#1](https://github.com/close2/toit-tls13/pull/1) `tls13-tls12` | MERGED (2026-12-23) | v0.4.2 | TLS 1.2 client fallback (ECDHE + AES-GCM/ChaCha20) in toit-tls13; on by default, ClientConfig --no-tls12 drops it. |
 | [close2/toit-tls13#2](https://github.com/close2/toit-tls13/pull/2) `tls13-mtls` | MERGED (2026-12-23) | v0.4.2 | Client certificates (mutual TLS, ECDSA and RSA), copy-free record decryption (~native download speed on ESP32), Web PKI trust anchors kept in flash. Stacked on #1. |
 | [kasperl/toit-zygote#5](https://github.com/kasperl/toit-zygote/pull/5) `zygote-wifi-rollback` | OPEN | - | Nested firmware Wi-Fi config lookup and rollback of unvalidated OTA images. |
-| [kasperl/toit-zygote#6](https://github.com/kasperl/toit-zygote/pull/6) `zygote-security` | OPEN | - | Configurable security levels, ConfigStore, crash-safe factory reset, portal hardening. Stacked on #5. |
+| [kasperl/toit-zygote#6](https://github.com/kasperl/toit-zygote/pull/6) `zygote-security` | OPEN | - | Configurable security levels, ConfigStore, crash-safe factory reset, portal hardening. Too big to review: will be closed and replaced by smaller PRs (task zygote-upstream). |
 | [close2/toit-tls13#3](https://github.com/close2/toit-tls13/pull/3) `read-timeout` | MERGED (2026-12-23) | v0.4.2 | Keep the connection when an idle read is interrupted. Based on client-certificates. |
 | [close2/toit-tls13#4](https://github.com/close2/toit-tls13/pull/4) `receive-key-limit` | MERGED (2026-12-23) | v0.4.2 | Don't end connections after too many received records. Based on client-certificates. |
 | [close2/toit-tls13#5](https://github.com/close2/toit-tls13/pull/5) `server-silent-connections` | MERGED (2026-12-23) | v0.4.2 | Don't let silent connections lock clients out of a server. Based on client-certificates. |
 | [close2/toit-tls13#6](https://github.com/close2/toit-tls13/pull/6) `close-during-handshake` | MERGED (2026-12-23) | v0.4.2 | Don't revive a socket that was closed during its handshake. Based on client-certificates. |
 | [close2/toit-tls13#7](https://github.com/close2/toit-tls13/pull/7) `handshake-memory` | MERGED (2026-12-23) | v0.4.2 | Release handshake memory as soon as it isn't needed. Based on client-certificates. |
 | [close2/toit-tls13#8](https://github.com/close2/toit-tls13/pull/8) `certificate-chain-checks` | MERGED (2026-12-23) | v0.4.2 | Report why a certificate chain is rejected, and yield between its checks. Based on client-certificates. |
-| [toitlang/pkg-http#181](https://github.com/toitlang/pkg-http/pull/181) `pkg-http-fix-server-stalled-body` | OPEN | - | Don't let a stalled request body block the server. |
-| [toitlang/pkg-http#182](https://github.com/toitlang/pkg-http/pull/182) `pkg-http-fix-reuse-after-incomplete-exchange` | OPEN | - | Don't reuse a connection after an incomplete exchange. |
-| [toitlang/pkg-http#183](https://github.com/toitlang/pkg-http/pull/183) `pkg-http-fix-websocket-close-hang` | OPEN | - | Don't let a peer that doesn't read block WebSocket.close. |
-| [toitlang/pkg-http#184](https://github.com/toitlang/pkg-http/pull/184) `pkg-http-fix-websocket-control-frames` | OPEN | - | Handle WebSocket control frames and timeouts while receiving. |
-| [toitlang/pkg-http#185](https://github.com/toitlang/pkg-http/pull/185) `pkg-http-fix-server-cancellation` | OPEN | - | Clean up the server if one of its tasks is canceled. |
-| [toitlang/pkg-http#186](https://github.com/toitlang/pkg-http/pull/186) `pkg-http-honor-connection-close` | OPEN | - | Close the connection after an exchange if the peer asks for it. |
-| [toitlang/pkg-http#187](https://github.com/toitlang/pkg-http/pull/187) `pkg-http-limit-header-size` | OPEN | - | Limit the size of the headers of a message. |
-| [toitlang/pkg-http#188](https://github.com/toitlang/pkg-http/pull/188) `pkg-http-fix-bodyless-responses` | OPEN | - | Don't send body framing for responses without a body. |
-| [toitlang/pkg-http#189](https://github.com/toitlang/pkg-http/pull/189) `pkg-http-fix-websocket-redirect-headers` | OPEN | - | Send the WebSocket upgrade headers only once after a redirect. |
-| [toitlang/pkg-http#190](https://github.com/toitlang/pkg-http/pull/190) `pkg-http-batch-small-writes` | OPEN | - | Combine small writes to the socket. |
+| [toitlang/pkg-http#181](https://github.com/toitlang/pkg-http/pull/181) `pkg-http-fix-server-stalled-body` | CLOSED | - | Don't let a stalled request body block the server. |
+| [toitlang/pkg-http#182](https://github.com/toitlang/pkg-http/pull/182) `pkg-http-fix-reuse-after-incomplete-exchange` | CLOSED | - | Don't reuse a connection after an incomplete exchange. |
+| [toitlang/pkg-http#183](https://github.com/toitlang/pkg-http/pull/183) `pkg-http-fix-websocket-close-hang` | MERGED (2026-12-30) | v2.17.0 | Don't let a peer that doesn't read block WebSocket.close. |
+| [toitlang/pkg-http#184](https://github.com/toitlang/pkg-http/pull/184) `pkg-http-fix-websocket-control-frames` | MERGED (2026-12-30) | v2.17.0 | Handle WebSocket control frames and timeouts while receiving. |
+| [toitlang/pkg-http#185](https://github.com/toitlang/pkg-http/pull/185) `pkg-http-fix-server-cancellation` | CLOSED | - | Clean up the server if one of its tasks is canceled. |
+| [toitlang/pkg-http#186](https://github.com/toitlang/pkg-http/pull/186) `pkg-http-honor-connection-close` | CLOSED | - | Close the connection after an exchange if the peer asks for it. |
+| [toitlang/pkg-http#187](https://github.com/toitlang/pkg-http/pull/187) `pkg-http-limit-header-size` | CLOSED | - | Limit the size of the headers of a message. |
+| [toitlang/pkg-http#188](https://github.com/toitlang/pkg-http/pull/188) `pkg-http-fix-bodyless-responses` | MERGED (2026-12-30) | v2.17.0 | Don't send body framing for responses without a body. |
+| [toitlang/pkg-http#189](https://github.com/toitlang/pkg-http/pull/189) `pkg-http-fix-websocket-redirect-headers` | MERGED (2026-12-30) | v2.17.0 | Send the WebSocket upgrade headers only once after a redirect. |
+| [toitlang/pkg-http#190](https://github.com/toitlang/pkg-http/pull/190) `pkg-http-batch-small-writes` | MERGED (2026-12-30) | v2.17.0 | Combine small writes to the socket. |
 | [toitware/mqtt#121](https://github.com/toitware/mqtt/pull/121) `mqtt-fix-connect-timeout-leak` | OPEN | - | Close the network if connecting runs into the timeout. |
 | [toitware/mqtt#122](https://github.com/toitware/mqtt/pull/122) `mqtt-fix-close-in-canceled-task` | OPEN | - | Let a canceled task close the client and the broker. |
 | [toitware/mqtt#123](https://github.com/toitware/mqtt/pull/123) `mqtt-ping-silent-connections` | OPEN | - | Ping a silent broker even if the client is sending. |
@@ -1160,7 +1170,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/jaguar#728](https://github.com/toitlang/jaguar/pull/728) `jaguar-reach-local-devices-without-network` | OPEN | - | Reach local devices without a network. |
 | [toitlang/pkg-host#110](https://github.com/toitlang/pkg-host/pull/110) `pkg-host-read-files-without-known-size` | OPEN | - | Read files that don't report their size. |
 | [toitlang/jaguar#729](https://github.com/toitlang/jaguar/pull/729) `jaguar-refresh-proxied-identity` | OPEN | - | Notice when a proxied device gets a different firmware. |
-| [toitlang/jaguar#730](https://github.com/toitlang/jaguar/pull/730) `jaguar-release-flash-after-failed-upload` | OPEN | - | Release the flash after an interrupted upload. |
+| [toitlang/jaguar#730](https://github.com/toitlang/jaguar/pull/730) `jaguar-release-flash-after-failed-upload` | CLOSED | - | Release the flash after an interrupted upload. |
 | [toitlang/pkg-cli#124](https://github.com/toitlang/pkg-cli/pull/124) `pkg-cli-remove-read-only-temporary-directories` | MERGED (2026-12-30) | v2.18.0 | Remove temporary directories with read-only content. |
 | [toitlang/pkg-cli#125](https://github.com/toitlang/pkg-cli/pull/125) `pkg-cli-support-long-cache-keys` | MERGED (2026-12-30) | v2.18.0 | Support long cache keys. |
 | [toitlang/pkg-ntp#13](https://github.com/toitlang/pkg-ntp/pull/13) `pkg-ntp-support-times-after-2036` | OPEN | - | Support times after the NTP counter wraps in 2036. |
@@ -1171,12 +1181,12 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/jaguar#733](https://github.com/toitlang/jaguar/pull/733) `jaguar-write-device-config-atomically` | OPEN | - | Write the configuration files atomically. |
 | [toitlang/pkg-host#111](https://github.com/toitlang/pkg-host/pull/111) `pkg-host-fix-close-in-canceled-task` | OPEN | - | Close pipes in canceled tasks. |
 | [toitlang/jaguar#734](https://github.com/toitlang/jaguar/pull/734) `jaguar-fix-firmware-update-for-c3-and-c6` | MERGED (2026-12-28) | not released yet | Fix `jag firmware update` for the ESP32-C3 and ESP32-C6 (broken since v1.72.0). |
-| [toitlang/jaguar#735](https://github.com/toitlang/jaguar/pull/735) `jaguar-keep-containers-when-running-them` | OPEN | - | Don't write programs to the flash that are already installed. Contains jaguar#730. |
+| [toitlang/jaguar#735](https://github.com/toitlang/jaguar/pull/735) `jaguar-keep-containers-when-running-them` | CLOSED | - | Don't write programs to the flash that are already installed. Contains jaguar#730. |
 | [toitlang/jaguar#736](https://github.com/toitlang/jaguar/pull/736) `jaguar-keep-other-files-in-setup` | MERGED (2026-12-28) | not released yet | Don't delete other files in `jag setup`. |
 | [toitlang/jaguar#737](https://github.com/toitlang/jaguar/pull/737) `jaguar-fix-envelope-downloads` | OPEN | - | Fix parallel and failing downloads of envelopes. |
 | [toitlang/jaguar#738](https://github.com/toitlang/jaguar/pull/738) `jaguar-remove-temporary-files` | OPEN | - | Remove temporary files, also on Windows. |
 | [toitlang/jaguar#739](https://github.com/toitlang/jaguar/pull/739) `jaguar-reach-devices-without-proxy` | CLOSED | - | Don't use an HTTP proxy for devices in the local network. |
-| [toitlang/pkg-http#191](https://github.com/toitlang/pkg-http/pull/191) `pkg-http-websocket-receive-memory` | OPEN | - | `WebSocket.receive` doesn't hold the message twice |
+| [toitlang/pkg-http#191](https://github.com/toitlang/pkg-http/pull/191) `pkg-http-websocket-receive-memory` | MERGED (2026-12-30) | v2.17.0 | `WebSocket.receive` doesn't hold the message twice |
 | [toitware/mqtt#126](https://github.com/toitware/mqtt/pull/126) `mqtt-retry-close-before-connack` | OPEN | - | Retry if the broker closes the connection before CONNACK (the client gave up permanently) |
 | [toitlang/pkg-modbus#42](https://github.com/toitlang/pkg-modbus/pull/42) `pkg-modbus-wrap-transaction-ids` | OPEN | - | Modbus TCP stopped working after 65536 requests |
 | [toitlang/pkg-modbus#43](https://github.com/toitlang/pkg-modbus/pull/43) `pkg-modbus-collect-rtu-frames` | OPEN | - | Modbus RTU responses with more than 105 bytes failed on the ESP32 |
@@ -1269,7 +1279,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/action-sign-server#29](https://github.com/toitlang/action-sign-server/pull/29) `action-sign-server-sign-all-paths` | OPEN | - | Only the first of several paths was signed on Linux and macOS |
 | [toitlang/homebrew-toit#18](https://github.com/toitlang/homebrew-toit/pull/18) `homebrew-toit-fix-release-updates` | OPEN | - | The formula never got a release, because the updater fails its own check |
 | [toitlang/pkg-host#112](https://github.com/toitlang/pkg-host/pull/112) `pkg-host-fork-with-streams` | OPEN | - | `pipe.fork --stdout=stream` ignored the stream |
-| [toitlang/pkg-http#192](https://github.com/toitlang/pkg-http/pull/192) `pkg-http-close-server-in-handler` | OPEN | - | The server hung if a handler closed it |
+| [toitlang/pkg-http#192](https://github.com/toitlang/pkg-http/pull/192) `pkg-http-close-server-in-handler` | CLOSED | - | The server hung if a handler closed it |
 | [toitware/toit-supabase#36](https://github.com/toitware/toit-supabase/pull/36) `toit-supabase-fix-negated-logical-filters` | OPEN | - | Requests with a negated `or`/`and` filter always failed |
 | [toitware/toit-location#7](https://github.com/toitware/toit-location/pull/7) `toit-location-find-late-provider` | OPEN | - | A location provider that starts late was never found |
 | [pkarsy/toit-ds3231#6](https://github.com/pkarsy/toit-ds3231/pull/6) `toit-ds3231-keep-wildcards-in-alarm-spec` | OPEN | - | Changed copies of alarms with "any value" fields never triggered |
@@ -1285,7 +1295,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [imliubo/mpu6886-toit#2](https://github.com/imliubo/mpu6886-toit/pull/2) `mpu6886-toit-fix-temperature` | OPEN | - | Read the temperature as a signed value |
 | [nas2011/mqtt2#4](https://github.com/nas2011/mqtt2/pull/4) `mqtt2-fix-request-acks` | OPEN | - | Acknowledge responses, and close refused connections |
 | [mikkeldamsgaard/pkg-binary-packing#1](https://github.com/mikkeldamsgaard/pkg-binary-packing/pull/1) `pkg-binary-packing-fix-float64-and-set-byte-array` | OPEN | - | Fix read-float64 and set-byte-array |
-| [toitlang/pkg-http#193](https://github.com/toitlang/pkg-http/pull/193) `pkg-http-send-empty-bodies` | OPEN | - | Answer with an empty response for empty files |
+| [toitlang/pkg-http#193](https://github.com/toitlang/pkg-http/pull/193) `pkg-http-send-empty-bodies` | MERGED (2026-12-30) | v2.17.0 | Answer with an empty response for empty files |
 | [mikkeldamsgaard/pkg-slip#1](https://github.com/mikkeldamsgaard/pkg-slip/pull/1) `pkg-slip-fix-reliable-reader` | OPEN | - | Fix lost messages and an endless loop |
 | [nas2011/scram#1](https://github.com/nas2011/scram/pull/1) `scram-fix-padding` | OPEN | - | Fix the padding of base64 strings |
 | [nas2011/sdcard#1](https://github.com/nas2011/sdcard/pull/1) `sdcard-fix-append` | OPEN | - | Fix `append`, which overwrote the file |
@@ -1313,10 +1323,10 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/toit-png-display#48](https://github.com/toitware/toit-png-display/pull/48) `toit-png-display-survive-failing-stream` | OPEN | - | Don't end the program when a PNG stream fails |
 | [toitware/toit-watchdog#19](https://github.com/toitware/toit-watchdog/pull/19) `toit-watchdog-keep-replacement-watchdogs` | OPEN | - | Keep a new watchdog when an old one with the same ID is closed |
 | [toitware/ublox-gnss-driver#24](https://github.com/toitware/ublox-gnss-driver/pull/24) `ublox-gnss-driver-survive-i2c-errors` | OPEN | - | Continue after I2C errors |
-| [toitlang/pkg-http#194](https://github.com/toitlang/pkg-http/pull/194) `pkg-http-answer-before-end-of-request` | OPEN | - | Don't lose the response if a handler didn't read the whole request |
-| [toitlang/pkg-http#195](https://github.com/toitlang/pkg-http/pull/195) `pkg-http-server-close-waits-for-responses` | OPEN | - | Let `Server.close` wait for the complete response (contains #192) |
-| [toitlang/pkg-http#196](https://github.com/toitlang/pkg-http/pull/196) `pkg-http-client-close-while-connecting` | OPEN | - | End the request of another task when the client is closed (contains #182) |
-| [toitlang/jaguar#740](https://github.com/toitlang/jaguar/pull/740) `jaguar-keep-bundled-containers` | OPEN (**approved**, merges when the CI passes) | - | Don't stop the containers of the firmware |
+| [toitlang/pkg-http#194](https://github.com/toitlang/pkg-http/pull/194) `pkg-http-answer-before-end-of-request` | MERGED (2026-12-30) | v2.17.0 | Don't lose the response if a handler didn't read the whole request |
+| [toitlang/pkg-http#195](https://github.com/toitlang/pkg-http/pull/195) `pkg-http-server-close-waits-for-responses` | MERGED (2026-12-30) | v2.17.0 | Let `Server.close` wait for the complete response (contains #192) |
+| [toitlang/pkg-http#196](https://github.com/toitlang/pkg-http/pull/196) `pkg-http-client-close-while-connecting` | MERGED (2026-12-30) | v2.17.0 | End the request of another task when the client is closed (contains #182) |
+| [toitlang/jaguar#740](https://github.com/toitlang/jaguar/pull/740) `jaguar-keep-bundled-containers` | MERGED (2026-12-30) | not released yet | Don't stop the containers of the firmware |
 | [toitlang/jaguar#741](https://github.com/toitlang/jaguar/pull/741) `jaguar-keep-default-device-after-update` | MERGED (2026-12-28) | not released yet | Keep the default device when updating a different one |
 | [toitlang/jaguar#742](https://github.com/toitlang/jaguar/pull/742) `jaguar-protect-jaguar-container` | MERGED (2026-12-28) | not released yet | Don't let Jaguar uninstall itself |
 | [xal88/TOIT_PCF8574#3](https://github.com/xal88/TOIT_PCF8574/pull/3) `TOIT_PCF8574-fix-compilation` | OPEN | - | Adapt to the i2c library of current SDKs |
@@ -1367,7 +1377,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/web-toitdocs#345](https://github.com/toitware/web-toitdocs/pull/345) `web-toitdocs-fix-search-links` | OPEN | - | Link search results to the right methods |
 | [toitware/web-toitdocs#346](https://github.com/toitware/web-toitdocs/pull/346) `web-toitdocs-update-toit-mode` | OPEN | - | Update the syntax highlighting for Toit code |
 | [toitware/tpkg#135](https://github.com/toitware/tpkg/pull/135) `tpkg-update-go-dependencies` | OPEN (**approved**, merges when the CI passes) | - | Update go-git, go-billy and x/crypto |
-| [toitlang/tpkg#62](https://github.com/toitlang/tpkg/pull/62) `toitlang-tpkg-update-go-dependencies` | OPEN (**approved**, merges when the CI passes) | - | Update go-git, go-billy and x/crypto |
+| [toitlang/tpkg#62](https://github.com/toitlang/tpkg/pull/62) `toitlang-tpkg-update-go-dependencies` | MERGED (2026-12-30) | not released yet | Update go-git, go-billy and x/crypto |
 | [toitware/tpkg#136](https://github.com/toitware/tpkg/pull/136) `tpkg-fix-cross-device-toitdoc-move` | OPEN | - | Fix the toitdoc cache move across file systems |
 | [toitware/tpkg#137](https://github.com/toitware/tpkg/pull/137) `tpkg-retry-concurrent-registration` | OPEN | - | Retry a package registration after a conflicting push |
 | [toitware/web-tpkg#113](https://github.com/toitware/web-tpkg/pull/113) `web-tpkg-show-missing-packages` | OPEN | - | Show an error for unknown packages and failed requests |
@@ -1392,7 +1402,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/mqtt#138](https://github.com/toitware/mqtt/pull/138) `mqtt-broker-resend-all-messages` | OPEN | - | Send all messages again when a client reconnects to the broker |
 | [toitware/mqtt#139](https://github.com/toitware/mqtt/pull/139) `mqtt-unsubscribe-removes-callback-first` | OPEN | - | Keep the callback of a task that subscribes during an unsubscribe |
 | [toitware/mqtt#140](https://github.com/toitware/mqtt/pull/140) `mqtt-backpressure-for-slow-consumers` | OPEN | - | Slow the broker down when the application is slow, and lower the memory limits |
-| [toitware/mqtt#150](https://github.com/toitware/mqtt/pull/150) `mqtt-run-ci-for-forks` | OPEN (**approved**, merges when the CI passes) | - | Run the CI for pull requests from forks |
+| [toitware/mqtt#150](https://github.com/toitware/mqtt/pull/150) `mqtt-run-ci-for-forks` | MERGED (2026-12-30) | not released yet | Run the CI for pull requests from forks |
 | [close2/toit-statemachine#1](https://github.com/close2/toit-statemachine/pull/1) `statemachine-await-deadlock` | OPEN | - | A program hung if a state was left while its task waited in `await`. |
 | [close2/toit-statemachine#2](https://github.com/close2/toit-statemachine/pull/2) `statemachine-run-background` | OPEN | - | `run --background`: tasks of a state that don't keep the program alive. |
 | [close2/toit-statemachine#3](https://github.com/close2/toit-statemachine/pull/3) `statemachine-full-heap` | OPEN | - | State machines keep working when the memory runs out for a while. Adds `failed` and `await --deadline`. Contains #1 and #2. |
@@ -1414,19 +1424,23 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/mqtt#157](https://github.com/toitware/mqtt/pull/157) `mqtt-v5-22-logger` | OPEN | - | Log connections and failures. |
 | [toitware/mqtt#158](https://github.com/toitware/mqtt/pull/158) `mqtt-v5-23-internal-libraries` | OPEN | - | Mark internal libraries with an underscore. |
 | [toitware/mqtt#159](https://github.com/toitware/mqtt/pull/159) `mqtt-v5-24-delivery-references` | OPEN | - | Never keep a delivery without its payload. |
-| [toitlang/pkg-http#197](https://github.com/toitlang/pkg-http/pull/197) `pkg-http-post-json-without-large-block` | MERGED (2026-12-29) | not released yet | Encode JSON in small pieces in post-json |
+| [toitlang/pkg-http#197](https://github.com/toitlang/pkg-http/pull/197) `pkg-http-post-json-without-large-block` | MERGED (2026-12-29) | v2.17.0 | Encode JSON in small pieces in post-json |
 | [toitware/artemis#1285](https://github.com/toitware/artemis/pull/1285) `artemis-firmware-download-timeout-per-block` | OPEN (**approved**, merges when the CI passes) | - | Don't cut off slow firmware downloads after three minutes |
 | [toitware/artemis#1286](https://github.com/toitware/artemis/pull/1286) `artemis-retry-before-firmware-rollback` | OPEN (**approved**, merges when the CI passes) | - | Try longer to connect before a new firmware is rolled back |
-| [toitware/artemis#1287](https://github.com/toitware/artemis/pull/1287) `artemis-fix-arm64-ci` | OPEN (**approved**, merges when the CI passes) | - | Run the arm64 job on Ubuntu 24.04 |
+| [toitware/artemis#1287](https://github.com/toitware/artemis/pull/1287) `artemis-fix-arm64-ci` | MERGED (2026-12-30) | not released yet | Run the arm64 job on Ubuntu 24.04 |
 | [toitlang/jaguar#747](https://github.com/toitlang/jaguar/pull/747) `jaguar-build-only-on-release` | MERGED (2026-12-29) | not released yet | Build releases only when they are released |
-| [toitlang/jaguar#748](https://github.com/toitlang/jaguar/pull/748) `jaguar-survive-failed-container-start` | OPEN (**approved**) | - | Keep running if a container can't be started |
+| [toitlang/jaguar#748](https://github.com/toitlang/jaguar/pull/748) `jaguar-survive-failed-container-start` | MERGED (2026-12-30) | not released yet | Keep running if a container can't be started |
 | [toitware/toit-pixel-strip#41](https://github.com/toitware/toit-pixel-strip/pull/41) `toit-pixel-strip-reliable-rmt-defaults` | OPEN | - | Use DMA for RMT strips on the ESP32-S3 |
-| [toit-pkg/toit-esp32-cam#1](https://github.com/toit-pkg/toit-esp32-cam/pull/1) `toit-esp32-cam-dvp-api` | OPEN | - | Use the new dvp library |
+| [toit-pkg/toit-esp32-cam#1](https://github.com/toit-pkg/toit-esp32-cam/pull/1) `toit-esp32-cam-dvp-api` | MERGED (2026-12-30) | not released yet | Use the new dvp library |
 | [toitlang/envelopes#121](https://github.com/toitlang/envelopes/pull/121) `envelopes-update-patches-idf-6.1.1` | MERGED (2026-12-29) | not released yet | Update variant patches for ESP-IDF 6.1.1 |
 | [toitlang/envelopes#122](https://github.com/toitlang/envelopes/pull/122) `envelopes-eth-clock-out` | OPEN | - | Update the Ethernet variants for ESP-IDF 6.1.1 |
 | [toitlang/envelopes#123](https://github.com/toitlang/envelopes/pull/123) `envelopes-update-tx-buffers` | MERGED (2026-12-30) | not released yet | Update the ESP32-S3 patches for dynamic Wi-Fi transmit buffers |
 
 ### Action needed (merged and released)
+
+**http-tls-wrapper** (#179): merged and released in v2.17.0
+
+- Release toit-openai, toit-supabase, toit-telegram, toit-discord with a --tls pass-through (they must not call certificate-roots.install-* on a no-native-TLS envelope).
 
 **tls13-tls12** (#1): merged and released in v0.4.2
 
@@ -1459,6 +1473,26 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 **certificate-chain-checks** (#8): merged and released in v0.4.2
 
 - Nothing for consumers beyond using a release that contains it.
+
+**pkg-http-fix-websocket-close-hang** (#183): merged and released in v2.17.0
+
+- Update the package where it is used.
+
+**pkg-http-fix-websocket-control-frames** (#184): merged and released in v2.17.0
+
+- Update the package where it is used.
+
+**pkg-http-fix-bodyless-responses** (#188): merged and released in v2.17.0
+
+- Update the package where it is used.
+
+**pkg-http-fix-websocket-redirect-headers** (#189): merged and released in v2.17.0
+
+- Update the package where it is used.
+
+**pkg-http-batch-small-writes** (#190): merged and released in v2.17.0
+
+- Update the package where it is used.
 
 **toit-cert-roots-fix-get-root-from-exception** (#65): merged and released in v1.13.0
 
@@ -1528,6 +1562,10 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 
 - Update the package where it is used.
 
+**pkg-http-websocket-receive-memory** (#191): merged and released in v2.17.0
+
+- Nothing.
+
 **toit-cert-roots-install-roots-without-objects** (#67): merged and released in v1.13.0
 
 - Nothing.
@@ -1548,13 +1586,29 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 
 - Nothing.
 
+**pkg-http-send-empty-bodies** (#193): merged and released in v2.17.0
+
+- Nothing.
+
+**pkg-http-answer-before-end-of-request** (#194): merged and released in v2.17.0
+
+- Nothing.
+
+**pkg-http-server-close-waits-for-responses** (#195): merged and released in v2.17.0
+
+- Nothing.
+
+**pkg-http-client-close-while-connecting** (#196): merged and released in v2.17.0
+
+- Nothing.
+
+**pkg-http-post-json-without-large-block** (#197): merged and released in v2.17.0
+
+- Nothing.
+
 ### Merged upstream, not released yet
 
 Keep the workaround (if any) until a release contains the change; then do the steps.
-
-**http-tls-wrapper** (#179):
-
-- When released: Release toit-openai, toit-supabase, toit-telegram, toit-discord with a --tls pass-through (they must not call certificate-roots.install-* on a no-native-TLS envelope).
 
 **pkg-fs-fix-non-ascii-windows-paths** (#19):
 
@@ -1600,6 +1654,10 @@ Keep the workaround (if any) until a release contains the change; then do the st
 
 - When released: Nothing.
 
+**jaguar-keep-bundled-containers** (#740):
+
+- When released: Nothing.
+
 **jaguar-keep-default-device-after-update** (#741):
 
 - When released: Nothing.
@@ -1632,15 +1690,31 @@ Keep the workaround (if any) until a release contains the change; then do the st
 
 - When released: Nothing.
 
+**toitlang-tpkg-update-go-dependencies** (#62):
+
+- When released: Nothing.
+
 **toit-dartino-regexp-match-utf-8-and-equal-signs** (#14):
 
 - When released: Nothing.
 
-**pkg-http-post-json-without-large-block** (#197):
+**mqtt-run-ci-for-forks** (#150):
+
+- When released: Nothing.
+
+**artemis-fix-arm64-ci** (#1287):
 
 - When released: Nothing.
 
 **jaguar-build-only-on-release** (#747):
+
+- When released: Nothing.
+
+**jaguar-survive-failed-container-start** (#748):
+
+- When released: Nothing.
+
+**toit-esp32-cam-dvp-api** (#1):
 
 - When released: Nothing.
 
@@ -1652,9 +1726,21 @@ Keep the workaround (if any) until a release contains the change; then do the st
 
 - When released: Nothing.
 
-- **Task `zygote-upstream`** (open): close2/toit-zygote main has 0d07f97 (flash region URIs, bucket leaks, reset retries, portal responses), which is in no upstream PR.
-  - Open a PR to kasperl/toit-zygote with 0d07f97 (after #5/#6, or stacked on #6).
-  - When everything is released upstream, switch nebenuhr from github.com/close2/toit-zygote to the upstream package.
+- **Task `zygote-upstream`** (open): Bring everything of close2/toit-zygote main to kasperl/toit-zygote in small PRs that replace #6. Each one is a clean commit on the current upstream main with its tests and its part of the README, and passes with the oldest supported SDK and the latest one. Open at most two at a time, since PRs from a fork can't be stacked.
+  - PR 1 (branch CL/ci-on-pull-requests, not opened yet): run the CI on pull requests, compile the containers, pin the actions.
+  - PR 2 (#5, open): add the commit that requires SDK v2.0.0-alpha.199, the first one with esp32.reset. Independent of PR 1.
+  - Close #6 with a comment about the smaller PRs, once PR 1 is open.
+  - PR 3: move the demo to examples/, and drop the dependency on ntp. Breaking: src/main.toit goes away.
+  - PR 4: ModeState and Platform, so that the mode can be tested; validate the firmware once the network is connected.
+  - PR 5: portal.toit and credentials.toit, with the portal part of 0d07f97 and the fix for malformed forms (6dc8f3e). `make analyze` with --Werror in the CI. Breaking: only POST is accepted.
+  - PR 6: security levels (config.toit, device-secret.toit) and the new setup API. Breaking: no default password.
+  - PR 7: retry loop for applications (app.toit).
+  - PR 8: ConfigStore and factory reset (store.toit), with the reset part of 0d07f97.
+  - PR 9, if the maintainer wants them: end-to-end tests for the ESP32.
+  - Test PRs 2, 4 and 8 on a board: the tests on the host don't cover the rollback and the flash.
+  - Compare upstream main with close2/toit-zygote main. Only intended differences may remain (no changelog and release commits of v2.0.x).
+  - Ask the maintainer for a release: github.com/kasperl/toit-zygote isn't in the package registry yet.
+  - Switch nebenuhr from github.com/close2/toit-zygote to the upstream package. Both use the same bucket, so devices keep their state. Keep the tags of the fork, as older lock files refer to them.
 - **Task `downstream-tls-packages`** (blocked): Packages that should pass --tls through once pkg-http#179 (merged, unreleased) / mqtt#118 (approved) are released: toit-openai, toit-supabase, toit-telegram, toit-discord (http), toit-datacake, toit-qubitro (mqtt).
   - Blocked by: Releases of pkg-http and mqtt containing #179 / #118. pkg-http#179 is merged (2026-12-21) but the latest pkg-http release (v2.16.0, 2026-10-11) predates it; mqtt#118 is approved, not merged.
   - Add a --tls parameter that is forwarded to http.Client / the mqtt transport.

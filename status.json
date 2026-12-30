@@ -247,7 +247,7 @@
       "summary": "Nested firmware Wi-Fi config lookup and rollback of unvalidated OTA images.",
       "required_for": "nebenuhr (uses close2/toit-zygote v2.0.1, which contains it)",
       "on_merged": [
-        "Nothing until #6 and 0d07f97 are upstream too (see the zygote task)."
+        "Nothing until the rest of the zygote-upstream task is merged and released too."
       ]
     },
     {
@@ -256,10 +256,10 @@
       "pr": 6,
       "branch": "close2/toit-zygote:CL/security-hardening-and-factory-reset",
       "group": "packages",
-      "summary": "Configurable security levels, ConfigStore, crash-safe factory reset, portal hardening. Stacked on #5.",
+      "summary": "Configurable security levels, ConfigStore, crash-safe factory reset, portal hardening. Too big to review: will be closed and replaced by smaller PRs (task zygote-upstream).",
       "required_for": "nebenuhr (uses close2/toit-zygote v2.0.1, which contains it)",
       "on_merged": [
-        "See the zygote task."
+        "Won't be merged as it is. See the zygote-upstream task."
       ]
     },
     {
@@ -9249,10 +9249,22 @@
       "id": "zygote-upstream",
       "group": "packages",
       "state": "open",
-      "summary": "close2/toit-zygote main has 0d07f97 (flash region URIs, bucket leaks, reset retries, portal responses), which is in no upstream PR.",
+      "summary": "Bring everything of close2/toit-zygote main to kasperl/toit-zygote in small PRs that replace #6. Each one is a clean commit on the current upstream main with its tests and its part of the README, and passes with the oldest supported SDK and the latest one. Open at most two at a time, since PRs from a fork can't be stacked.",
       "steps": [
-        "Open a PR to kasperl/toit-zygote with 0d07f97 (after #5/#6, or stacked on #6).",
-        "When everything is released upstream, switch nebenuhr from github.com/close2/toit-zygote to the upstream package."
+        "PR 1 (branch CL/ci-on-pull-requests, not opened yet): run the CI on pull requests, compile the containers, pin the actions.",
+        "PR 2 (#5, open): add the commit that requires SDK v2.0.0-alpha.199, the first one with esp32.reset. Independent of PR 1.",
+        "Close #6 with a comment about the smaller PRs, once PR 1 is open.",
+        "PR 3: move the demo to examples/, and drop the dependency on ntp. Breaking: src/main.toit goes away.",
+        "PR 4: ModeState and Platform, so that the mode can be tested; validate the firmware once the network is connected.",
+        "PR 5: portal.toit and credentials.toit, with the portal part of 0d07f97 and the fix for malformed forms (6dc8f3e). `make analyze` with --Werror in the CI. Breaking: only POST is accepted.",
+        "PR 6: security levels (config.toit, device-secret.toit) and the new setup API. Breaking: no default password.",
+        "PR 7: retry loop for applications (app.toit).",
+        "PR 8: ConfigStore and factory reset (store.toit), with the reset part of 0d07f97.",
+        "PR 9, if the maintainer wants them: end-to-end tests for the ESP32.",
+        "Test PRs 2, 4 and 8 on a board: the tests on the host don't cover the rollback and the flash.",
+        "Compare upstream main with close2/toit-zygote main. Only intended differences may remain (no changelog and release commits of v2.0.x).",
+        "Ask the maintainer for a release: github.com/kasperl/toit-zygote isn't in the package registry yet.",
+        "Switch nebenuhr from github.com/close2/toit-zygote to the upstream package. Both use the same bucket, so devices keep their state. Keep the tags of the fork, as older lock files refer to them."
       ]
     },
     {
@@ -9554,7 +9566,7 @@
       "repo": "close2/toit-zygote",
       "branch": "main",
       "group": "packages",
-      "note": "main (released as v2.0.2; nebenuhr still uses v2.0.1) = #6 (stacked on #5) + 0d07f97 and the fix for malformed forms (close2/toit-zygote#1), not proposed upstream yet."
+      "note": "main (released as v2.0.2; nebenuhr still uses v2.0.1) = #5 and #6 + 0d07f97 and the fix for malformed forms (close2/toit-zygote#1). It stays unchanged as the reference while the task zygote-upstream brings it upstream."
     }
   ]
 }
