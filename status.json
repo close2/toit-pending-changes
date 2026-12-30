@@ -9107,6 +9107,18 @@
         "Nothing."
       ],
       "group": "packages"
+    },
+    {
+      "id": "toit-gc-preemption-count",
+      "repo": "toitlang/toit",
+      "pr": 3906,
+      "branch": "close2/toit:gc-preemption-count",
+      "summary": "Only wait for the threads that a collection has asked to stop",
+      "required_for": "stability audit of 2026-12-23",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
     }
   ],
   "not_in_stack": [
