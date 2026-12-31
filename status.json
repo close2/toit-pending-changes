@@ -2135,6 +2135,102 @@
       "group": "toit-sdk"
     },
     {
+      "id": "toit-optimize-gc-for-speed",
+      "repo": "toitlang/toit",
+      "pr": 3875,
+      "branch": "close2/toit:optimize-gc-for-speed",
+      "summary": "Compile the garbage collector for speed on the host",
+      "required_for": "nothing; help for Kasper's native compilation",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-native-fast-collections",
+      "repo": "toitlang/toit",
+      "pr": 3876,
+      "branch": "close2/toit:native-fast-collections",
+      "summary": "Access large arrays and external byte arrays faster in native code",
+      "required_for": "nothing; help for Kasper's native compilation",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "native-code"
+    },
+    {
+      "id": "toit-fast-list-slices",
+      "repo": "toitlang/toit",
+      "pr": 3878,
+      "branch": "close2/toit:fast-list-slices",
+      "summary": "Speed up the access to elements of list slices",
+      "required_for": "nothing; help for Kasper's native compilation",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "toit-sdk"
+    },
+    {
+      "id": "toit-native-fast-primitives",
+      "repo": "toitlang/toit",
+      "pr": 3879,
+      "branch": "close2/toit:native-fast-primitives",
+      "summary": "Do small primitives without calling the runtime in native code",
+      "required_for": "nothing; help for Kasper's native compilation",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "native-code"
+    },
+    {
+      "id": "toit-native-gcc",
+      "repo": "toitlang/toit",
+      "pr": 3880,
+      "branch": "close2/toit:native-gcc",
+      "summary": "Compile native code with GCC 15 if there is no Clang",
+      "required_for": "nothing; help for Kasper's native compilation",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "native-code"
+    },
+    {
+      "id": "toit-windows-flash-registry",
+      "repo": "toitlang/toit",
+      "pr": 3882,
+      "branch": "close2/toit:windows-flash-registry",
+      "summary": "Fix the tests that fail on Windows. Closed, because its fixes are now in #3895 and #3896.",
+      "required_for": "nothing; help for Kasper's native compilation",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "native-code"
+    },
+    {
+      "id": "toit-native-inline-allocation",
+      "repo": "toitlang/toit",
+      "pr": 3883,
+      "branch": "close2/toit:native-inline-allocation",
+      "summary": "Allocate instances in native code without calling the runtime",
+      "required_for": "nothing; help for Kasper's native compilation",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "native-code"
+    },
+    {
+      "id": "toit-native-mixed-numbers",
+      "repo": "toitlang/toit",
+      "pr": 3884,
+      "branch": "close2/toit:native-mixed-numbers",
+      "summary": "Do operations on a float and an integer in native code",
+      "required_for": "nothing; help for Kasper's native compilation",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "native-code"
+    },
+    {
       "id": "fix-hash-codes",
       "repo": "toitlang/toit",
       "pr": 3591,
@@ -9232,6 +9328,7 @@
     }
   ],
   "groups": {
+    "native-code": "Changes for the native compilation by Kasper (based on native-cc and native-envelopes, not in pending/all)",
     "toit-sdk": "All open close2 changes to toitlang/toit (pending/all)",
     "esp32-camera": "ESP32 camera stack (esp32-cam package, dvp, demos)",
     "ble-host": "The Toit BLE host (not by close2, needed by nebenuhr)",
