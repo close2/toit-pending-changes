@@ -8521,12 +8521,24 @@
       "group": "packages"
     },
     {
+      "id": "statemachine-package-audit-findings",
+      "repo": "close2/toit-statemachine",
+      "pr": 4,
+      "branch": "close2/toit-statemachine:audit-findings",
+      "summary": "Fixes for eight rounds of audits, for example a machine that stayed locked. Contains #1, #2 and #3.",
+      "required_for": "version 1.0.0 of the package",
+      "on_merged": [
+        "Publish the package, see the task `statemachine-package`."
+      ],
+      "group": "packages"
+    },
+    {
       "id": "mqtt-v5-07-integrate-fixes",
       "repo": "toitware/mqtt",
       "pr": 141,
       "branch": "close2/mqtt:mqtt/07-integrate-fixes",
       "summary": "Combine the open fixes for the owned API.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8538,7 +8550,7 @@
       "pr": 142,
       "branch": "close2/mqtt:mqtt/08-version-independent-core",
       "summary": "Separate packets from their encoding.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8550,7 +8562,7 @@
       "pr": 143,
       "branch": "close2/mqtt:mqtt/09-v5-client",
       "summary": "Add a client for MQTT 5.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8562,7 +8574,7 @@
       "pr": 144,
       "branch": "close2/mqtt:mqtt/10-v5-broker",
       "summary": "Add a broker for MQTT 5.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8574,7 +8586,7 @@
       "pr": 145,
       "branch": "close2/mqtt:mqtt/11-qos-2",
       "summary": "Support QoS 2.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8586,7 +8598,7 @@
       "pr": 146,
       "branch": "close2/mqtt:mqtt/12-v5-features",
       "summary": "Support topic aliases, shared subscriptions, and AUTH packets.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8598,7 +8610,7 @@
       "pr": 147,
       "branch": "close2/mqtt:mqtt/13-audit-fixes",
       "summary": "Fix memory and security problems of the client and the broker.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8610,7 +8622,7 @@
       "pr": 148,
       "branch": "close2/mqtt:mqtt/14-conformance",
       "summary": "Fix differences from the MQTT specifications.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8622,7 +8634,7 @@
       "pr": 149,
       "branch": "close2/mqtt:mqtt/15-out-of-memory",
       "summary": "Recover reliably after running out of memory.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8634,7 +8646,7 @@
       "pr": 151,
       "branch": "close2/mqtt:mqtt/16-minor-fixes",
       "summary": "Limit the keep-alive of clients.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8646,7 +8658,7 @@
       "pr": 152,
       "branch": "close2/mqtt:mqtt/17-full-subscribers",
       "summary": "Don't let offline subscribers stop publishers.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8658,7 +8670,7 @@
       "pr": 153,
       "branch": "close2/mqtt:mqtt/18-skip-large-messages",
       "summary": "Skip messages that are too large, instead of ending the client.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8670,7 +8682,7 @@
       "pr": 154,
       "branch": "close2/mqtt:mqtt/19-session-owners",
       "summary": "Don't let users take over sessions of each other.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8682,7 +8694,7 @@
       "pr": 155,
       "branch": "close2/mqtt:mqtt/20-close-waits",
       "summary": "Let 'close' wait until everything is cleaned up.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8694,7 +8706,7 @@
       "pr": 156,
       "branch": "close2/mqtt:mqtt/21-client-host",
       "summary": "Add constructors for clients that connect to a host.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8706,7 +8718,7 @@
       "pr": 157,
       "branch": "close2/mqtt:mqtt/22-logger",
       "summary": "Log connections and failures.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8718,7 +8730,7 @@
       "pr": 158,
       "branch": "close2/mqtt:mqtt/23-internal-libraries",
       "summary": "Mark internal libraries with an underscore.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -8730,7 +8742,19 @@
       "pr": 159,
       "branch": "close2/mqtt:mqtt/24-delivery-references",
       "summary": "Never keep a delivery without its payload.",
-      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #159, in this order",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
+      "on_merged": [
+        "Nothing."
+      ],
+      "group": "packages"
+    },
+    {
+      "id": "mqtt-v5-25-audit-findings",
+      "repo": "toitware/mqtt",
+      "pr": 160,
+      "branch": "close2/mqtt:mqtt/25-audit-findings",
+      "summary": "Fixes for eight rounds of audits of the client, the broker and the codecs.",
+      "required_for": "the MQTT rewrite (mqtt#116) with MQTT 5; one stack, #141 to #160, in this order",
       "on_merged": [
         "Nothing."
       ],
@@ -9358,7 +9382,7 @@
       "state": "open",
       "summary": "A package for state machines instead of the rejected syntax: `close2/toit-statemachine`. See `docs/statemachine-package.md`.",
       "steps": [
-        "Merge #1 to #3 of `close2/toit-statemachine` (#3 contains the other two). Without them, a program can hang, or end when the memory runs out.",
+        "Merge #1 to #4 of `close2/toit-statemachine` (#4 contains the other three). Without them, a program can hang, or end when the memory runs out.",
         "Run the tests and the benchmark of the package on an ESP32.",
         "Tag `v1.0.0` of `close2/toit-statemachine`: that publishes it. Everything else is prepared.",
         "Then merge the branch `statemachine` of `close2/toit-mdns` and tag `v2.2.0`. Its CI can't pass before the package is published."
