@@ -1174,6 +1174,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [kasperl/toit-zygote#6](https://github.com/kasperl/toit-zygote/pull/6) `zygote-security` | CLOSED | - | Configurable security levels, ConfigStore, crash-safe factory reset, portal hardening. Too big to review: closed and replaced by smaller PRs (task zygote-upstream). |
 | [kasperl/toit-zygote#7](https://github.com/kasperl/toit-zygote/pull/7) `zygote-ci` | OPEN | - | Run the CI on pull requests, compile the containers, and pin the actions. |
 | [kasperl/toit-zygote#8](https://github.com/kasperl/toit-zygote/pull/8) `zygote-update-packages` | OPEN | - | Update http to 2.17.0 and ntp to 1.2.0. Contains #5. |
+| [kasperl/toit-zygote#9](https://github.com/kasperl/toit-zygote/pull/9) `zygote-scan-channel-13` | OPEN | - | Scan Wi-Fi channel 13 for the setup page. Independent of the other PRs. |
 | [close2/toit-tls13#3](https://github.com/close2/toit-tls13/pull/3) `read-timeout` | MERGED (2026-12-23) | v0.4.2 | Keep the connection when an idle read is interrupted. Based on client-certificates. |
 | [close2/toit-tls13#4](https://github.com/close2/toit-tls13/pull/4) `receive-key-limit` | MERGED (2026-12-23) | v0.4.2 | Don't end connections after too many received records. Based on client-certificates. |
 | [close2/toit-tls13#5](https://github.com/close2/toit-tls13/pull/5) `server-silent-connections` | MERGED (2026-12-23) | v0.4.2 | Don't let silent connections lock clients out of a server. Based on client-certificates. |
@@ -1249,10 +1250,10 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/jaguar#739](https://github.com/toitlang/jaguar/pull/739) `jaguar-reach-devices-without-proxy` | CLOSED | - | Don't use an HTTP proxy for devices in the local network. |
 | [toitlang/pkg-http#191](https://github.com/toitlang/pkg-http/pull/191) `pkg-http-websocket-receive-memory` | MERGED (2026-12-30) | v2.17.0 | `WebSocket.receive` doesn't hold the message twice |
 | [toitware/mqtt#126](https://github.com/toitware/mqtt/pull/126) `mqtt-retry-close-before-connack` | OPEN | - | Retry if the broker closes the connection before CONNACK (the client gave up permanently) |
-| [toitlang/pkg-modbus#42](https://github.com/toitlang/pkg-modbus/pull/42) `pkg-modbus-wrap-transaction-ids` | OPEN (**approved**) | - | Modbus TCP stopped working after 65536 requests |
-| [toitlang/pkg-modbus#43](https://github.com/toitlang/pkg-modbus/pull/43) `pkg-modbus-collect-rtu-frames` | OPEN (**approved**) | - | Modbus RTU responses with more than 105 bytes failed on the ESP32 |
-| [toitlang/pkg-modbus#44](https://github.com/toitlang/pkg-modbus/pull/44) `pkg-modbus-ignore-late-responses` | OPEN (**approved**) | - | After a timeout, Modbus requests could return the values of another request |
-| [toitlang/pkg-modbus#45](https://github.com/toitlang/pkg-modbus/pull/45) `pkg-modbus-fix-odd-byte-count` | OPEN (**approved**) | - | The last byte of odd data was written into the wrong half of the register |
+| [toitlang/pkg-modbus#42](https://github.com/toitlang/pkg-modbus/pull/42) `pkg-modbus-wrap-transaction-ids` | MERGED (2026-12-31) | v2.8.0 | Modbus TCP stopped working after 65536 requests |
+| [toitlang/pkg-modbus#43](https://github.com/toitlang/pkg-modbus/pull/43) `pkg-modbus-collect-rtu-frames` | MERGED (2026-12-31) | v2.8.0 | Modbus RTU responses with more than 105 bytes failed on the ESP32 |
+| [toitlang/pkg-modbus#44](https://github.com/toitlang/pkg-modbus/pull/44) `pkg-modbus-ignore-late-responses` | MERGED (2026-12-31) | v2.8.0 | After a timeout, Modbus requests could return the values of another request |
+| [toitlang/pkg-modbus#45](https://github.com/toitlang/pkg-modbus/pull/45) `pkg-modbus-fix-odd-byte-count` | MERGED (2026-12-31) | v2.8.0 | The last byte of odd data was written into the wrong half of the register |
 | [toitware/toit-rs485#9](https://github.com/toitware/toit-rs485/pull/9) `toit-rs485-fix-write-enable-level` | OPEN | - | The write-enable pin was inverted for transceivers with two pins (needs a hardware test) |
 | [toitware/toit-dhtxx#24](https://github.com/toitware/toit-dhtxx/pull/24) `toit-dhtxx-fix-twos-complement-temperatures` | OPEN | - | Wrong negative temperatures with sensors that use two's complement |
 | [toitware/mqtt#127](https://github.com/toitware/mqtt/pull/127) `mqtt-decode-packets-without-copies` | OPEN | - | Receiving an MQTT message needs about half the memory |
@@ -1290,7 +1291,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/toit-si7006#10](https://github.com/toitware/toit-si7006/pull/10) `toit-si7006-si7006-fix-endless-wait` | OPEN | - | Don't wait forever for a measurement |
 | [toitware/sts3x-driver#10](https://github.com/toitware/sts3x-driver/pull/10) `sts3x-driver-sts3x-close-without-sensor` | OPEN | - | Release the bus if the sensor doesn't respond anymore |
 | [toitlang/pkg-tar#32](https://github.com/toitlang/pkg-tar/pull/32) `pkg-tar-tar-read-other-formats` | MERGED (2026-12-31) | v2.2.0 | Read ustar and PAX archives and detect invalid ones |
-| [toitlang/pkg-tr#4](https://github.com/toitlang/pkg-tr/pull/4) `pkg-tr-tr-fix-empty-string` | OPEN (**approved**) | - | Fix empty input and replacing only non-ASCII characters |
+| [toitlang/pkg-tr#4](https://github.com/toitlang/pkg-tr/pull/4) `pkg-tr-tr-fix-empty-string` | MERGED (2026-12-31) | v1.0.1 | Fix empty input and replacing only non-ASCII characters |
 | [toitware/toit-vcnl4040#18](https://github.com/toitware/toit-vcnl4040/pull/18) `toit-vcnl4040-vcnl4040-fix-trigger-and-white-channel` | OPEN | - | Fix the active force trigger and the white channel bits |
 | [toitlang/envelopes#117](https://github.com/toitlang/envelopes/pull/117) `envelopes-fix-esp32-psram-livelock` | CLOSED | - | Enable the workaround for the PSRAM livelock of the ESP32 |
 | [toitlang/envelopes#118](https://github.com/toitlang/envelopes/pull/118) `envelopes-restore-sdk-defaults` | OPEN | - | Use the defaults of the SDK in older variants again |
@@ -1377,7 +1378,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/artemis#1278](https://github.com/toitware/artemis/pull/1278) `artemis-survive-missing-watchdog` | MERGED (2026-12-31) | not released yet | Fix the synchronization without watchdog and after being offline |
 | [toitware/cellular#59](https://github.com/toitware/cellular/pull/59) `cellular-close-refused-ublox-sockets` | OPEN | - | Close sockets of refused connections on u-blox SARA modems |
 | [toitware/cellular#60](https://github.com/toitware/cellular/pull/60) `cellular-fix-restart-with-running-sim800l` | OPEN | - | Keep a running SIM800L on when the program restarts |
-| [toitware/cellular#61](https://github.com/toitware/cellular/pull/61) `cellular-restore-cip-context` | OPEN | - | Connect again after the network closed the context of SIMCom modems |
+| [toitware/cellular#61](https://github.com/toitware/cellular/pull/61) `cellular-restore-cip-context` | unknown (HTTP 499: 499  (https://api.github.com/graphql)) | ? | Connect again after the network closed the context of SIMCom modems |
 | [toitware/sts3x-driver#11](https://github.com/toitware/sts3x-driver/pull/11) `sts3x-driver-wait-after-commands` | OPEN | - | Wait 1 ms after each command |
 | [toitware/toit-dhtxx#25](https://github.com/toitware/toit-dhtxx/pull/25) `toit-dhtxx-fix-negative-dht11-temperatures` | OPEN | - | Fix temperatures below zero of the DHT11 and DHT12 |
 | [toitware/toit-hx711#8](https://github.com/toitware/toit-hx711/pull/8) `toit-hx711-remove-furthest-outlier` | OPEN | - | Remove the furthest outlier in average-of-10 |
@@ -1665,6 +1666,22 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 
 - Nothing.
 
+**pkg-modbus-wrap-transaction-ids** (#42): merged and released in v2.8.0
+
+- Nothing.
+
+**pkg-modbus-collect-rtu-frames** (#43): merged and released in v2.8.0
+
+- Nothing.
+
+**pkg-modbus-ignore-late-responses** (#44): merged and released in v2.8.0
+
+- Nothing.
+
+**pkg-modbus-fix-odd-byte-count** (#45): merged and released in v2.8.0
+
+- Nothing.
+
 **toit-cert-roots-install-roots-without-objects** (#67): merged and released in v1.13.0
 
 - Nothing.
@@ -1678,6 +1695,10 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 - Nothing.
 
 **pkg-tar-tar-read-other-formats** (#32): merged and released in v2.2.0
+
+- Nothing.
+
+**pkg-tr-tr-fix-empty-string** (#4): merged and released in v1.0.1
 
 - Nothing.
 
@@ -2097,7 +2118,7 @@ Keep the workaround (if any) until a release contains the change; then do the st
   - PR 1 (#7, open): run the CI on pull requests, compile the containers, pin the actions. Reviewed on 2026-12-31: looks good, all suggestions are done. The maintainer wants to merge it first.
   - PR 2 (#5, open): Wi-Fi config lookup and rollback, with the commit that requires SDK v2.0.0-alpha.199. Reviewed on 2026-12-31: looks good, all suggestions are done. Once #7 is merged, merge main into this branch so that it gets CI results.
   - Update of the packages (#8, open): contains #5, merge it after that one. Reviewed on 2026-12-31: looks good, the requested fix for a race in the test is done (toitlang/toit#3559 exposes it). Once #7 is merged, merge main into this branch too. dns_simple_server stays at 0.2.1 until the registry has a newer version.
-  - The portal only scans the Wi-Fi channels 1 to 12, so networks on channel 13 are missing in its list. The maintainer was told that this gets its own fix; otherwise PR 6 contains it.
+  - Scan Wi-Fi channel 13 for the setup page (#9, open). Independent of the other PRs; PR 6 makes the channels configurable.
   - PR 3: move the demo to examples/, and drop the dependency on ntp. Breaking: src/main.toit goes away.
   - PR 4: ModeState and Platform, so that the mode can be tested; validate the firmware once the network is connected.
   - PR 5: portal.toit and credentials.toit, with the portal part of 0d07f97 and the fix for malformed forms (6dc8f3e). `make analyze` with --Werror in the CI. Breaking: only POST is accepted.
