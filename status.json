@@ -9275,9 +9275,10 @@
       "state": "open",
       "summary": "Bring everything of close2/toit-zygote main to kasperl/toit-zygote in small PRs that replace #6. Each one is a clean commit on the current upstream main with its tests and its part of the README, and passes with the oldest supported SDK and the latest one. Open the next one when the open ones are merged, since PRs from a fork can't be stacked.",
       "steps": [
-        "PR 1 (#7, open): run the CI on pull requests, compile the containers, pin the actions.",
-        "PR 2 (#5, open): Wi-Fi config lookup and rollback, with the commit that requires SDK v2.0.0-alpha.199. Independent of #7.",
-        "Update of the packages (#8, open): contains #5, merge it after that one. dns_simple_server stays at 0.2.1 until the registry has a newer version.",
+        "PR 1 (#7, open): run the CI on pull requests, compile the containers, pin the actions. Reviewed on 2026-12-31: looks good, all suggestions are done. The maintainer wants to merge it first.",
+        "PR 2 (#5, open): Wi-Fi config lookup and rollback, with the commit that requires SDK v2.0.0-alpha.199. Reviewed on 2026-12-31: looks good, all suggestions are done. Once #7 is merged, merge main into this branch so that it gets CI results.",
+        "Update of the packages (#8, open): contains #5, merge it after that one. Reviewed on 2026-12-31: looks good, the requested fix for a race in the test is done (toitlang/toit#3559 exposes it). Once #7 is merged, merge main into this branch too. dns_simple_server stays at 0.2.1 until the registry has a newer version.",
+        "The portal only scans the Wi-Fi channels 1 to 12, so networks on channel 13 are missing in its list. The maintainer was told that this gets its own fix; otherwise PR 6 contains it.",
         "PR 3: move the demo to examples/, and drop the dependency on ntp. Breaking: src/main.toit goes away.",
         "PR 4: ModeState and Platform, so that the mode can be tested; validate the firmware once the network is connected.",
         "PR 5: portal.toit and credentials.toit, with the portal part of 0d07f97 and the fix for malformed forms (6dc8f3e). `make analyze` with --Werror in the CI. Breaking: only POST is accepted.",
@@ -9285,7 +9286,7 @@
         "PR 7: retry loop for applications (app.toit).",
         "PR 8: ConfigStore and factory reset (store.toit), with the reset part of 0d07f97.",
         "PR 9, if the maintainer wants them: end-to-end tests for the ESP32.",
-        "Test PRs 2, 4 and 8 on a board: the tests on the host don't cover the rollback and the flash.",
+        "Test PRs 4 and 8 on a board: the tests on the host don't cover the rollback and the flash. Done for #5 and #8 on 2026-12-31 (ESP32, SDK v2.0.0): built-in Wi-Fi credentials, rollback of an update without Wi-Fi, and the setup portal.",
         "Compare upstream main with close2/toit-zygote main. Only intended differences may remain (no changelog and release commits of v2.0.x).",
         "Ask the maintainer for a release: github.com/kasperl/toit-zygote isn't in the package registry yet.",
         "Switch nebenuhr from github.com/close2/toit-zygote to the upstream package. Both use the same bucket, so devices keep their state. Keep the tags of the fork, as older lock files refer to them."
