@@ -244,7 +244,7 @@
       "pr": 5,
       "branch": "close2/toit-zygote:CL/fix-firmware-wifi-and-rollback",
       "group": "packages",
-      "summary": "Nested firmware Wi-Fi config lookup and rollback of unvalidated OTA images.",
+      "summary": "Nested firmware Wi-Fi config lookup and rollback of unvalidated OTA images. Requires SDK v2.0.0-alpha.199.",
       "required_for": "nebenuhr (uses close2/toit-zygote v2.0.1, which contains it)",
       "on_merged": [
         "Nothing until the rest of the zygote-upstream task is merged and released too."
@@ -256,10 +256,34 @@
       "pr": 6,
       "branch": "close2/toit-zygote:CL/security-hardening-and-factory-reset",
       "group": "packages",
-      "summary": "Configurable security levels, ConfigStore, crash-safe factory reset, portal hardening. Too big to review: will be closed and replaced by smaller PRs (task zygote-upstream).",
+      "summary": "Configurable security levels, ConfigStore, crash-safe factory reset, portal hardening. Too big to review: closed and replaced by smaller PRs (task zygote-upstream).",
       "required_for": "nebenuhr (uses close2/toit-zygote v2.0.1, which contains it)",
       "on_merged": [
-        "Won't be merged as it is. See the zygote-upstream task."
+        "Closed. See the zygote-upstream task."
+      ]
+    },
+    {
+      "id": "zygote-ci",
+      "repo": "kasperl/toit-zygote",
+      "pr": 7,
+      "branch": "close2/toit-zygote:CL/ci-on-pull-requests",
+      "group": "packages",
+      "summary": "Run the CI on pull requests, compile the containers, and pin the actions.",
+      "required_for": "no project depends on it",
+      "on_merged": [
+        "Nothing until the rest of the zygote-upstream task is merged and released too."
+      ]
+    },
+    {
+      "id": "zygote-update-packages",
+      "repo": "kasperl/toit-zygote",
+      "pr": 8,
+      "branch": "close2/toit-zygote:CL/update-packages",
+      "group": "packages",
+      "summary": "Update http to 2.17.0 and ntp to 1.2.0. Contains #5.",
+      "required_for": "no project depends on it",
+      "on_merged": [
+        "Nothing until the rest of the zygote-upstream task is merged and released too."
       ]
     },
     {
@@ -9249,11 +9273,11 @@
       "id": "zygote-upstream",
       "group": "packages",
       "state": "open",
-      "summary": "Bring everything of close2/toit-zygote main to kasperl/toit-zygote in small PRs that replace #6. Each one is a clean commit on the current upstream main with its tests and its part of the README, and passes with the oldest supported SDK and the latest one. Open at most two at a time, since PRs from a fork can't be stacked.",
+      "summary": "Bring everything of close2/toit-zygote main to kasperl/toit-zygote in small PRs that replace #6. Each one is a clean commit on the current upstream main with its tests and its part of the README, and passes with the oldest supported SDK and the latest one. Open the next one when the open ones are merged, since PRs from a fork can't be stacked.",
       "steps": [
-        "PR 1 (branch CL/ci-on-pull-requests, not opened yet): run the CI on pull requests, compile the containers, pin the actions.",
-        "PR 2 (#5, open): add the commit that requires SDK v2.0.0-alpha.199, the first one with esp32.reset. Independent of PR 1.",
-        "Close #6 with a comment about the smaller PRs, once PR 1 is open.",
+        "PR 1 (#7, open): run the CI on pull requests, compile the containers, pin the actions.",
+        "PR 2 (#5, open): Wi-Fi config lookup and rollback, with the commit that requires SDK v2.0.0-alpha.199. Independent of #7.",
+        "Update of the packages (#8, open): contains #5, merge it after that one. dns_simple_server stays at 0.2.1 until the registry has a newer version.",
         "PR 3: move the demo to examples/, and drop the dependency on ntp. Breaking: src/main.toit goes away.",
         "PR 4: ModeState and Platform, so that the mode can be tested; validate the firmware once the network is connected.",
         "PR 5: portal.toit and credentials.toit, with the portal part of 0d07f97 and the fix for malformed forms (6dc8f3e). `make analyze` with --Werror in the CI. Breaking: only POST is accepted.",

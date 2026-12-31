@@ -38,7 +38,7 @@ independent of the ones for master.
 | toitlang/toit#3533 | toitlang/toit#3713 | contains its commits |
 | toitlang/toit#3551 | toitlang/toit#3605 | contains its commits |
 | toitware/mqtt#119 | toitware/mqtt#130, toitware/mqtt#132 | contain its commits |
-| kasperl/toit-zygote#5 | kasperl/toit-zygote#6 | contains its commits |
+| kasperl/toit-zygote#5 | kasperl/toit-zygote#8 | contains its commits |
 | toitware/ide-tools#297 | toitware/web-toitdocs#346, toitware/npm-packages#42 | copies of its highlighting |
 | toitlang/toit#3713 | toitlang/toit#3739 | contains its commits |
 | toitlang/toit#3670 | toitlang/toit#3740 | contains its commits |
