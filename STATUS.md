@@ -1249,10 +1249,10 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/jaguar#739](https://github.com/toitlang/jaguar/pull/739) `jaguar-reach-devices-without-proxy` | CLOSED | - | Don't use an HTTP proxy for devices in the local network. |
 | [toitlang/pkg-http#191](https://github.com/toitlang/pkg-http/pull/191) `pkg-http-websocket-receive-memory` | MERGED (2026-12-30) | v2.17.0 | `WebSocket.receive` doesn't hold the message twice |
 | [toitware/mqtt#126](https://github.com/toitware/mqtt/pull/126) `mqtt-retry-close-before-connack` | OPEN | - | Retry if the broker closes the connection before CONNACK (the client gave up permanently) |
-| [toitlang/pkg-modbus#42](https://github.com/toitlang/pkg-modbus/pull/42) `pkg-modbus-wrap-transaction-ids` | OPEN | - | Modbus TCP stopped working after 65536 requests |
-| [toitlang/pkg-modbus#43](https://github.com/toitlang/pkg-modbus/pull/43) `pkg-modbus-collect-rtu-frames` | OPEN | - | Modbus RTU responses with more than 105 bytes failed on the ESP32 |
-| [toitlang/pkg-modbus#44](https://github.com/toitlang/pkg-modbus/pull/44) `pkg-modbus-ignore-late-responses` | OPEN | - | After a timeout, Modbus requests could return the values of another request |
-| [toitlang/pkg-modbus#45](https://github.com/toitlang/pkg-modbus/pull/45) `pkg-modbus-fix-odd-byte-count` | OPEN | - | The last byte of odd data was written into the wrong half of the register |
+| [toitlang/pkg-modbus#42](https://github.com/toitlang/pkg-modbus/pull/42) `pkg-modbus-wrap-transaction-ids` | OPEN (**approved**) | - | Modbus TCP stopped working after 65536 requests |
+| [toitlang/pkg-modbus#43](https://github.com/toitlang/pkg-modbus/pull/43) `pkg-modbus-collect-rtu-frames` | OPEN (**approved**) | - | Modbus RTU responses with more than 105 bytes failed on the ESP32 |
+| [toitlang/pkg-modbus#44](https://github.com/toitlang/pkg-modbus/pull/44) `pkg-modbus-ignore-late-responses` | OPEN (**approved**) | - | After a timeout, Modbus requests could return the values of another request |
+| [toitlang/pkg-modbus#45](https://github.com/toitlang/pkg-modbus/pull/45) `pkg-modbus-fix-odd-byte-count` | OPEN (**approved**) | - | The last byte of odd data was written into the wrong half of the register |
 | [toitware/toit-rs485#9](https://github.com/toitware/toit-rs485/pull/9) `toit-rs485-fix-write-enable-level` | OPEN | - | The write-enable pin was inverted for transceivers with two pins (needs a hardware test) |
 | [toitware/toit-dhtxx#24](https://github.com/toitware/toit-dhtxx/pull/24) `toit-dhtxx-fix-twos-complement-temperatures` | OPEN | - | Wrong negative temperatures with sensors that use two's complement |
 | [toitware/mqtt#127](https://github.com/toitware/mqtt/pull/127) `mqtt-decode-packets-without-copies` | OPEN | - | Receiving an MQTT message needs about half the memory |
@@ -1290,7 +1290,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/toit-si7006#10](https://github.com/toitware/toit-si7006/pull/10) `toit-si7006-si7006-fix-endless-wait` | OPEN | - | Don't wait forever for a measurement |
 | [toitware/sts3x-driver#10](https://github.com/toitware/sts3x-driver/pull/10) `sts3x-driver-sts3x-close-without-sensor` | OPEN | - | Release the bus if the sensor doesn't respond anymore |
 | [toitlang/pkg-tar#32](https://github.com/toitlang/pkg-tar/pull/32) `pkg-tar-tar-read-other-formats` | MERGED (2026-12-31) | v2.2.0 | Read ustar and PAX archives and detect invalid ones |
-| [toitlang/pkg-tr#4](https://github.com/toitlang/pkg-tr/pull/4) `pkg-tr-tr-fix-empty-string` | OPEN | - | Fix empty input and replacing only non-ASCII characters |
+| [toitlang/pkg-tr#4](https://github.com/toitlang/pkg-tr/pull/4) `pkg-tr-tr-fix-empty-string` | OPEN (**approved**) | - | Fix empty input and replacing only non-ASCII characters |
 | [toitware/toit-vcnl4040#18](https://github.com/toitware/toit-vcnl4040/pull/18) `toit-vcnl4040-vcnl4040-fix-trigger-and-white-channel` | OPEN | - | Fix the active force trigger and the white channel bits |
 | [toitlang/envelopes#117](https://github.com/toitlang/envelopes/pull/117) `envelopes-fix-esp32-psram-livelock` | CLOSED | - | Enable the workaround for the PSRAM livelock of the ESP32 |
 | [toitlang/envelopes#118](https://github.com/toitlang/envelopes/pull/118) `envelopes-restore-sdk-defaults` | OPEN | - | Use the defaults of the SDK in older variants again |
@@ -1441,7 +1441,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitlang/tpkg#62](https://github.com/toitlang/tpkg/pull/62) `toitlang-tpkg-update-go-dependencies` | MERGED (2026-12-30) | not released yet | Update go-git, go-billy and x/crypto |
 | [toitware/tpkg#136](https://github.com/toitware/tpkg/pull/136) `tpkg-fix-cross-device-toitdoc-move` | OPEN | - | Fix the toitdoc cache move across file systems |
 | [toitware/tpkg#137](https://github.com/toitware/tpkg/pull/137) `tpkg-retry-concurrent-registration` | OPEN | - | Retry a package registration after a conflicting push |
-| [toitware/web-tpkg#113](https://github.com/toitware/web-tpkg/pull/113) `web-tpkg-show-missing-packages` | OPEN | - | Show an error for unknown packages and failed requests |
+| [toitware/web-tpkg#113](https://github.com/toitware/web-tpkg/pull/113) `web-tpkg-show-missing-packages` | MERGED (2026-12-31) | not released yet | Show an error for unknown packages and failed requests |
 | [toitware/artemis#1279](https://github.com/toitware/artemis/pull/1279) `artemis-artemis-fix-rough-hash-code` | MERGED (2026-12-31) | not released yet | Use the same rough hash code for roughly equal matches |
 | [toitware/mqtt#136](https://github.com/toitware/mqtt/pull/136) `mqtt-close-connection-after-failed-allocation` | OPEN | - | Close the connection of a client that ran out of memory |
 | [toitware/mqtt#137](https://github.com/toitware/mqtt/pull/137) `mqtt-fix-close-after-broker-disconnects` | CLOSED | - | Fix `close` if the broker disconnects first (Closed, but merged as commit 9d1667b.) |
@@ -1451,7 +1451,7 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/artemis#1280](https://github.com/toitware/artemis/pull/1280) `artemis-reinstall-missing-containers` | OPEN | - | Install containers again if their image is missing |
 | [toitware/artemis#1281](https://github.com/toitware/artemis/pull/1281) `artemis-survive-interrupted-log-write` | OPEN | - | Keep the messages of the flash log when power is lost |
 | [toitware/dbc#3](https://github.com/toitware/dbc/pull/3) `dbc-fix-generated-decoders` | MERGED (2026-12-31) | not released yet | Fix big-endian and multiplexed signals |
-| [toitware/mcp2518fd-driver#15](https://github.com/toitware/mcp2518fd-driver/pull/15) `mcp2518fd-driver-keep-order-of-sent-messages` | OPEN | - | Send messages in the right order |
+| [toitware/mcp2518fd-driver#15](https://github.com/toitware/mcp2518fd-driver/pull/15) `mcp2518fd-driver-keep-order-of-sent-messages` | MERGED (2026-12-31) | v2.0.1 | Send messages in the right order |
 | [erikcorry/toit-dartino-regexp#14](https://github.com/erikcorry/toit-dartino-regexp/pull/14) `toit-dartino-regexp-match-utf-8-and-equal-signs` | MERGED (2026-12-26) | not released yet | Fix '=' after quantifiers and matching of non-ASCII text |
 | [toitware/toit-mustache#19](https://github.com/toitware/toit-mustache/pull/19) `toit-mustache-fix-indented-partials` | MERGED (2026-12-31) | v1.1.0 | Fix the indentation of partials with sections or blocks |
 | [toitware/toit-partition-table-esp32#49](https://github.com/toitware/toit-partition-table-esp32/pull/49) `toit-partition-table-esp32-read-all-csv-tables` | MERGED (2026-12-31) | v1.5.0 | Read all CSV tables that the ESP-IDF accepts |
@@ -1706,6 +1706,10 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 - Nothing.
 
 **pkg-http-client-close-while-connecting** (#196): merged and released in v2.17.0
+
+- Nothing.
+
+**mcp2518fd-driver-keep-order-of-sent-messages** (#15): merged and released in v2.0.1
 
 - Nothing.
 
@@ -2006,6 +2010,10 @@ Keep the workaround (if any) until a release contains the change; then do the st
 - When released: Nothing.
 
 **toitlang-tpkg-update-go-dependencies** (#62):
+
+- When released: Nothing.
+
+**web-tpkg-show-missing-packages** (#113):
 
 - When released: Nothing.
 
