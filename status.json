@@ -9380,10 +9380,8 @@
       "id": "statemachine-package",
       "group": "toit-sdk",
       "state": "open",
-      "summary": "A package for state machines instead of the rejected syntax: `close2/toit-statemachine`. See `docs/statemachine-package.md`.",
+      "summary": "A package for state machines instead of the rejected syntax: `close2/toit-statemachine`. #1 to #4 are merged, and the tests pass on an ESP32. See `docs/statemachine-package.md`.",
       "steps": [
-        "Merge #1 to #4 of `close2/toit-statemachine` (#4 contains the other three). Without them, a program can hang, or end when the memory runs out.",
-        "Run the tests and the benchmark of the package on an ESP32.",
         "Tag `v1.0.0` of `close2/toit-statemachine`: that publishes it. Everything else is prepared.",
         "Then merge the branch `statemachine` of `close2/toit-mdns` and tag `v2.2.0`. Its CI can't pass before the package is published."
       ]

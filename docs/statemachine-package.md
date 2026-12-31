@@ -80,6 +80,20 @@ Changes of the package that came out of it:
 
 Both versions of MQTT were part of the same audits. In the last stress test, 120 runs of each version with a full heap finished without a failure.
 
+### On an ESP32
+
+ESP32-D0WDQ6, released SDK v2.0.0, the package with #1 to #4. All tests and both examples pass. The stress test with a full heap (`tests/full-heap-stress.toit`) passes too, but needs 13 minutes there, as the firmware prints a report for each failed allocation. Its own limit of 60 s had to be raised for that.
+
+The benchmark, with `-O2`:
+
+| | Memory | Call | Change of the state |
+|---|---|---|---|
+| Class with a field for the state | 12 B | 1.56 µs | 1.77 µs |
+| Monitor | 32 B | 43.2 µs | 31.7 µs |
+| State machine | 76 B | 14.9 µs | 118 µs |
+| State machine with `after` | 137 B | | 474 µs |
+| State machine with `run` | 900 B | | 7.3 ms |
+
 ## Improvements of the compiler
 
 PR: [#3849](https://github.com/toitlang/toit/pull/3849)
@@ -122,6 +136,6 @@ The gain is small, and wrong types now lead to wrong calls. That's why the branc
 
 ## Not done
 
-- Nothing was run on an ESP32: neither the package nor the improvements of the compiler.
-- The package isn't published in the registry. #1 to #4 should be merged first. Then a tag `v1.0.0` starts the workflow. The branch [`statemachine`](https://github.com/close2/toit-mdns/tree/statemachine) of toit-mdns is prepared as v2.2.0, and its CI can only pass after that.
+- The improvements of the compiler weren't run on an ESP32.
+- The package isn't published in the registry. #1 to #4 are merged. A tag `v1.0.0` starts the workflow. The branch [`statemachine`](https://github.com/close2/toit-mdns/tree/statemachine) of toit-mdns is prepared as v2.2.0, and its CI can only pass after that.
 - Code in `run` that uses the fields of its state without `event: ...` isn't detected.

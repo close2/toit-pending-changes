@@ -1060,9 +1060,7 @@ Keep the workaround (if any) until a release contains the change; then do the st
   - Add the syntax highlighting to the editors.
   - Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first.
   - Use the statement in the core libraries where it makes sense.
-- **Task `statemachine-package`** (open): A package for state machines instead of the rejected syntax: `close2/toit-statemachine`. See `docs/statemachine-package.md`.
-  - Merge #1 to #4 of `close2/toit-statemachine` (#4 contains the other three). Without them, a program can hang, or end when the memory runs out.
-  - Run the tests and the benchmark of the package on an ESP32.
+- **Task `statemachine-package`** (open): A package for state machines instead of the rejected syntax: `close2/toit-statemachine`. #1 to #4 are merged, and the tests pass on an ESP32. See `docs/statemachine-package.md`.
   - Tag `v1.0.0` of `close2/toit-statemachine`: that publishes it. Everything else is prepared.
   - Then merge the branch `statemachine` of `close2/toit-mdns` and tag `v2.2.0`. Its CI can't pass before the package is published.
 - **Task `try-catch`** (open): Proposal for `catch` clauses, with prototypes in `close2/toit:try-catch` and `close2/toit:try-catch-short` (clauses of methods, and fallbacks of expressions). See `docs/try-catch.md`.
@@ -1469,10 +1467,10 @@ Assembled branch: `close2/mqtt` @ `pending/all` (stack `mqtt`).
 | [toitware/mqtt#139](https://github.com/toitware/mqtt/pull/139) `mqtt-unsubscribe-removes-callback-first` | OPEN | - | Keep the callback of a task that subscribes during an unsubscribe |
 | [toitware/mqtt#140](https://github.com/toitware/mqtt/pull/140) `mqtt-backpressure-for-slow-consumers` | OPEN | - | Slow the broker down when the application is slow, and lower the memory limits |
 | [toitware/mqtt#150](https://github.com/toitware/mqtt/pull/150) `mqtt-run-ci-for-forks` | MERGED (2026-12-30) | v2.14.0 | Run the CI for pull requests from forks |
-| [close2/toit-statemachine#1](https://github.com/close2/toit-statemachine/pull/1) `statemachine-await-deadlock` | OPEN | - | A program hung if a state was left while its task waited in `await`. |
-| [close2/toit-statemachine#2](https://github.com/close2/toit-statemachine/pull/2) `statemachine-run-background` | OPEN | - | `run --background`: tasks of a state that don't keep the program alive. |
-| [close2/toit-statemachine#3](https://github.com/close2/toit-statemachine/pull/3) `statemachine-full-heap` | OPEN | - | State machines keep working when the memory runs out for a while. Adds `failed` and `await --deadline`. Contains #1 and #2. |
-| [close2/toit-statemachine#4](https://github.com/close2/toit-statemachine/pull/4) `statemachine-package-audit-findings` | OPEN | - | Fixes for eight rounds of audits, for example a machine that stayed locked. Contains #1, #2 and #3. |
+| [close2/toit-statemachine#1](https://github.com/close2/toit-statemachine/pull/1) `statemachine-await-deadlock` | MERGED (2026-12-31) | not released yet | A program hung if a state was left while its task waited in `await`. |
+| [close2/toit-statemachine#2](https://github.com/close2/toit-statemachine/pull/2) `statemachine-run-background` | MERGED (2026-12-31) | not released yet | `run --background`: tasks of a state that don't keep the program alive. |
+| [close2/toit-statemachine#3](https://github.com/close2/toit-statemachine/pull/3) `statemachine-full-heap` | MERGED (2026-12-31) | not released yet | State machines keep working when the memory runs out for a while. Adds `failed` and `await --deadline`. Contains #1 and #2. |
+| [close2/toit-statemachine#4](https://github.com/close2/toit-statemachine/pull/4) `statemachine-package-audit-findings` | MERGED (2026-12-31) | not released yet | Fixes for eight rounds of audits, for example a machine that stayed locked. Contains #1, #2 and #3. |
 | [toitware/mqtt#141](https://github.com/toitware/mqtt/pull/141) `mqtt-v5-07-integrate-fixes` | OPEN | - | Combine the open fixes for the owned API. |
 | [toitware/mqtt#142](https://github.com/toitware/mqtt/pull/142) `mqtt-v5-08-version-independent-core` | OPEN | - | Separate packets from their encoding. |
 | [toitware/mqtt#143](https://github.com/toitware/mqtt/pull/143) `mqtt-v5-09-v5-client` | OPEN | - | Add a client for MQTT 5. |
@@ -2037,6 +2035,22 @@ Keep the workaround (if any) until a release contains the change; then do the st
 **toit-dartino-regexp-match-utf-8-and-equal-signs** (#14):
 
 - When released: Nothing.
+
+**statemachine-await-deadlock** (#1):
+
+- When released: Nothing.
+
+**statemachine-run-background** (#2):
+
+- When released: Nothing.
+
+**statemachine-full-heap** (#3):
+
+- When released: Publish the package, see the task `statemachine-package`.
+
+**statemachine-package-audit-findings** (#4):
+
+- When released: Publish the package, see the task `statemachine-package`.
 
 **artemis-firmware-download-timeout-per-block** (#1285):
 
