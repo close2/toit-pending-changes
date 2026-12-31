@@ -1060,9 +1060,6 @@ Keep the workaround (if any) until a release contains the change; then do the st
   - Add the syntax highlighting to the editors.
   - Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first.
   - Use the statement in the core libraries where it makes sense.
-- **Task `statemachine-package`** (open): A package for state machines instead of the rejected syntax: `close2/toit-statemachine`. #1 to #4 are merged, and the tests pass on an ESP32. See `docs/statemachine-package.md`.
-  - Tag `v1.0.0` of `close2/toit-statemachine`: that publishes it. Everything else is prepared.
-  - Then merge the branch `statemachine` of `close2/toit-mdns` and tag `v2.2.0`. Its CI can't pass before the package is published.
 - **Task `try-catch`** (open): Proposal for `catch` clauses, with prototypes in `close2/toit:try-catch` and `close2/toit:try-catch-short` (clauses of methods, and fallbacks of expressions). See `docs/try-catch.md`.
   - Wait for the answer to Q24.
   - If it is yes: one variable for the condition and the handler (renaming in editors), documentation, syntax highlighting, then a PR.
@@ -2046,11 +2043,11 @@ Keep the workaround (if any) until a release contains the change; then do the st
 
 **statemachine-full-heap** (#3):
 
-- When released: Publish the package, see the task `statemachine-package`.
+- When released: Nothing.
 
 **statemachine-package-audit-findings** (#4):
 
-- When released: Publish the package, see the task `statemachine-package`.
+- When released: Nothing.
 
 **artemis-firmware-download-timeout-per-block** (#1285):
 

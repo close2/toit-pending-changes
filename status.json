@@ -8516,7 +8516,7 @@
       "summary": "State machines keep working when the memory runs out for a while. Adds `failed` and `await --deadline`. Contains #1 and #2.",
       "required_for": "version 1.0.0 of the package",
       "on_merged": [
-        "Publish the package, see the task `statemachine-package`."
+        "Nothing."
       ],
       "group": "packages"
     },
@@ -8528,7 +8528,7 @@
       "summary": "Fixes for eight rounds of audits, for example a machine that stayed locked. Contains #1, #2 and #3.",
       "required_for": "version 1.0.0 of the package",
       "on_merged": [
-        "Publish the package, see the task `statemachine-package`."
+        "Nothing."
       ],
       "group": "packages"
     },
@@ -9374,16 +9374,6 @@
         "Add the syntax highlighting to the editors.",
         "Port the change to the refactoring of the frontend (toitlang/toit#3304 to #3314), depending on what is merged first.",
         "Use the statement in the core libraries where it makes sense."
-      ]
-    },
-    {
-      "id": "statemachine-package",
-      "group": "toit-sdk",
-      "state": "open",
-      "summary": "A package for state machines instead of the rejected syntax: `close2/toit-statemachine`. #1 to #4 are merged, and the tests pass on an ESP32. See `docs/statemachine-package.md`.",
-      "steps": [
-        "Tag `v1.0.0` of `close2/toit-statemachine`: that publishes it. Everything else is prepared.",
-        "Then merge the branch `statemachine` of `close2/toit-mdns` and tag `v2.2.0`. Its CI can't pass before the package is published."
       ]
     },
     {

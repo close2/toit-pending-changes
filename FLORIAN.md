@@ -109,7 +109,7 @@ All numbers, tests, limits and alternatives: [`docs/ulp.md`](docs/ulp.md).
 
 ## State machines: a package instead of the syntax
 
-Thank you for the answer to Q15. There will be no syntax. As you suggested, there is now a package in pure Toit: [`close2/toit-statemachine`](https://github.com/close2/toit-statemachine). It isn't published yet.
+Thank you for the answer to Q15. There will be no syntax. As you suggested, there is now a package in pure Toit: [`close2/toit-statemachine`](https://github.com/close2/toit-statemachine), published as v1.0.0.
 
 ```toit
 class Closed extends DoorState:
@@ -123,7 +123,7 @@ class Opened extends DoorState:
 ```
 
 - **Your points:** it needs no change of the compiler, timers don't need a task while they wait, and most restrictions of the syntax are gone, as states are normal classes.
-- **Tried with toit-mdns:** the state manager with the package has the same behavior on the network, and doesn't have three bugs of the original. It isn't shorter. Numbers: [`docs/statemachine-package.md`](docs/statemachine-package.md).
+- **Tried with toit-mdns:** the state manager with the package has the same behavior on the network, and doesn't have three bugs of the original. Released as v2.2.0. It isn't shorter. Numbers: [`docs/statemachine-package.md`](docs/statemachine-package.md).
 - **Tried with your MQTT rewrite:** the client and the broker, with MQTT 5, in the branch [`mqtt/statemachine`](https://github.com/close2/mqtt/compare/mqtt/25-audit-findings...mqtt/statemachine). Only for comparing, not a PR. The states are easier to follow, and all tests pass. But it is about 20 % slower for each message, 5 to 9 KB larger, and not shorter, as most of the code isn't about states. We would keep your monitors there. [Numbers](docs/statemachine-package.md#tried-with-mqtt).
 - **The attempt improved the package:** it fixed a deadlock, and state machines now survive when the memory runs out for a while ([PRs](https://github.com/close2/toit-statemachine/pulls?q=is%3Apr+is%3Amerged), merged, and tested on an ESP32). Eight rounds of audits of the package and of both MQTT versions found more problems. All of them are fixed or documented, and the last two rounds only found minor ones.
 

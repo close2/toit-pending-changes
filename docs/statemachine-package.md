@@ -27,7 +27,7 @@ State as of 2026-12-31. Toit won't have a [syntax for state machines](statemachi
 
 ## Tried with toit-mdns
 
-The state manager of [toit-mdns](https://github.com/close2/toit-mdns) was rewritten with the package. It is in the branch `statemachine`, not released yet. All 32 tests pass. A scripted sequence with three seeds gave the same 31 packets as the original (order, names, types, TTLs and sizes; compared before the last changes of the package).
+The state manager of [toit-mdns](https://github.com/close2/toit-mdns) was rewritten with the package. It is released as v2.2.0. All 32 tests pass. A scripted sequence with three seeds gave the same 31 packets as the original (order, names, types, TTLs and sizes; compared before the last changes of the package).
 
 Three bugs of the original can't happen anymore. A test shows each of them:
 
@@ -137,5 +137,5 @@ The gain is small, and wrong types now lead to wrong calls. That's why the branc
 ## Not done
 
 - The improvements of the compiler weren't run on an ESP32.
-- The package isn't published in the registry. #1 to #4 are merged. A tag `v1.0.0` starts the workflow. The branch [`statemachine`](https://github.com/close2/toit-mdns/tree/statemachine) of toit-mdns is prepared as v2.2.0, and its CI can only pass after that.
+- The hardware tests of toit-mdns weren't run with v2.2.0.
 - Code in `run` that uses the fields of its state without `event: ...` isn't detected.
