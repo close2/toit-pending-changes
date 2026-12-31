@@ -4,17 +4,11 @@ What we would like you to look at, and what we would like to know. You don't nee
 
 **How to answer:** comment on the [messages issue](https://github.com/close2/toit-pending-changes/issues/1), for example "Q3: yes". New messages also arrive there, so watching that issue is enough. You can also edit this page directly.
 
-*Last update: 2026-12-29*
+*Last update: 2026-12-31*
 
 ## Merge these first
 
-Everything that was in this list is approved and has auto-merge now, thank you! What is left:
-
-| PR | why | state |
-|---|---|---|
-| [#3475](https://github.com/toitlang/toit/pull/3475) | one process can't take all tasks that process RPC calls | approved, and updated for #3887, but auto-merge is off |
-| [#3900](https://github.com/toitlang/toit/pull/3900), then [envelopes#122](https://github.com/toitlang/envelopes/pull/122) | your answer to Q25: Ethernet works again on boards that need the clock of the ESP32 | new. A test on your Olimex board would be good, as we have no board with Ethernet |
-| [#3889](https://github.com/toitlang/toit/pull/3889) | only the test for the fixes of #3887 is left, as you asked | updated |
+Everything that was in this list is merged, thank you!
 
 - **For Kasper, native code** (independent of each other): [#3879](https://github.com/toitlang/toit/pull/3879) (small primitives without a call: seven benchmarks take 6 to 40% less time), [#3876](https://github.com/toitlang/toit/pull/3876) (large lists and external byte arrays: two benchmarks take 36% less time), [#3884](https://github.com/toitlang/toit/pull/3884) (operations on a float and an integer: one benchmark takes 33% less time), [#3883](https://github.com/toitlang/toit/pull/3883) (allocation without a call: programs that allocate many instances take 6 to 14% less time) and [#3880](https://github.com/toitlang/toit/pull/3880) (GCC 15 as an alternative to Clang). [#3882](https://github.com/toitlang/toit/pull/3882) fixes the three tests that fail on Windows on `native-envelopes`. [#3590](https://github.com/toitlang/toit/pull/3590) is needed there too: without it, the firmware tool runs out of memory when an envelope has many containers (18 in our test).
 
@@ -22,13 +16,7 @@ Everything that was in this list is approved and has auto-merge now, thank you! 
 
 Thank you for the many reviews and merges! [STATUS.md](STATUS.md) lists what is merged.
 
-You approved these, and auto-merge is on, but they can't merge by themselves at the moment:
-
-| PRs | what they wait for |
-|---|---|
-| [mqtt#118](https://github.com/toitware/mqtt/pull/118), [mqtt#119](https://github.com/toitware/mqtt/pull/119), [mqtt#129](https://github.com/toitware/mqtt/pull/129), [mqtt#130](https://github.com/toitware/mqtt/pull/130), [mqtt#131](https://github.com/toitware/mqtt/pull/131), [mqtt#132](https://github.com/toitware/mqtt/pull/132), [mqtt#133](https://github.com/toitware/mqtt/pull/133), [mqtt#134](https://github.com/toitware/mqtt/pull/134) | Required checks that never start: the CI of mqtt runs only for pushes, not for pull requests from forks. [mqtt#120](https://github.com/toitware/mqtt/pull/120) (yours) changes that, but its Ubuntu jobs fail. Until then, only an administrator can merge them. #130 contains #119, #131 contains #129, and #132 contains #130. |
-| [mqtt#137](https://github.com/toitware/mqtt/pull/137) | **New, please merge it right after mqtt#130:** #130 has a bug that we only found now (`close` can fail with `ASSERTION_FAILED` if the broker is faster), and #133 shows it as a failing test once both are merged. The same PR fixes the test broker for the oldest SDK of the CI. |
-| [jaguar#734](https://github.com/toitlang/jaguar/pull/734), [jaguar#736](https://github.com/toitlang/jaguar/pull/736) | The same: the workflows of Jaguar run only for pushes. |
+The approved PRs for mqtt and Jaguar that waited for their CI are merged, too.
 
 **CI, new on 2026-12-27:** thank you for merging #3787, #3788, #3789, #3797 and #3801. `external-and-flaky` is still red in every run, now because of a test of toit-protobuf that needs a setup step: [#3839](https://github.com/toitlang/toit/pull/3839) skips it. Often one of the TLS tests fails as well, because badssl.com doesn't always answer: [#3841](https://github.com/toitlang/toit/pull/3841) tries again. [#3845](https://github.com/toitlang/toit/pull/3845) disables the hardware tests in the nightly run, as agreed. [#3837](https://github.com/toitlang/toit/pull/3837) is only needed when the runner is back. The nightly job `esp32-envelope-sizes` fails since #3723: [envelopes#120](https://github.com/toitlang/envelopes/pull/120) updates the patches of the variants. The 32-bit tests of the nightly run need [#3835](https://github.com/toitlang/toit/pull/3835). Jobs for macOS are often canceled, because there are too few runners.
 
@@ -43,8 +31,8 @@ Open are [Q24](#catch-clauses-for-try-is-this-what-you-had-in-mind) about except
 | Q6 | An envelope variant for little memory | prepared. It needs an option for the stack size in Toit ([#3870](https://github.com/toitlang/toit/pull/3870)) and [esp-idf#141](https://github.com/toitware/esp-idf/pull/141): without that PR, the allocator rounds 6 KB up to 8 KB, and nothing is saved. The most stack we measured is 4.6 KB, not 4.1 KB as we wrote. It has to run on a board first |
 | Q9 | Start `run-critical` containers first, skip others that can't start | ready for review: [#3864](https://github.com/toitlang/toit/pull/3864). Works on a board, and [jaguar#748](https://github.com/toitlang/jaguar/pull/748) does the same for the containers of Jaguar |
 | Q10, Q11 | MQTT rewrite: stop reading while the inbox is full, and lower the limits | [mqtt#140](https://github.com/toitware/mqtt/pull/140), a PR to the branch of [mqtt#116](https://github.com/toitware/mqtt/pull/116). In progress: after a stall, the client reconnects only when `receive` has made space, instead of giving up |
-| Q13 | Camera: module `dvp` and the changes of the API | ready for review, in [#3437](https://github.com/toitlang/toit/pull/3437) |
-| Q13 | `esp32-cam` moves to `toit-pkg` | done: [toit-pkg/toit-esp32-cam](https://github.com/toit-pkg/toit-esp32-cam). The version for the `dvp` API is [toit-esp32-cam#1](https://github.com/toit-pkg/toit-esp32-cam/pull/1), to be merged after [#3437](https://github.com/toitlang/toit/pull/3437) |
+| Q13 | Camera: module `dvp` and the changes of the API | done, in [#3437](https://github.com/toitlang/toit/pull/3437) |
+| Q13 | `esp32-cam` moves to `toit-pkg` | done: [toit-pkg/toit-esp32-cam](https://github.com/toit-pkg/toit-esp32-cam). The version for the `dvp` API is [toit-esp32-cam#1](https://github.com/toit-pkg/toit-esp32-cam/pull/1), merged as well |
 | Q15 | No syntax for state machines | done, see [below](#state-machines-a-package-instead-of-the-syntax) |
 | Q16 | No update of an ESP32 while its firmware is on trial | ready for review: [#3865](https://github.com/toitlang/toit/pull/3865). Works on a board, also with Jaguar |
 | Q17 | Refuse containers for another SDK version | ready for review: [#3866](https://github.com/toitlang/toit/pull/3866). 1250 installations on a board without a wrong decision |
@@ -52,7 +40,7 @@ Open are [Q24](#catch-clauses-for-try-is-this-what-you-had-in-mind) about except
 | Q18, D8 | `post-json` without a large block of memory | ready for review: [pkg-http#197](https://github.com/toitlang/pkg-http/pull/197). It doesn't use `encode-stream`, as that needs chunked requests and three times the bytes; the PR explains it |
 | Q21 | `tensor` compatible with TensorFlow Lite | done, in [#3741](https://github.com/toitlang/toit/pull/3741) |
 | Q22 | Two connections as BLE central | ready for review: [#3848](https://github.com/toitlang/toit/pull/3848), a PR to the branch of [#3280](https://github.com/toitlang/toit/pull/3280). It also fixes a refused connection that appears with the limit of two. The controller now stays open for 3 seconds after the last connection |
-| Q25 | The clock of Ethernet: an argument of the provider, with an option of the firmware as default | ready for review: [#3900](https://github.com/toitlang/toit/pull/3900) and [envelopes#122](https://github.com/toitlang/envelopes/pull/122) |
+| Q25 | The clock of Ethernet: an argument of the provider, with an option of the firmware as default | done: [#3900](https://github.com/toitlang/toit/pull/3900) and [envelopes#122](https://github.com/toitlang/envelopes/pull/122) |
 
 Q4, Q7, Q8, Q12, Q19, Q20 and Q23 are finished.
 
@@ -248,7 +236,7 @@ New on 2026-12-24, most important first:
 - **Services:** a close that a busy provider refuses was lost, and the resource stayed open ([#3713](https://github.com/toitlang/toit/pull/3713)).
 - **Services:** if `install`, `uninstall` or a close was interrupted, services stayed registered and resources stayed open ([#3739](https://github.com/toitlang/toit/pull/3739)). The same kind of problem in the MQTT client: [mqtt#135](https://github.com/toitware/mqtt/pull/135).
 - **Comparisons:** `==` of durations, times, sets and bignums threw for other types ([#3716](https://github.com/toitlang/toit/pull/3716)). The compiler then no longer warns about `duration == 5`.
-- **Host:** empty environment variables for subprocesses ([#3714](https://github.com/toitlang/toit/pull/3714)), and `pipe.fork --stdout=stream` ignored the stream ([pkg-host#112](https://github.com/toitlang/pkg-host/pull/112)).
+- **Host:** empty environment variables for subprocesses ([#3714](https://github.com/toitlang/toit/pull/3714)), and `pipe.fork --stdout=stream` ignored the stream (waits for the first release with #3907: [pkg-host#112](https://github.com/toitlang/pkg-host/pull/112)).
 - **HTTP server:** it hung if a handler closed it ([pkg-http#192](https://github.com/toitlang/pkg-http/pull/192)), and answered with 500 for empty files ([pkg-http#193](https://github.com/toitlang/pkg-http/pull/193)).
 - **`tcpip-rebased`:** a refusing DHCP server led to a loop at network speed ([#3717](https://github.com/toitlang/toit/pull/3717)).
 - **Package manager:** packages on GitLab can't be installed ([#3709](https://github.com/toitlang/toit/pull/3709)). `toit pkg install` did nothing if the lock file has another hash ([#3706](https://github.com/toitlang/toit/pull/3706)) or if a constraint was changed in `package.yaml` ([#3711](https://github.com/toitlang/toit/pull/3711)), and the program was built with the old files. Damaged lock files get a clear message ([#3707](https://github.com/toitlang/toit/pull/3707)). An empty `dependencies:` in `package.yaml` no longer crashes ([#3728](https://github.com/toitlang/toit/pull/3728)).

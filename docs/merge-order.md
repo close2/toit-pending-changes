@@ -20,9 +20,6 @@ independent of the ones for master.
 | toitlang/toit#3542 | toitlang/toit#3543 | otherwise NaN and infinity are read back as strings |
 | toitlang/jaguar#730 | toitlang/jaguar#735 | contains its commits |
 | toitlang/toit#3599 | toitlang/toit#3649 | contains its commits |
-| toitware/mqtt#129 | toitware/mqtt#131 | contains its commits |
-| toitware/mqtt#130 | toitware/mqtt#132 | contains its commits |
-| toitware/mqtt#130 | toitware/mqtt#136, toitware/mqtt#137 | contain its commits |
 | toitware/toit-sensors#19 | toitware/toit-bme68x#9 | the provider only recovers completely with both |
 | toitlang/toit#3473 | toitlang/toit#3670 | contains its commits |
 | toitlang/toit#3541 | toitlang/toit#3660 | contains its commits |
@@ -37,16 +34,13 @@ independent of the ones for master.
 | toitware/cellular#54 | toitware/cellular#59, toitware/cellular#61 | contain its commits |
 | toitlang/toit#3533 | toitlang/toit#3713 | contains its commits |
 | toitlang/toit#3551 | toitlang/toit#3605 | contains its commits |
-| toitware/mqtt#119 | toitware/mqtt#130, toitware/mqtt#132 | contain its commits |
 | kasperl/toit-zygote#5 | kasperl/toit-zygote#8 | contains its commits |
 | toitware/ide-tools#297 | toitware/web-toitdocs#346, toitware/npm-packages#42 | copies of its highlighting |
 | toitlang/toit#3713 | toitlang/toit#3739 | contains its commits |
 | toitlang/toit#3670 | toitlang/toit#3740 | contains its commits |
 | toitware/cellular#54 | toitware/cellular#62 | contains its commits |
-| toitware/mqtt#131 | toitware/mqtt#135 | contains its commits |
 | toitlang/toit#3562 | toitlang/toit#3715 | contains its commits |
 | toitlang/toit#3630 | toitlang/toit#3717 | contains its commits; for the branch `tcpip-rebased` |
-| toitlang/pkg-host#104 | toitlang/pkg-host#112 | contains its commits |
 | toitlang/pkg-http#185 | toitlang/pkg-http#192 | contains its commits |
 | toitlang/toit#3701 | toitlang/toit#3736 | contains its commit |
 | toitlang/jaguar#739 | toitlang/jaguar#743 | contains its commit |
@@ -97,7 +91,6 @@ No order, but whichever is merged second needs a change:
 | toitware/artemis#1266, toitware/artemis#1270 | conflict in `ContainerManager.uninstall`: `critical-do: remove_ job --message="uninstall"`, then `uninstall-image-if-unused_ job.id` |
 | toitlang/toit#3698, toitlang/toit#3740 | conflict in `lib/system/base/network.toit`: keep the call of `receive_` from #3740, and the line `if not result: return null` from #3698 |
 | toitware/cellular#55, #56, #61, toitware/cellular#62 | conflicts, see the text of #62 |
-| toitlang/toit#3554, toitlang/toit#3714 | conflict in `pipe_posix.cc`: keep both, first `close(control_read)`, then the loop with `waitpid` |
 | toitlang/toit#3475, toitlang/toit#3631, toitlang/toit#3713 | conflict in `rpc/broker.toit`: keep the versions of #3475 and #3631, with the constant `TOO-MANY-REQUESTS-ERROR` instead of the text; run `ninja update_gold update_type_gold` |
 | davidlao2k/bmp180-driver#2, davidlao2k/bmp180-driver#3 | small conflict in `driver.toit`: keep both changes (#2 isn't ours) |
 | toitlang/toit#3715, toitlang/toit#3718 | conflict in `dns.toit`: `lower := host.to-ascii-lower`, then `if lower.ends-with ".local" or lower.ends-with ".local.":` |
@@ -127,9 +120,7 @@ No order, but whichever is merged second needs a change:
 | toitlang/toit#3469, toitlang/toit#3615 | conflict in `storage_flash_registry.toit`: set `cache-sequence_` next to the call of `registry.allocate`, then the cache as in #3469 |
 | toitlang/toit#3638, toitlang/toit#3469 (also #3530) | conflict in `OS::allocate_pages`: keep the new signature, with the check of `FaultInjection` as the first line |
 | toitlang/toit#3556, toitlang/toit#3649 | conflict in one line of `build-esp32-image`: keep the check `if size < 0` and create the data with `ByteArray (round-up size 4096) --initial=ERASED-FLASH-BYTE_` |
-| toitlang/jaguar#719, toitlang/jaguar#723 | conflict in `chanReader`: keep both changes |
 | toitlang/pkg-host#107, toitlang/pkg-host#111 | conflict in `backticks`: use the version of #107, and keep the change of `close` from #111 |
-| toitlang/pkg-http#186, toitlang/pkg-http#194 | conflict in `run-connection_`: keep both, and return for `is-last` after skipping the rest of the request |
 | toitware/esp-idf#144, toitware/esp-idf#145 | conflict in `page_alloc`: neither the loop that clears the pages nor the block with `free_blocks--` stays |
 | toitlang/toit#3794, the PRs for `tcpip-rebased` | conflict in `messaging.cc`: keep both `borrowed_cstr()` and the lock |
 | toitlang/toit#3794, toitlang/toit #3423, #3397, #3329 to #3331 | conflict in one line of `scheduler.cc`: keep the `if` of #3794 |

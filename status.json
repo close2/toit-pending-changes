@@ -208,7 +208,7 @@
       "pr": 119,
       "branch": "close2/mqtt:fix-close-unstarted",
       "group": "packages",
-      "summary": "Client.close on a client that never connected threw (FullClient.tear-down_ with a null connection).",
+      "summary": "Client.close on a client that never connected threw (FullClient.tear-down_ with a null connection). (Closed, but merged as commit 9d1667b.)",
       "required_for": "nothing hard",
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
@@ -1465,10 +1465,10 @@
     {
       "id": "fix-fork-file-descriptors",
       "repo": "toitlang/toit",
-      "pr": 3554,
+      "pr": 3907,
       "branch": "close2/toit:fix-fork-file-descriptors",
       "group": "toit-sdk",
-      "summary": "Fix file descriptor handling when forking.",
+      "summary": "Fix file descriptor handling when forking. (Was #3554, merged as #3907.)",
       "required_for": "stability audit of 2026-12-23; no project depends on it",
       "on_merged": [
         "Nothing for consumers beyond using a release that contains it."
@@ -1657,10 +1657,10 @@
     {
       "id": "pkg-http-fix-server-stalled-body",
       "repo": "toitlang/pkg-http",
-      "pr": 181,
+      "pr": 194,
       "branch": "close2/pkg-http:fix-server-stalled-body",
       "group": "packages",
-      "summary": "Don't let a stalled request body block the server.",
+      "summary": "Don't let a stalled request body block the server. (Was #181, merged as #194.)",
       "required_for": "stability audit of 2026-12-23; no project depends on it",
       "on_merged": [
         "Update the package where it is used."
@@ -1669,10 +1669,10 @@
     {
       "id": "pkg-http-fix-reuse-after-incomplete-exchange",
       "repo": "toitlang/pkg-http",
-      "pr": 182,
+      "pr": 196,
       "branch": "close2/pkg-http:fix-reuse-after-incomplete-exchange",
       "group": "packages",
-      "summary": "Don't reuse a connection after an incomplete exchange.",
+      "summary": "Don't reuse a connection after an incomplete exchange. (Was #182, merged as #196.)",
       "required_for": "stability audit of 2026-12-23; no project depends on it",
       "on_merged": [
         "Update the package where it is used."
@@ -1705,10 +1705,10 @@
     {
       "id": "pkg-http-fix-server-cancellation",
       "repo": "toitlang/pkg-http",
-      "pr": 185,
+      "pr": 195,
       "branch": "close2/pkg-http:fix-server-cancellation",
       "group": "packages",
-      "summary": "Clean up the server if one of its tasks is canceled.",
+      "summary": "Clean up the server if one of its tasks is canceled. (Was #185, merged as #195.)",
       "required_for": "stability audit of 2026-12-23; no project depends on it",
       "on_merged": [
         "Update the package where it is used."
@@ -1717,10 +1717,10 @@
     {
       "id": "pkg-http-honor-connection-close",
       "repo": "toitlang/pkg-http",
-      "pr": 186,
+      "pr": 201,
       "branch": "close2/pkg-http:honor-connection-close",
       "group": "packages",
-      "summary": "Close the connection after an exchange if the peer asks for it.",
+      "summary": "Close the connection after an exchange if the peer asks for it. (Was #186, merged as #201.)",
       "required_for": "stability audit of 2026-12-23; no project depends on it",
       "on_merged": [
         "Update the package where it is used."
@@ -1729,10 +1729,10 @@
     {
       "id": "pkg-http-limit-header-size",
       "repo": "toitlang/pkg-http",
-      "pr": 187,
+      "pr": 200,
       "branch": "close2/pkg-http:limit-header-size",
       "group": "packages",
-      "summary": "Limit the size of the headers of a message.",
+      "summary": "Limit the size of the headers of a message. (Was #187, merged as #200.)",
       "required_for": "stability audit of 2026-12-23; no project depends on it",
       "on_merged": [
         "Update the package where it is used."
@@ -2689,9 +2689,9 @@
     {
       "id": "pkg-fs-fix-relative-path-to-itself",
       "repo": "toitlang/pkg-fs",
-      "pr": 20,
+      "pr": 23,
       "branch": "close2/pkg-fs:fix-relative-path-to-itself",
-      "summary": "Return '.' as the relative path of a directory to itself.",
+      "summary": "Return '.' as the relative path of a directory to itself. (Was #20, merged as #23.)",
       "group": "packages",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
@@ -3885,7 +3885,7 @@
       "repo": "toitware/mqtt",
       "pr": 129,
       "branch": "close2/mqtt:mqtt-survive-connection-loss",
-      "summary": "Released client: survive connections that break at a bad time",
+      "summary": "Released client: survive connections that break at a bad time (Closed, but merged as commit 7883f31.)",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
@@ -3897,7 +3897,7 @@
       "repo": "toitware/mqtt",
       "pr": 130,
       "branch": "close2/mqtt:mqtt-fix-close",
-      "summary": "Released client: release everything when the client is closed",
+      "summary": "Released client: release everything when the client is closed (Closed, but merged as commit 9d1667b.)",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
@@ -3909,7 +3909,7 @@
       "repo": "toitware/mqtt",
       "pr": 131,
       "branch": "close2/mqtt:mqtt-restore-subscriptions",
-      "summary": "Released client: subscribe again if the broker lost the session (after #129)",
+      "summary": "Released client: subscribe again if the broker lost the session (after #129) (Closed, but merged as commit 7883f31.)",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
@@ -3921,7 +3921,7 @@
       "repo": "toitware/mqtt",
       "pr": 132,
       "branch": "close2/mqtt:mqtt-fix-publish-in-handler",
-      "summary": "Released client: fix deadlock when publishing in a handler (after #130)",
+      "summary": "Released client: fix deadlock when publishing in a handler (after #130) (Closed, but merged as commit a2c0d62.)",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
@@ -3933,7 +3933,7 @@
       "repo": "toitware/mqtt",
       "pr": 133,
       "branch": "close2/mqtt:mqtt-detect-silent-broker",
-      "summary": "Released client: detect a broker that doesn't respond",
+      "summary": "Released client: detect a broker that doesn't respond (Closed, but merged as commit 03cdd85.)",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
@@ -3945,7 +3945,7 @@
       "repo": "toitware/mqtt",
       "pr": 134,
       "branch": "close2/mqtt:mqtt-fix-simple-client-hang",
-      "summary": "Released client: fix hangs of the simple client",
+      "summary": "Released client: fix hangs of the simple client (Closed, but merged as commit e913576.)",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
@@ -5431,9 +5431,9 @@
     {
       "id": "pkg-http-close-server-in-handler",
       "repo": "toitlang/pkg-http",
-      "pr": 192,
+      "pr": 195,
       "branch": "close2/pkg-http:close-server-in-handler",
-      "summary": "The server hung if a handler closed it",
+      "summary": "The server hung if a handler closed it (Was #192, merged as #195.)",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
@@ -6355,9 +6355,9 @@
     {
       "id": "toit-json-schema-fix-validation",
       "repo": "toit-pkg/toit-json-schema",
-      "pr": 14,
+      "pr": 15,
       "branch": "close2/toit-json-schema:fix-validation",
-      "summary": "Fix wrong results of the validation",
+      "summary": "Fix wrong results of the validation (Was #14, merged as #15.)",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
@@ -7217,7 +7217,7 @@
       "repo": "toitware/mqtt",
       "pr": 137,
       "branch": "close2/mqtt:fix-close-after-broker-disconnects",
-      "summary": "Fix `close` if the broker disconnects first",
+      "summary": "Fix `close` if the broker disconnects first (Closed, but merged as commit 9d1667b.)",
       "required_for": "stability audit of 2026-12-23",
       "on_merged": [
         "Nothing."
